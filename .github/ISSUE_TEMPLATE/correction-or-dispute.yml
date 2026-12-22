@@ -1,72 +1,72 @@
-name: "정정·반론 · Correction or dispute"
-description: "항목의 관찰 사실에 대한 정정·반론 창구입니다. 업체 본인 요청은 self_reported로 표시하고 등급에 반영하지 않습니다. 7일 검토 절차."
+name: "Correction or dispute"
+description: "Correction or dispute channel for observed facts in an entry. Operator requests are marked self_reported and do not change the status. 7-day review."
 title: "[correction] "
 labels: ["correction-dispute"]
 body:
   - type: markdown
     attributes:
       value: |
-        ## 정정·반론 절차 안내
-        - 이 인덱스는 공개 페이지에서 관찰한 **사실과 링크**만 기록합니다. 사실과 다른 점이 있으면 공개 근거 URL과 함께 알려 주세요.
-        - **업체 본인 또는 관계자의 요청은 `self_reported`로 표시**하며, 등급(`participated_verified` 등) 산정에는 반영하지 않습니다.
-        - 접수 후 **7일 검토 기간**을 둡니다. 그동안 해당 항목에는 "정정·반론 검토 중" 표시가 붙고, 확인 결과는 덧붙이기 전용 CHANGELOG와 항목 `history`에 기록합니다.
-        - 공개 근거로 반박할 수 없는 정정 요구는 반려될 수 있습니다.
-        - 추천·제휴 코드, 개인정보, 스크린샷만 있는 요청은 받지 않습니다.
+        ## Correction / dispute process
+        - This index records only **facts and links** observed on public pages. If something is inaccurate, tell us with a public evidence URL.
+        - **Requests from an operator or its affiliate are marked `self_reported`** and do not affect the status (`participated_verified` etc.).
+        - A **7-day review period** follows receipt. The entry shows "correction under review" meanwhile, and the outcome is recorded in the append-only CHANGELOG and the entry's `history`.
+        - Requests that cannot be supported by public evidence may be declined.
+        - Requests containing referral/affiliate codes, personal data, or screenshots only are not accepted.
 
   - type: input
     id: entry_name
     attributes:
-      label: 대상 항목 이름
-      placeholder: "예: Some Arena"
+      label: Entry name
+      placeholder: "e.g. Some Arena"
     validations:
       required: true
 
   - type: input
     id: entry_url
     attributes:
-      label: 대상 공식 URL 또는 인덱스 항목 id
-      placeholder: "https:// 또는 항목 id"
+      label: Official URL or index entry id
+      placeholder: "https:// or entry id"
     validations:
       required: true
 
   - type: dropdown
     id: request_type
     attributes:
-      label: 요청 유형
+      label: Request type
       options:
-        - 사실 정정 요청 (날짜·조건·링크 오류)
-        - 반론 (업체 본인·관계자)
-        - 근거 링크 갱신
-        - 기타
+        - Factual correction (date, condition or link error)
+        - Operator / affiliate dispute
+        - Evidence link update
+        - Other
     validations:
       required: true
 
   - type: dropdown
     id: requester_relation
     attributes:
-      label: 요청자 관계
-      description: 업체 본인·관계자로 신청하면 해당 항목은 self_reported로 표시됩니다.
+      label: Your relation
+      description: Operator or affiliate requests mark the entry as self_reported.
       options:
-        - 제3자
-        - 업체 본인 또는 관계자 (self_reported)
-        - 기타
+        - Third party
+        - Operator or affiliate (self_reported)
+        - Other
     validations:
       required: true
 
   - type: textarea
     id: requested_change
     attributes:
-      label: 정정·반론 내용
-      description: 현재 기록된 관찰 사실 중 무엇이 어떤 근거로 다른지 적어 주세요.
-      placeholder: "예: 2026-12-22 기준으로 해당 이벤트가 종료되어 마감일 표기가 다릅니다."
+      label: Correction or dispute
+      description: Explain which recorded observation is different and on what evidence.
+      placeholder: "e.g. As of 2026-12-22 the event had closed, so the recorded deadline is different."
     validations:
       required: true
 
   - type: input
     id: public_evidence_url
     attributes:
-      label: 공개 근거 URL (필수)
-      description: 제3자가 로그인 없이 열 수 있는 URL
+      label: Public evidence URL (required)
+      description: A URL a third party can open without login
       placeholder: "https://"
     validations:
       required: true
@@ -74,11 +74,11 @@ body:
   - type: checkboxes
     id: confirmations
     attributes:
-      label: 확인
+      label: Confirmations
       options:
-        - label: "이 요청에는 추천·제휴·초대 코드가 없습니다."
+        - label: "This request contains no referral, affiliate or invite codes."
           required: true
-        - label: "제3자가 확인할 수 있는 공개 URL을 제시했습니다."
+        - label: "I provided a public URL that a third party can check."
           required: true
-        - label: "7일 검토 기간이 걸릴 수 있음과, 업체 본인 요청은 self_reported로 표시된다는 점을 확인했습니다."
+        - label: "I understand a 7-day review may apply and that operator requests are marked self_reported."
           required: true

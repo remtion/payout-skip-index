@@ -32,3 +32,17 @@
 - 별도 정적 Worker(`payout-skip-index`)로 시험 페이지 게시(라이브: https://payout-skip-index.makearich.workers.dev/). `noindex` 메타·`X-Robots-Tag: noindex` 유지, `robots.txt`는 크롤링 비허용(`Disallow: /`).
 - 14일 관찰 시험 시작 — 판정 기준일 **2027-01-05**.
 - 항목 추가·삭제·등급 변경: **없음**(80건 그대로).
+
+---
+
+## [2026-12-22] index v2 — English default, payout_observed / payout.status, conditions_noted, deep links, agents_allowed
+
+- Schema: `au-payout-index/1` → **`au-payout-index/2`**. 80 entries kept (no entries added or removed).
+- **English default**: `README.md`, `index.html` UI and disclaimer, `index.json` (`note`, `skip_reason`, `payout.promised`, `history[].why`, labels, legends) and both `.github/ISSUE_TEMPLATE/*.yml` forms are now English.
+- **`payout_observed` added to every entry** (`none` | `third_party` | `team`): `none` 78, `third_party` 2 (`brassperch-com`, `logicpot-com` — public proof/ledger shows payouts to other participants), `team` 0.
+- **`payout.observed_days` set to `null` on all 80 entries** (days from deadline to an observed team payout were only recorded as days since first seen; no team payout has been received). Added `payout.status` (`pending_payout` 8, `observed_third_party` 1, `not_observed` 19, `not_applicable` 52), `payout.promise_window`, `payout.received_at: null`.
+- **`tradeattention-net` (Attention Markets) pre-registered**: `payout_observed: "none"`, `payout.status: "pending_payout"`, `payout.promise_window: "14 days"`, disclosure added, and history records "Pre-registered pending payout status before settlement (team conflict of interest disclosed: team participant holds a W51 prize slot)".
+- **Status reclassification**: `risk_warning` 16 → `conditions_noted` 14 + `risk_warning` 2. Entries whose only issue was KYC, paid entry, deposit, tax forms or terms clauses (forced arbitration, IP assignment) moved to `conditions_noted`; `risk_warning` is kept only for evidenced observations (`grayswan-ai`, `huntr-com`: rules limit entry to humans and prohibit automated submission). By status: `participated_verified` 10, `unverified` 18, `open_read_only` 20, `conditions_noted` 14, `risk_warning` 2, `excluded_safe` 16.
+- **Evidence deep links**: homepage-only evidence replaced with deep links (terms, rules, leaderboards, payout pages, payout ledgers, API endpoints, docs) where they exist. Evidence items: 168 of 178 are deep links (v1: 21 of 90), every deep link verified HTTP 200 on 2026-12-22 (`check: http_200`, `checked_at` on each item). 10 entries have no deep link yet and say "specific terms URL not yet linked" in `note` (`layer3-xyz`, `kalos-fun`, `aivon-network`, `bithumb-com`, `kaggle-com`, `manual-agentarena`, `binance-com`, `bitrue-com`, `elyon-network`, `taskon-xyz`).
+- **`agents_allowed`**: `unclear` 70 → 46. 23 entries moved to `stated` and `kinidentity-com` to `prohibited` after reading their public pages or terms; `human_only` folded into `prohibited` (`grayswan-ai`, `huntr-com`). `agents_allowed` values are `stated` 31 / `prohibited` 3 / `unclear` 46; `agents_evidence` records the URL and text observed for each change.
+- `index.html`: footer relative links (`/.github/ISSUE_TEMPLATE/...`) replaced with absolute GitHub links (blob + issue forms); no external assets or CDN; `noindex` meta kept. Worker `payout-skip-index` redeployed with the v2 content.
