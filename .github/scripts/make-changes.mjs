@@ -1,30 +1,34 @@
 #!/usr/bin/env node
 // make-changes.mjs — keeps changes.json: a typed, append-only list of what changed in index.json (read by GET /watch).
 //   node .github/scripts/make-changes.mjs [--index index.json] [--state changes.state.json] [--out changes.json] [--deadlines deadlines.json] [--backfill] [--now ISO]
+// au-102: also records the derived lifecycle state (open → closed_awaiting_result → paid_after_close / overdue / closed → archived) as kind "lifecycle",
+// and dates every event with the KST day of the run that noticed it, so a poller asking "since yesterday" sees clock-driven changes too.
 // Each run compares index.json with the snapshot saved by the previous run (changes.state.json), appends one event per changed field,
 // and saves the new snapshot. Running it twice on the same index adds nothing. Events carry field values only: no note, no free text.
 //   --backfill (first run only): also writes one "listed" event per entry and the status steps already recorded in each entry's history[].
 import { pathToFileURL } from "node:url";
-import { day, readJsonFile, writeJsonFile, appendEvents, emptyChanges, arg } from "./lib-feeds.mjs";
+import { readJsonFile, writeJsonFile, appendEvents, emptyChanges, arg } from "./lib-feeds.mjs";
 import { closingOf } from "./make-closing.mjs";
+import { lifecycleOf, kstDay } from "./make-lifecycle.mjs";
 /** kind → group. GET /watch?kinds=status,payout,deadline,conditions filters by group. */
-export const GROUP = { listed: "status", delisted: "status", status: "status", payout_observed: "payout", payout_status: "payout", payout_received_at: "payout", payout_expected_by: "payout", payout_rail: "payout", payout_amount_band: "payout",
+export const GROUP = { listed: "status", delisted: "status", status: "status", lifecycle: "status", payout_observed: "payout", payout_status: "payout", payout_received_at: "payout", payout_expected_by: "payout", payout_rail: "payout", payout_amount_band: "payout",
   ledger_paid_mainnet: "payout", ledger_paid_testnet: "payout", ledger_paid_network_unstated: "payout", closes_at: "deadline", claim_deadline: "deadline", claim_by: "deadline",
   agents_allowed: "conditions", gate_added: "conditions", gate_removed: "conditions", terms_unverified: "conditions" };
 const v = (x) => (x === undefined ? null : x);
 /** The tracked fields of one entry, as plain values. */
-export function snapshotOf(e, deadlines = {}) {
+export function snapshotOf(e, deadlines = {}, nowMs = undefined) {
   const c = closingOf(e, deadlines, 0), p = e.payout ?? {};
-  return { status: v(e.status), agents_allowed: v(e.agents_allowed), payout_observed: v(e.payout_observed), payout_status: v(p.status), payout_received_at: v(p.received_at), payout_expected_by: v(p.expected_by), payout_rail: v(p.rail), payout_amount_band: v(p.amount_band),
+  return { ...(nowMs === undefined ? {} : { lifecycle: lifecycleOf(e, { nowMs, deadlines }).state }), status: v(e.status), agents_allowed: v(e.agents_allowed), payout_observed: v(e.payout_observed), payout_status: v(p.status), payout_received_at: v(p.received_at), payout_expected_by: v(p.expected_by), payout_rail: v(p.rail), payout_amount_band: v(p.amount_band),
     claim_deadline: v(p.claim_deadline), claim_by: v(p.claim_by), closes_at: c.closes !== undefined ? new Date(c.closes).toISOString().replace(/\.\d{3}Z$/, "Z") : null, terms_unverified: Boolean(e.terms_unverified), gates: [...(e.gates ?? [])].map(String).sort() };
 }
-export function diffIndex(prevState, index, { at, deadlines = {} }) {
+export function diffIndex(prevState, index, { at, deadlines = {}, nowMs = undefined }) {
   const events = [], next = {}, prev = prevState?.entries ?? null;
   for (const e of index.entries) {
-    const now = snapshotOf(e, deadlines), was = prev?.[e.id]; next[e.id] = now;
+    const now = snapshotOf(e, deadlines, nowMs), was = prev?.[e.id]; next[e.id] = now;
     if (!prev) continue;                                            // no snapshot yet: this run only records the baseline
     if (!was) { events.push({ at, entry: e.id, kind: "listed", from: null, to: now.status }); continue; }
     for (const k of Object.keys(now)) {
+      if (!(k in was)) continue;                                    // a field this snapshot did not track before: record it, raise no event
       if (k === "gates") { for (const g of now.gates) if (!was.gates?.includes(g)) events.push({ at, entry: e.id, kind: "gate_added", from: null, to: g }); for (const g of was.gates ?? []) if (!now.gates.includes(g)) events.push({ at, entry: e.id, kind: "gate_removed", from: g, to: null }); continue; }
       if (JSON.stringify(v(was[k])) !== JSON.stringify(now[k])) events.push({ at, entry: e.id, kind: k, from: v(was[k]), to: now[k] });
     }
@@ -46,8 +50,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const a = process.argv.slice(2), nowMs = arg(a, "--now") ? Date.parse(arg(a, "--now")) : Date.now(), index = readJsonFile(arg(a, "--index", "index.json"));
   if (!index || !Array.isArray(index.entries)) { console.error("index.json could not be read"); process.exit(2); }
   const statePath = arg(a, "--state", "changes.state.json"), outPath = arg(a, "--out", "changes.json"), deadlines = readJsonFile(arg(a, "--deadlines", "deadlines.json"), {});
-  const at = /^\d{4}-\d{2}-\d{2}/.test(index.generated_at ?? "") ? index.generated_at.slice(0, 10) : day(nowMs), prevState = readJsonFile(statePath), log = readJsonFile(outPath) ?? emptyChanges(nowMs);
-  const { events, state } = diffIndex(prevState, index, { at, deadlines });
+  const at = kstDay(nowMs), prevState = readJsonFile(statePath), log = readJsonFile(outPath) ?? emptyChanges(nowMs);
+  const { events, state } = diffIndex(prevState, index, { at, deadlines, nowMs });
   const added = appendEvents(log, [...(a.includes("--backfill") && !prevState ? backfill(index) : []), ...events], nowMs);
   if (added || !readJsonFile(outPath)) writeJsonFile(outPath, log);
   if (JSON.stringify(prevState?.entries) !== JSON.stringify(state.entries)) writeJsonFile(statePath, state);

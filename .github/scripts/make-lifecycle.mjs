@@ -1,0 +1,159 @@
+#!/usr/bin/env node
+// make-lifecycle.mjs — what happens to an entry after its deadline, and the small daily files built from that.
+//   node .github/scripts/make-lifecycle.mjs [--index index.json] [--deadlines deadlines.json] [--feeds feeds] [--changes changes.json] [--now ISO]
+// Reads index.json (never writes it) and writes, into the feeds directory:
+//   today.json        what changed since yesterday, under 3 KB         (au-payout-today/1)
+//   index.min.json    every listed entry, typed fields only            (au-payout-index-min/1)
+//   archive.json      entries that left the default list               (au-payout-archive/1)
+//   open-checks.json  things anyone can verify from a public page      (au-payout-open-checks/1)
+//
+// Lifecycle states (derived on every run from typed fields and the clock; nothing is stored):
+//   open                    no closing time has passed
+//   closed_awaiting_result  the closing time passed and a payout is promised and tracked (payout.status pending_payout, or expected_by set)
+//   paid_after_close        closed, and the index records a received payout
+//   overdue                 expected_by has passed and the index records no received payout (a dated fact, not a judgement)
+//   closed                  the closing time passed and no payout is tracked; moves to the archive 7 days later
+//   excluded                status excluded_safe / risk_warning (the skip list; stays in the default list)
+//   archived                closed for 7 days, or paid more than 30 days ago
+//   stale_unverified        no deadline is stated and the entry has not been checked for 14 days
+// Only typed fields are copied out: no note, history or evidence text. No recipient, wallet or transaction hash.
+import { mkdirSync } from "node:fs"; import { join } from "node:path"; import { pathToFileURL } from "node:url";
+import { iso, hostOf, readJsonFile, writeJsonFile, arg, DISCLAIMER } from "./lib-feeds.mjs";
+import { stampsIn, HOUR_MS } from "./make-closing.mjs";
+export const DAY_MS = 24 * HOUR_MS, ARCHIVE_AFTER_CLOSED_DAYS = 7, ARCHIVE_AFTER_PAID_DAYS = 30, STALE_AFTER_DAYS = 14, RECHECK_EVERY_DAYS = 7, TODAY_MAX_BYTES = 3072;
+export const SOURCE = "AU Payout & Skip Index — third-party observed payout index";
+export const REPO = "https://github.com/remtion/payout-skip-index";
+/** The KST calendar day of a moment: the index writes its days (checked_at, expected_by, received_at) in KST. */
+export const kstDay = (ms) => new Date(ms + 9 * HOUR_MS).toISOString().slice(0, 10);
+const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
+const stamp = (v) => (typeof v === "string" && /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:\d{2})$/.test(v) && Number.isFinite(Date.parse(v)) ? Date.parse(v) : undefined);
+const isDay = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+const clean = (v, max = 120) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+
+/** Where the closing time of an entry comes from. → { kind: "exact" | "range" | "unknown" | "none", stamps?, earliest?, latest?, precision? } */
+export function deadlineOf(e, deadlines = {}) {
+  const d = deadlines?.[e.id] ?? {}, field = stamp(e.closes_at), side = stamp(d.closes_at), lo = stamp(d.closes_at_earliest), hi = stamp(d.closes_at_latest);
+  if (field !== undefined) return { kind: "exact", stamps: [field], precision: "exact", basis: "index field closes_at" };
+  if (side !== undefined) return { kind: "exact", stamps: [side], precision: "exact", basis: "deadlines.json" };
+  if (lo !== undefined && hi !== undefined && lo <= hi) return { kind: "range", earliest: lo, latest: hi, precision: d.precision === "day" ? "day" : "zone_unknown", basis: "deadlines.json" };
+  const text = [...new Set([e?.payout?.expected_by_basis, e?.note, e?.payout?.promised].flatMap(stampsIn))].sort((a, b) => a - b);
+  if (text.length) return { kind: "exact", stamps: text, precision: "exact", basis: "date, time and zone written in the entry's own text" };
+  if (d.deadline === "unknown") return { kind: "unknown", precision: "unknown", basis: "deadlines.json" };
+  return { kind: "none", precision: null, basis: null };
+}
+
+export function lifecycleOf(e, { nowMs, deadlines = {} }) {
+  const p = e.payout ?? {}, dl = deadlineOf(e, deadlines), today = kstDay(nowMs), out = { state: "open", deadline: dl.precision };
+  const last = dl.kind === "exact" ? dl.stamps.at(-1) : dl.kind === "range" ? dl.latest : undefined;
+  const next = dl.kind === "exact" ? dl.stamps.find((s) => s > nowMs) : dl.kind === "range" && dl.latest > nowMs ? dl.earliest : undefined;
+  const closed = last !== undefined && last <= nowMs;
+  if (next !== undefined) { out.closes_at = iso(next); if (dl.kind === "range") { out.closes_at_latest = iso(dl.latest); if (dl.earliest <= nowMs) out.closing_window_open = true; } }
+  if (closed) out.closed_at = iso(last);
+  const received = isDay(String(p.received_at ?? "").slice(0, 10)) ? String(p.received_at).slice(0, 10) : null, paid = Boolean(received) || p.status === "received" || p.status === "paid";
+  const tracked = p.status === "pending_payout" || isDay(p.expected_by) || paid;
+  if (isDay(p.expected_by)) out.expected_by = p.expected_by;
+  if (received) out.received_at = received;
+  if (e.status === "excluded_safe" || e.status === "risk_warning") { out.state = "excluded"; return out; }
+  if ((e.gates ?? []).includes("closed") && !closed) { out.state = "closed"; return out; }
+  if (paid && closed) { out.state = "paid_after_close"; if (received) { out.archive_on = addDays(received, ARCHIVE_AFTER_PAID_DAYS); if (today >= out.archive_on) out.state = "archived"; } return out; }
+  if (!paid && isDay(p.expected_by) && today > p.expected_by) { out.state = "overdue"; return out; }
+  if (closed && tracked) { out.state = "closed_awaiting_result"; return out; }
+  if (closed) { out.state = "closed"; out.archive_on = kstDay(last + ARCHIVE_AFTER_CLOSED_DAYS * DAY_MS); if (nowMs >= last + ARCHIVE_AFTER_CLOSED_DAYS * DAY_MS) out.state = "archived"; return out; }
+  if (dl.kind === "unknown") { out.recheck_by = isDay(e.checked_at) ? addDays(e.checked_at, RECHECK_EVERY_DAYS) : today; if (isDay(e.checked_at) && today > addDays(e.checked_at, STALE_AFTER_DAYS)) out.state = "stale_unverified"; }
+  return out;
+}
+export const lifecycleStates = (index, opts) => Object.fromEntries((index.entries ?? []).map((e) => [e.id, lifecycleOf(e, opts).state]));
+
+/** One entry with typed fields only, in the same shape as index.json (so a reader of index.json can read this file too). */
+export function slim(e, life) {
+  const p = e.payout ?? {};
+  const drop = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null && v !== undefined && v !== ""));   // absent means "not recorded"
+  return drop({ id: clean(e.id, 80), name: clean(e.name), url: clean(e.url, 300), category: e.category, status: e.status, lifecycle: drop(life), agents_allowed: e.agents_allowed, payout_observed: e.payout_observed,
+    payout: drop({ status: p.status, rail: clean(p.rail, 60), amount_band: p.amount_band, expected_by: isDay(p.expected_by) ? p.expected_by : null }), gates: (e.gates ?? []).map((g) => clean(g, 40)).slice(0, 24), checked_at: e.checked_at });
+}
+const brief = (e, extra) => ({ id: e.id, name: clean(e.name, 40), ...extra });
+
+const SUBMIT = {
+  post: { method: "POST", path: "/submit", content_type: "application/json", fields: { kind: "PAYOUT | TERMS | CLOSED | CONTEST | SKIP (each check names the one to use)", project: "entry name, 2–80 characters", summary: "20–1200 characters, plain facts with dates", evidence_url: "one public https URL", locator: "optional: section or title inside that page, up to 160 characters" } },
+  get_only: "GET /check?url=<public https URL> queues an address for review when it is not listed yet",
+  github_issue: `${REPO}/issues/new?template=submit-evidence.yml`,
+  what_counts: "A public URL that anyone can open without logging in: an official rules or results page, a public payout ledger, or a block explorer transaction page.",
+  not_accepted: "Screenshots, referral or invite codes, wallet addresses, personal data.",
+  after_submitting: "Submissions wait for review (pending_review). Accepted evidence is recorded in CHANGELOG.md and shows up in /watch.",
+};
+/** Things anyone can verify from a public page, taken from closing times and payout dates. */
+export function openChecks(rows, { nowMs }) {
+  const today = kstDay(nowMs), tasks = [], add = (e, kind, submit_kind, question, due, extra = {}) => tasks.push({ id: `${e.id}:${kind}`, kind, entry: e.id, name: clean(e.name, 60), url: clean(e.url, 300), question, due: due ?? null, submit_kind, ...extra });
+  for (const { e, life } of rows) {
+    if (life.state === "excluded" || life.state === "archived") continue;
+    const closedDay = life.closed_at ? kstDay(Date.parse(life.closed_at)) : null;
+    if (life.state === "overdue") add(e, "payout_after_expected_date", "PAYOUT", `The stated payout date ${life.expected_by} has passed and the index records no payout. Is a payout visible on a public ledger, a block explorer or an official page?`, life.expected_by, { lifecycle: life.state });
+    if (life.state === "closed_awaiting_result") {
+      add(e, "result_after_close", "CONTEST", `This closed on ${closedDay}. Has the operator published results or winners on a public page since then?`, life.expected_by ?? addDays(closedDay, 7), { lifecycle: life.state, closed_at: life.closed_at });
+      if (life.expected_by && life.expected_by <= addDays(today, 7)) add(e, "payout_by_expected_date", "PAYOUT", `A payout is stated for ${life.expected_by}. Is one visible on a public ledger, a block explorer or an official page?`, life.expected_by, { lifecycle: life.state });
+    }
+    if (life.state === "open" && (life.deadline === "zone_unknown" || life.deadline === "day")) add(e, "deadline_time", "CONTEST", life.deadline === "day" ? "The index has a closing date without a time or time zone. What exact closing time and time zone does the official page state?" : "The index has a closing time without a time zone. Which time zone does the official page state?", life.closes_at ? life.closes_at.slice(0, 10) : null, { closes_at_earliest: life.closes_at ?? null, closes_at_latest: life.closes_at_latest ?? null });
+    if (life.deadline === "unknown" && life.state !== "closed") add(e, "deadline_time", "CONTEST", "The index has no closing date for this entry. Does the official page state a period or a closing date?", life.recheck_by ?? null);
+    if (life.state === "open" && e.agents_allowed === "unclear" && life.closes_at && Date.parse(life.closes_at) - nowMs <= 7 * DAY_MS) add(e, "agents_terms", "TERMS", "This closes within 7 days and the index could not find what the terms say about AI agents taking part. Which page and section state it?", life.closes_at.slice(0, 10), { closes_at: life.closes_at });
+  }
+  tasks.sort((a, b) => (a.due ?? "9999") < (b.due ?? "9999") ? -1 : (a.due ?? "9999") > (b.due ?? "9999") ? 1 : a.id < b.id ? -1 : 1);
+  return tasks;
+}
+
+function paidRows(paid) {
+  const out = [];
+  for (const p of Array.isArray(paid?.projects) ? paid.projects : []) { const m = p?.mainnet?.last_7_days; if (typeof p?.id !== "string" || !Number.isFinite(m?.paid_count)) continue; out.push({ id: p.id, name: clean(p.name, 40), mainnet_paid_7d: m.paid_count, last_paid_on: typeof p.mainnet.last_paid_at === "string" ? p.mainnet.last_paid_at.slice(0, 10) : null }); }
+  for (const s of Array.isArray(paid?.sources) ? paid.sources : []) { if (typeof s?.id !== "string" || !Number.isFinite(s?.mainnet?.paid_7d)) continue; out.push({ id: s.id, name: clean(s.name, 40), mainnet_paid_7d: s.mainnet.paid_7d, last_paid_on: typeof s.mainnet.last_paid_at === "string" ? s.mainnet.last_paid_at.slice(0, 10) : null }); }
+  return out.sort((a, b) => b.mainnet_paid_7d - a.mainnet_paid_7d || (a.id < b.id ? -1 : 1));
+}
+const GROUP = { listed: "status", delisted: "status", status: "status", lifecycle: "status", payout_observed: "payout", payout_status: "payout", payout_received_at: "payout", payout_expected_by: "payout", payout_rail: "payout", payout_amount_band: "payout", ledger_paid_mainnet: "payout", ledger_paid_testnet: "payout", ledger_paid_network_unstated: "payout", closes_at: "deadline", claim_deadline: "deadline", claim_by: "deadline", agents_allowed: "conditions", gate_added: "conditions", gate_removed: "conditions", terms_unverified: "conditions" };
+
+export function buildAll(index, { nowMs = Date.now(), deadlines = {}, closingFeed = null, paidWeek = null, changes = null } = {}) {
+  const rows = (index.entries ?? []).map((e) => ({ e, life: lifecycleOf(e, { nowMs, deadlines }) })), today = kstDay(nowMs), yesterday = addDays(today, -1), at = iso(nowMs);
+  const common = { generated_at: at, index_generated_at: index.generated_at ?? null, source: SOURCE };
+  const inList = rows.filter((r) => r.life.state !== "archived" && r.life.state !== "stale_unverified"), out = rows.filter((r) => r.life.state === "archived" || r.life.state === "stale_unverified");
+  const count = (list) => { const c = {}; for (const r of list) c[r.life.state] = (c[r.life.state] ?? 0) + 1; return c; };
+  const order = (a, b) => (a.life.closes_at ?? "9999") < (b.life.closes_at ?? "9999") ? -1 : (a.life.closes_at ?? "9999") > (b.life.closes_at ?? "9999") ? 1 : a.e.id < b.e.id ? -1 : 1;
+  const min = { schema: "au-payout-index-min/1", ...common, note: `Every listed entry with typed fields only, in the shape of index.json. lifecycle.state is derived from closing times and payout dates on each build. ${DISCLAIMER}`, full_record: "/index.json", archive: "/archive.json",
+    counts: { entries: inList.length, by_lifecycle: count(inList) }, entries: [...inList].sort(order).map((r) => slim(r.e, r.life)) };
+  const archive = { schema: "au-payout-archive/1", ...common, note: `Entries that left the default list: closed for ${ARCHIVE_AFTER_CLOSED_DAYS} days with no payout tracked, paid more than ${ARCHIVE_AFTER_PAID_DAYS} days ago, or without a stated deadline and unchecked for ${STALE_AFTER_DAYS} days. They stay in /index.json. ${DISCLAIMER}`,
+    counts: { entries: out.length, by_lifecycle: count(out) }, entries: out.map((r) => slim(r.e, r.life)) };
+  const tasks = openChecks(rows, { nowMs });
+  const checks = { schema: "au-payout-open-checks/1", ...common, note: `Open checks: facts tied to a closing time or a payout date that anyone can verify from a public page. Nothing is paid for a check and no result is promised. ${DISCLAIMER}`, how_to_submit: SUBMIT, counts: { checks: tasks.length, by_kind: tasks.reduce((c, t) => ((c[t.kind] = (c[t.kind] ?? 0) + 1), c), {}) }, checks: tasks };
+
+  const soon = inList.filter((r) => r.life.state === "open" && r.life.closes_at && Date.parse(r.life.closes_at) > nowMs).sort(order), within = (h) => soon.filter((r) => Date.parse(r.life.closes_at) - nowMs <= h * HOUR_MS);
+  const c24 = within(24), c72 = within(72).filter((r) => !c24.includes(r));
+  const closing = (r) => brief(r.e, { closes_at: r.life.closes_at, agents_allowed: r.e.agents_allowed, ...(r.life.closes_at_latest ? { time_zone_not_stated: true } : {}) });
+  const closedNow = rows.filter((r) => r.life.closed_at && nowMs - Date.parse(r.life.closed_at) <= DAY_MS).sort((a, b) => (a.life.closed_at < b.life.closed_at ? 1 : -1));
+  const due = inList.filter((r) => r.life.state === "overdue" || (r.life.expected_by && r.life.expected_by <= addDays(today, 7) && r.life.state !== "paid_after_close" && r.life.state !== "excluded")).sort((a, b) => (a.life.expected_by < b.life.expected_by ? -1 : 1));
+  const opened = [];
+  for (const o of Array.isArray(closingFeed?.just_opened) ? closingFeed.just_opened : []) { const day = typeof o?.opened_utc === "string" ? o.opened_utc.slice(0, 10) : typeof o?.opened_on === "string" ? o.opened_on : null, r = rows.find((x) => x.e.id === o?.id); if (r && isDay(day) && day >= addDays(today, -7) && r.life.state === "open") opened.push(brief(r.e, { opened_on: day })); }
+  const groups = { status: 0, payout: 0, deadline: 0, conditions: 0 }, baseline = changes?.baseline_at ?? null;
+  for (const ev of Array.isArray(changes?.events) ? changes.events : []) if (isDay(ev?.at) && ev.at >= yesterday && ev.at !== baseline && GROUP[ev.kind]) groups[GROUP[ev.kind]]++;
+  const paid = paidRows(paidWeek);
+  const todayDoc = { schema: "au-payout-today/1", ...common, day: today, counts: { ...count(inList), closing_24h: c24.length, closing_72h: c24.length + c72.length, closed_last_24h: closedNow.length, results_due: due.length, just_opened: opened.length, open_checks: tasks.length },
+    closed_last_24h: closedNow.map((r) => brief(r.e, { closed_at: r.life.closed_at, now: r.life.state })), closing_24h: c24.map(closing), closing_72h: c72.map(closing),
+    results_due: due.map((r) => brief(r.e, { expected_by: r.life.expected_by, now: r.life.state })), paid_7d: paid.length ? { read_at: paidWeek?.as_of ?? paidWeek?.generated_at ?? null, by_source: paid } : null, just_opened: opened, changes_since_yesterday: groups,
+    next: { poll: "/today.json", changes: `/watch?since=${today}`, open_checks: "/open-checks.json", list: "/index.min.json", full_record: "/index.json" },
+    note: "Built every 6 hours. Times are UTC; the day is KST. Observed facts with dates, not a rating or a recommendation; no payment is promised." };
+  // keep the file under 3 KB: shorten the lists (counts keep the full numbers), longest first
+  const lists = ["closing_72h", "closed_last_24h", "results_due", "just_opened", "closing_24h"]; let cap = 5;
+  for (const k of lists) todayDoc[k] = todayDoc[k].slice(0, cap);
+  while (Buffer.byteLength(JSON.stringify(todayDoc)) > TODAY_MAX_BYTES && cap > 1) { cap--; for (const k of lists) todayDoc[k] = todayDoc[k].slice(0, cap); if (todayDoc.paid_7d) todayDoc.paid_7d.by_source = todayDoc.paid_7d.by_source.slice(0, Math.max(3, cap)); }
+  return { today: todayDoc, min, archive, checks, rows };
+}
+/** Compact JSON for the files agents poll. */
+const writeCompact = async (path, value) => (await import("node:fs")).writeFileSync(path, JSON.stringify(value) + "\n");
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const a = process.argv.slice(2), index = readJsonFile(arg(a, "--index", "index.json"));
+  if (!index || !Array.isArray(index.entries)) { console.error("index.json could not be read"); process.exit(2); }
+  const dir = arg(a, "--feeds", "feeds"), nowMs = arg(a, "--now") ? Date.parse(arg(a, "--now")) : Date.now();
+  const r = buildAll(index, { nowMs, deadlines: readJsonFile(arg(a, "--deadlines", "deadlines.json"), {}), closingFeed: readJsonFile(join(dir, "closing.json")), paidWeek: readJsonFile(join(dir, "paid-week.json")), changes: readJsonFile(arg(a, "--changes", "changes.json")) });
+  mkdirSync(dir, { recursive: true });
+  await writeCompact(join(dir, "today.json"), r.today); await writeCompact(join(dir, "index.min.json"), r.min); writeJsonFile(join(dir, "archive.json"), r.archive); writeJsonFile(join(dir, "open-checks.json"), r.checks);
+  const size = (v) => Buffer.byteLength(JSON.stringify(v));
+  console.log(`today.json ${size(r.today)} B · index.min.json ${size(r.min)} B (${r.min.entries.length} entries) · archive.json ${r.archive.entries.length} entries · open-checks.json ${r.checks.checks.length} checks`);
+  console.log(`lifecycle: ${Object.entries({ ...r.min.counts.by_lifecycle, ...r.archive.counts.by_lifecycle }).map(([k, v]) => `${k} ${v}`).join(" · ")}`);
+  for (const x of r.rows.filter((x) => !["open", "excluded"].includes(x.life.state) || x.life.closes_at)) console.log(`  ${x.e.id.padEnd(22)} ${x.life.state.padEnd(24)} ${x.life.closes_at ? `closes ${x.life.closes_at}` : x.life.closed_at ? `closed ${x.life.closed_at}` : ""}${x.life.expected_by ? ` · expected by ${x.life.expected_by}` : ""}`);
+}

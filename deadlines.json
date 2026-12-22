@@ -1,0 +1,7 @@
+{
+  "_how": "Key = entry id in index.json. Use closes_at when the official page states date, time and zone. Use closes_at_earliest / closes_at_latest when the zone or the time is not stated: the entry is listed as closing from the earliest bound and treated as closed only after the latest bound. Use deadline: \"unknown\" when no date is stated; such an entry is rechecked every 7 days and leaves the default list when it has not been checked for 14 days.",
+  "blockchainiq-co": { "closes_at_earliest": "2026-12-26T00:59:00Z", "closes_at_latest": "2026-12-27T02:59:00Z", "precision": "zone_unknown", "stated": "12-26 14:59, no time zone, year not stated" },
+  "itch-io": { "closes_at_earliest": "2026-12-31T10:00:00Z", "closes_at_latest": "2027-01-02T11:59:59Z", "precision": "day", "stated": "2027-01-01, no time, no time zone" },
+  "chipzen-ai": { "closes_at_earliest": "2026-12-25T10:00:00Z", "closes_at_latest": "2026-12-27T11:59:59Z", "precision": "day", "stated": "round robin 12-23 to 12-26, no time, no time zone, year not stated" },
+  "stepupcrew-com": { "deadline": "unknown", "stated": "no period stated" }
+}

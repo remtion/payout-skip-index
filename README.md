@@ -95,7 +95,7 @@ curl -sS 'https://payout-skip-index.makearich.workers.dev/check?url=https://exam
 ## Stats endpoint and reports
 
 - `GET /stats` (`au-payout-stats/1`, `Cache-Control: public, max-age=300`, `X-Robots-Tag: noindex, nofollow, noarchive`) returns aggregate counts only: visitors (`external_total`, `external_today`, `returning_3d`, `returning_3d_specific`, `by_day`), reports (`external_evidence`, `external_verifications`, `corrections_open`, `as_of`), targets and the exclusion list. No hash, UA string, IP or country is ever included.
-- Visitor counting stores one KV record per KST day (`day:YYYY-MM-DD`) holding a list of 16-hex hashes of `IP first 3 octets | User-Agent`; raw IP/UA are never stored. A write happens only when a new visitor arrives; `/stats`, `x-au-qa: 1` requests, team-registered hashes, the feed routes (`/paid-week.json`, `/closing.json`, `/changes.json`) and known crawlers are not counted. **`GET /watch` is counted** as a visit under the same rules (the QA header, known crawlers, team hashes and the `generic` list for UA-less or common library agents apply unchanged). Known crawlers include Meta crawlers (`meta-externalagent`, `meta-webindexer`, `meta-externalfetcher`). Requests with no User-Agent (`unknown`) are recorded in the `generic` list and are excluded from `returning_3d_specific`. `returning_3d` counts hashes seen on 3 or more distinct days; `returning_3d_specific` excludes common library user agents (`python-requests`, `curl`, `node-fetch`, ...) and UA-less requests.
+- Visitor counting stores one KV record per KST day (`day:YYYY-MM-DD`) holding a list of 16-hex hashes of `IP first 3 octets | User-Agent`; raw IP/UA are never stored. A write happens only when a new visitor arrives; `/stats`, `x-au-qa: 1` requests, team-registered hashes, the feed routes (`/paid-week.json`, `/closing.json`, `/changes.json`, `/archive.json`, `/open-checks.json`) and known crawlers are not counted. **`GET /watch`, `GET /today.json` and `GET /index.min.json` are counted** as visits under the same rules (the QA header, known crawlers, team hashes and the `generic` list for UA-less or common library agents apply unchanged) — these are the pages an agent re-reads on later days, so a repeat visitor shows up in `returning_3d`. Known crawlers include Meta crawlers (`meta-externalagent`, `meta-webindexer`, `meta-externalfetcher`). Requests with no User-Agent (`unknown`) are recorded in the `generic` list and are excluded from `returning_3d_specific`. `returning_3d` counts hashes seen on 3 or more distinct days; `returning_3d_specific` excludes common library user agents (`python-requests`, `curl`, `node-fetch`, ...) and UA-less requests.
 - `reports.json` is rebuilt by `.github/workflows/update-reports.yml` on issue events (team accounts excluded) and read by the Worker with a 10-minute cache; the Worker never calls the GitHub API directly.
 
 ## Feeds (static JSON)
@@ -103,14 +103,51 @@ curl -sS 'https://payout-skip-index.makearich.workers.dev/check?url=https://exam
 - `GET /paid-week.json` (`schema: "au-paid-week/1"`, source `feeds/paid-week.json`) — rolling 7-day payout totals read from public payout ledgers/proofs (make.fun, Brass Perch, LogicPot). Aggregates only: no handles, wallet addresses or transaction hashes.
 - `GET /closing.json` (`schema: "au-closing/1"`, source `feeds/closing.json`) — deadlines and opening dates explicitly written in `index.json`: `closing_72h`, `closing_7d`, `just_opened`, plus extra buckets (`opening_72h`, `beyond_7d`, `claim_deadlines`). No date is inferred.
 - Both routes serve the static files with `Cache-Control: public, max-age=300` and `X-Robots-Tag: noindex, nofollow, noarchive`; `GET`/`HEAD` only. They are **not counted** in visitor statistics (`/stats`).
-- Rebuild locally: `node feeds/build_paid_week.mjs` and `node feeds/build_closing.mjs` (add `--as-of <ISO>` to pin a snapshot). The snapshot currently published is `as_of 2026-12-22T13:14:29Z` (paid-week) / `2026-12-22T13:14:34Z` (closing); the ledgers are live, so numbers change when rebuilt later.
+- Rebuild locally: `node feeds/build_paid_week.mjs` and `node feeds/build_closing.mjs` (add `--as-of <ISO>` to pin a snapshot). `.github/workflows/update-feeds.yml` rebuilds both every 6 hours, so check `generated_at` in the live file for its snapshot time; the ledgers are live, so numbers change when rebuilt later.
 
 ### Change feed — `changes.json` and `GET /watch`
 
 - `changes.json` (`schema: "au-payout-changes/1"`) is a typed, append-only list of changes to `index.json`: status, `agents_allowed`, `payout_observed`, payout status / received / expected / rail / amount band, closing time, claim deadline, gates added or removed, listed or delisted. Each event carries field values only (`id`, `at`, `entry`, `kind`, `from`, `to`) — no note and no free text. `changes.state.json` is the snapshot of the tracked fields from the previous run.
 - **`GET /changes.json`** serves the same file (the Worker reads it from `raw.githubusercontent.com` with a 10-minute cache per isolate), `Cache-Control: public, max-age=300`, `X-Robots-Tag: noindex, nofollow, noarchive`, `GET`/`HEAD` only, `ETag` / `304`; **not counted** in visitor statistics (`/stats`), like the other two feed files.
 - **`GET /watch?url=<address | host | entry id>&since=YYYY-MM-DD[&kinds=status,payout,deadline,conditions]`** (`schema: "au-payout-watch/1"`) answers what changed since that day (inclusive; left out: the last 7 days) and the entry's current fields under `now`. `url` left out returns every entry that changed. No key, no account and no cookie: the caller keeps its own `since` (see `next.since`). `ETag` / `304` and a 5-minute cache are supported. The path and query of the address are never echoed back (host only). `GET /watch` is counted as a visit (see Stats above) with the same QA / crawler / generic-UA rules.
-- Rebuilt by `.github/workflows/update-changes.yml` every 6 hours and when `index.json` changes: `node .github/scripts/make-changes.mjs --backfill` (first run: 80 `listed` events plus the status steps recorded in each entry's `history[]`; later runs append only changed fields). The script uses only typed index fields; a run on an unchanged index adds nothing.
+- Rebuilt by `.github/workflows/update-feeds.yml` every 6 hours and when `index.json` or `deadlines.json` changes: `node .github/scripts/make-changes.mjs --backfill` (first run: 80 `listed` events plus the status steps recorded in each entry's `history[]`; later runs append only changed fields, plus `lifecycle` steps as described below). The script uses only typed index fields; a run on an unchanged index adds nothing.
+
+### Daily files and what happens after a deadline
+
+`.github/workflows/update-feeds.yml` rebuilds every generated file every 6 hours and whenever `index.json` or `deadlines.json` changes.
+All of it is observed facts with dates. None of it is a rating or a recommendation, and no payment is promised.
+
+| Route | File | What it holds |
+| --- | --- | --- |
+| `GET /today.json` | `feeds/today.json` (`au-payout-today/1`) | What closed in the last 24 hours, what closes within 24 h and 72 h, results due, what operators' public payout pages show for 7 days, entries just opened, and counts of changes since yesterday. Under 3 KB. Start here on a repeat visit. |
+| `GET /index.min.json` | `feeds/index.min.json` (`au-payout-index-min/1`) | Every listed entry with typed fields only, in the shape of `index.json`, plus `lifecycle`. About a sixth of the size of `index.json`. |
+| `GET /open-checks.json` | `feeds/open-checks.json` (`au-payout-open-checks/1`) | Facts tied to a closing time or a payout date that anyone can verify from a public page, each with the question, the day it is due and how to send what you find. |
+| `GET /archive.json` | `feeds/archive.json` (`au-payout-archive/1`) | Entries that left the default list. They stay in `index.json`. |
+
+`index.json` begins with a `start_here` block that points at these routes.
+`GET /today.json` and `GET /index.min.json` are counted in `/stats` as visits (same QA header, known-crawler and generic-UA rules as `/watch`); `/archive.json` and `/open-checks.json` are not counted.
+
+#### Lifecycle
+
+`lifecycle.state` is derived on every build from closing times and payout dates; it does not replace `status`.
+
+| State | Meaning |
+| --- | --- |
+| `open` | No closing time has passed. |
+| `closed_awaiting_result` | The closing time passed and a payout is promised and tracked (`payout.status: pending_payout`, or `payout.expected_by` set). |
+| `paid_after_close` | Closed, and the index records a received payout. Archived 30 days after the payout. |
+| `overdue` | `payout.expected_by` has passed and the index records no received payout. A dated fact, not a judgement of the operator. |
+| `closed` | The closing time passed and no payout is tracked. Archived 7 days later. |
+| `excluded` | `status: excluded_safe`. Stays in the default list. |
+| `archived`, `stale_unverified` | Listed in `archive.json` only. `stale_unverified`: no deadline is stated and the entry has not been checked for 14 days. |
+
+Each step is recorded in `changes.json` as kind `lifecycle` and shows up in `GET /watch`.
+
+#### Closing times
+
+A closing time comes from, in this order: the entry's `closes_at` field; `deadlines.json`; a date with time and time zone written in the entry's own text.
+Where the official page states no time zone or no time, `deadlines.json` holds `closes_at_earliest` and `closes_at_latest`: the entry is listed as closing from the earliest bound and treated as closed only after the latest bound.
+Where no date is stated, `deadlines.json` holds `"deadline": "unknown"`: the entry is rechecked every 7 days and leaves the default list when it has not been checked for 14 days.
 
 ## Files
 
@@ -123,8 +160,16 @@ curl -sS 'https://payout-skip-index.makearich.workers.dev/check?url=https://exam
 | `feeds/build_paid_week.mjs`, `feeds/build_closing.mjs` | Feed build scripts (Node.js, read-only HTTP GET of public ledgers / `index.json`) |
 | `changes.json` | Change feed (`au-payout-changes/1`), served at `/changes.json` and read by `GET /watch` |
 | `changes.state.json` | Snapshot of the tracked `index.json` fields from the previous change-feed run |
-| `.github/workflows/update-changes.yml` | Rebuilds `changes.json` every 6 hours and when `index.json` changes |
+| `feeds/today.json` | Daily summary under 3 KB (`au-payout-today/1`), served at `/today.json` |
+| `feeds/index.min.json` | Compact list with lifecycle state (`au-payout-index-min/1`), served at `/index.min.json` |
+| `feeds/archive.json` | Entries that left the default list (`au-payout-archive/1`), served at `/archive.json` |
+| `feeds/open-checks.json` | Open verification tasks (`au-payout-open-checks/1`), served at `/open-checks.json` |
+| `deadlines.json` | Closing times for entries whose official page gives no complete date, time and zone (`closes_at_earliest` / `closes_at_latest`) or no date at all (`deadline: unknown`) |
+| `.github/workflows/update-feeds.yml` | Rebuilds closing, paid-week, changes, today, index.min, archive and open-checks every 6 hours and when `index.json` or `deadlines.json` changes |
 | `.github/scripts/make-changes.mjs`, `.github/scripts/make-closing.mjs`, `.github/scripts/lib-feeds.mjs` | Change-feed generator and its shared helpers |
+| `.github/scripts/make-lifecycle.mjs` | Lifecycle state and the daily files (`feeds/today.json`, `index.min.json`, `archive.json`, `open-checks.json`) |
+| `.github/scripts/add-start-here.mjs` | Inserts the `start_here` block as the first key of `index.json` (text insert; every other byte stays) |
+| `test/lifecycle.test.mjs` | Tests for the lifecycle, daily files, the change feed and `add-start-here.mjs` (`node test/lifecycle.test.mjs`) |
 | `CHANGELOG.md` | Append-only change history |
 | `reports.json` | External report counts for `GET /stats` (rebuilt by the workflow) |
 | `submissions` (Worker KV `SUBMISSIONS_LIST`) | Community HTTP POST submissions and `CHECK_REQUEST` queue entries awaiting review (`pending_review`, latest 100 kept; `GET /submissions` shows the latest 50 as metadata only) |
