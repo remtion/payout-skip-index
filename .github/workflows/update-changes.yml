@@ -1,0 +1,50 @@
+name: Update changes.json
+
+# Rebuilds changes.json — a typed, append-only list of changes to index.json, read by GET /watch.
+# Each run compares index.json with the snapshot saved by the previous run (changes.state.json),
+# appends one event per changed field (status, payout, deadline, conditions) and commits both files.
+# Field values only: no note and no free text. Runs every 6 hours, and when index.json changes.
+# Public repository: no cost, no secrets (uses only the repository's own token for its own contents).
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  push:
+    branches: [main]
+    paths: [index.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-changes
+  cancel-in-progress: false
+
+jobs:
+  update-changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: changes.json (index.json against the saved snapshot)
+        run: node .github/scripts/make-changes.mjs --backfill
+
+      - name: Commit changes.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in changes.json changes.state.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "changes unchanged"
+          else
+            git commit -m "chore(changes): update changes.json"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
