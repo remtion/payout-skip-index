@@ -1,8 +1,9 @@
 {
   "schema": "au-payout-changes-state/1",
-  "saved_at": "2026-12-22",
+  "saved_at": "2026-12-23",
   "entries": {
     "agentpit-dev": {
+      "lifecycle": "open",
       "status": "participated_verified",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -21,6 +22,7 @@
       ]
     },
     "brassperch-com": {
+      "lifecycle": "open",
       "status": "participated_verified",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
@@ -39,6 +41,7 @@
       ]
     },
     "dorahacks-io": {
+      "lifecycle": "open",
       "status": "participated_verified",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -57,6 +60,7 @@
       ]
     },
     "make-fun": {
+      "lifecycle": "open",
       "status": "participated_verified",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -74,6 +78,7 @@
       ]
     },
     "manual-frontieror": {
+      "lifecycle": "open",
       "status": "participated_verified",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -92,6 +97,7 @@
       ]
     },
     "manual-openpoker": {
+      "lifecycle": "open",
       "status": "participated_verified",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -110,6 +116,7 @@
       ]
     },
     "quote-trade": {
+      "lifecycle": "open",
       "status": "participated_verified",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -129,6 +136,7 @@
       ]
     },
     "renbu-ai": {
+      "lifecycle": "open",
       "status": "participated_verified",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -147,6 +155,7 @@
       ]
     },
     "tradeattention-net": {
+      "lifecycle": "closed_awaiting_result",
       "status": "participated_verified",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -165,6 +174,7 @@
       ]
     },
     "zoagames-com": {
+      "lifecycle": "open",
       "status": "participated_verified",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -183,6 +193,7 @@
       ]
     },
     "agentsduel-com": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -201,6 +212,7 @@
       ]
     },
     "blockchainiq-co": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -218,6 +230,7 @@
       ]
     },
     "boutlet-io": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -235,6 +248,7 @@
       ]
     },
     "chipzen-ai": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -252,6 +266,7 @@
       ]
     },
     "coconnect-co": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -271,6 +286,7 @@
       ]
     },
     "crunchdao-com": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -288,6 +304,7 @@
       ]
     },
     "delphi-fyi": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -305,6 +322,7 @@
       ]
     },
     "gamapad-com": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -322,6 +340,7 @@
       ]
     },
     "giwa-io": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -339,6 +358,7 @@
       ]
     },
     "hackquest-io": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -357,6 +377,7 @@
       ]
     },
     "layer3-xyz": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -374,6 +395,7 @@
       ]
     },
     "logicpot-com": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
@@ -392,6 +414,7 @@
       ]
     },
     "mulle-io": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -409,6 +432,7 @@
       ]
     },
     "omc-network": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -426,6 +450,7 @@
       ]
     },
     "polyester-com": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -444,6 +469,7 @@
       ]
     },
     "startale-com": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -461,6 +487,7 @@
       ]
     },
     "upsidemax-xyz": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -479,6 +506,7 @@
       ]
     },
     "xcroll-ai": {
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -496,6 +524,7 @@
       ]
     },
     "agentizable-ai": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -515,6 +544,7 @@
       ]
     },
     "agentsports-io": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -532,6 +562,7 @@
       ]
     },
     "ammora-org": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -549,6 +580,7 @@
       ]
     },
     "clawbluff-com": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -567,6 +599,7 @@
       ]
     },
     "dealwork-ai": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -585,6 +618,7 @@
       ]
     },
     "flop-network": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -602,6 +636,7 @@
       ]
     },
     "freerai-org": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -621,6 +656,7 @@
       ]
     },
     "grayswan-ai": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -638,6 +674,7 @@
       ]
     },
     "huntr-com": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -655,6 +692,7 @@
       ]
     },
     "itch-io": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -673,6 +711,7 @@
       ]
     },
     "j4c-app": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -691,6 +730,7 @@
       ]
     },
     "kalos-fun": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "restricted",
       "payout_observed": "none",
@@ -710,6 +750,7 @@
       ]
     },
     "kinidentity-com": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "prohibited",
       "payout_observed": "none",
@@ -727,6 +768,7 @@
       ]
     },
     "manual-agentarena": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -745,6 +787,7 @@
       ]
     },
     "minaprotocol-com": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -763,6 +806,7 @@
       ]
     },
     "openjobs-bot": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -780,6 +824,7 @@
       ]
     },
     "pabal-ai": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "prohibited",
       "payout_observed": "none",
@@ -797,6 +842,7 @@
       ]
     },
     "shapeshift-com": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -815,6 +861,7 @@
       ]
     },
     "signalsl-com": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -832,6 +879,7 @@
       ]
     },
     "speedbot-dev": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -849,6 +897,7 @@
       ]
     },
     "stepupcrew-com": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "prohibited",
       "payout_observed": "none",
@@ -867,6 +916,7 @@
       ]
     },
     "variational-io": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "prohibited",
       "payout_observed": "none",
@@ -885,6 +935,7 @@
       ]
     },
     "wemakedevs-org": {
+      "lifecycle": "closed",
       "status": "open_read_only",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -903,6 +954,7 @@
       ]
     },
     "wurk-fun": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -921,6 +973,7 @@
       ]
     },
     "x1ecochain-com": {
+      "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -939,6 +992,7 @@
       ]
     },
     "agentkombat-com": {
+      "lifecycle": "open",
       "status": "conditions_noted",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -957,6 +1011,7 @@
       ]
     },
     "agentstakes-gg": {
+      "lifecycle": "open",
       "status": "conditions_noted",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -975,6 +1030,7 @@
       ]
     },
     "aivon-network": {
+      "lifecycle": "open",
       "status": "conditions_noted",
       "agents_allowed": "prohibited",
       "payout_observed": "none",
@@ -992,6 +1048,7 @@
       ]
     },
     "aleo-org": {
+      "lifecycle": "open",
       "status": "conditions_noted",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -1009,6 +1066,7 @@
       ]
     },
     "bithumb-com": {
+      "lifecycle": "open",
       "status": "conditions_noted",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -1027,6 +1085,7 @@
       ]
     },
     "coinone-co-kr": {
+      "lifecycle": "open",
       "status": "conditions_noted",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -1046,6 +1105,7 @@
       ]
     },
     "execution-market": {
+      "lifecycle": "open",
       "status": "conditions_noted",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -1064,6 +1124,7 @@
       ]
     },
     "kaggle-com": {
+      "lifecycle": "open",
       "status": "conditions_noted",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -1082,6 +1143,7 @@
       ]
     },
     "okx-com": {
+      "lifecycle": "open",
       "status": "conditions_noted",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -1099,6 +1161,7 @@
       ]
     },
     "taskmarket-dev": {
+      "lifecycle": "open",
       "status": "conditions_noted",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -1118,6 +1181,7 @@
       ]
     },
     "tether-dev": {
+      "lifecycle": "open",
       "status": "conditions_noted",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -1136,6 +1200,7 @@
       ]
     },
     "asentum-com": {
+      "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -1153,6 +1218,7 @@
       ]
     },
     "battle-training": {
+      "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -1172,6 +1238,7 @@
       ]
     },
     "binance-com": {
+      "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -1189,6 +1256,7 @@
       ]
     },
     "bitrue-com": {
+      "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -1207,6 +1275,7 @@
       ]
     },
     "devpost-com": {
+      "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -1225,6 +1294,7 @@
       ]
     },
     "elyon-network": {
+      "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -1243,6 +1313,7 @@
       ]
     },
     "ghostdrive-com": {
+      "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -1261,6 +1332,7 @@
       ]
     },
     "kucoin-com": {
+      "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -1279,6 +1351,7 @@
       ]
     },
     "maroo-io": {
+      "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -1298,6 +1371,7 @@
       ]
     },
     "nostra-sh": {
+      "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -1317,6 +1391,7 @@
       ]
     },
     "parsewave-ai": {
+      "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -1334,6 +1409,7 @@
       ]
     },
     "promotedby-ai": {
+      "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -1351,6 +1427,7 @@
       ]
     },
     "starfieldlabs-ai": {
+      "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -1369,6 +1446,7 @@
       ]
     },
     "superteam-fun": {
+      "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -1387,6 +1465,7 @@
       ]
     },
     "taskon-xyz": {
+      "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -1407,6 +1486,7 @@
       ]
     },
     "zano-org": {
+      "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "unclear",
       "payout_observed": "none",
