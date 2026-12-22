@@ -113,3 +113,14 @@
 - **New `GET /check?url=<https://...>`** (`schema: "au-payout-check/1"`, read-only GET, excluded from visitor counting): when the host matches `index.json` (exact, `www.`-normalized, or subdomain match) the response is `200` with `found: true`, `status: "matched"`, `host`, `matched_by` and the matching `entry` (no KV write). Otherwise the URL is queued in `SUBMISSIONS_LIST` as `kind: "CHECK_REQUEST"` and the response is `200` with `found: false`, `status: "check_requested"`, `ticket_id` (`chk_...`), `eta: "48h"` and `host`; the same host returns the existing pending ticket without a new write.
 - The `/check` queue write shares the `POST /submit` rate limit and daily counter (3 per KST day per visitor hash, 100 per KST day globally; `429` with `Retry-After`); invalid `url` is `400`; `HEAD` is side-effect free.
 - `POST /submit` stored records add `host`; `GET /stats.submissions_pending` counts all pending records including check requests; `index.json` (80 entries, `au-payout-index/2.3`) unchanged; `index.html` and `README.md` document `/check` and the metadata-only list. `X-Robots-Tag: noindex, nofollow, noarchive` kept.
+
+---
+
+## [2026-12-22] feeds + crawler filter — Paid This Week / Closing 72h static feeds, Meta crawler and UA-less filtering
+
+- **New static feed routes on the Worker**: `GET /paid-week.json` (`schema: "au-paid-week/1"`, `feeds/paid-week.json`) and `GET /closing.json` (`schema: "au-closing/1"`, `feeds/closing.json`). Both respond with `Content-Type: application/json; charset=utf-8`, `Cache-Control: public, max-age=300`, `X-Robots-Tag: noindex, nofollow, noarchive`; `GET`/`HEAD` only; excluded from visitor counting (`/stats`). Aggregates only — no handles, wallet addresses or transaction hashes.
+- **Paid This Week snapshot** (`as_of 2026-12-22T13:14:29Z`, 7-day rolling window): make.fun 1,999 / $4,512.83 · Brass Perch 1 / $1.46 · LogicPot 0 (cumulative 41 / $252.62) · team 0. **Closing 72h snapshot** (`as_of 2026-12-22T13:14:34Z`): 1 in 72h (WeMakeDevs Night Shift), 6 in 7d, 1 just opened.
+- **`index.html` and `README.md`**: one-line Paid This Week summary and links to `/paid-week.json` and `/closing.json`; README adds a Feeds section and lists `feeds/` files. Feed build scripts `feeds/build_paid_week.mjs`, `feeds/build_closing.mjs` are in the repository (read-only HTTP GET of public ledgers / `index.json`; `--as-of` pins the snapshot).
+- **Worker crawler filter**: `KNOWN_CRAWLER_UA` now includes `meta-externalagent`, `meta-webindexer`, `meta-externalfetcher` (Meta crawlers seen in the 2026-12-22 Cloudflare log review). Requests without a User-Agent (`unknown`) are recorded in the `generic` list, so they no longer count toward `returning_3d_specific`.
+- **Data cleanup**: the internal QA curl visitor hash `cfc4da58e5bf7aea` (missing `x-au-qa: 1`) was pruned from KV `day:2026-12-22` (`tools/access_report.mjs --prune-hash`).
+- `index.json` (80 entries, `au-payout-index/2.3`) unchanged.
