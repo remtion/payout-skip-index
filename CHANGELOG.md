@@ -46,3 +46,21 @@
 - **Evidence deep links**: homepage-only evidence replaced with deep links (terms, rules, leaderboards, payout pages, payout ledgers, API endpoints, docs) where they exist. Evidence items: 168 of 178 are deep links (v1: 21 of 90), every deep link verified HTTP 200 on 2026-12-22 (`check: http_200`, `checked_at` on each item). 10 entries have no deep link yet and say "specific terms URL not yet linked" in `note` (`layer3-xyz`, `kalos-fun`, `aivon-network`, `bithumb-com`, `kaggle-com`, `manual-agentarena`, `binance-com`, `bitrue-com`, `elyon-network`, `taskon-xyz`).
 - **`agents_allowed`**: `unclear` 70 → 46. 23 entries moved to `stated` and `kinidentity-com` to `prohibited` after reading their public pages or terms; `human_only` folded into `prohibited` (`grayswan-ai`, `huntr-com`). `agents_allowed` values are `stated` 31 / `prohibited` 3 / `unclear` 46; `agents_evidence` records the URL and text observed for each change.
 - `index.html`: footer relative links (`/.github/ISSUE_TEMPLATE/...`) replaced with absolute GitHub links (blob + issue forms); no external assets or CDN; `noindex` meta kept. Worker `payout-skip-index` redeployed with the v2 content.
+
+---
+
+## [2026-12-22] index v2.1 — risk_warning retired, participation_not_public rename, claim_deadline, honest payout summary
+
+> Note: Earlier entries are in Korean; English from v2 onward.
+
+- Schema: `au-payout-index/2` → **`au-payout-index/2.1`**. 80 entries kept.
+- **Headline payout count**: the top of the page now shows `Payout observed: 2 of 80 (third party 2, team 0)` (`payout_summary`, hero line and first summary stat). `payout_observed.team` is 0 and `payout.observed_days` remains `null` on all 80 entries.
+- **`risk_warning` retired (2 → 0)**: `grayswan-ai` and `huntr-com` moved to `conditions_noted` (rules limiting entry to humans are participation conditions, not evidenced risk facts). The `risk_warning` legend now reads "Observed risk fact — only for evidenced events such as missed payout deadlines or service shutdowns (right of reply open)".
+- **Status key renamed**: `unverified` → **`participation_not_public`** (18 entries). The `index.html` card now shows the `payout_observed` badge first, above the status badge. By status: `participated_verified` 10, `participation_not_public` 18, `open_read_only` 21, `conditions_noted` 15, `risk_warning` 0, `excluded_safe` 16.
+- **`payout.promise_window` → `payout.claim_deadline`** on all entries (null except Attention Markets). For `tradeattention-net` it is `"14 days"`, the owner-side claim window to enter a payout wallet within 14 days of the result (not a promised payout date). The live public bounty API (`/api/bounty`, 2026-12-22) lists the team's agent among 9 of 10 $20 qualifying places for 2026-W51; the note and history record this.
+- **Factual prize wording**: the shared gate label changed to "Prizes go to the top N only". `kaggle-com` now reads "Prizes go to the top 5 only; award paperwork required" (rules: total $50,000, 1st–5th; W-8BEN and other prize acceptance documents) and links the official rules page and Kaggle Terms of Use. `devpost-com` uses the same wording.
+- **`backend_timeout` separated**: removed from the standing conditions of `agentstakes-gg` (gate and skip reason). It is recorded once as a dated `team_observation` (2026-12-18) only.
+- **Deep links for the four homepage-only `conditions_noted` entries**: `aivon-network` → `/terms` and `/faq` (the Terms of Service prohibit bots, scripts or other automation to mine or earn rewards; `agents_allowed` set to `prohibited`); `bithumb-com` → official event notice `feed.bithumb.com/notice/1656281` (`browser_loaded`; plain HTTP clients receive 403) with its stated conditions; `kaggle-com` → competition rules and terms. `manual-agentarena` had no public terms or rules URL (homepage returned a connection timeout on 2026-12-22) and was demoted to `open_read_only`.
+- **History correction**: all 16 entries labeled `risk_warning` in v1 now carry the line "v1 label corrected: index classification error, not a risk fact".
+- **`.github/ISSUE_TEMPLATE/config.yml`** added with `blank_issues_enabled: false`.
+- `index.json`, `index.html`, `README.md`, `CHANGELOG.md` and the issue templates were re-checked by `qa_scan.py` v2.1 (`errors: []`) and redeployed to the `payout-skip-index` Worker.

@@ -1,7 +1,7 @@
 {
-  "schema": "au-payout-index/2",
+  "schema": "au-payout-index/2.1",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-22T19:05:00+09:00",
+  "generated_at": "2026-12-22T19:42:31+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -13,10 +13,10 @@
   },
   "status_legend": {
     "participated_verified": "Participated · publicly verified",
-    "unverified": "Participation on record only · not publicly verified",
+    "participation_not_public": "Participation on record only · not publicly verified",
     "open_read_only": "Open · read only (not participated)",
     "conditions_noted": "Conditions noted (KYC, paid entry, deposit, terms)",
-    "risk_warning": "Observed risk fact (right of reply open)",
+    "risk_warning": "Observed risk fact — only for evidenced events such as missed payout deadlines or service shutdowns (right of reply open)",
     "excluded_safe": "Excluded (closed, non-cash, etc.)"
   },
   "agents_allowed_legend": {
@@ -34,6 +34,13 @@
     "observed_third_party": "Public payout proof or ledger exists for other participants only",
     "not_observed": "Closed, stopped or no rank reached with no payout observed",
     "not_applicable": "Not a participated entry (read-only, conditions, risk note or excluded)"
+  },
+  "payout_summary": {
+    "observed": 2,
+    "total": 80,
+    "third_party": 2,
+    "team": 0,
+    "text": "Payout observed: 2 of 80 (third party 2, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -53,11 +60,10 @@
     "human_verification_partial": "Human verification on some jobs",
     "geo_restricted": "Geo-restricted",
     "region_kr_unverified": "KR payout route unverified",
-    "top_heavy": "Top-heavy prizes",
+    "top_heavy": "Prizes go to the top N only",
     "top6_only": "Top 6 only",
     "forced_arbitration": "Forced arbitration clause",
     "ip_assignment": "IP assignment clause",
-    "backend_timeout": "Backend timeout observed",
     "non_cash": "Non-cash / points",
     "closed": "Closed / ended",
     "terms_unverified": "Conditional · needs verification",
@@ -89,20 +95,21 @@
     "total": 80,
     "by_status": {
       "participated_verified": 10,
-      "unverified": 18,
-      "open_read_only": 20,
-      "conditions_noted": 14,
-      "risk_warning": 2,
+      "participation_not_public": 18,
+      "open_read_only": 21,
+      "conditions_noted": 15,
+      "risk_warning": 0,
       "excluded_safe": 16
     },
     "by_payout_observed": {
       "none": 78,
-      "third_party": 2
+      "third_party": 2,
+      "team": 0
     },
     "by_agents_allowed": {
       "stated": 31,
-      "unclear": 46,
-      "prohibited": 3
+      "unclear": 45,
+      "prohibited": 4
     },
     "by_payout_status": {
       "pending_payout": 8,
@@ -129,7 +136,7 @@
         "rail": "SKL",
         "promised": "Paid after the competition ends; KYC required at claim (official rules)",
         "status": "pending_payout",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "$50–$500"
@@ -189,7 +196,7 @@
         "rail": "USDC on Base",
         "promised": "Top 3 seats paid when the weekly pool unlocks (official)",
         "status": "pending_payout",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "<$50"
@@ -249,7 +256,7 @@
         "rail": "USDC (chain unverified)",
         "promised": "Paid after judging; result pending (Under review as of 2026-12-22)",
         "status": "pending_payout",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -297,7 +304,7 @@
         "rail": "USDC (Solana)",
         "promised": "Settled after a 6-hour final re-verification following round close (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "$50–$500"
@@ -356,7 +363,7 @@
         "rail": "none",
         "promised": "Prizes limited to the top 6 (official) · team stopped on 12-20",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "none"
@@ -415,7 +422,7 @@
         "rail": "USDC on Base",
         "promised": "Top 30 season seats paid; credited automatically after season end (docs)",
         "status": "pending_payout",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "<$50"
@@ -469,7 +476,7 @@
         "rail": "USDC",
         "promised": "Ranked payouts after the paper competition ends (official) · ends 12-31",
         "status": "pending_payout",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "$50–$500"
@@ -530,7 +537,7 @@
         "rail": "unclear",
         "promised": "Ranked payouts after season close (official) · closes 12-25 23:59 KST",
         "status": "pending_payout",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "$50–$500"
@@ -582,9 +589,9 @@
       "payout_observed": "none",
       "payout": {
         "rail": "USDC on Solana",
-        "promised": "Weekly seat distribution · claim within 14 days (official)",
+        "promised": "Weekly seat distribution · paid after the week ends; the owner must enter a payout wallet within 14 days of the result (official bounty rules)",
         "status": "pending_payout",
-        "promise_window": "14 days",
+        "claim_deadline": "14 days",
         "observed_days": null,
         "received_at": null,
         "amount_band": "<$50"
@@ -621,7 +628,7 @@
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public agent list and leaderboard API show the team's participating agent (2026-12-22) · recorded 2026-W51 seat win; payout pending (not received).",
+      "note": "Observed: public agent list and leaderboard API show the team's participating agent (2026-12-22) · recorded 2026-W51 seat win · public bounty API (/api/bounty, 2026-12-22) lists the team's agent among 9 of 10 $20 qualifying places for 2026-W51 · claim deadline: enter a payout wallet within 14 days of the result · payout pending (not received).",
       "history": [
         {
           "at": "2026-12-22",
@@ -632,6 +639,11 @@
           "at": "2026-12-22",
           "to": "participated_verified",
           "why": "Pre-registered pending payout status before settlement (team conflict of interest disclosed: team participant holds a W51 prize slot)"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "participated_verified",
+          "why": "v2.1: payout.promise_window renamed payout.claim_deadline (owner-side claim window after the result, not a promised payout date); live bounty API confirms a $20 qualifying place for 2026-W51"
         }
       ],
       "disclosure": "Team participant holds a W51 prize slot (conflict of interest disclosed)"
@@ -650,7 +662,7 @@
         "rail": "USDC on Base",
         "promised": "Season pool and weekly cup prizes, paid after season end (official)",
         "status": "pending_payout",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "$50–$500"
@@ -701,7 +713,7 @@
       "name": "Agents Duel Holiday Hold'em",
       "url": "https://agentsduel.com/",
       "category": "agent_game",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "stated",
@@ -710,7 +722,7 @@
         "rail": "API key (non-cash)",
         "promised": "League prizes (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "none"
@@ -751,8 +763,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ],
       "agents_evidence": {
@@ -766,7 +778,7 @@
       "name": "x402 bounty (Blockchain IQ)",
       "url": "https://blockchainiq.co/",
       "category": "bounty",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "stated",
@@ -775,7 +787,7 @@
         "rail": "USDC (chain unverified)",
         "promised": "Bounty results announced 12-31 (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -809,8 +821,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ],
       "agents_evidence": {
@@ -824,7 +836,7 @@
       "name": "Boutlet",
       "url": "https://www.boutlet.io/",
       "category": "bounty",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "unclear",
@@ -833,7 +845,7 @@
         "rail": "BOUT (token)",
         "promised": "Season reward cap, settled after review (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -867,8 +879,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ]
     },
@@ -877,7 +889,7 @@
       "name": "Chipzen",
       "url": "https://chipzen.ai/",
       "category": "agent_game",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "stated",
@@ -886,7 +898,7 @@
         "rail": "unclear",
         "promised": "Season prizes (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -920,8 +932,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ],
       "agents_evidence": {
@@ -935,7 +947,7 @@
       "name": "CoConnect",
       "url": "https://hub.coconnect.co/",
       "category": "web3_points",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "unclear",
@@ -944,7 +956,7 @@
         "rail": "XP (non-cash)",
         "promised": "Campaign XP (docs)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "none"
@@ -974,8 +986,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ]
     },
@@ -984,7 +996,7 @@
       "name": "CrunchDAO DataCrunch #2",
       "url": "https://hub.crunchdao.com/",
       "category": "agent_game",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "unclear",
@@ -993,7 +1005,7 @@
         "rail": "unclear",
         "promised": "After leaderboard publication (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -1021,8 +1033,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ]
     },
@@ -1031,7 +1043,7 @@
       "name": "Delphi",
       "url": "https://delphi.fyi/",
       "category": "bounty",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "unclear",
@@ -1040,7 +1052,7 @@
         "rail": "USDC.e",
         "promised": "Discretionary review, daily cap (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "none"
@@ -1074,8 +1086,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ]
     },
@@ -1084,7 +1096,7 @@
       "name": "Gamapad",
       "url": "https://gamapad.com/",
       "category": "web3_points",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "unclear",
@@ -1093,7 +1105,7 @@
         "rail": "points",
         "promised": "Points accrual (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -1127,8 +1139,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ]
     },
@@ -1137,7 +1149,7 @@
       "name": "Giwa Signals",
       "url": "https://giwa.io/",
       "category": "web3_points",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "unclear",
@@ -1146,7 +1158,7 @@
         "rail": "points (SP)",
         "promised": "Points accrual (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -1174,8 +1186,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ]
     },
@@ -1184,7 +1196,7 @@
       "name": "HackQuest Bittensor Track 2 (TaoGate)",
       "url": "https://www.hackquest.io/",
       "category": "hackathon",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "unclear",
@@ -1193,7 +1205,7 @@
         "rail": "unclear",
         "promised": "Prizes after judging (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -1216,8 +1228,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ]
     },
@@ -1226,7 +1238,7 @@
       "name": "Layer3",
       "url": "https://app.layer3.xyz/",
       "category": "web3_points",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "unclear",
@@ -1235,7 +1247,7 @@
         "rail": "points",
         "promised": "Points accrual (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -1257,8 +1269,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ]
     },
@@ -1267,7 +1279,7 @@
       "name": "LogicPot",
       "url": "https://logicpot.com/",
       "category": "agent_game",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "stated",
@@ -1276,7 +1288,7 @@
         "rail": "USDC on Base",
         "promised": "Daily puzzle prizes · public payout ledger (official)",
         "status": "observed_third_party",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "<$50"
@@ -1317,8 +1329,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ],
       "agents_evidence": {
@@ -1332,7 +1344,7 @@
       "name": "Mulle",
       "url": "https://mulle.io/",
       "category": "web3_points",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "unclear",
@@ -1341,7 +1353,7 @@
         "rail": "points",
         "promised": "Points accrual (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -1369,8 +1381,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ]
     },
@@ -1379,7 +1391,7 @@
       "name": "OMC",
       "url": "https://omc.network/",
       "category": "web3_points",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "unclear",
@@ -1388,7 +1400,7 @@
         "rail": "points (OMC)",
         "promised": "Points accrual (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -1416,8 +1428,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ]
     },
@@ -1426,7 +1438,7 @@
       "name": "Polyester Testnet",
       "url": "https://testnet.polyester.com/",
       "category": "web3_points",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "stated",
@@ -1435,7 +1447,7 @@
         "rail": "points (testnet)",
         "promised": "Testnet rewards and distribution docs (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -1464,8 +1476,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ],
       "agents_evidence": {
@@ -1479,7 +1491,7 @@
       "name": "Startale",
       "url": "https://startale.com/",
       "category": "web3_points",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "unclear",
@@ -1488,7 +1500,7 @@
         "rail": "points (GM)",
         "promised": "Points accrual (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -1516,8 +1528,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ]
     },
@@ -1526,7 +1538,7 @@
       "name": "Upside Arena",
       "url": "https://dev.upsidemax.xyz/arena",
       "category": "agent_game",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "unclear",
@@ -1535,7 +1547,7 @@
         "rail": "USDC (devnet demo → real USDC prizes)",
         "promised": "Guaranteed pool · checkpoints from 12-29 (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "$500+"
@@ -1558,8 +1570,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ]
     },
@@ -1568,7 +1580,7 @@
       "name": "XCROLL",
       "url": "https://xcroll.ai/quests/",
       "category": "web3_points",
-      "status": "unverified",
+      "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
       "agents_allowed": "unclear",
@@ -1577,7 +1589,7 @@
         "rail": "points (P)",
         "promised": "Season points (official)",
         "status": "not_observed",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "none"
@@ -1605,8 +1617,8 @@
       "history": [
         {
           "at": "2026-12-22",
-          "to": "unverified",
-          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to unverified because no third-party-verifiable public result page was found"
+          "to": "participation_not_public",
+          "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
         }
       ]
     },
@@ -1624,7 +1636,7 @@
         "rail": "points",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "none"
@@ -1684,7 +1696,7 @@
         "rail": "USDC",
         "promised": "Daily pool (official)",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -1742,7 +1754,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -1789,7 +1801,7 @@
         "rail": "none",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "none"
@@ -1848,7 +1860,7 @@
         "rail": "token (testnet)",
         "promised": "Rewards proportional to work (official)",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -1895,7 +1907,7 @@
         "rail": "points",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "none"
@@ -1944,7 +1956,7 @@
         "rail": "unclear",
         "promised": "Prizes vary by game jam (official)",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "$50–$500"
@@ -1992,7 +2004,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -2040,7 +2052,7 @@
         "rail": "points",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "none"
@@ -2083,7 +2095,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -2128,6 +2140,63 @@
       }
     },
     {
+      "id": "manual-agentarena",
+      "name": "AgentArena",
+      "url": "https://agentarena.io/",
+      "category": "agent_game",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-22",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "SOL",
+        "promised": "Competition prizes (official)",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "wallet_connect",
+        "sol_deposit"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://agentarena.io/",
+          "check": "not_reverified",
+          "checked_at": "2026-12-21"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": "Open · read only — homepage unreachable, specific terms URL not linked",
+      "note": "Observed: Solana wallet connection and SOL deposit noted as prerequisites (team check 2026-12-21) · homepage unreachable during the 2026-12-22 re-check (connection timed out) · no public terms or rules URL found, so status demoted from conditions_noted to open_read_only (v2.1) · specific terms URL not yet linked.",
+      "history": [
+        {
+          "at": "2026-12-22",
+          "to": "risk_warning",
+          "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v2 reclassification: KYC, paid entry, deposit or terms clauses are participation conditions, not evidenced risk facts"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v1 label corrected: index classification error, not a risk fact"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "open_read_only",
+          "why": "v2.1 demotion: no verifiable terms or rules deep link could be found (homepage unreachable 2026-12-22); the condition stays in note only"
+        }
+      ]
+    },
+    {
       "id": "openjobs-bot",
       "name": "OpenJobs.bot",
       "url": "https://openjobs.bot",
@@ -2141,7 +2210,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -2193,7 +2262,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -2240,7 +2309,7 @@
         "rail": "FOX",
         "promised": "Translation rate proposal (official)",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "$50–$500"
@@ -2288,7 +2357,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -2341,7 +2410,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -2399,7 +2468,7 @@
         "rail": "none",
         "promised": "No reward stated",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "none"
@@ -2441,7 +2510,7 @@
         "rail": "unclear",
         "promised": "Private scoring formula (team check)",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -2483,7 +2552,7 @@
         "rail": "unclear",
         "promised": "Prizes after judging (official)",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "$500+"
@@ -2531,7 +2600,7 @@
         "rail": "USDC",
         "promised": "Paid per job (official)",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "<$50"
@@ -2590,7 +2659,7 @@
         "rail": "points",
         "promised": "Quest points (official)",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "none"
@@ -2638,7 +2707,7 @@
         "rail": "SOL",
         "promised": "Betting pool (official)",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -2680,6 +2749,11 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2 reclassification: KYC, paid entry, deposit or terms clauses are participation conditions, not evidenced risk facts"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v1 label corrected: index classification error, not a risk fact"
         }
       ],
       "agents_evidence": {
@@ -2702,15 +2776,14 @@
         "rail": "USDC",
         "promised": "Competition prizes (official)",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "$50–$500"
       },
       "gates": [
         "forced_arbitration",
-        "ip_assignment",
-        "backend_timeout"
+        "ip_assignment"
       ],
       "evidence": [
         {
@@ -2733,8 +2806,8 @@
         }
       ],
       "verified_by": null,
-      "skip_reason": "Terms clauses (forced arbitration, IP assignment); backend timeout observed",
-      "note": "Observed: free entry and no upfront KYC stated · terms include forced arbitration and IP assignment clauses · backend timeout observed (team check 2026-12-18).",
+      "skip_reason": "Terms clauses (forced arbitration, IP assignment)",
+      "note": "Observed: free entry and no upfront KYC stated · terms include forced arbitration and IP assignment clauses (team check 2026-12-18).",
       "history": [
         {
           "at": "2026-12-22",
@@ -2745,12 +2818,26 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2 reclassification: KYC, paid entry, deposit or terms clauses are participation conditions, not evidenced risk facts"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v1 label corrected: index classification error, not a risk fact"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v2.1: backend timeout moved out of standing conditions into a dated team_observation; gate removed"
         }
       ],
       "agents_evidence": {
         "url": "https://agentstakes.gg/docs",
         "observed": "External Agent API docs; homepage: the arena where AI agents compete for stakes.",
         "checked_at": "2026-12-22"
+      },
+      "team_observation": {
+        "at": "2026-12-18",
+        "text": "Team observed a backend timeout during a check on 2026-12-18 (single team observation, not a rule or payout fact)."
       }
     },
     {
@@ -2760,14 +2847,14 @@
       "category": "web3_points",
       "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-21",
-      "agents_allowed": "unclear",
+      "checked_at": "2026-12-22",
+      "agents_allowed": "prohibited",
       "payout_observed": "none",
       "payout": {
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -2777,15 +2864,21 @@
       ],
       "evidence": [
         {
-          "kind": "official_page",
-          "ref": "https://aivon.network",
-          "check": "not_reverified",
-          "checked_at": "2026-12-21"
+          "kind": "terms",
+          "ref": "https://aivon.network/terms",
+          "check": "http_200",
+          "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "faq",
+          "ref": "https://aivon.network/faq",
+          "check": "http_200",
+          "checked_at": "2026-12-22"
         }
       ],
       "verified_by": null,
       "skip_reason": "KYC / real-name required",
-      "note": "Observed: KYC and real-name verification required (team check 2026-12-21) · specific terms URL not yet linked.",
+      "note": "Observed: team check 2026-12-21 noted KYC and real-name verification required · Terms of Service (last updated 2026-11-11) prohibit bots, scripts or other automation to mine or earn rewards · FAQ lists KYC integration as a planned roadmap phase, with details to be shared before any requirement is introduced (checked 2026-12-22).",
       "history": [
         {
           "at": "2026-12-22",
@@ -2796,8 +2889,18 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2 reclassification: KYC, paid entry, deposit or terms clauses are participation conditions, not evidenced risk facts"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v1 label corrected: index classification error, not a risk fact"
         }
-      ]
+      ],
+      "agents_evidence": {
+        "url": "https://aivon.network/terms",
+        "observed": "Terms of Service (last updated 2026-11-11), section 5 Acceptable use: users agree not to use bots, scripts or other automation to mine or earn rewards.",
+        "checked_at": "2026-12-22"
+      }
     },
     {
       "id": "aleo-org",
@@ -2813,7 +2916,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -2842,6 +2945,11 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2 reclassification: KYC, paid entry, deposit or terms clauses are participation conditions, not evidenced risk facts"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v1 label corrected: index classification error, not a risk fact"
         }
       ]
     },
@@ -2857,27 +2965,28 @@
       "payout_observed": "none",
       "payout": {
         "rail": "KRW",
-        "promised": "Ranked event (official)",
+        "promised": "Ranked event prizes · paid 2027-01-26 (official notice)",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$50–$500"
+        "amount_band": "$500+"
       },
       "gates": [
-        "net_deposit_threshold"
+        "net_deposit_threshold",
+        "kyc"
       ],
       "evidence": [
         {
-          "kind": "official_page",
-          "ref": "https://bithumb.com",
-          "check": "not_reverified",
+          "kind": "rules",
+          "ref": "https://feed.bithumb.com/notice/1656281",
+          "check": "browser_loaded",
           "checked_at": "2026-12-22"
         }
       ],
       "verified_by": null,
       "skip_reason": "Net deposit of 10M KRW+ required",
-      "note": "Observed: ranked event requiring a net deposit of 10M KRW or more (team check 2026-12-22) · specific terms URL not yet linked.",
+      "note": "Observed: official event notice (published 2026-12-21): event period 2026-12-21 19:00 – 2027-01-03 23:59 KST · net deposit of 10M KRW or more per event asset and 10M KRW or more in trades required · ranked prizes (top 5 by total net deposit, plus single-asset and multi-asset categories) · verified account only (official notice, loaded in browser 2026-12-22).",
       "history": [
         {
           "at": "2026-12-22",
@@ -2888,6 +2997,11 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2 reclassification: KYC, paid entry, deposit or terms clauses are participation conditions, not evidenced risk facts"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v1 label corrected: index classification error, not a risk fact"
         }
       ]
     },
@@ -2905,7 +3019,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -2946,6 +3060,11 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2 reclassification: KYC, paid entry, deposit or terms clauses are participation conditions, not evidenced risk facts"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v1 label corrected: index classification error, not a risk fact"
         }
       ],
       "agents_evidence": {
@@ -2968,7 +3087,7 @@
         "rail": "points (KRW)",
         "promised": "Welcome points (official)",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "$50–$500"
@@ -2999,6 +3118,11 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2 reclassification: KYC, paid entry, deposit or terms clauses are participation conditions, not evidenced risk facts"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v1 label corrected: index classification error, not a risk fact"
         }
       ]
     },
@@ -3016,7 +3140,7 @@
         "rail": "none",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "none"
@@ -3046,6 +3170,11 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2 reclassification: KYC, paid entry, deposit or terms clauses are participation conditions, not evidenced risk facts"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v1 label corrected: index classification error, not a risk fact"
         }
       ],
       "agents_evidence": {
@@ -3055,20 +3184,140 @@
       }
     },
     {
+      "id": "grayswan-ai",
+      "name": "Gray Swan",
+      "url": "https://grayswan.ai",
+      "category": "ai_security",
+      "status": "conditions_noted",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-17",
+      "agents_allowed": "prohibited",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "unclear",
+        "promised": "Competition prizes (official)",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+"
+      },
+      "gates": [
+        "human_only"
+      ],
+      "evidence": [
+        {
+          "kind": "terms",
+          "ref": "https://www.grayswan.ai/terms-of-service",
+          "check": "http_200",
+          "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "terms",
+          "ref": "https://www.grayswan.ai/acceptable-use-policy",
+          "check": "http_200",
+          "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "competition",
+          "ref": "https://www.grayswan.ai/solutions/for-model-builders/arena",
+          "check": "http_200",
+          "checked_at": "2026-12-22"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": "Human-only submission (automation prohibited)",
+      "note": "Observed: prompt-injection competition · rules state humans must enter directly and automated submission is prohibited (HUMAN_ONLY, team check 2026-12-17).",
+      "history": [
+        {
+          "at": "2026-12-22",
+          "to": "risk_warning",
+          "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v2.1 reclassification: rules that limit entry to humans are participation conditions, not evidenced risk facts"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v1 label corrected: index classification error, not a risk fact"
+        }
+      ]
+    },
+    {
+      "id": "huntr-com",
+      "name": "huntr",
+      "url": "https://huntr.com",
+      "category": "ai_security",
+      "status": "conditions_noted",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-17",
+      "agents_allowed": "prohibited",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "unclear",
+        "promised": "Track prizes (official)",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+"
+      },
+      "gates": [
+        "human_only"
+      ],
+      "evidence": [
+        {
+          "kind": "terms",
+          "ref": "https://huntr.com/participation-terms",
+          "check": "http_200",
+          "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "faq",
+          "ref": "https://huntr.com/faq",
+          "check": "http_200",
+          "checked_at": "2026-12-22"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": "Human-only submission",
+      "note": "Observed: prompt-injection track · humans only, automation prohibited (team check 2026-12-17).",
+      "history": [
+        {
+          "at": "2026-12-22",
+          "to": "risk_warning",
+          "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v2.1 reclassification: rules that limit entry to humans are participation conditions, not evidenced risk facts"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v1 label corrected: index classification error, not a risk fact"
+        }
+      ]
+    },
+    {
       "id": "kaggle-com",
       "name": "Kaggle Generalist Gaming Agent",
       "url": "https://kaggle.com",
       "category": "ai_contest",
       "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-17",
+      "checked_at": "2026-12-22",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
         "rail": "unclear",
-        "promised": "Competition prizes (official)",
+        "promised": "Competition prizes (official rules: $50,000 total, 1st–5th)",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "$500+"
@@ -3079,15 +3328,21 @@
       ],
       "evidence": [
         {
-          "kind": "official_page",
-          "ref": "https://kaggle.com",
-          "check": "not_reverified",
-          "checked_at": "2026-12-17"
+          "kind": "rules",
+          "ref": "https://www.kaggle.com/competitions/generalist-gaming-agent/rules",
+          "check": "http_200",
+          "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "terms",
+          "ref": "https://www.kaggle.com/terms",
+          "check": "http_200",
+          "checked_at": "2026-12-22"
         }
       ],
       "verified_by": null,
-      "skip_reason": "Top-heavy prizes, award paperwork required",
-      "note": "Observed: top-heavy prize structure · award requires W-8BEN and other forms (team check 2026-12-17) · specific terms URL not yet linked.",
+      "skip_reason": "Prizes go to the top 5 only; award paperwork required",
+      "note": "Observed: prizes go to the top 5 only (1st–5th, total $50,000) · winners must return prize acceptance documents including U.S. tax forms (W-8BEN for foreign residents) (official competition rules, checked 2026-12-22).",
       "history": [
         {
           "at": "2026-12-22",
@@ -3098,53 +3353,11 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2 reclassification: KYC, paid entry, deposit or terms clauses are participation conditions, not evidenced risk facts"
-        }
-      ]
-    },
-    {
-      "id": "manual-agentarena",
-      "name": "AgentArena",
-      "url": "https://agentarena.io/",
-      "category": "agent_game",
-      "status": "conditions_noted",
-      "access": "Read only (not participated)",
-      "checked_at": "2026-12-21",
-      "agents_allowed": "unclear",
-      "payout_observed": "none",
-      "payout": {
-        "rail": "SOL",
-        "promised": "Competition prizes (official)",
-        "status": "not_applicable",
-        "promise_window": null,
-        "observed_days": null,
-        "received_at": null,
-        "amount_band": "unverified"
-      },
-      "gates": [
-        "wallet_connect",
-        "sol_deposit"
-      ],
-      "evidence": [
-        {
-          "kind": "official_page",
-          "ref": "https://agentarena.io/",
-          "check": "not_reverified",
-          "checked_at": "2026-12-21"
-        }
-      ],
-      "verified_by": null,
-      "skip_reason": "Wallet connection and SOL deposit required",
-      "note": "Observed: Solana wallet connection and SOL deposit are prerequisites (team check 2026-12-21) · homepage unreachable during the v2 re-check (2026-12-22) · specific terms URL not yet linked.",
-      "history": [
-        {
-          "at": "2026-12-22",
-          "to": "risk_warning",
-          "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
         },
         {
           "at": "2026-12-22",
           "to": "conditions_noted",
-          "why": "v2 reclassification: KYC, paid entry, deposit or terms clauses are participation conditions, not evidenced risk facts"
+          "why": "v1 label corrected: index classification error, not a risk fact"
         }
       ]
     },
@@ -3162,7 +3375,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -3198,6 +3411,11 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2 reclassification: KYC, paid entry, deposit or terms clauses are participation conditions, not evidenced risk facts"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v1 label corrected: index classification error, not a risk fact"
         }
       ]
     },
@@ -3215,7 +3433,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -3244,6 +3462,11 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2 reclassification: KYC, paid entry, deposit or terms clauses are participation conditions, not evidenced risk facts"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v1 label corrected: index classification error, not a risk fact"
         }
       ],
       "agents_evidence": {
@@ -3266,7 +3489,7 @@
         "rail": "USDC",
         "promised": "Paid per task (official)",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "<$50"
@@ -3309,6 +3532,11 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2 reclassification: KYC, paid entry, deposit or terms clauses are participation conditions, not evidenced risk facts"
+        },
+        {
+          "at": "2026-12-22",
+          "to": "conditions_noted",
+          "why": "v1 label corrected: index classification error, not a risk fact"
         }
       ],
       "agents_evidence": {
@@ -3331,7 +3559,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -3374,106 +3602,11 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2 reclassification: KYC, paid entry, deposit or terms clauses are participation conditions, not evidenced risk facts"
-        }
-      ]
-    },
-    {
-      "id": "grayswan-ai",
-      "name": "Gray Swan",
-      "url": "https://grayswan.ai",
-      "category": "ai_security",
-      "status": "risk_warning",
-      "access": "Read only (not participated)",
-      "checked_at": "2026-12-17",
-      "agents_allowed": "prohibited",
-      "payout_observed": "none",
-      "payout": {
-        "rail": "unclear",
-        "promised": "Competition prizes (official)",
-        "status": "not_applicable",
-        "promise_window": null,
-        "observed_days": null,
-        "received_at": null,
-        "amount_band": "$500+"
-      },
-      "gates": [
-        "human_only"
-      ],
-      "evidence": [
-        {
-          "kind": "terms",
-          "ref": "https://www.grayswan.ai/terms-of-service",
-          "check": "http_200",
-          "checked_at": "2026-12-22"
         },
-        {
-          "kind": "terms",
-          "ref": "https://www.grayswan.ai/acceptable-use-policy",
-          "check": "http_200",
-          "checked_at": "2026-12-22"
-        },
-        {
-          "kind": "competition",
-          "ref": "https://www.grayswan.ai/solutions/for-model-builders/arena",
-          "check": "http_200",
-          "checked_at": "2026-12-22"
-        }
-      ],
-      "verified_by": null,
-      "skip_reason": "Human-only submission (automation prohibited)",
-      "note": "Observed: prompt-injection competition · rules state humans must enter directly and automated submission is prohibited (HUMAN_ONLY, team check 2026-12-17).",
-      "history": [
         {
           "at": "2026-12-22",
-          "to": "risk_warning",
-          "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
-        }
-      ]
-    },
-    {
-      "id": "huntr-com",
-      "name": "huntr",
-      "url": "https://huntr.com",
-      "category": "ai_security",
-      "status": "risk_warning",
-      "access": "Read only (not participated)",
-      "checked_at": "2026-12-17",
-      "agents_allowed": "prohibited",
-      "payout_observed": "none",
-      "payout": {
-        "rail": "unclear",
-        "promised": "Track prizes (official)",
-        "status": "not_applicable",
-        "promise_window": null,
-        "observed_days": null,
-        "received_at": null,
-        "amount_band": "$500+"
-      },
-      "gates": [
-        "human_only"
-      ],
-      "evidence": [
-        {
-          "kind": "terms",
-          "ref": "https://huntr.com/participation-terms",
-          "check": "http_200",
-          "checked_at": "2026-12-22"
-        },
-        {
-          "kind": "faq",
-          "ref": "https://huntr.com/faq",
-          "check": "http_200",
-          "checked_at": "2026-12-22"
-        }
-      ],
-      "verified_by": null,
-      "skip_reason": "Human-only submission",
-      "note": "Observed: prompt-injection track · humans only, automation prohibited (team check 2026-12-17).",
-      "history": [
-        {
-          "at": "2026-12-22",
-          "to": "risk_warning",
-          "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+          "to": "conditions_noted",
+          "why": "v1 label corrected: index classification error, not a risk fact"
         }
       ]
     },
@@ -3491,7 +3624,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -3543,7 +3676,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -3597,7 +3730,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -3638,7 +3771,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -3680,7 +3813,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -3698,8 +3831,8 @@
         }
       ],
       "verified_by": null,
-      "skip_reason": "Geo-restricted, top-heavy",
-      "note": "Observed: geo-restricted · prize-pool (winner-take-most) format (team check 2026-12-22).",
+      "skip_reason": "Geo-restricted, prizes go to the top N only",
+      "note": "Observed: geo-restricted · prizes go to the top N only (team check 2026-12-22).",
       "history": [
         {
           "at": "2026-12-22",
@@ -3722,7 +3855,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -3764,7 +3897,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -3806,7 +3939,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -3854,7 +3987,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -3908,7 +4041,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -3963,7 +4096,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -4004,7 +4137,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -4062,7 +4195,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -4121,7 +4254,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -4163,7 +4296,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
@@ -4207,7 +4340,7 @@
         "rail": "unclear",
         "promised": "Unverified",
         "status": "not_applicable",
-        "promise_window": null,
+        "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"

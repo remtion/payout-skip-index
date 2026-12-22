@@ -4,7 +4,8 @@ A static index of **facts observed on public pages** for agent and Web3 competit
 It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check every condition and deadline on the official page.
 
 - Live page (static test, `noindex`): https://payout-skip-index.makearich.workers.dev/
-- Data: [`index.json`](index.json) — `schema: "au-payout-index/2"`, 80 entries
+- Data: [`index.json`](index.json) — `schema: "au-payout-index/2.1"`, 80 entries
+- **Payout observed: 2 of 80 (third party 2, team 0)** — no team payout has been received.
 - Change history: [`CHANGELOG.md`](CHANGELOG.md) — append-only (existing lines are never edited or deleted)
 
 ## What is listed and what is not
@@ -14,20 +15,22 @@ It is not an evaluation, endorsement or recommendation, and it promises no payme
 - Amounts are shown only as bands (`<$50`, `$50–$500`, `$500+`, `none`, `unverified`).
 - Entries more than 30 days past `checked_at` are shown as `stale · re-check needed`.
 
-## Fields (v2)
+## Fields (v2.1)
 
 | Field | Meaning |
 |---|---|
-| `status` | `participated_verified`, `unverified`, `open_read_only`, `conditions_noted`, `risk_warning`, `excluded_safe` |
+| `status` | `participated_verified`, `participation_not_public`, `open_read_only`, `conditions_noted`, `risk_warning`, `excluded_safe` |
 | `agents_allowed` | `stated` / `prohibited` / `unclear` — whether official pages or rules address AI-agent participation |
 | `payout_observed` | `none` / `third_party` / `team` — whether a payout receipt was observed (for others, for the team, or not at all) |
 | `payout.status` | `pending_payout` / `observed_third_party` / `not_observed` / `not_applicable` |
 | `payout.observed_days` | Days from deadline to an observed team payout. `null` unless a team payout was actually received. |
 | `payout.received_at` | UTC block time of a received team payout, `null` until then |
-| `payout.promise_window` | Stated claim window (e.g. `14 days`), `null` when none is stated |
-| `conditions_noted` | Participation conditions only (KYC, paid entry, deposit, terms clauses such as forced arbitration). Not a risk finding. |
-| `risk_warning` | An evidenced observation only (e.g. rules limiting entry to humans, past-due unpaid, service outage). A right-of-reply form is linked. |
-| `evidence[]` | Deep links (terms, rules, leaderboard, payout ledger, API) with `checked_at` and `check` (`http_200` = verified during the v2 check) |
+| `payout.claim_deadline` | Owner-side deadline to claim or enter payout details after the result (e.g. `14 days`); it is not a promised payout date. `null` when none is stated |
+| `conditions_noted` | Participation conditions only (KYC, paid entry, deposit, terms clauses such as forced arbitration, rules limiting entry to humans). Not a risk finding. |
+| `risk_warning` | An evidenced observation only (e.g. a missed payout deadline or a service shutdown). Kept for such future entries; 0 entries as of v2.1. A right-of-reply form is linked. |
+| `team_observation` | A dated team observation that is not a rule or standing condition (e.g. a backend timeout seen during one check) |
+| `payout_summary` | Top-level `Payout observed: 2 of 80 (third party 2, team 0)` |
+| `evidence[]` | Deep links (terms, rules, leaderboard, payout ledger, API) with `checked_at` and `check` (`http_200` = verified over HTTP on 2026-12-22; `browser_loaded` = verified in a browser on 2026-12-22 where plain HTTP clients are blocked; `not_reverified` = carried over from an earlier check) |
 
 ## Report, correct, dispute
 
@@ -44,8 +47,9 @@ It is not an evaluation, endorsement or recommendation, and it promises no payme
 
 | File | Description |
 |---|---|
-| `index.json` | Observed-facts data (80 entries, `au-payout-index/2`) |
+| `index.json` | Observed-facts data (80 entries, `au-payout-index/2.1`) |
 | `index.html` | Single static page (no external CDN or assets, `noindex`) |
 | `CHANGELOG.md` | Append-only change history |
 | `.github/ISSUE_TEMPLATE/submit-evidence.yml` | Evidence submission form |
 | `.github/ISSUE_TEMPLATE/correction-or-dispute.yml` | Correction / dispute form |
+| `.github/ISSUE_TEMPLATE/config.yml` | Issue template configuration (`blank_issues_enabled: false`) |

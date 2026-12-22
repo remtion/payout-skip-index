@@ -1,0 +1,3 @@
+# Blank issues are disabled so that issues must use one of the two forms:
+# submit-evidence.yml (submit public evidence) or correction-or-dispute.yml (correction / right of reply).
+blank_issues_enabled: false
