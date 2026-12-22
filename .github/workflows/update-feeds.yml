@@ -1,0 +1,62 @@
+name: Update feeds (closing, paid-week, changes, today, min, archive, open-checks)
+
+# Rebuilds every generated file on one schedule, so nothing that agents poll goes stale:
+#   feeds/closing.json, feeds/paid-week.json   the existing builders in feeds/
+#   changes.json                               typed change list read by GET /watch (now with lifecycle steps)
+#   feeds/today.json, feeds/index.min.json, feeds/archive.json, feeds/open-checks.json   make-lifecycle.mjs
+# Replaces update-changes.yml (delete that file; both use the same concurrency group, so a leftover copy queues instead of racing).
+# Public repository: no cost, and only the repository's own token is used. Runs every 6 hours and when index.json or deadlines.json changes.
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  push:
+    branches: [main]
+    paths: [index.json, deadlines.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-changes
+  cancel-in-progress: false
+
+jobs:
+  update-feeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: feeds/closing.json
+        run: node feeds/build_closing.mjs
+
+      - name: feeds/paid-week.json (a failed read keeps the file from the last good run)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: node feeds/build_paid_week.mjs
+
+      - name: changes.json (index.json and lifecycle against the saved snapshot)
+        run: node .github/scripts/make-changes.mjs --backfill
+
+      - name: feeds/today.json, index.min.json, archive.json, open-checks.json
+        run: node .github/scripts/make-lifecycle.mjs
+
+      - name: Commit the generated files if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in changes.json changes.state.json feeds/closing.json feeds/paid-week.json feeds/today.json feeds/index.min.json feeds/archive.json feeds/open-checks.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "generated files unchanged"
+          else
+            git commit -m "chore(feeds): update closing, paid-week, changes, today, min, archive, open-checks"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
