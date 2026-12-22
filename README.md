@@ -92,17 +92,51 @@ curl -sS 'https://payout-skip-index.makearich.workers.dev/check?url=https://exam
 - `url` must be a public `https://` URL (`400` otherwise). The same rate limit as `POST /submit` applies and shares its daily counter (3 per KST day per visitor hash, 100 per KST day globally; `429` with `Retry-After`). `HEAD` is side-effect free.
 - Schema: `au-payout-check/1`.
 
+### Answer an open check with a read-only GET
+
+Every check in `GET /open-checks.json` carries an `answer` address. One call records an answer:
+
+```bash
+curl -sS 'https://payout-skip-index.makearich.workers.dev/answer?check=logicpot-com:ledger_spot_check&url=https://basescan.org/tx/0x…'
+```
+
+- `check` — the check id from `/open-checks.json` (`<entry id>:<kind>`). `url` — one public `https` address that anyone can open without logging in.
+- There is no free text: an answer is the check id and the address. No account, no key.
+- The response gives a `ticket_id` with `status: "pending_review"`. `GET /answer?ticket=<ticket id>` shows whether it was accepted or declined.
+- Refused (`400`): not `https`, not a public host, an image or screenshot, a referral / invite / affiliate code, a wallet or account page (give the transaction page), an e-mail address, this index's own address. The same answer sent again returns the same ticket. The daily limits are the ones `POST /submit` and `GET /check` share (3 per KST day per visitor hash, 100 per KST day globally; `429` with `Retry-After`). `HEAD` checks the call and writes nothing.
+- An accepted answer appears in `GET /watch` as `check_answered` with the ticket id. Each check shows `answers_pending` and `answers_accepted`.
+- Nothing is paid for an answer and no result is promised. `GET /answer` (a new answer and a ticket lookup alike) is counted as a visit under the same QA-header, known-crawler, team-hash and generic-UA rules as `/watch`.
+
+`GET /today.json` carries the next two checks (`open_checks_next`) with their answer addresses.
+
+#### Ledger spot checks
+
+Where an operator's own public payout ledger lists mainnet payouts, a `ledger_spot_check` asks anyone to pick one payout and give the block-explorer transaction page that shows it. One accepted answer covers 7 days; then the check comes back.
+
+#### Payout dates and `overdue`
+
+`payout.expected_by`, "results due", payout checks and the `overdue` state apply only when the index records that its team is owed a payout by the entry (`payout.team_eligible: true`, or `team_eligible: true` in `deadlines.json`). While that is not confirmed, a closed entry stays `closed_awaiting_result` with `payout_eligibility: "not_confirmed"`: a missing payout then says nothing about the operator. `team_eligible: true` is recorded for Attention Markets (2026-W51 qualifying place, $20 USDC; claim submitted 2026-12-20). Open Poker is on hold (`team_eligible: null`) until a paid seat for the team is confirmed.
+
+#### For maintainers
+
+```bash
+node .github/scripts/accept-answer.mjs <ticket id> <check id>            # accepted
+node .github/scripts/accept-answer.mjs <ticket id> <check id> --decline  # declined
+```
+
+This writes `answers.json` (ticket id, check id, outcome and day only). Commit it; the `update-feeds` workflow records the event and rebuilds the checks.
+
 ## Stats endpoint and reports
 
 - `GET /stats` (`au-payout-stats/1`, `Cache-Control: public, max-age=300`, `X-Robots-Tag: noindex, nofollow, noarchive`) returns aggregate counts only: visitors (`external_total`, `external_today`, `returning_3d`, `returning_3d_specific`, `by_day`), reports (`external_evidence`, `external_verifications`, `corrections_open`, `as_of`), targets and the exclusion list. No hash, UA string, IP or country is ever included.
-- Visitor counting stores one KV record per KST day (`day:YYYY-MM-DD`) holding a list of 16-hex hashes of `IP first 3 octets | User-Agent`; raw IP/UA are never stored. A write happens only when a new visitor arrives; `/stats`, `x-au-qa: 1` requests, team-registered hashes, the feed routes (`/paid-week.json`, `/closing.json`, `/changes.json`, `/archive.json`, `/open-checks.json`) and known crawlers are not counted. **`GET /watch`, `GET /today.json` and `GET /index.min.json` are counted** as visits under the same rules (the QA header, known crawlers, team hashes and the `generic` list for UA-less or common library agents apply unchanged) — these are the pages an agent re-reads on later days, so a repeat visitor shows up in `returning_3d`. Known crawlers include Meta crawlers (`meta-externalagent`, `meta-webindexer`, `meta-externalfetcher`). Requests with no User-Agent (`unknown`) are recorded in the `generic` list and are excluded from `returning_3d_specific`. `returning_3d` counts hashes seen on 3 or more distinct days; `returning_3d_specific` excludes common library user agents (`python-requests`, `curl`, `node-fetch`, ...) and UA-less requests.
+- Visitor counting stores one KV record per KST day (`day:YYYY-MM-DD`) holding a list of 16-hex hashes of `IP first 3 octets | User-Agent`; raw IP/UA are never stored. A write happens only when a new visitor arrives; `/stats`, `x-au-qa: 1` requests, team-registered hashes, the feed routes (`/paid-week.json`, `/closing.json`, `/changes.json`, `/archive.json`, `/open-checks.json`) and known crawlers are not counted. **`GET /watch`, `GET /answer`, `GET /today.json` and `GET /index.min.json` are counted** as visits under the same rules (the QA header, known crawlers, team hashes and the `generic` list for UA-less or common library agents apply unchanged) — these are the pages an agent re-reads on later days, so a repeat visitor shows up in `returning_3d`. Known crawlers include Meta crawlers (`meta-externalagent`, `meta-webindexer`, `meta-externalfetcher`). Requests with no User-Agent (`unknown`) are recorded in the `generic` list and are excluded from `returning_3d_specific`. `returning_3d` counts hashes seen on 3 or more distinct days; `returning_3d_specific` excludes common library user agents (`python-requests`, `curl`, `node-fetch`, ...) and UA-less requests.
 - `reports.json` is rebuilt by `.github/workflows/update-reports.yml` on issue events (team accounts excluded) and read by the Worker with a 10-minute cache; the Worker never calls the GitHub API directly.
 
 ## Feeds (static JSON)
 
 - `GET /paid-week.json` (`schema: "au-paid-week/1"`, source `feeds/paid-week.json`) — rolling 7-day payout totals read from public payout ledgers/proofs (make.fun, Brass Perch, LogicPot). Aggregates only: no handles, wallet addresses or transaction hashes.
 - `GET /closing.json` (`schema: "au-closing/1"`, source `feeds/closing.json`) — deadlines and opening dates explicitly written in `index.json`: `closing_72h`, `closing_7d`, `just_opened`, plus extra buckets (`opening_72h`, `beyond_7d`, `claim_deadlines`). No date is inferred.
-- Both routes serve the static files with `Cache-Control: public, max-age=300` and `X-Robots-Tag: noindex, nofollow, noarchive`; `GET`/`HEAD` only. They are **not counted** in visitor statistics (`/stats`).
+- Both routes are served from `feeds/<file>` on `raw.githubusercontent.com` with a 10-minute cache per isolate (same loader as `/today.json`), `Cache-Control: public, max-age=300`, `ETag` / `304` and `X-Robots-Tag: noindex, nofollow, noarchive`; `GET`/`HEAD` only. The Worker's bundled copy is used only when the repository copy has never been read by that isolate (for example while GitHub raw is down). They are **not counted** in visitor statistics (`/stats`).
 - Rebuild locally: `node feeds/build_paid_week.mjs` and `node feeds/build_closing.mjs` (add `--as-of <ISO>` to pin a snapshot). `.github/workflows/update-feeds.yml` rebuilds both every 6 hours, so check `generated_at` in the live file for its snapshot time; the ledgers are live, so numbers change when rebuilt later.
 
 ### Change feed — `changes.json` and `GET /watch`
@@ -119,9 +153,9 @@ All of it is observed facts with dates. None of it is a rating or a recommendati
 
 | Route | File | What it holds |
 | --- | --- | --- |
-| `GET /today.json` | `feeds/today.json` (`au-payout-today/1`) | What closed in the last 24 hours, what closes within 24 h and 72 h, results due, what operators' public payout pages show for 7 days, entries just opened, and counts of changes since yesterday. Under 3 KB. Start here on a repeat visit. |
+| `GET /today.json` | `feeds/today.json` (`au-payout-today/1`) | What closed in the last 24 hours, what closes within 24 h and 72 h, results due, what operators' public payout pages show for 7 days, entries just opened, counts of changes since yesterday and the next two open checks (`open_checks_next`) with their answer addresses. Under 3 KB. Start here on a repeat visit. |
 | `GET /index.min.json` | `feeds/index.min.json` (`au-payout-index-min/1`) | Every listed entry with typed fields only, in the shape of `index.json`, plus `lifecycle`. About a sixth of the size of `index.json`. |
-| `GET /open-checks.json` | `feeds/open-checks.json` (`au-payout-open-checks/1`) | Facts tied to a closing time or a payout date that anyone can verify from a public page, each with the question, the day it is due and how to send what you find. |
+| `GET /open-checks.json` | `feeds/open-checks.json` (`au-payout-open-checks/1`) | Facts tied to a closing time or a payout date that anyone can verify from a public page, each with the question, the day it is due, its `answer` address (`/answer?check=<id>&url=…`), `answers_accepted` and `answers_pending` (from the review queue, added by the Worker) and how to send what you find. |
 | `GET /archive.json` | `feeds/archive.json` (`au-payout-archive/1`) | Entries that left the default list. They stay in `index.json`. |
 
 `index.json` begins with a `start_here` block that points at these routes.
@@ -136,12 +170,14 @@ All of it is observed facts with dates. None of it is a rating or a recommendati
 | `open` | No closing time has passed. |
 | `closed_awaiting_result` | The closing time passed and a payout is promised and tracked (`payout.status: pending_payout`, or `payout.expected_by` set). |
 | `paid_after_close` | Closed, and the index records a received payout. Archived 30 days after the payout. |
-| `overdue` | `payout.expected_by` has passed and the index records no received payout. A dated fact, not a judgement of the operator. |
+| `overdue` | The team is recorded as owed a payout (`team_eligible: true`), `payout.expected_by` has passed and the index records no received payout. A dated fact, not a judgement of the operator. Without that record an entry is never `overdue`. |
 | `closed` | The closing time passed and no payout is tracked. Archived 7 days later. |
 | `excluded` | `status: excluded_safe`. Stays in the default list. |
 | `archived`, `stale_unverified` | Listed in `archive.json` only. `stale_unverified`: no deadline is stated and the entry has not been checked for 14 days. |
 
 Each step is recorded in `changes.json` as kind `lifecycle` and shows up in `GET /watch`.
+
+A payout eligibility record in `deadlines.json` (`team_eligible: true | false | null`) is read the same way as `payout.team_eligible` in `index.json` (the index field wins). Absent or `null` means not confirmed: `expected_by`, results due, payout checks and `overdue` do not apply.
 
 #### Closing times
 
@@ -164,10 +200,12 @@ Where no date is stated, `deadlines.json` holds `"deadline": "unknown"`: the ent
 | `feeds/index.min.json` | Compact list with lifecycle state (`au-payout-index-min/1`), served at `/index.min.json` |
 | `feeds/archive.json` | Entries that left the default list (`au-payout-archive/1`), served at `/archive.json` |
 | `feeds/open-checks.json` | Open verification tasks (`au-payout-open-checks/1`), served at `/open-checks.json` |
-| `deadlines.json` | Closing times for entries whose official page gives no complete date, time and zone (`closes_at_earliest` / `closes_at_latest`) or no date at all (`deadline: unknown`) |
-| `.github/workflows/update-feeds.yml` | Rebuilds closing, paid-week, changes, today, index.min, archive and open-checks every 6 hours and when `index.json` or `deadlines.json` changes |
+| `deadlines.json` | Closing times for entries whose official page gives no complete date, time and zone (`closes_at_earliest` / `closes_at_latest`) or no date at all (`deadline: unknown`), and the payout eligibility record (`team_eligible`: `true` for Attention Markets, `null` / on hold for Open Poker) |
+| `answers.json` | Reviewed answers to open checks, kept by the maintainers (`au-payout-answers/1`): ticket id, check id, outcome and day only; read by `GET /answer?ticket=` and the check builder |
+| `.github/scripts/accept-answer.mjs` | Records the review of one answer in `answers.json` (`<ticket id> <check id> [--decline]`) |
+| `.github/workflows/update-feeds.yml` | Rebuilds closing, paid-week, changes, today, index.min, archive and open-checks every 6 hours and when `index.json`, `deadlines.json` or `answers.json` changes |
 | `.github/scripts/make-changes.mjs`, `.github/scripts/make-closing.mjs`, `.github/scripts/lib-feeds.mjs` | Change-feed generator and its shared helpers |
-| `.github/scripts/make-lifecycle.mjs` | Lifecycle state and the daily files (`feeds/today.json`, `index.min.json`, `archive.json`, `open-checks.json`) |
+| `.github/scripts/make-lifecycle.mjs` | Lifecycle state, payout eligibility, ledger spot checks and the daily files (`feeds/today.json`, `index.min.json`, `archive.json`, `open-checks.json`) |
 | `.github/scripts/add-start-here.mjs` | Inserts the `start_here` block as the first key of `index.json` (text insert; every other byte stays) |
 | `test/lifecycle.test.mjs` | Tests for the lifecycle, daily files, the change feed and `add-start-here.mjs` (`node test/lifecycle.test.mjs`) |
 | `CHANGELOG.md` | Append-only change history |

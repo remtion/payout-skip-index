@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // make-changes.mjs — keeps changes.json: a typed, append-only list of what changed in index.json (read by GET /watch).
-//   node .github/scripts/make-changes.mjs [--index index.json] [--state changes.state.json] [--out changes.json] [--deadlines deadlines.json] [--backfill] [--now ISO]
+//   node .github/scripts/make-changes.mjs [--index index.json] [--state changes.state.json] [--out changes.json] [--deadlines deadlines.json] [--answers answers.json] [--backfill] [--now ISO]
 // au-102: also records the derived lifecycle state (open → closed_awaiting_result → paid_after_close / overdue / closed → archived) as kind "lifecycle",
 // and dates every event with the KST day of the run that noticed it, so a poller asking "since yesterday" sees clock-driven changes too.
 // Each run compares index.json with the snapshot saved by the previous run (changes.state.json), appends one event per changed field,
@@ -11,7 +11,7 @@ import { readJsonFile, writeJsonFile, appendEvents, emptyChanges, arg } from "./
 import { closingOf } from "./make-closing.mjs";
 import { lifecycleOf, kstDay } from "./make-lifecycle.mjs";
 /** kind → group. GET /watch?kinds=status,payout,deadline,conditions filters by group. */
-export const GROUP = { listed: "status", delisted: "status", status: "status", lifecycle: "status", payout_observed: "payout", payout_status: "payout", payout_received_at: "payout", payout_expected_by: "payout", payout_rail: "payout", payout_amount_band: "payout",
+export const GROUP = { listed: "status", delisted: "status", status: "status", lifecycle: "status", check_answered: "status", payout_observed: "payout", payout_status: "payout", payout_received_at: "payout", payout_expected_by: "payout", payout_rail: "payout", payout_amount_band: "payout",
   ledger_paid_mainnet: "payout", ledger_paid_testnet: "payout", ledger_paid_network_unstated: "payout", closes_at: "deadline", claim_deadline: "deadline", claim_by: "deadline",
   agents_allowed: "conditions", gate_added: "conditions", gate_removed: "conditions", terms_unverified: "conditions" };
 const v = (x) => (x === undefined ? null : x);
@@ -36,6 +36,20 @@ export function diffIndex(prevState, index, { at, deadlines = {}, nowMs = undefi
   if (prev) for (const id of Object.keys(prev)) if (!next[id]) events.push({ at, entry: id, kind: "delisted", from: prev[id].status ?? null, to: null });
   return { events, state: { schema: "au-payout-changes-state/1", saved_at: at, entries: next } };
 }
+/**
+ * au-103: one "check_answered" event per accepted answer in answers.json, dated the day it was accepted.
+ * from = the kind of check, to = the ticket id, so the agent that answered can find its own ticket in GET /watch.
+ */
+export function answerEvents(answers, index) {
+  const known = new Set((index?.entries ?? []).map((e) => e.id)), events = [];
+  for (const a of Array.isArray(answers?.answers) ? answers.answers : []) {
+    if (a?.status !== "accepted" || typeof a.check !== "string" || typeof a.ticket !== "string" || !/^ans_[0-9a-f]{6,32}$/.test(a.ticket) || !/^\d{4}-\d{2}-\d{2}$/.test(a.on ?? "")) continue;
+    const cut = a.check.lastIndexOf(":"), entry = a.check.slice(0, cut), kind = a.check.slice(cut + 1);
+    if (cut < 1 || !known.has(entry) || !/^[a-z_]{1,40}$/.test(kind)) continue;
+    events.push({ at: a.on, entry, kind: "check_answered", from: kind, to: a.ticket });
+  }
+  return events;
+}
 /** One "listed" event per entry on its first history day, and each status step history[] records. */
 export function backfill(index) {
   const events = [];
@@ -52,7 +66,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const statePath = arg(a, "--state", "changes.state.json"), outPath = arg(a, "--out", "changes.json"), deadlines = readJsonFile(arg(a, "--deadlines", "deadlines.json"), {});
   const at = kstDay(nowMs), prevState = readJsonFile(statePath), log = readJsonFile(outPath) ?? emptyChanges(nowMs);
   const { events, state } = diffIndex(prevState, index, { at, deadlines, nowMs });
-  const added = appendEvents(log, [...(a.includes("--backfill") && !prevState ? backfill(index) : []), ...events], nowMs);
+  const added = appendEvents(log, [...(a.includes("--backfill") && !prevState ? backfill(index) : []), ...events, ...answerEvents(readJsonFile(arg(a, "--answers", "answers.json")), index)], nowMs);
   if (added || !readJsonFile(outPath)) writeJsonFile(outPath, log);
   if (JSON.stringify(prevState?.entries) !== JSON.stringify(state.entries)) writeJsonFile(statePath, state);
   console.log(`changes.json: ${added} event(s) added, ${log.events.length} in total${prevState ? "" : " (first run: baseline snapshot saved)"}`);

@@ -10,8 +10,7 @@ export const START_HERE = {
   today: "/today.json — what closed, what closes next, results due and payouts observed since yesterday (under 3 KB)",
   changes_since_a_day: "/watch?since=YYYY-MM-DD — typed changes since that day; add &url=<host> for one entry. No key, no account.",
   compact_list: "/index.min.json — every listed entry with typed fields and its lifecycle state",
-  open_checks: "/open-checks.json — facts anyone can verify from a public page, and how to send what you find",
-  closed_and_settled: "/archive.json — entries that left the default list",
+  open_checks: "/open-checks.json — facts anyone can verify from a public page; answer one with GET /answer?check=<id>&url=<public evidence URL>",
 };
 const BLOCK = '  "start_here": ' + JSON.stringify(START_HERE, null, 2).replace(/\n/g, "\n  ") + ",\n";
 /** Inserts (or refreshes) the block as text right after the opening brace, so numbers such as 25.0 and every other byte stay as written. */

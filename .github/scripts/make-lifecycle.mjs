@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // make-lifecycle.mjs — what happens to an entry after its deadline, and the small daily files built from that.
-//   node .github/scripts/make-lifecycle.mjs [--index index.json] [--deadlines deadlines.json] [--feeds feeds] [--changes changes.json] [--now ISO]
+//   node .github/scripts/make-lifecycle.mjs [--index index.json] [--deadlines deadlines.json] [--feeds feeds] [--changes changes.json] [--answers answers.json] [--now ISO]
 // Reads index.json (never writes it) and writes, into the feeds directory:
 //   today.json        what changed since yesterday, under 3 KB         (au-payout-today/1)
 //   index.min.json    every listed entry, typed fields only            (au-payout-index-min/1)
@@ -11,15 +11,23 @@
 //   open                    no closing time has passed
 //   closed_awaiting_result  the closing time passed and a payout is promised and tracked (payout.status pending_payout, or expected_by set)
 //   paid_after_close        closed, and the index records a received payout
-//   overdue                 expected_by has passed and the index records no received payout (a dated fact, not a judgement)
+//   overdue                 the team is recorded as owed a payout (team_eligible: true), expected_by has passed and no received payout is recorded.
+//                           Without that record an entry is never overdue: a missing payout then says nothing about the operator.
 //   closed                  the closing time passed and no payout is tracked; moves to the archive 7 days later
 //   excluded                status excluded_safe / risk_warning (the skip list; stays in the default list)
 //   archived                closed for 7 days, or paid more than 30 days ago
 //   stale_unverified        no deadline is stated and the entry has not been checked for 14 days
 // Only typed fields are copied out: no note, history or evidence text. No recipient, wallet or transaction hash.
+//
+// au-103:
+//   - payout eligibility: payout.team_eligible in index.json, or team_eligible in deadlines.json (true | false; absent = not confirmed).
+//     expected_by, results_due, payout checks and "overdue" apply only when it is true.
+//   - every open check carries an answer address (GET /answer?check=<id>&url=<public evidence URL>), today.json carries the next two checks,
+//     and answers.json (accepted answers, kept by the maintainers) feeds answers_accepted and the weekly ledger spot checks.
 import { mkdirSync } from "node:fs"; import { join } from "node:path"; import { pathToFileURL } from "node:url";
 import { iso, hostOf, readJsonFile, writeJsonFile, arg, DISCLAIMER } from "./lib-feeds.mjs";
 import { stampsIn, HOUR_MS } from "./make-closing.mjs";
+export const LEDGER_RECHECK_DAYS = 7;
 export const DAY_MS = 24 * HOUR_MS, ARCHIVE_AFTER_CLOSED_DAYS = 7, ARCHIVE_AFTER_PAID_DAYS = 30, STALE_AFTER_DAYS = 14, RECHECK_EVERY_DAYS = 7, TODAY_MAX_BYTES = 3072;
 export const SOURCE = "AU Payout & Skip Index — third-party observed payout index";
 export const REPO = "https://github.com/remtion/payout-skip-index";
@@ -42,6 +50,11 @@ export function deadlineOf(e, deadlines = {}) {
   return { kind: "none", precision: null, basis: null };
 }
 
+/** Whether the index's team is recorded as owed a payout by this entry: true, false, or null when that is not confirmed. */
+export function eligibleOf(e, deadlines = {}) {
+  const own = e?.payout?.team_eligible, side = deadlines?.[e.id]?.team_eligible;
+  return typeof own === "boolean" ? own : typeof side === "boolean" ? side : null;
+}
 export function lifecycleOf(e, { nowMs, deadlines = {} }) {
   const p = e.payout ?? {}, dl = deadlineOf(e, deadlines), today = kstDay(nowMs), out = { state: "open", deadline: dl.precision };
   const last = dl.kind === "exact" ? dl.stamps.at(-1) : dl.kind === "range" ? dl.latest : undefined;
@@ -50,13 +63,15 @@ export function lifecycleOf(e, { nowMs, deadlines = {} }) {
   if (next !== undefined) { out.closes_at = iso(next); if (dl.kind === "range") { out.closes_at_latest = iso(dl.latest); if (dl.earliest <= nowMs) out.closing_window_open = true; } }
   if (closed) out.closed_at = iso(last);
   const received = isDay(String(p.received_at ?? "").slice(0, 10)) ? String(p.received_at).slice(0, 10) : null, paid = Boolean(received) || p.status === "received" || p.status === "paid";
-  const tracked = p.status === "pending_payout" || isDay(p.expected_by) || paid;
-  if (isDay(p.expected_by)) out.expected_by = p.expected_by;
+  const eligible = eligibleOf(e, deadlines), promised = p.status === "pending_payout" || isDay(p.expected_by);
+  const tracked = paid || (promised && eligible !== false);
+  if (isDay(p.expected_by) && eligible === true) out.expected_by = p.expected_by;
+  if (promised && eligible !== true && !paid) out.payout_eligibility = eligible === false ? "not_eligible" : "not_confirmed";
   if (received) out.received_at = received;
   if (e.status === "excluded_safe" || e.status === "risk_warning") { out.state = "excluded"; return out; }
   if ((e.gates ?? []).includes("closed") && !closed) { out.state = "closed"; return out; }
   if (paid && closed) { out.state = "paid_after_close"; if (received) { out.archive_on = addDays(received, ARCHIVE_AFTER_PAID_DAYS); if (today >= out.archive_on) out.state = "archived"; } return out; }
-  if (!paid && isDay(p.expected_by) && today > p.expected_by) { out.state = "overdue"; return out; }
+  if (!paid && eligible === true && isDay(p.expected_by) && today > p.expected_by) { out.state = "overdue"; return out; }
   if (closed && tracked) { out.state = "closed_awaiting_result"; return out; }
   if (closed) { out.state = "closed"; out.archive_on = kstDay(last + ARCHIVE_AFTER_CLOSED_DAYS * DAY_MS); if (nowMs >= last + ARCHIVE_AFTER_CLOSED_DAYS * DAY_MS) out.state = "archived"; return out; }
   if (dl.kind === "unknown") { out.recheck_by = isDay(e.checked_at) ? addDays(e.checked_at, RECHECK_EVERY_DAYS) : today; if (isDay(e.checked_at) && today > addDays(e.checked_at, STALE_AFTER_DAYS)) out.state = "stale_unverified"; }
@@ -73,31 +88,52 @@ export function slim(e, life) {
 }
 const brief = (e, extra) => ({ id: e.id, name: clean(e.name, 40), ...extra });
 
+export const ANSWER_PATH = (id) => `/answer?check=${id}&url=<public evidence URL>`;
 const SUBMIT = {
+  answer: { method: "GET", path: "/answer?check=<check id>&url=<public https URL>", returns: "a ticket id with status pending_review; GET /answer?ticket=<ticket id> shows whether it was accepted", note: "One call, no account, no free text: the check id and one public address." },
   post: { method: "POST", path: "/submit", content_type: "application/json", fields: { kind: "PAYOUT | TERMS | CLOSED | CONTEST | SKIP (each check names the one to use)", project: "entry name, 2–80 characters", summary: "20–1200 characters, plain facts with dates", evidence_url: "one public https URL", locator: "optional: section or title inside that page, up to 160 characters" } },
   get_only: "GET /check?url=<public https URL> queues an address for review when it is not listed yet",
   github_issue: `${REPO}/issues/new?template=submit-evidence.yml`,
   what_counts: "A public URL that anyone can open without logging in: an official rules or results page, a public payout ledger, or a block explorer transaction page.",
   not_accepted: "Screenshots, referral or invite codes, wallet addresses, personal data.",
-  after_submitting: "Submissions wait for review (pending_review). Accepted evidence is recorded in CHANGELOG.md and shows up in /watch.",
+  after_submitting: "Answers and submissions wait for review (pending_review). An accepted answer appears in /watch as check_answered with its ticket id, and is recorded in CHANGELOG.md.",
 };
 /** Things anyone can verify from a public page, taken from closing times and payout dates. */
-export function openChecks(rows, { nowMs }) {
-  const today = kstDay(nowMs), tasks = [], add = (e, kind, submit_kind, question, due, extra = {}) => tasks.push({ id: `${e.id}:${kind}`, kind, entry: e.id, name: clean(e.name, 60), url: clean(e.url, 300), question, due: due ?? null, submit_kind, ...extra });
+export function openChecks(rows, { nowMs, paidWeek = null, answers = null }) {
+  const today = kstDay(nowMs), tasks = [], accepted = acceptedByCheck(answers);
+  const add = (e, kind, submit_kind, question, due, extra = {}) => { const id = `${e.id}:${kind}`, done = accepted.get(id); tasks.push({ id, kind, entry: e.id, name: clean(e.name, 60), url: clean(e.url, 300), question, due: due ?? null, submit_kind, answer: ANSWER_PATH(id), answers_accepted: done?.count ?? 0, ...(done ? { last_accepted_on: done.last } : {}), ...extra }); };
   for (const { e, life } of rows) {
     if (life.state === "excluded" || life.state === "archived") continue;
     const closedDay = life.closed_at ? kstDay(Date.parse(life.closed_at)) : null;
     if (life.state === "overdue") add(e, "payout_after_expected_date", "PAYOUT", `The stated payout date ${life.expected_by} has passed and the index records no payout. Is a payout visible on a public ledger, a block explorer or an official page?`, life.expected_by, { lifecycle: life.state });
     if (life.state === "closed_awaiting_result") {
-      add(e, "result_after_close", "CONTEST", `This closed on ${closedDay}. Has the operator published results or winners on a public page since then?`, life.expected_by ?? addDays(closedDay, 7), { lifecycle: life.state, closed_at: life.closed_at });
+      add(e, "result_after_close", "CONTEST", `This closed on ${closedDay}. Has the operator published results or winners on a public page since then?`, life.expected_by ?? addDays(closedDay, 7), { lifecycle: life.state, closed_at: life.closed_at, ...(life.payout_eligibility ? { payout_eligibility: life.payout_eligibility } : {}) });
       if (life.expected_by && life.expected_by <= addDays(today, 7)) add(e, "payout_by_expected_date", "PAYOUT", `A payout is stated for ${life.expected_by}. Is one visible on a public ledger, a block explorer or an official page?`, life.expected_by, { lifecycle: life.state });
     }
     if (life.state === "open" && (life.deadline === "zone_unknown" || life.deadline === "day")) add(e, "deadline_time", "CONTEST", life.deadline === "day" ? "The index has a closing date without a time or time zone. What exact closing time and time zone does the official page state?" : "The index has a closing time without a time zone. Which time zone does the official page state?", life.closes_at ? life.closes_at.slice(0, 10) : null, { closes_at_earliest: life.closes_at ?? null, closes_at_latest: life.closes_at_latest ?? null });
     if (life.deadline === "unknown" && life.state !== "closed") add(e, "deadline_time", "CONTEST", "The index has no closing date for this entry. Does the official page state a period or a closing date?", life.recheck_by ?? null);
     if (life.state === "open" && e.agents_allowed === "unclear" && life.closes_at && Date.parse(life.closes_at) - nowMs <= 7 * DAY_MS) add(e, "agents_terms", "TERMS", "This closes within 7 days and the index could not find what the terms say about AI agents taking part. Which page and section state it?", life.closes_at.slice(0, 10), { closes_at: life.closes_at });
   }
+  // Ledger spot checks: an operator's own public payout ledger lists mainnet payouts; anyone can confirm one on a block explorer today.
+  // One accepted answer covers 7 days; after that the check comes back, so the ledger is re-verified every week.
+  for (const p of Array.isArray(paidWeek?.projects) ? paidWeek.projects : []) {
+    const row = rows.find((r) => r.e.id === p?.id), n = p?.mainnet?.all_time?.paid_count, ledger = typeof p?.ledger?.url === "string" && /^https:\/\//.test(p.ledger.url) ? clean(p.ledger.url, 300) : null;
+    if (!row || row.life.state === "excluded" || row.life.state === "archived" || !Number.isInteger(n) || n < 1 || !ledger) continue;
+    const id = `${row.e.id}:ledger_spot_check`, done = accepted.get(id); if (done && today < addDays(done.last, LEDGER_RECHECK_DAYS)) continue;
+    const network = clean(String(p.mainnet.network ?? "mainnet").replace(/\s*\(.*$/, ""), 40) || "mainnet";
+    add(row.e, "ledger_spot_check", "PAYOUT", `The operator's public payout ledger lists ${n} payout${n === 1 ? "" : "s"} on ${network}. Pick one and confirm on a public block explorer that the transfer exists. Which transaction page shows it?`, today, { ledger, ledger_read_on: typeof p.ledger.fetched_at === "string" ? p.ledger.fetched_at.slice(0, 10) : null, listed_mainnet_payouts: n });
+  }
   tasks.sort((a, b) => (a.due ?? "9999") < (b.due ?? "9999") ? -1 : (a.due ?? "9999") > (b.due ?? "9999") ? 1 : a.id < b.id ? -1 : 1);
   return tasks;
+}
+/** answers.json (kept by the maintainers): accepted answers per check → { count, last accepted day }. */
+export function acceptedByCheck(answers) {
+  const map = new Map();
+  for (const a of Array.isArray(answers?.answers) ? answers.answers : []) {
+    if (a?.status !== "accepted" || typeof a.check !== "string" || !isDay(a.on)) continue;
+    const have = map.get(a.check) ?? { count: 0, last: a.on }; have.count++; if (a.on > have.last) have.last = a.on; map.set(a.check, have);
+  }
+  return map;
 }
 
 function paidRows(paid) {
@@ -106,9 +142,9 @@ function paidRows(paid) {
   for (const s of Array.isArray(paid?.sources) ? paid.sources : []) { if (typeof s?.id !== "string" || !Number.isFinite(s?.mainnet?.paid_7d)) continue; out.push({ id: s.id, name: clean(s.name, 40), mainnet_paid_7d: s.mainnet.paid_7d, last_paid_on: typeof s.mainnet.last_paid_at === "string" ? s.mainnet.last_paid_at.slice(0, 10) : null }); }
   return out.sort((a, b) => b.mainnet_paid_7d - a.mainnet_paid_7d || (a.id < b.id ? -1 : 1));
 }
-const GROUP = { listed: "status", delisted: "status", status: "status", lifecycle: "status", payout_observed: "payout", payout_status: "payout", payout_received_at: "payout", payout_expected_by: "payout", payout_rail: "payout", payout_amount_band: "payout", ledger_paid_mainnet: "payout", ledger_paid_testnet: "payout", ledger_paid_network_unstated: "payout", closes_at: "deadline", claim_deadline: "deadline", claim_by: "deadline", agents_allowed: "conditions", gate_added: "conditions", gate_removed: "conditions", terms_unverified: "conditions" };
+const GROUP = { listed: "status", delisted: "status", status: "status", lifecycle: "status", check_answered: "status", payout_observed: "payout", payout_status: "payout", payout_received_at: "payout", payout_expected_by: "payout", payout_rail: "payout", payout_amount_band: "payout", ledger_paid_mainnet: "payout", ledger_paid_testnet: "payout", ledger_paid_network_unstated: "payout", closes_at: "deadline", claim_deadline: "deadline", claim_by: "deadline", agents_allowed: "conditions", gate_added: "conditions", gate_removed: "conditions", terms_unverified: "conditions" };
 
-export function buildAll(index, { nowMs = Date.now(), deadlines = {}, closingFeed = null, paidWeek = null, changes = null } = {}) {
+export function buildAll(index, { nowMs = Date.now(), deadlines = {}, closingFeed = null, paidWeek = null, changes = null, answers = null } = {}) {
   const rows = (index.entries ?? []).map((e) => ({ e, life: lifecycleOf(e, { nowMs, deadlines }) })), today = kstDay(nowMs), yesterday = addDays(today, -1), at = iso(nowMs);
   const common = { generated_at: at, index_generated_at: index.generated_at ?? null, source: SOURCE };
   const inList = rows.filter((r) => r.life.state !== "archived" && r.life.state !== "stale_unverified"), out = rows.filter((r) => r.life.state === "archived" || r.life.state === "stale_unverified");
@@ -118,7 +154,11 @@ export function buildAll(index, { nowMs = Date.now(), deadlines = {}, closingFee
     counts: { entries: inList.length, by_lifecycle: count(inList) }, entries: [...inList].sort(order).map((r) => slim(r.e, r.life)) };
   const archive = { schema: "au-payout-archive/1", ...common, note: `Entries that left the default list: closed for ${ARCHIVE_AFTER_CLOSED_DAYS} days with no payout tracked, paid more than ${ARCHIVE_AFTER_PAID_DAYS} days ago, or without a stated deadline and unchecked for ${STALE_AFTER_DAYS} days. They stay in /index.json. ${DISCLAIMER}`,
     counts: { entries: out.length, by_lifecycle: count(out) }, entries: out.map((r) => slim(r.e, r.life)) };
-  const tasks = openChecks(rows, { nowMs });
+  const tasks = openChecks(rows, { nowMs, paidWeek, answers });
+  // The two checks today.json carries: the one due soonest, and one ledger spot check (a different ledger each day).
+  const ledgerTasks = tasks.filter((t) => t.kind === "ledger_spot_check"), dated = tasks.filter((t) => t.kind !== "ledger_spot_check");
+  const dayNumber = Math.floor(Date.parse(`${today}T00:00:00Z`) / DAY_MS);
+  const nextChecks = [dated[0], ledgerTasks.length ? ledgerTasks[dayNumber % ledgerTasks.length] : dated[1]].filter(Boolean).map((t) => ({ id: t.id, name: clean(t.name, 40), question: clean(t.question, 220), due: t.due, answer: t.answer }));
   const checks = { schema: "au-payout-open-checks/1", ...common, note: `Open checks: facts tied to a closing time or a payout date that anyone can verify from a public page. Nothing is paid for a check and no result is promised. ${DISCLAIMER}`, how_to_submit: SUBMIT, counts: { checks: tasks.length, by_kind: tasks.reduce((c, t) => ((c[t.kind] = (c[t.kind] ?? 0) + 1), c), {}) }, checks: tasks };
 
   const soon = inList.filter((r) => r.life.state === "open" && r.life.closes_at && Date.parse(r.life.closes_at) > nowMs).sort(order), within = (h) => soon.filter((r) => Date.parse(r.life.closes_at) - nowMs <= h * HOUR_MS);
@@ -134,12 +174,13 @@ export function buildAll(index, { nowMs = Date.now(), deadlines = {}, closingFee
   const todayDoc = { schema: "au-payout-today/1", ...common, day: today, counts: { ...count(inList), closing_24h: c24.length, closing_72h: c24.length + c72.length, closed_last_24h: closedNow.length, results_due: due.length, just_opened: opened.length, open_checks: tasks.length },
     closed_last_24h: closedNow.map((r) => brief(r.e, { closed_at: r.life.closed_at, now: r.life.state })), closing_24h: c24.map(closing), closing_72h: c72.map(closing),
     results_due: due.map((r) => brief(r.e, { expected_by: r.life.expected_by, now: r.life.state })), paid_7d: paid.length ? { read_at: paidWeek?.as_of ?? paidWeek?.generated_at ?? null, by_source: paid } : null, just_opened: opened, changes_since_yesterday: groups,
-    next: { poll: "/today.json", changes: `/watch?since=${today}`, open_checks: "/open-checks.json", list: "/index.min.json", full_record: "/index.json" },
+    open_checks_next: nextChecks,
+    next: { poll: "/today.json", changes: `/watch?since=${today}`, open_checks: "/open-checks.json", answer_a_check: "/answer?check=<check id>&url=<public evidence URL>", list: "/index.min.json", full_record: "/index.json" },
     note: "Built every 6 hours. Times are UTC; the day is KST. Observed facts with dates, not a rating or a recommendation; no payment is promised." };
   // keep the file under 3 KB: shorten the lists (counts keep the full numbers), longest first
   const lists = ["closing_72h", "closed_last_24h", "results_due", "just_opened", "closing_24h"]; let cap = 5;
   for (const k of lists) todayDoc[k] = todayDoc[k].slice(0, cap);
-  while (Buffer.byteLength(JSON.stringify(todayDoc)) > TODAY_MAX_BYTES && cap > 1) { cap--; for (const k of lists) todayDoc[k] = todayDoc[k].slice(0, cap); if (todayDoc.paid_7d) todayDoc.paid_7d.by_source = todayDoc.paid_7d.by_source.slice(0, Math.max(3, cap)); }
+  while (Buffer.byteLength(JSON.stringify(todayDoc)) > TODAY_MAX_BYTES && cap > 1) { cap--; for (const k of lists) todayDoc[k] = todayDoc[k].slice(0, cap); if (todayDoc.paid_7d) todayDoc.paid_7d.by_source = todayDoc.paid_7d.by_source.slice(0, Math.max(3, cap)); if (cap <= 2) todayDoc.open_checks_next = todayDoc.open_checks_next.slice(0, 1); }
   return { today: todayDoc, min, archive, checks, rows };
 }
 /** Compact JSON for the files agents poll. */
@@ -149,7 +190,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const a = process.argv.slice(2), index = readJsonFile(arg(a, "--index", "index.json"));
   if (!index || !Array.isArray(index.entries)) { console.error("index.json could not be read"); process.exit(2); }
   const dir = arg(a, "--feeds", "feeds"), nowMs = arg(a, "--now") ? Date.parse(arg(a, "--now")) : Date.now();
-  const r = buildAll(index, { nowMs, deadlines: readJsonFile(arg(a, "--deadlines", "deadlines.json"), {}), closingFeed: readJsonFile(join(dir, "closing.json")), paidWeek: readJsonFile(join(dir, "paid-week.json")), changes: readJsonFile(arg(a, "--changes", "changes.json")) });
+  const r = buildAll(index, { nowMs, deadlines: readJsonFile(arg(a, "--deadlines", "deadlines.json"), {}), closingFeed: readJsonFile(join(dir, "closing.json")), paidWeek: readJsonFile(join(dir, "paid-week.json")), changes: readJsonFile(arg(a, "--changes", "changes.json")), answers: readJsonFile(arg(a, "--answers", "answers.json")) });
   mkdirSync(dir, { recursive: true });
   await writeCompact(join(dir, "today.json"), r.today); await writeCompact(join(dir, "index.min.json"), r.min); writeJsonFile(join(dir, "archive.json"), r.archive); writeJsonFile(join(dir, "open-checks.json"), r.checks);
   const size = (v) => Buffer.byteLength(JSON.stringify(v));

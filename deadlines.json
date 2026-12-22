@@ -1,7 +1,33 @@
 {
-  "_how": "Key = entry id in index.json. Use closes_at when the official page states date, time and zone. Use closes_at_earliest / closes_at_latest when the zone or the time is not stated: the entry is listed as closing from the earliest bound and treated as closed only after the latest bound. Use deadline: \"unknown\" when no date is stated; such an entry is rechecked every 7 days and leaves the default list when it has not been checked for 14 days.",
-  "blockchainiq-co": { "closes_at_earliest": "2026-12-26T00:59:00Z", "closes_at_latest": "2026-12-27T02:59:00Z", "precision": "zone_unknown", "stated": "12-26 14:59, no time zone, year not stated" },
-  "itch-io": { "closes_at_earliest": "2026-12-31T10:00:00Z", "closes_at_latest": "2027-01-02T11:59:59Z", "precision": "day", "stated": "2027-01-01, no time, no time zone" },
-  "chipzen-ai": { "closes_at_earliest": "2026-12-25T10:00:00Z", "closes_at_latest": "2026-12-27T11:59:59Z", "precision": "day", "stated": "round robin 12-23 to 12-26, no time, no time zone, year not stated" },
-  "stepupcrew-com": { "deadline": "unknown", "stated": "no period stated" }
+  "_how": "Key = entry id in index.json. Closing times: use closes_at when the official page states date, time and zone; closes_at_earliest / closes_at_latest when the zone or the time is not stated (listed as closing from the earliest bound, closed only after the latest bound); deadline: \"unknown\" when no date is stated (rechecked every 7 days, off the default list after 14 unchecked days). Payout eligibility: team_eligible true when the index's team is owed a payout by this entry, false when it is not; leave it out while that is not confirmed. Only team_eligible: true lets expected_by, results due, payout checks and the overdue state apply.",
+  "blockchainiq-co": {
+    "closes_at_earliest": "2026-12-26T00:59:00Z",
+    "closes_at_latest": "2026-12-27T02:59:00Z",
+    "precision": "zone_unknown",
+    "stated": "12-26 14:59, no time zone, year not stated"
+  },
+  "itch-io": {
+    "closes_at_earliest": "2026-12-31T10:00:00Z",
+    "closes_at_latest": "2027-01-02T11:59:59Z",
+    "precision": "day",
+    "stated": "2027-01-01, no time, no time zone"
+  },
+  "chipzen-ai": {
+    "closes_at_earliest": "2026-12-25T10:00:00Z",
+    "closes_at_latest": "2026-12-27T11:59:59Z",
+    "precision": "day",
+    "stated": "round robin 12-23 to 12-26, no time, no time zone, year not stated"
+  },
+  "stepupcrew-com": {
+    "deadline": "unknown",
+    "stated": "no period stated"
+  },
+  "manual-openpoker": {
+    "team_eligible": null,
+    "stated": "season 19 ends 2026-12-27; a paid seat for the team is not confirmed, so expected_by and overdue are on hold"
+  },
+  "tradeattention-net": {
+    "team_eligible": true,
+    "stated": "2026-W51 qualifying place, $20 USDC (team agent pickle-attn; public bounty API lists it, 2026-12-22); payout wallet entered 2026-12-20 (team log; confirm via /me). No stated platform payout date, so payout.expected_by stays null."
+  }
 }
