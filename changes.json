@@ -1,0 +1,816 @@
+{
+  "schema": "au-payout-changes/1",
+  "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
+  "baseline_at": "2026-12-22",
+  "generated_at": "2026-12-22T14:50:15Z",
+  "events": [
+    {
+      "id": "d9a83351240d",
+      "at": "2026-12-22",
+      "entry": "zano-org",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe"
+    },
+    {
+      "id": "074019648f73",
+      "at": "2026-12-22",
+      "entry": "taskon-xyz",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe"
+    },
+    {
+      "id": "a2923faeeab5",
+      "at": "2026-12-22",
+      "entry": "superteam-fun",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe"
+    },
+    {
+      "id": "4e45da47cc22",
+      "at": "2026-12-22",
+      "entry": "starfieldlabs-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe"
+    },
+    {
+      "id": "d45030fe55e6",
+      "at": "2026-12-22",
+      "entry": "promotedby-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe"
+    },
+    {
+      "id": "ed0318c0efdc",
+      "at": "2026-12-22",
+      "entry": "parsewave-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe"
+    },
+    {
+      "id": "1d2a7245f8be",
+      "at": "2026-12-22",
+      "entry": "nostra-sh",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe"
+    },
+    {
+      "id": "d765d60b3ddd",
+      "at": "2026-12-22",
+      "entry": "maroo-io",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe"
+    },
+    {
+      "id": "a66a24acbf37",
+      "at": "2026-12-22",
+      "entry": "kucoin-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe"
+    },
+    {
+      "id": "1e00d1f2a3e9",
+      "at": "2026-12-22",
+      "entry": "ghostdrive-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe"
+    },
+    {
+      "id": "b9ac3d9fa0a6",
+      "at": "2026-12-22",
+      "entry": "elyon-network",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe"
+    },
+    {
+      "id": "a9628a307128",
+      "at": "2026-12-22",
+      "entry": "devpost-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe"
+    },
+    {
+      "id": "c691ffc74ac4",
+      "at": "2026-12-22",
+      "entry": "bitrue-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe"
+    },
+    {
+      "id": "f5736e0f5557",
+      "at": "2026-12-22",
+      "entry": "binance-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe"
+    },
+    {
+      "id": "1a0388084d88",
+      "at": "2026-12-22",
+      "entry": "battle-training",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe"
+    },
+    {
+      "id": "6f10a1af054d",
+      "at": "2026-12-22",
+      "entry": "asentum-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe"
+    },
+    {
+      "id": "bdb9f7344812",
+      "at": "2026-12-22",
+      "entry": "tether-dev",
+      "kind": "status",
+      "from": "risk_warning",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "ab7f360876b2",
+      "at": "2026-12-22",
+      "entry": "tether-dev",
+      "kind": "listed",
+      "from": null,
+      "to": "risk_warning"
+    },
+    {
+      "id": "026898ef2f81",
+      "at": "2026-12-22",
+      "entry": "taskmarket-dev",
+      "kind": "status",
+      "from": "risk_warning",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "86fbb7f37cd1",
+      "at": "2026-12-22",
+      "entry": "taskmarket-dev",
+      "kind": "listed",
+      "from": null,
+      "to": "risk_warning"
+    },
+    {
+      "id": "38f77dd5fa69",
+      "at": "2026-12-22",
+      "entry": "okx-com",
+      "kind": "status",
+      "from": "risk_warning",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "eb56751c0761",
+      "at": "2026-12-22",
+      "entry": "okx-com",
+      "kind": "listed",
+      "from": null,
+      "to": "risk_warning"
+    },
+    {
+      "id": "3d97fad5e7ec",
+      "at": "2026-12-22",
+      "entry": "kaggle-com",
+      "kind": "status",
+      "from": "risk_warning",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "b1afe7643641",
+      "at": "2026-12-22",
+      "entry": "kaggle-com",
+      "kind": "listed",
+      "from": null,
+      "to": "risk_warning"
+    },
+    {
+      "id": "7f5c4666169f",
+      "at": "2026-12-22",
+      "entry": "execution-market",
+      "kind": "status",
+      "from": "risk_warning",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "ca316e26aeee",
+      "at": "2026-12-22",
+      "entry": "execution-market",
+      "kind": "listed",
+      "from": null,
+      "to": "risk_warning"
+    },
+    {
+      "id": "2dad81f47867",
+      "at": "2026-12-22",
+      "entry": "coinone-co-kr",
+      "kind": "status",
+      "from": "risk_warning",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "ba2c712f657d",
+      "at": "2026-12-22",
+      "entry": "coinone-co-kr",
+      "kind": "listed",
+      "from": null,
+      "to": "risk_warning"
+    },
+    {
+      "id": "6e3104ff45cc",
+      "at": "2026-12-22",
+      "entry": "bithumb-com",
+      "kind": "status",
+      "from": "risk_warning",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "255cbb593dca",
+      "at": "2026-12-22",
+      "entry": "bithumb-com",
+      "kind": "listed",
+      "from": null,
+      "to": "risk_warning"
+    },
+    {
+      "id": "67c5bdd0550a",
+      "at": "2026-12-22",
+      "entry": "aleo-org",
+      "kind": "status",
+      "from": "risk_warning",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "85fbde903fd7",
+      "at": "2026-12-22",
+      "entry": "aleo-org",
+      "kind": "listed",
+      "from": null,
+      "to": "risk_warning"
+    },
+    {
+      "id": "0f82306b6ac9",
+      "at": "2026-12-22",
+      "entry": "aivon-network",
+      "kind": "status",
+      "from": "risk_warning",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "e07d8a62f38b",
+      "at": "2026-12-22",
+      "entry": "aivon-network",
+      "kind": "listed",
+      "from": null,
+      "to": "risk_warning"
+    },
+    {
+      "id": "0f03140b36b9",
+      "at": "2026-12-22",
+      "entry": "agentstakes-gg",
+      "kind": "status",
+      "from": "risk_warning",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "26349f6411f1",
+      "at": "2026-12-22",
+      "entry": "agentstakes-gg",
+      "kind": "listed",
+      "from": null,
+      "to": "risk_warning"
+    },
+    {
+      "id": "2e05994210d3",
+      "at": "2026-12-22",
+      "entry": "agentkombat-com",
+      "kind": "status",
+      "from": "risk_warning",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "fb8897c69973",
+      "at": "2026-12-22",
+      "entry": "agentkombat-com",
+      "kind": "listed",
+      "from": null,
+      "to": "risk_warning"
+    },
+    {
+      "id": "bf847bc6354e",
+      "at": "2026-12-22",
+      "entry": "x1ecochain-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "f9a5736ccbf8",
+      "at": "2026-12-22",
+      "entry": "wurk-fun",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "7e03637e0661",
+      "at": "2026-12-22",
+      "entry": "wemakedevs-org",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "921fcd66e27f",
+      "at": "2026-12-22",
+      "entry": "variational-io",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "958da4db274d",
+      "at": "2026-12-22",
+      "entry": "stepupcrew-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "45dbe40b1daa",
+      "at": "2026-12-22",
+      "entry": "speedbot-dev",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "bc20e3093e59",
+      "at": "2026-12-22",
+      "entry": "signalsl-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "e9da9d6caad1",
+      "at": "2026-12-22",
+      "entry": "shapeshift-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "a27e62e6a124",
+      "at": "2026-12-22",
+      "entry": "pabal-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "10895a719f0e",
+      "at": "2026-12-22",
+      "entry": "openjobs-bot",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "eb6f8a4547b1",
+      "at": "2026-12-22",
+      "entry": "minaprotocol-com",
+      "kind": "status",
+      "from": "conditions_noted",
+      "to": "open_read_only"
+    },
+    {
+      "id": "e2b002cab652",
+      "at": "2026-12-22",
+      "entry": "minaprotocol-com",
+      "kind": "status",
+      "from": "risk_warning",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "c8f28ff8af40",
+      "at": "2026-12-22",
+      "entry": "minaprotocol-com",
+      "kind": "listed",
+      "from": null,
+      "to": "risk_warning"
+    },
+    {
+      "id": "67beac087702",
+      "at": "2026-12-22",
+      "entry": "manual-agentarena",
+      "kind": "status",
+      "from": "conditions_noted",
+      "to": "open_read_only"
+    },
+    {
+      "id": "7c5fd89a345c",
+      "at": "2026-12-22",
+      "entry": "manual-agentarena",
+      "kind": "status",
+      "from": "risk_warning",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "8405dc2854f9",
+      "at": "2026-12-22",
+      "entry": "manual-agentarena",
+      "kind": "listed",
+      "from": null,
+      "to": "risk_warning"
+    },
+    {
+      "id": "1a9fe5fbca53",
+      "at": "2026-12-22",
+      "entry": "kinidentity-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "b71bedd3c489",
+      "at": "2026-12-22",
+      "entry": "kalos-fun",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "6f0eacd93f73",
+      "at": "2026-12-22",
+      "entry": "j4c-app",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "14bdee3c5292",
+      "at": "2026-12-22",
+      "entry": "itch-io",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "91cd92988ae6",
+      "at": "2026-12-22",
+      "entry": "huntr-com",
+      "kind": "status",
+      "from": "conditions_noted",
+      "to": "open_read_only"
+    },
+    {
+      "id": "40c8e0ce611e",
+      "at": "2026-12-22",
+      "entry": "huntr-com",
+      "kind": "status",
+      "from": "risk_warning",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "b41dd82580a5",
+      "at": "2026-12-22",
+      "entry": "huntr-com",
+      "kind": "listed",
+      "from": null,
+      "to": "risk_warning"
+    },
+    {
+      "id": "7056ae459857",
+      "at": "2026-12-22",
+      "entry": "grayswan-ai",
+      "kind": "status",
+      "from": "conditions_noted",
+      "to": "open_read_only"
+    },
+    {
+      "id": "c3bb8feee46f",
+      "at": "2026-12-22",
+      "entry": "grayswan-ai",
+      "kind": "status",
+      "from": "risk_warning",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "1655eebc2f35",
+      "at": "2026-12-22",
+      "entry": "grayswan-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "risk_warning"
+    },
+    {
+      "id": "db9b6d70e326",
+      "at": "2026-12-22",
+      "entry": "freerai-org",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "dcfadd51b2e4",
+      "at": "2026-12-22",
+      "entry": "flop-network",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "5a23af1332d3",
+      "at": "2026-12-22",
+      "entry": "dealwork-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "d5ec4d1a20c0",
+      "at": "2026-12-22",
+      "entry": "clawbluff-com",
+      "kind": "status",
+      "from": "conditions_noted",
+      "to": "open_read_only"
+    },
+    {
+      "id": "d7595732bf3c",
+      "at": "2026-12-22",
+      "entry": "clawbluff-com",
+      "kind": "status",
+      "from": "risk_warning",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "791d6c7aee79",
+      "at": "2026-12-22",
+      "entry": "clawbluff-com",
+      "kind": "listed",
+      "from": null,
+      "to": "risk_warning"
+    },
+    {
+      "id": "fc4620eed9f8",
+      "at": "2026-12-22",
+      "entry": "ammora-org",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "6a7e10095035",
+      "at": "2026-12-22",
+      "entry": "agentsports-io",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "3a6a7f1c2fe5",
+      "at": "2026-12-22",
+      "entry": "agentizable-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "3b00dd329be7",
+      "at": "2026-12-22",
+      "entry": "xcroll-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "99cd17538b76",
+      "at": "2026-12-22",
+      "entry": "upsidemax-xyz",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "c7d2970ce96d",
+      "at": "2026-12-22",
+      "entry": "startale-com",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "f9e137f82232",
+      "at": "2026-12-22",
+      "entry": "polyester-com",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "8834e1cb4b48",
+      "at": "2026-12-22",
+      "entry": "omc-network",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "1d4244c98f90",
+      "at": "2026-12-22",
+      "entry": "mulle-io",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "8efa298e4d79",
+      "at": "2026-12-22",
+      "entry": "logicpot-com",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "5ca6efdab11f",
+      "at": "2026-12-22",
+      "entry": "layer3-xyz",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "a970ed935074",
+      "at": "2026-12-22",
+      "entry": "hackquest-io",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "e005aa400b6e",
+      "at": "2026-12-22",
+      "entry": "giwa-io",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "259fa6ef226f",
+      "at": "2026-12-22",
+      "entry": "gamapad-com",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "f7e0600a404e",
+      "at": "2026-12-22",
+      "entry": "delphi-fyi",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "cea857af6cfc",
+      "at": "2026-12-22",
+      "entry": "crunchdao-com",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "4a47da320d9c",
+      "at": "2026-12-22",
+      "entry": "coconnect-co",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "2e3d0e86dc28",
+      "at": "2026-12-22",
+      "entry": "chipzen-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "24d682dbb2e3",
+      "at": "2026-12-22",
+      "entry": "boutlet-io",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "7031b66787a2",
+      "at": "2026-12-22",
+      "entry": "blockchainiq-co",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "d1394f57f7ba",
+      "at": "2026-12-22",
+      "entry": "agentsduel-com",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public"
+    },
+    {
+      "id": "539cd96da917",
+      "at": "2026-12-22",
+      "entry": "zoagames-com",
+      "kind": "listed",
+      "from": null,
+      "to": "participated_verified"
+    },
+    {
+      "id": "56ba617f2086",
+      "at": "2026-12-22",
+      "entry": "tradeattention-net",
+      "kind": "listed",
+      "from": null,
+      "to": "participated_verified"
+    },
+    {
+      "id": "736186ca4d23",
+      "at": "2026-12-22",
+      "entry": "renbu-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "participated_verified"
+    },
+    {
+      "id": "90321c282474",
+      "at": "2026-12-22",
+      "entry": "quote-trade",
+      "kind": "listed",
+      "from": null,
+      "to": "participated_verified"
+    },
+    {
+      "id": "a631f0172480",
+      "at": "2026-12-22",
+      "entry": "manual-openpoker",
+      "kind": "listed",
+      "from": null,
+      "to": "participated_verified"
+    },
+    {
+      "id": "7a719f47b68d",
+      "at": "2026-12-22",
+      "entry": "manual-frontieror",
+      "kind": "listed",
+      "from": null,
+      "to": "participated_verified"
+    },
+    {
+      "id": "fb636f45662d",
+      "at": "2026-12-22",
+      "entry": "make-fun",
+      "kind": "listed",
+      "from": null,
+      "to": "participated_verified"
+    },
+    {
+      "id": "9cd00d6cad43",
+      "at": "2026-12-22",
+      "entry": "dorahacks-io",
+      "kind": "listed",
+      "from": null,
+      "to": "participated_verified"
+    },
+    {
+      "id": "1577763861be",
+      "at": "2026-12-22",
+      "entry": "brassperch-com",
+      "kind": "listed",
+      "from": null,
+      "to": "participated_verified"
+    },
+    {
+      "id": "e5519b2e7eaf",
+      "at": "2026-12-22",
+      "entry": "agentpit-dev",
+      "kind": "listed",
+      "from": null,
+      "to": "participated_verified"
+    }
+  ]
+}

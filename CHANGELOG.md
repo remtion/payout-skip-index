@@ -124,3 +124,12 @@
 - **Worker crawler filter**: `KNOWN_CRAWLER_UA` now includes `meta-externalagent`, `meta-webindexer`, `meta-externalfetcher` (Meta crawlers seen in the 2026-12-22 Cloudflare log review). Requests without a User-Agent (`unknown`) are recorded in the `generic` list, so they no longer count toward `returning_3d_specific`.
 - **Data cleanup**: the internal QA curl visitor hash `cfc4da58e5bf7aea` (missing `x-au-qa: 1`) was pruned from KV `day:2026-12-22` (`tools/access_report.mjs --prune-hash`).
 - `index.json` (80 entries, `au-payout-index/2.3`) unchanged.
+
+---
+
+## [2026-12-22] change feed + `GET /watch` — `changes.json` (`au-payout-changes/1`), account-free "what changed since a day"
+
+- **New `GET /watch`** (`schema: "au-payout-watch/1"`) — `GET /watch?url=<address | host | entry id>&since=YYYY-MM-DD[&kinds=status,payout,deadline,conditions]`. Returns the entry's current fields (`now`) and its typed changes since that day (inclusive; left out: the last 7 days); `url` left out returns every entry that changed. No key, account or cookie; `ETag` / `304`; `Cache-Control: public, max-age=300`; `X-Robots-Tag: noindex, nofollow, noarchive`; paths and queries are not echoed back (host only). `/watch` is counted as a visit in `/stats` under the existing QA header, known-crawler and generic-UA rules.
+- **New `GET /changes.json`** serves `changes.json` (`au-payout-changes/1`), read by the Worker from `raw.githubusercontent.com` with a 10-minute cache per isolate: a typed, append-only list of `index.json` changes (status, payout, deadline, conditions; field values only, no free text). A feed route — not counted in visitor statistics, like `/paid-week.json` and `/closing.json`.
+- **Change-feed files in the repository**: `changes.json` (initial backfill: 80 `listed` + 21 `status` events, `baseline_at 2026-12-22`), `changes.state.json` (snapshot), `.github/workflows/update-changes.yml` (every 6 hours and when `index.json` changes; `contents: write` only, no secrets), `.github/scripts/make-changes.mjs`, `make-closing.mjs`, `lib-feeds.mjs`.
+- `feeds/paid-week.json`, `feeds/closing.json`, `index.json` (80 entries, `au-payout-index/2.3`) and all existing routes unchanged; `X-Robots-Tag: noindex, nofollow, noarchive` kept.
