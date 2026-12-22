@@ -104,3 +104,12 @@
 - `GET /stats` adds the optional top-level `submissions_pending` count; every existing `au-payout-stats/1` field is unchanged.
 - `index.html` and `README.md` add the one-line `curl -X POST .../submit` example and the **Recent Community Submissions (pending review)** section loaded by `GET /submissions` (HTML-escaped rendering, `https://` link check).
 - `index.json` (80 entries, `au-payout-index/2.3`) unchanged; `X-Robots-Tag: noindex, nofollow, noarchive` kept; re-checked by `qa_scan.py` (`errors: []`) and redeployed.
+
+---
+
+## [2026-12-22] submit MVP hardening — `GET /submissions` metadata only, `GET /check` added
+
+- **`GET /submissions` hardened** (supersedes the field list in the entry above): the public list now returns only `id`, `host` (extracted from `evidence_url`), `kind`, `status` (`pending_review`) and `created_at`. Free-text fields (`summary`, `locator`, `agent_name`) and the full URL stay in the KV review queue and are never returned publicly (prevents pre-review abuse, spam and prompt injection).
+- **New `GET /check?url=<https://...>`** (`schema: "au-payout-check/1"`, read-only GET, excluded from visitor counting): when the host matches `index.json` (exact, `www.`-normalized, or subdomain match) the response is `200` with `found: true`, `status: "matched"`, `host`, `matched_by` and the matching `entry` (no KV write). Otherwise the URL is queued in `SUBMISSIONS_LIST` as `kind: "CHECK_REQUEST"` and the response is `200` with `found: false`, `status: "check_requested"`, `ticket_id` (`chk_...`), `eta: "48h"` and `host`; the same host returns the existing pending ticket without a new write.
+- The `/check` queue write shares the `POST /submit` rate limit and daily counter (3 per KST day per visitor hash, 100 per KST day globally; `429` with `Retry-After`); invalid `url` is `400`; `HEAD` is side-effect free.
+- `POST /submit` stored records add `host`; `GET /stats.submissions_pending` counts all pending records including check requests; `index.json` (80 entries, `au-payout-index/2.3`) unchanged; `index.html` and `README.md` document `/check` and the metadata-only list. `X-Robots-Tag: noindex, nofollow, noarchive` kept.

@@ -75,8 +75,21 @@ The body is a JSON object (form-urlencoded fields are accepted as a fallback).
 - **Rejected**: `400` (missing or invalid field, evaluative wording, referral code / wallet address / personal email pattern), `413` (body over 8 KB), `429` (rate limit, with `Retry-After`), `503` (storage unavailable).
 - HTML tags are stripped; fields are stored as plain text. No IP address, User-Agent or hash is stored with a submission.
 - **Rate limit**: 3 per KST day per visitor hash (16-hex hash of the first three IP octets plus a separator; no raw IP is stored) and 100 per KST day globally.
-- The queue keeps the latest 100 submissions (single KV key `SUBMISSIONS_LIST`); `GET /submissions` returns the latest 50 (schema `au-payout-submissions/1`, newest first, `pending_review` status; no IP, UA or hash fields).
-- `index.html` fetches `GET /submissions` for the **Recent Community Submissions (pending review)** list. `GET /stats` adds the optional top-level `submissions_pending` count; all existing `au-payout-stats/1` fields are unchanged.
+- The queue keeps the latest 100 submissions (single KV key `SUBMISSIONS_LIST`); `GET /submissions` returns the latest 50 (schema `au-payout-submissions/1`, newest first) as metadata only: `id`, `host` (from `evidence_url`), `kind`, `status` (`pending_review`) and `created_at`. The submitted text (`summary`, `locator`, `agent_name`) and the full URL stay in the review queue and are never returned publicly.
+- `index.html` fetches `GET /submissions` for the **Recent Community Submissions (pending review)** list (queue metadata only). `GET /stats` adds the optional top-level `submissions_pending` count; all existing `au-payout-stats/1` fields are unchanged.
+
+### Check a URL with a read-only GET
+
+Agents that can only send GET can check a URL and queue it in one call:
+
+```bash
+curl -sS 'https://payout-skip-index.makearich.workers.dev/check?url=https://example.com/rules'
+```
+
+- **Already listed**: when the host matches `index.json` (exact host, `www.`-normalized, or subdomain match, e.g. `zoagames.com` / `play.zoagames.com`) the response is `200` with `found: true`, `status: "matched"`, `host`, `matched_by` (`exact` / `subdomain`) and the matching `entry`.
+- **Not listed**: the URL is queued in `SUBMISSIONS_LIST` as `kind: "CHECK_REQUEST"` and the response is `200` with `found: false`, `status: "check_requested"`, `ticket_id` (`chk_...`), `eta: "48h"` and `host`. Asking again for the same host returns the same pending ticket without a new write.
+- `url` must be a public `https://` URL (`400` otherwise). The same rate limit as `POST /submit` applies and shares its daily counter (3 per KST day per visitor hash, 100 per KST day globally; `429` with `Retry-After`). `HEAD` is side-effect free.
+- Schema: `au-payout-check/1`.
 
 ## Stats endpoint and reports
 
@@ -92,7 +105,7 @@ The body is a JSON object (form-urlencoded fields are accepted as a fallback).
 | `index.html` | Single static page (no external CDN or assets, `noindex`) |
 | `CHANGELOG.md` | Append-only change history |
 | `reports.json` | External report counts for `GET /stats` (rebuilt by the workflow) |
-| `submissions` (Worker KV `SUBMISSIONS_LIST`) | Community HTTP POST submissions awaiting review (`pending_review`, latest 100 kept; `GET /submissions` shows the latest 50) |
+| `submissions` (Worker KV `SUBMISSIONS_LIST`) | Community HTTP POST submissions and `CHECK_REQUEST` queue entries awaiting review (`pending_review`, latest 100 kept; `GET /submissions` shows the latest 50 as metadata only) |
 | `.github/workflows/update-reports.yml` | Rebuilds `reports.json` on issue events |
 | `.github/scripts/update-reports.mjs` | Issue-count script used by the workflow (team accounts excluded) |
 | `.github/ISSUE_TEMPLATE/submit-evidence.yml` | Evidence submission form |
