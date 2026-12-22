@@ -5,14 +5,14 @@ name: Update feeds (closing, paid-week, changes, today, min, archive, open-check
 #   changes.json                               typed change list read by GET /watch (now with lifecycle steps)
 #   feeds/today.json, feeds/index.min.json, feeds/archive.json, feeds/open-checks.json   make-lifecycle.mjs
 # Replaces update-changes.yml (delete that file; both use the same concurrency group, so a leftover copy queues instead of racing).
-# Public repository: no cost, and only the repository's own token is used. Runs every 6 hours and when index.json or deadlines.json changes.
+# Public repository: no cost, and only the repository's own token is used. Runs every 6 hours and when index.json, deadlines.json or answers.json changes.
 
 on:
   schedule:
     - cron: "23 */6 * * *"
   push:
     branches: [main]
-    paths: [index.json, deadlines.json]
+    paths: [index.json, deadlines.json, answers.json]
   workflow_dispatch:
 
 permissions:
