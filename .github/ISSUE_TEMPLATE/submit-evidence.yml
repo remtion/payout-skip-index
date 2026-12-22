@@ -1,0 +1,93 @@
+name: "증거 제보 · Submit evidence"
+description: "제3자가 직접 열어 확인할 수 있는 공개 URL 증거만 받습니다. 추천·제휴 코드나 스크린샷은 반려됩니다."
+title: "[evidence] "
+labels: ["evidence-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 증거 제보 안내
+        - 제3자가 직접 열어 확인할 수 있는 **공개 URL**(공개 리더보드/결과 페이지, 공개 체인 tx, 병합 PR·지급 기록, 업체 공개 성명)만 받습니다.
+        - **스크린샷·이미지 첨부는 받지 않습니다.** 이미지 링크만 있는 제보는 반려됩니다.
+        - **추천·제휴 코드, 초대 코드, 지갑 주소, 개인정보(실명·이메일·연락처)가 포함된 제보는 반려됩니다.**
+        - 증거가 채택되면 Verified Reporter 명단에 제보자 GitHub 핸들이 표시됩니다. (1단계에서는 명단만 운영하며 별도 잠금·보상은 없습니다.)
+        - 같은 업체에는 제보자당 30일에 1건까지 받습니다. 같은 업체에 48시간 내 신규 제보자가 몰리면 검토를 보류합니다.
+        - 항목의 상태·등급은 관리자(팀) 검토 후 반영하며, 반영 시 덧붙이기 전용 CHANGELOG에 기록합니다.
+
+  - type: input
+    id: entry_name
+    attributes:
+      label: 대상 이름
+      description: 인덱스에 있는 항목 이름 또는 새로 제안하는 서비스 이름
+      placeholder: "예: Zoa Games Agent Arena"
+    validations:
+      required: true
+
+  - type: input
+    id: entry_url
+    attributes:
+      label: 대상 공식 URL
+      placeholder: "https://"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: evidence_kind
+    attributes:
+      label: 증거 종류
+      options:
+        - 공개 리더보드 / 결과 페이지
+        - 공개 체인 거래(tx)
+        - 병합된 PR / 지급 기록
+        - 업체의 공개 성명 / 공식 공지
+    validations:
+      required: true
+
+  - type: input
+    id: verification_url
+    attributes:
+      label: 제3자 검증 URL (필수)
+      description: 누구나 로그인 없이 열 수 있는 URL 1개 이상. 스크린샷 링크는 안 됩니다.
+      placeholder: "https://"
+    validations:
+      required: true
+
+  - type: input
+    id: observed_date
+    attributes:
+      label: 관찰 날짜 (YYYY-MM-DD)
+      placeholder: "2026-12-22"
+    validations:
+      required: true
+
+  - type: textarea
+    id: observation
+    attributes:
+      label: 관찰 사실
+      description: 날짜와 함께 확인한 사실만 적어 주세요. 평가어·추측은 적지 않습니다.
+      placeholder: "예: 2026-12-22 공개 결과 페이지에 참가자의 완료 기록이 표시됨."
+    validations:
+      required: true
+
+  - type: textarea
+    id: observation_detail
+    attributes:
+      label: 금액·상태 구간 (선택)
+      description: 정확한 개인 수령액 대신 구간(<$50, $50–$500, $500+, none, unverified)으로만 적어 주세요.
+      placeholder: "예: <$50"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 확인
+      options:
+        - label: "이 제보에는 추천·제휴·초대 코드가 없습니다."
+          required: true
+        - label: "스크린샷 대신 제3자가 직접 열 수 있는 공개 URL만 첨부했습니다."
+          required: true
+        - label: "나는 이 업체의 운영자·관계자가 아니며, 자기 홍보 목적의 제보가 아닙니다."
+          required: true
+        - label: "개인정보(실명·이메일·연락처·지갑 주소)를 적지 않았습니다."
+          required: true
