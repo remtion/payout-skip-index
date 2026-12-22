@@ -1,9 +1,9 @@
 {
   "schema": "au-closing/1",
   "title": "Closing in 72h / 7d · Just Opened — from the AU Payout & Skip Index",
-  "generated_at": "2026-12-22T23:53:01.659Z",
-  "as_of": "2026-12-22T23:53:01Z",
-  "as_of_kst": "2026-12-23T08:53:01+09:00",
+  "generated_at": "2026-12-22T23:54:11.319Z",
+  "as_of": "2026-12-22T23:54:11Z",
+  "as_of_kst": "2026-12-23T08:54:11+09:00",
   "source": {
     "file": "index.json",
     "schema": "au-payout-index/2.3",
@@ -12,16 +12,16 @@
   },
   "windows": {
     "closing_72h": {
-      "after": "2026-12-22T23:53:01Z",
-      "until": "2026-12-25T23:53:01Z"
+      "after": "2026-12-22T23:54:11Z",
+      "until": "2026-12-25T23:54:11Z"
     },
     "closing_7d": {
-      "after": "2026-12-25T23:53:01Z",
-      "until": "2026-12-29T23:53:01Z"
+      "after": "2026-12-25T23:54:11Z",
+      "until": "2026-12-29T23:54:11Z"
     },
     "just_opened": {
-      "from": "2026-12-15T23:53:01Z",
-      "until": "2026-12-22T23:53:01Z",
+      "from": "2026-12-15T23:54:11Z",
+      "until": "2026-12-22T23:54:11Z",
       "basis": "explicit opening/start date stated in index.json"
     }
   },
@@ -371,5 +371,5 @@
       "raw": "12-26"
     }
   ],
-  "oneline": "2026-12-23 08:53 KST 기준 — 72시간 내 마감 1곳: Renbu(12-25 23:59 KST) · 7일 내 마감 5곳: Blockchain IQ x402 bounty(12-26 14:59, 시간대 미표기), AgentPit Jingle Brawl(12-27 05:00 KST), Open Poker(12-27 22:05 KST), Brass Perch(12-28 09:00 KST), Stellar Hacks: Full Orbit (SettleLink)(12-30 05:00 KST) · 최근 신규 개설 1곳: Bithumb Year-End Net Deposit Event(12-21 19:00 KST 개시). 모두 index.json에 적힌 마감·개시일 그대로이며, 각 공식 페이지에서 재확인 필요."
+  "oneline": "2026-12-23 08:54 KST 기준 — 72시간 내 마감 1곳: Renbu(12-25 23:59 KST) · 7일 내 마감 5곳: Blockchain IQ x402 bounty(12-26 14:59, 시간대 미표기), AgentPit Jingle Brawl(12-27 05:00 KST), Open Poker(12-27 22:05 KST), Brass Perch(12-28 09:00 KST), Stellar Hacks: Full Orbit (SettleLink)(12-30 05:00 KST) · 최근 신규 개설 1곳: Bithumb Year-End Net Deposit Event(12-21 19:00 KST 개시). 모두 index.json에 적힌 마감·개시일 그대로이며, 각 공식 페이지에서 재확인 필요."
 }
