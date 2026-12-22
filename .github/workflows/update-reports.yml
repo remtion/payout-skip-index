@@ -1,0 +1,46 @@
+name: Update reports.json
+
+# Rebuilds reports.json (external report counts for GET /stats) whenever an issue
+# is opened, edited, closed, labeled or reopened. Team accounts are excluded.
+# The Worker reads reports.json from raw.githubusercontent.com with a 10-minute
+# cache and never calls the GitHub API directly.
+
+on:
+  issues:
+    types: [opened, edited, closed, labeled, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: update-reports
+  cancel-in-progress: false
+
+jobs:
+  update-reports:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Rebuild reports.json from issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node .github/scripts/update-reports.mjs
+
+      - name: Commit reports.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports.json
+          if git diff --cached --quiet; then
+            echo "reports.json unchanged"
+          else
+            git commit -m "chore(reports): update reports.json"
+            git push origin HEAD:main
+          fi
