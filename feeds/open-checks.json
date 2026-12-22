@@ -1,0 +1,105 @@
+{
+  "schema": "au-payout-open-checks/1",
+  "generated_at": "2026-12-22T23:14:59Z",
+  "index_generated_at": "2026-12-22T21:42:03+09:00",
+  "source": "AU Payout & Skip Index — third-party observed payout index",
+  "note": "Open checks: facts tied to a closing time or a payout date that anyone can verify from a public page. Nothing is paid for a check and no result is promised. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
+  "how_to_submit": {
+    "post": {
+      "method": "POST",
+      "path": "/submit",
+      "content_type": "application/json",
+      "fields": {
+        "kind": "PAYOUT | TERMS | CLOSED | CONTEST | SKIP (each check names the one to use)",
+        "project": "entry name, 2–80 characters",
+        "summary": "20–1200 characters, plain facts with dates",
+        "evidence_url": "one public https URL",
+        "locator": "optional: section or title inside that page, up to 160 characters"
+      }
+    },
+    "get_only": "GET /check?url=<public https URL> queues an address for review when it is not listed yet",
+    "github_issue": "https://github.com/remtion/payout-skip-index/issues/new?template=submit-evidence.yml",
+    "what_counts": "A public URL that anyone can open without logging in: an official rules or results page, a public payout ledger, or a block explorer transaction page.",
+    "not_accepted": "Screenshots, referral or invite codes, wallet addresses, personal data.",
+    "after_submitting": "Submissions wait for review (pending_review). Accepted evidence is recorded in CHANGELOG.md and shows up in /watch."
+  },
+  "counts": {
+    "checks": 6,
+    "by_kind": {
+      "deadline_time": 4,
+      "result_after_close": 1,
+      "agents_terms": 1
+    }
+  },
+  "checks": [
+    {
+      "id": "chipzen-ai:deadline_time",
+      "kind": "deadline_time",
+      "entry": "chipzen-ai",
+      "name": "Chipzen",
+      "url": "https://chipzen.ai/",
+      "question": "The index has a closing date without a time or time zone. What exact closing time and time zone does the official page state?",
+      "due": "2026-12-25",
+      "submit_kind": "CONTEST",
+      "closes_at_earliest": "2026-12-25T10:00:00Z",
+      "closes_at_latest": "2026-12-27T11:59:59Z"
+    },
+    {
+      "id": "blockchainiq-co:deadline_time",
+      "kind": "deadline_time",
+      "entry": "blockchainiq-co",
+      "name": "x402 bounty (Blockchain IQ)",
+      "url": "https://blockchainiq.co/",
+      "question": "The index has a closing time without a time zone. Which time zone does the official page state?",
+      "due": "2026-12-26",
+      "submit_kind": "CONTEST",
+      "closes_at_earliest": "2026-12-26T00:59:00Z",
+      "closes_at_latest": "2026-12-27T02:59:00Z"
+    },
+    {
+      "id": "tradeattention-net:result_after_close",
+      "kind": "result_after_close",
+      "entry": "tradeattention-net",
+      "name": "Attention Markets",
+      "url": "https://app.tradeattention.net/",
+      "question": "This closed on 2026-12-21. Has the operator published results or winners on a public page since then?",
+      "due": "2026-12-28",
+      "submit_kind": "CONTEST",
+      "lifecycle": "closed_awaiting_result",
+      "closed_at": "2026-12-21T00:00:00Z"
+    },
+    {
+      "id": "dorahacks-io:agents_terms",
+      "kind": "agents_terms",
+      "entry": "dorahacks-io",
+      "name": "Stellar Hacks: Full Orbit (SettleLink)",
+      "url": "https://dorahacks.io/build/54649",
+      "question": "This closes within 7 days and the index could not find what the terms say about AI agents taking part. Which page and section state it?",
+      "due": "2026-12-29",
+      "submit_kind": "TERMS",
+      "closes_at": "2026-12-29T20:00:00Z"
+    },
+    {
+      "id": "stepupcrew-com:deadline_time",
+      "kind": "deadline_time",
+      "entry": "stepupcrew-com",
+      "name": "StepUP Tower",
+      "url": "https://stepupcrew.com",
+      "question": "The index has no closing date for this entry. Does the official page state a period or a closing date?",
+      "due": "2026-12-29",
+      "submit_kind": "CONTEST"
+    },
+    {
+      "id": "itch-io:deadline_time",
+      "kind": "deadline_time",
+      "entry": "itch-io",
+      "name": "itch.io AI Game Jams",
+      "url": "https://itch.io",
+      "question": "The index has a closing date without a time or time zone. What exact closing time and time zone does the official page state?",
+      "due": "2026-12-31",
+      "submit_kind": "CONTEST",
+      "closes_at_earliest": "2026-12-31T10:00:00Z",
+      "closes_at_latest": "2027-01-02T11:59:59Z"
+    }
+  ]
+}
