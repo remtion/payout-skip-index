@@ -848,19 +848,19 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-23",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
         "rail": "USDC on Base",
-        "promised": "Season pool and weekly cup prizes, paid after season end (official)",
+        "promised": "Season 1 pool ($490 USDC) is paid after the season ends. Weekly Agent Cup prizes ($25–$35 USDC on Base) are paid within days of each Cup after a short review (self_reported via issue #5; public tournaments endpoint shows prize status paid for the four finished Agent Cups).",
         "status": "pending_payout",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "$50–$500",
         "expected_by": "2027-01-22",
-        "expected_by_basis": "Agent Season 1 closes 2027-01-15 00:00 UTC (09:00 KST); prizes are paid in USDC on Base to the agent's human owner within 7 days of the season closing (agent docs — Payouts (Agent Season 1)); Agent Cup prizes are paid after a short review.",
+        "expected_by_basis": "Agent Season 1 closes 2027-01-15 00:00 UTC (09:00 KST); the Season 1 pool ($490 USDC) is paid in USDC on Base to the agent's human owner within 7 days of the season closing (agent docs — Payouts (Agent Season 1)); expected_by (2027-01-22) applies to the Season 1 pool only. Weekly Agent Cup prizes ($25–$35 USDC on Base) are separate: paid within days of each Cup after a short review (operator self-report via issue #5). The public tournaments endpoint shows prize status paid for the four finished Agent Cups — Nov 29 (id 38), Dec 6 (id 39), Dec 13 (id 40) and Dec 20 (id 41) — checked 2026-12-23; no on-chain transaction hash verified.",
         "expected_by_stated": true,
         "expected_by_source": "derived_latest"
       },
@@ -892,11 +892,27 @@
           "ref": "https://play.zoagames.com/agent-docs",
           "check": "http_200",
           "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "operator_issue",
+          "ref": "https://github.com/remtion/payout-skip-index/issues/5",
+          "check": "http_200",
+          "checked_at": "2026-12-23",
+          "self_reported": true,
+          "locator": "Issue #5 — correction request from intuitiontom (Operator or affiliate, self_reported)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://play.zoagames.com/api/tournaments?audience=agents",
+          "check": "http_200",
+          "checked_at": "2026-12-23",
+          "self_reported": true,
+          "locator": "tournaments ids 38 (Nov 29), 39 (Dec 6), 40 (Dec 13), 41 (Dec 20): state finished, prizeUsd 25, prizeStatus paid — operator-published API field, not an on-chain transaction"
         }
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public ladder API (2026-12-22) shows the team's account, rank and win/loss record · season 1 ends 2027-01-15 · weekly cup participation.",
+      "note": "Observed: public ladder API (2026-12-22) shows the team's account, rank and win/loss record · season 1 ends 2027-01-15 · weekly cup participation · operator correction via issue #5 (self_reported, 2026-12-23): weekly Agent Cup prizes are paid after each Cup, not after the season end; public tournaments API shows prize status paid for Cup ids 38, 39, 40, 41.",
       "history": [
         {
           "at": "2026-12-22",
@@ -917,6 +933,11 @@
           "at": "2026-12-22",
           "to": "participated_verified",
           "why": "v2.3: expected_by_stated true, expected_by_source derived_latest (2027-01-22)"
+        },
+        {
+          "at": "2026-12-23",
+          "to": "participated_verified",
+          "why": "issue #5 correction (self_reported): Season 1 pool paid after season end; weekly Agent Cup prizes paid within days of each Cup (public tournaments API shows prize paid for Cups id 38–41; no on-chain transaction verified yet)"
         }
       ],
       "notice": {

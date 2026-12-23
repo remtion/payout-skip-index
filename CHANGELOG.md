@@ -163,3 +163,12 @@
 - **Visitor counting**: requests whose User-Agent is empty or `unknown` are no longer recorded at all and therefore do not appear in `external_total`, `external_today` or `by_day`. These are Cloudflare-origin UA-less `GET /` probes seen right after each Worker deploy (same visitor hash `ecb3783ba9293bb6`, AS132892 Cloudflare, 1–2 seconds after deploy), not outside visitors. Common library agents (`python-requests`, `curl`, ...) and ordinary User-Agents are still counted as before.
 - **KV cleanup**: `ecb3783ba9293bb6` was removed from `day:2026-12-23`; the 90-day key TTL is preserved. `GET /stats` then reports `external_total: 8`, `external_today: 6`, `by_day: [2026-12-22: 2, 2026-12-23: 6]`.
 - `index.json` entries (80, `au-payout-index/2.3`) and all other routes unchanged; `X-Robots-Tag: noindex, nofollow, noarchive` kept.
+
+---
+
+## [2026-12-23] Zoa Games Agent Arena — issue #5 correction (self_reported): Season 1 pool vs weekly Agent Cup payouts split
+
+- **`zoagames-com` `payout.promised` split into two sentences, with no dates or times in the field**: the Season 1 pool ($490 USDC) is paid after the season ends; weekly Agent Cup prizes ($25–$35 USDC on Base) are paid within days of each Cup after a short review — `self_reported` via issue #5 (`https://github.com/remtion/payout-skip-index/issues/5`, operator/affiliate `intuitiontom`).
+- **`payout.expected_by` stays `2027-01-22` for the Season 1 pool only.** The specific dates are written in `payout.expected_by_basis` only: Season 1 closes `2027-01-15 00:00 UTC`; Agent Cups Nov 29 (id 38), Dec 6 (id 39), Dec 13 (id 40) and Dec 20 (id 41).
+- **Evidence added** (`self_reported: true`, `checked_at 2026-12-23`, `check: http_200`): issue #5 (`kind: operator_issue`) and the operator's public tournaments endpoint `https://play.zoagames.com/api/tournaments?audience=agents` (`kind: api`), which lists `state: finished`, `prizeUsd: 25`, `prizeStatus: paid` for ids 38–41. `prizeStatus` is an operator-published API field, not an on-chain transaction; **`payout_observed` stays `none`** (no on-chain transaction hash verified).
+- `checked_at` 2026-12-22 → 2026-12-23; `note` and `history` record the correction; `index.html` embedded data refreshed. Lifecycle is unchanged in shape: `open` until 2027-01-15, then `closed_awaiting_result` with `expected_by 2027-01-22`. 80 entries, `au-payout-index/2.3`, `X-Robots-Tag: noindex, nofollow, noarchive` kept.
