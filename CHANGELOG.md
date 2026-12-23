@@ -207,3 +207,13 @@
 - **`zoagames-com` evidence `locator`**: the GitHub issue author's account name was removed from the issue #5 evidence locator — now `Issue #5 — correction request (operator or affiliate, self_reported)`; `index.html` embedded data refreshed.
 - **Workflow**: `pages.yml` `push.paths` also starts the workflow on `first-call-notes.json` and `.github/scripts/first-call-notes.mjs`.
 - Tests: `test/first-call.test.mjs` 75 checks, `test/pages.test.mjs` 76 checks, `test/lifecycle.test.mjs` 126 checks. `pages.json` `index_open: false`, `indexnow_key: null` and 80 entries (`au-payout-index/2.3`) unchanged.
+
+---
+
+## [2026-12-24] au-107 — `GET /watch` request buckets in `GET /stats` (KST daily, entry id or `unlisted`, `since`, `304`)
+
+- **`/watch` telemetry** (stored in the same KV `day:YYYY-MM-DD` record, `watch` field): external `GET /watch` requests are counted per KST day — by entry id (the listed entry's `id`; an unlisted host/id or `/watch` without a target goes into one `unlisted` bucket), requests carrying a non-empty `since` parameter, and `304 Not Modified` responses. Only a listed entry id or `unlisted` is stored: raw URLs, paths and query strings are never written. The counters share the daily key with the visitor hash list, so each external `/watch` request adds at most one KV write.
+- **Exclusions**: `x-au-qa: 1` or `x-au-traffic: team_qa` header requests, team-registered hashes, known crawlers and empty or `unknown` User-Agent requests are not counted and leave no access log line. `/watch` visit counting, `/answer` visit counting, `/today.json` and `/index.min.json` counting are otherwise unchanged.
+- **`GET /stats`**: adds a top-level `watch` object — `telemetry_from: "2026-12-24"`, `unit: "KST day"`, `scope: "external /watch requests only"`, `excluded`, `days` (`day`, `total`, `since`, `not_modified`, `buckets`) and `totals` (the same counters merged; buckets sorted by count). Existing `au-payout-stats/1` keys are unchanged; aggregate counts only, no hash, UA, IP or country.
+- **Bundled content re-synced** from the repository: `index.json` and `index.html` carry the Zoa issue #5 locator without the account name; the fallback copies of `closing.json` and `paid-week.json` match the latest `feeds/` build. 80 entries, `au-payout-index/2.3`, `X-Robots-Tag: noindex, nofollow, noarchive` kept.
+- Tests: Worker `node:test` 51/51 (new: bucket increment with KST day rollover, `unlisted` without storing the raw URL, `since` and `304` counters, at most one KV write per external `/watch` request, QA header exclusion, preserved `ledger` field · empty-UA exclusion · `/answer` optional block); daily, answer-unit and cards suites passing.
