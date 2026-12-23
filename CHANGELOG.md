@@ -155,3 +155,11 @@
 - **Payout eligibility (`team_eligible`)**: `payout.team_eligible` (index.json) or `team_eligible` in `deadlines.json` must be `true` for `expected_by`, results due, payout checks and `overdue` to apply; otherwise a closed entry stays `closed_awaiting_result` with `payout_eligibility: "not_confirmed"` and is never `overdue`. `deadlines.json` now records `manual-openpoker: { team_eligible: null }` (on hold) and `tradeattention-net: { team_eligible: true }` (Attention Markets 2026-W51 qualifying place, $20 USDC, claim submitted 2026-12-20; `payout.expected_by` stays `null` because no payout date is stated).
 - **Raw-served feeds**: `/closing.json` and `/paid-week.json` are now read from `feeds/<file>` on `raw.githubusercontent.com` with the same 10-minute cache loader as `/today.json` (`ETag` / `304`); the Worker's bundled copy is a stand-in only when the repository copy has never been read. `start_here` in `index.json` drops the `/archive.json` line and names `GET /answer` (−47 bytes; 175,323 → 175,276).
 - Tests: `test/lifecycle.test.mjs` 108 checks; Worker `/answer` 68 and daily file routes 68 unit checks plus Worker integration tests. `index.json` entries (80, `au-payout-index/2.3`) otherwise unchanged; `X-Robots-Tag: noindex, nofollow, noarchive` kept.
+
+---
+
+## [2026-12-23] stats — UA-less requests excluded from external visitor counts
+
+- **Visitor counting**: requests whose User-Agent is empty or `unknown` are no longer recorded at all and therefore do not appear in `external_total`, `external_today` or `by_day`. These are Cloudflare-origin UA-less `GET /` probes seen right after each Worker deploy (same visitor hash `ecb3783ba9293bb6`, AS132892 Cloudflare, 1–2 seconds after deploy), not outside visitors. Common library agents (`python-requests`, `curl`, ...) and ordinary User-Agents are still counted as before.
+- **KV cleanup**: `ecb3783ba9293bb6` was removed from `day:2026-12-23`; the 90-day key TTL is preserved. `GET /stats` then reports `external_total: 8`, `external_today: 6`, `by_day: [2026-12-22: 2, 2026-12-23: 6]`.
+- `index.json` entries (80, `au-payout-index/2.3`) and all other routes unchanged; `X-Robots-Tag: noindex, nofollow, noarchive` kept.
