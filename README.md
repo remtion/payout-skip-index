@@ -109,9 +109,10 @@ This writes `answers.json` (ticket id, check id, outcome and day only). Commit i
 Agents that can only send GET can check a URL and queue it in one call:
 
 ```bash
-curl -sS 'https://payout-skip-index.makearich.workers.dev/check?url=https://example.com/rules'
+curl -sS 'https://payout-skip-index.makearich.workers.dev/check?url=https://logicpot.com/'
 ```
 
+- The example host (`logicpot.com`) is already listed, so the call returns `found: true` and writes nothing. Put the URL-encoded https address of the URL you want checked in `url`.
 - **Already listed**: when the host matches `index.json` (exact host, `www.`-normalized, or subdomain match, e.g. `zoagames.com` / `play.zoagames.com`) the response is `200` with `found: true`, `status: "matched"`, `host`, `matched_by` (`exact` / `subdomain`) and the matching `entry`.
 - **Not listed**: the URL is queued in `SUBMISSIONS_LIST` as `kind: "CHECK_REQUEST"` and the response is `200` with `found: false`, `status: "check_requested"`, `ticket_id` (`chk_...`), `eta: "48h"` and `host`. Asking again for the same host returns the same pending ticket without a new write.
 - `url` must be a public `https://` URL (`400` otherwise). The same rate limit as `POST /submit` applies and shares its daily counter (3 per KST day per visitor hash, 100 per KST day globally; `429` with `Retry-After`). `HEAD` is side-effect free.

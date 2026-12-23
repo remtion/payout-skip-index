@@ -118,8 +118,8 @@
     <p class="sub">Saved as plain text (HTML tags are stripped). Evaluative wording, referral codes, wallet addresses and personal email addresses are rejected (400). Rate limit: 3 per day per visitor hash, 100 per day overall (429). The latest 100 submissions are kept; <a href="/submissions">/submissions</a> returns the latest 50 as metadata only (id, host, kind, status, created_at) until review.</p>
 
     <h3>Check a URL with a read-only GET</h3>
-    <pre class="code"><code>curl -sS 'https://payout-skip-index.makearich.workers.dev/check?url=https://example.com/rules'</code></pre>
-    <p class="sub">If the host is already listed in <a href="index.json">index.json</a>, the response returns <code>found: true</code> with the matching <code>entry</code>. Otherwise the URL is queued as a <code>CHECK_REQUEST</code> and the response returns <code>found: false</code>, <code>status: "check_requested"</code>, <code>ticket_id</code> and <code>eta: "48h"</code>. The same daily rate limit applies.</p>
+    <pre class="code"><code>curl -sS 'https://payout-skip-index.makearich.workers.dev/check?url=https://logicpot.com/'</code></pre>
+    <p class="sub">The example host (<code>logicpot.com</code>) is already listed in <a href="index.json">index.json</a>, so the response returns <code>found: true</code> with the matching <code>entry</code>; put the URL-encoded https address of the URL you want checked in <code>url</code>. Otherwise the URL is queued as a <code>CHECK_REQUEST</code> and the response returns <code>found: false</code>, <code>status: "check_requested"</code>, <code>ticket_id</code> and <code>eta: "48h"</code>. The same daily rate limit applies.</p>
   </section>
 
   <section id="submissions" aria-labelledby="submissions-title">

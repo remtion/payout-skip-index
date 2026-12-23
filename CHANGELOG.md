@@ -217,3 +217,10 @@
 - **`GET /stats`**: adds a top-level `watch` object — `telemetry_from: "2026-12-24"`, `unit: "KST day"`, `scope: "external /watch requests only"`, `excluded`, `days` (`day`, `total`, `since`, `not_modified`, `buckets`) and `totals` (the same counters merged; buckets sorted by count). Existing `au-payout-stats/1` keys are unchanged; aggregate counts only, no hash, UA, IP or country.
 - **Bundled content re-synced** from the repository: `index.json` and `index.html` carry the Zoa issue #5 locator without the account name; the fallback copies of `closing.json` and `paid-week.json` match the latest `feeds/` build. 80 entries, `au-payout-index/2.3`, `X-Robots-Tag: noindex, nofollow, noarchive` kept.
 - Tests: Worker `node:test` 51/51 (new: bucket increment with KST day rollover, `unlisted` without storing the raw URL, `since` and `304` counters, at most one KV write per external `/watch` request, QA header exclusion, preserved `ledger` field · empty-UA exclusion · `/answer` optional block); daily, answer-unit and cards suites passing.
+
+---
+
+## [2026-12-24] au-108 — `GET /check` doc example stops queueing a placeholder host; uses a listed host instead
+
+- **`index.html` / `README.md` — read-only `GET /check` example**: the `curl` example pointed at the placeholder `url=https://example.com/rules`. Link scanners copied that command verbatim and created the automated `CHECK_REQUEST` ticket `chk_f839ced1ac58` (`example.com`, 2026-12-23) in the review queue. The example now uses a host already listed in `index.json` (`https://logicpot.com/` → `found: true`, no KV write) and says to put the URL-encoded https address of the URL to check in `url`. The existing queue entry was not deleted or changed (`chk_f839ced1ac58` stays `pending_review`); 80 entries and all index facts are unchanged.
+- **Worker content re-bundled**: `src/content.js` rebuilt from `public/` (`index.html`, `CHANGELOG.md`). `/stats` schema, feeds, `/watch` telemetry and `/answer` are unchanged. The public repository `index.html`, `README.md` and `CHANGELOG.md` carry the same text.
