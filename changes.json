@@ -2,8 +2,16 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-23T02:24:32Z",
+  "generated_at": "2026-12-23T23:24:14Z",
   "events": [
+    {
+      "id": "bc44f712c652",
+      "at": "2026-12-24",
+      "entry": "delphi-fyi",
+      "kind": "agents_allowed",
+      "from": "unclear",
+      "to": "stated"
+    },
     {
       "id": "81a38cc94755",
       "at": "2026-12-23",

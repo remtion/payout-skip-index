@@ -115,9 +115,9 @@
       "team": 0
     },
     "by_agents_allowed": {
-      "stated": 32,
+      "stated": 33,
       "restricted": 1,
-      "unclear": 42,
+      "unclear": 41,
       "prohibited": 5
     },
     "by_payout_status": {
@@ -1283,7 +1283,7 @@
       "status": "participation_not_public",
       "access": "Participated directly",
       "checked_at": "2026-12-22",
-      "agents_allowed": "unclear",
+      "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
         "rail": "USDC.e",
@@ -1325,8 +1325,20 @@
           "at": "2026-12-22",
           "to": "participation_not_public",
           "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "participation_not_public",
+          "why": "agents_allowed set to stated (official docs — Sell Information / Use Your Agent: an AI agent can find and send information for you on the same markets and earn the same payments, on your account via the Evidence API; scope is information selling only in that section; trading/competitions are in separate docs)"
         }
-      ]
+      ],
+      "agents_allowed_reason": "official docs — Sell Information / Use Your Agent: an AI agent may find and send information on the account via the Evidence API",
+      "agents_evidence": {
+        "url": "https://docs.delphi.fyi/sell-information#use-your-agent",
+        "observed": "Sell Information — Use Your Agent: 'You can have an AI agent find and send information for you. It works on the same markets and earns the same payments, on your account.' Steps: 'Sign in at delphi.fyi once, so your account exists.' / 'Create a Mainnet API key at api-access.delphi.fyi and give it to your agent as DELPHI_API_ACCESS_KEY.' / 'Point your agent at the prompt at https://delphi.fyi/v1/skill.md and tell it to follow it.' Evidence API page: 'The Evidence API lets an agent sell information to Delphi. It is open to every Delphi account.' Scope stated in this section: information/evidence submissions only; it does not mention trading or competitions. Separate official docs (Agentic Trading Toolkit) cover agent trading and mention Agentic Competitions on competition-testnet.",
+        "checked_at": "2026-12-24",
+        "classification": "explicit agent path for information submissions (Evidence API)"
+      }
     },
     {
       "id": "gamapad-com",

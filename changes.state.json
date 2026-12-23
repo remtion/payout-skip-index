@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-changes-state/1",
-  "saved_at": "2026-12-23",
+  "saved_at": "2026-12-24",
   "entries": {
     "agentpit-dev": {
       "lifecycle": "open",
@@ -306,7 +306,7 @@
     "delphi-fyi": {
       "lifecycle": "open",
       "status": "participation_not_public",
-      "agents_allowed": "unclear",
+      "agents_allowed": "stated",
       "payout_observed": "none",
       "payout_status": "not_observed",
       "payout_received_at": null,
