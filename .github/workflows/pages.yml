@@ -14,7 +14,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: [pages.json, .github/scripts/make-pages.mjs, .github/scripts/indexnow.mjs]
+    paths: [pages.json, first-call-notes.json, .github/scripts/make-pages.mjs, .github/scripts/first-call-notes.mjs, .github/scripts/indexnow.mjs]
   workflow_dispatch:
 
 permissions:
