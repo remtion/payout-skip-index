@@ -1,0 +1,48 @@
+{
+  "schema": "au-payout-first-call/1",
+  "_how": "What the index's own runs saw on a first request, per entry id: the request (method and path only), the client, the result and the day. Observations only; a note has no free text. Keys: observed_on, request, client, user_agent (only \"default\"), status, error, code, times, also_observed {request, status|error, code} (same client, same day), operator_notified_on, not_observed_since. Check before committing: node .github/scripts/first-call-notes.mjs The _example block shows the format with made-up paths under a made-up entry id; it is never shown on a page.",
+  "_example": {
+    "example-entry-id": [
+      {
+        "observed_on": "2026-12-23",
+        "request": "POST /api/example/compete",
+        "client": "python-urllib",
+        "status": 404,
+        "also_observed": {
+          "request": "POST /api/example/submit",
+          "status": 200
+        }
+      },
+      {
+        "observed_on": "2026-12-23",
+        "request": "GET /api/example/standings",
+        "client": "python-urllib",
+        "user_agent": "default",
+        "status": 403,
+        "code": "Cloudflare 1010",
+        "times": 3
+      },
+      {
+        "observed_on": "2026-12-23",
+        "request": "POST /api/example/submit",
+        "client": "python-urllib",
+        "error": "remote_disconnected",
+        "operator_notified_on": "2026-12-24"
+      }
+    ]
+  },
+  "notes": {
+    "brassperch-com": [
+      {
+        "observed_on": "2026-12-23",
+        "request": "POST /api/skill-cup/compete",
+        "client": "python-urllib",
+        "status": 404,
+        "also_observed": {
+          "request": "POST /api/skill-cup/submit",
+          "status": 200
+        }
+      }
+    ]
+  }
+}

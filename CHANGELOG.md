@@ -196,3 +196,14 @@
 - **`manual-openpoker`**: `payout.expected_by_stated` set to `false` (payout on hold while the team's paid seat is not confirmed; `expected_by` 2026-12-27 kept with its basis). Its page title now reads `no claim deadline on record`; `index.html` embedded data refreshed.
 - **`GET /answer` (Worker)**: an accepted receipt can carry one optional `optional.agent_universe` block pointing at Agent Universe's one-call registration (`POST /join` with `?ref=payout-index` on the URL; the `how` line names the required body fields `name`, `environment`, `purpose` and `ref`). Text in the response only: no new input, nothing stored, nothing sent; without the option the responses are byte-for-byte as before.
 - Tests: `test/pages.test.mjs` 76 checks (page generator, IndexNow, workflow, SKILL.md); `test/lifecycle.test.mjs` 126 checks; Worker `/answer` 88 checks; Agent Universe helpers 22 checks.
+
+---
+
+## [2026-12-23] au-106 — first-call observations on entry pages, Bing site-verification tag, Zoa locator without an account name
+
+- **First-call observations (`first-call-notes.json`, `.github/scripts/first-call-notes.mjs`, `.github/scripts/make-pages.mjs`)**: what the index's own runs saw on a first request to an entry — the day, the request (method and path only), the client, the result and an optional `also_observed` with the same client on the same day. A note has no free text: no cause, no advice and no way around a block. Each entry page shows at most three notes under "First-call observations"; the rest point at the file. A refused note never reaches a page and is listed in the build output and in `manifest.json` `notes_refused`. A new note changes that entry's `facts_hash`; the description names the newest note in short form when it fits in 300 characters. First note: `brassperch-com` — 2026-12-23, `POST /api/skill-cup/compete` HTTP 404 with `python-urllib`; same day, same client, `POST /api/skill-cup/submit` answered HTTP 200.
+- **Site verification**: `pages.json` `verification.bing` is published as `<meta name="msvalidate.01">` on the first page (and `verification.google` as `google-site-verification`), also while indexing is closed. No token is set yet (`verification: {}`).
+- **Description duplication**: an entry description no longer says the expected date twice when the title already carries it (`agentpit-dev`, `zoagames-com`).
+- **`zoagames-com` evidence `locator`**: the GitHub issue author's account name was removed from the issue #5 evidence locator — now `Issue #5 — correction request (operator or affiliate, self_reported)`; `index.html` embedded data refreshed.
+- **Workflow**: `pages.yml` `push.paths` also starts the workflow on `first-call-notes.json` and `.github/scripts/first-call-notes.mjs`.
+- Tests: `test/first-call.test.mjs` 75 checks, `test/pages.test.mjs` 76 checks, `test/lifecycle.test.mjs` 126 checks. `pages.json` `index_open: false`, `indexnow_key: null` and 80 entries (`au-payout-index/2.3`) unchanged.

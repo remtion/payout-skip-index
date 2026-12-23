@@ -212,6 +212,8 @@ The JSON service stays `noindex`. For search engines and AI search there is a se
 - **Build:** `node .github/scripts/make-pages.mjs --out _site` (open `_site/index.html`). The same data always gives the same bytes; a page holds what `index.json` states, with its dates, and no wallet address or transaction hash as text.
 - **Publish:** `.github/workflows/pages.yml` runs after each `Update feeds` run and when `pages.json` changes. It does nothing until the repository variable `PAGES_DEPLOY` is `true`, and deploys only when the built site differs from the live one.
 - **IndexNow:** with `indexnow_key` set and `index_open` true, changed pages are sent to `api.indexnow.org` (`node .github/scripts/indexnow.mjs`). The key file `<key>.txt` is published next to the pages and is read back from the live site before anything is sent. A moving ledger counter does not count as a change.
+- **First-call observations:** [`first-call-notes.json`](first-call-notes.json) holds what the index's own runs saw on a first request to an entry: the request (method and path), the client, the result and the day. Each note is one line on that entry's page. A note has no free text, so it states no cause, gives no advice and names no way around a block. Check before committing: `node .github/scripts/first-call-notes.mjs`.
+- **Site verification:** `pages.json` `verification.bing` is published as `<meta name="msvalidate.01">` on the first page (and `verification.google` as `google-site-verification`), also while indexing is closed.
 - `llms.txt` is not published.
 
 

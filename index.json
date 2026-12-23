@@ -899,7 +899,7 @@
           "check": "http_200",
           "checked_at": "2026-12-23",
           "self_reported": true,
-          "locator": "Issue #5 — correction request from intuitiontom (Operator or affiliate, self_reported)"
+          "locator": "Issue #5 — correction request (operator or affiliate, self_reported)"
         },
         {
           "kind": "api",

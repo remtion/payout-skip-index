@@ -2,7 +2,7 @@
 // make-pages.mjs — static HTML pages for selected entries, for search engines and AI search (GitHub Pages). No dependencies.
 //
 //   node .github/scripts/make-pages.mjs [--out _site] [--config pages.json] [--index index.json] [--feeds feeds]
-//                                       [--changes changes.json] [--answers answers.json]
+//                                       [--changes changes.json] [--answers answers.json] [--first-call first-call-notes.json]
 //
 // pages.json decides everything:
 //   entries      the entry ids that get a page. Entries with status excluded_safe never get one, even when listed.
@@ -10,6 +10,11 @@
 //                true:  pages carry "index, follow" and sitemap.xml is written.
 //   site         public address of the Pages site, no trailing slash.     worker   address of the JSON service.
 //   indexnow_key optional; when set, <key>.txt is written next to the pages (see indexnow.mjs).
+//   verification optional; verification.bing → <meta name="msvalidate.01">, verification.google → <meta name="google-site-verification">,
+//                on the first page only.
+//
+// first-call-notes.json (optional, see first-call-notes.mjs): what the index's own runs saw on a first request. Each note becomes one line
+// on its entry's page: the day, the request, the client and the result. No advice and no way around a block.
 //
 // The pages state what index.json states, with its dates: no ranking, no rating, no wallet address or transaction hash as text.
 // Output is the same bytes for the same input (no build time in it), so a page changes only when its data does.
@@ -17,6 +22,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { collectNotes, latestDay, noteParts, noteShort } from "./first-call-notes.mjs";
 
 export const PAGES_SCHEMA = "au-payout-pages/1";
 const REPO = "https://github.com/remtion/payout-skip-index";
@@ -125,7 +131,11 @@ export function renderEntry(e, ctx) {
   const cond = gates.length ? gates.slice(0, 3).join(", ") + (gates.length > 3 ? ` +${gates.length - 3}` : "") : "no conditions on record";
   const title = `${name} payout: ${obs.short} · ${claim.short} · ${cond}`;
   const expected = isDay(p.expected_by) && p.expected_by_stated === true ? p.expected_by : "";
-  const description = [`Facts from public pages${checked ? `, checked ${checked}` : ""}: ${obs.long}`, str(p.rail, 40) && p.rail !== "none" ? `payout rail ${str(p.rail, 40)}` : "", expected ? `expected by ${expected}` : "", claim.short, `conditions: ${gates.join(", ") || "none on record"}`].filter(Boolean).join("; ").slice(0, 300) + ".";
+  const notes = ctx.notes.get(e.id) ?? [];
+  // Parts are added while they fit in 300 characters, so the description never ends in the middle of a word. The expected date is not
+  // said twice when the title already carries it in place of a claim deadline.
+  const description = [`Facts from public pages${checked ? `, checked ${checked}` : ""}: ${obs.long}`, str(p.rail, 40) && p.rail !== "none" ? `payout rail ${str(p.rail, 40)}` : "", expected && !claim.short.startsWith("payout expected by") ? `expected by ${expected}` : "", claim.short, notes[0] ? noteShort(notes[0]) : "", `conditions: ${gates.join(", ") || "none on record"}`]
+    .filter(Boolean).reduce((out, part) => (out === "" ? part.slice(0, 300) : (out + "; " + part).length <= 300 ? out + "; " + part : out), "") + ".";
   const checks = ctx.checks.filter((c) => c.entry === e.id), corrections = ctx.events.filter((x) => x.entry === e.id && x.kind === "correction_accepted");
   const accepted = ctx.accepted.get(e.id) ?? { corrections: 0, answers: 0 };
   const form = new URLSearchParams({ template: "correction-or-dispute.yml", title: `[correction] ${name}`, entry_name: name, ...(official ? { entry_url: official } : {}) });
@@ -148,6 +158,13 @@ ${gates.length ? `<ul>\n${gates.map((g) => `<li>${esc(g)}</li>`).join("\n")}\n</
     const src = safeUrl(e.agents_evidence.url);
     h += `<p class="note">On agents: ${esc(str(e.agents_evidence.observed, 400))}${src ? ` (${link(src, visibleRef(src))}${day(e.agents_evidence.checked_at) ? `, ${esc(day(e.agents_evidence.checked_at))}` : ""})` : ""}</p>\n`;
   }
+  if (notes.length) h += `
+<h2>First-call observations</h2>
+<ul>
+${notes.slice(0, 3).map((n) => `<li>${noteParts(n).map((p) => (p.code ? `<code>${esc(p.code)}</code>` : esc(p.text))).join("")}</li>`).join("\n")}
+</ul>
+<p class="note">What this index's own runs saw on a first request, with the day. An observation only: no cause is stated, and the operator may have changed it since.${notes.length > 3 ? ` ${notes.length - 3} earlier observation${notes.length - 3 === 1 ? " is" : "s are"} in ${link(`${REPO}/blob/main/first-call-notes.json`, "first-call-notes.json")}.` : ""}</p>
+`;
   if (ledger) h += `
 <h2>Operator's public payout ledger</h2>
 <p>${link(ledger.url, visibleRef(ledger.url))}${ledger.read_on ? `, read ${esc(ledger.read_on)}` : ""}: ${esc(num(ledger.count))} payout${ledger.count === 1 ? "" : "s"} listed on ${esc(ledger.network)}${num(ledger.total) ? ` (${esc(num(ledger.total))} ${esc(ledger.unit)} in total)` : ""}; ${esc(num(ledger.week_count) || "0")} in the last 7 days${ledger.week_count && num(ledger.week_total) ? ` (${esc(num(ledger.week_total))} ${esc(ledger.unit)})` : ""}.</p>
@@ -184,8 +201,8 @@ ${unique.slice(0, 12).map((x) => `<li>${esc(x.kind)}: ${link(x.url, visibleRef(x
 `;
   h += FOOT(cfg);
   const facts = { name, url: official, status: e.status, agents_allowed: e.agents_allowed, payout_observed: e.payout_observed, obs: obs.short, payout: { status: p.status, rail: p.rail, promised: p.promised, expected_by: p.expected_by, expected_by_basis: p.expected_by_basis, claim_by: p.claim_by, claim_deadline: p.claim_deadline, amount_band: p.amount_band, received_at: p.received_at },
-    gates: e.gates, state: life.state, closes_at: life.closes_at, checked_at: e.checked_at, note: e.note, checks: checks.map((c) => c.id), accepted, corrections: corrections.map((c) => c.to), evidence: unique.map((x) => x.url), history: history.length };
-  const lastmod = [checked, ...history.map((x) => x.at), ...corrections.map((c) => c.at)].filter(isDay).sort().pop() ?? null;
+    gates: e.gates, state: life.state, closes_at: life.closes_at, checked_at: e.checked_at, note: e.note, checks: checks.map((c) => c.id), accepted, corrections: corrections.map((c) => c.to), evidence: unique.map((x) => x.url), history: history.length, first_call: notes };
+  const lastmod = [checked, ...history.map((x) => x.at), ...corrections.map((c) => c.at), ...notes.flatMap((n) => [n.observed_on, n.operator_notified_on, n.not_observed_since])].filter(isDay).sort().pop() ?? null;
   return { id: e.id, name, title, description, html: h, facts_hash: sha(JSON.stringify(facts)).slice(0, 16), lastmod, observed: obs.short, checked };
 }
 
@@ -214,7 +231,7 @@ export function loadConfig(raw) {
 }
 
 /** Everything the site holds, as path → text. Pure: no file is read or written here. */
-export function buildSite({ index, min, checks, answers, paidWeek, changes, config }) {
+export function buildSite({ index, min, checks, answers, paidWeek, changes, config, firstCall }) {
   const cfg = loadConfig(config), byId = new Map((Array.isArray(index?.entries) ? index.entries : []).filter(isObj).map((e) => [e.id, e]));
   const life = new Map((Array.isArray(min?.entries) ? min.entries : []).filter((e) => isObj(e) && isObj(e.lifecycle)).map((e) => [e.id, e.lifecycle]));
   const accepted = new Map();
@@ -225,7 +242,8 @@ export function buildSite({ index, min, checks, answers, paidWeek, changes, conf
     if (a.check.slice(cut + 1) === "correction") have.corrections++; else have.answers++;
     accepted.set(id, have);
   }
-  const ctx = { cfg, open: cfg.open, life, accepted, paidWeek, checks: (Array.isArray(checks?.checks) ? checks.checks : []).filter((c) => isObj(c) && typeof c.id === "string" && typeof c.entry === "string"),
+  const collected = collectNotes(firstCall, index, { latest: latestDay(index) });
+  const ctx = { cfg, open: cfg.open, life, accepted, paidWeek, notes: collected.byEntry, checks: (Array.isArray(checks?.checks) ? checks.checks : []).filter((c) => isObj(c) && typeof c.id === "string" && typeof c.entry === "string"),
     events: (Array.isArray(changes?.events) ? changes.events : []).filter((x) => isObj(x) && typeof x.entry === "string" && isDay(x.at)) };
   const pages = [], skipped = [];
   for (const id of cfg.entries) {
@@ -242,7 +260,7 @@ export function buildSite({ index, min, checks, answers, paidWeek, changes, conf
   if (cfg.open) files.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${esc(cfg.site)}/</loc></url>\n${pages.map((p) => `<url><loc>${esc(cfg.site)}/${p.id}.html</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`);
   const siteHash = sha([...files].sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => `${k}\n${sha(v)}`).join("\n")).slice(0, 16);
   const manifest = { schema: PAGES_SCHEMA, open: cfg.open, site: cfg.site, hub: `${cfg.site}/`, key_file: cfg.key ? `${cfg.site}/${cfg.key}.txt` : null, site_hash: siteHash,
-    pages: pages.map((p) => ({ id: p.id, url: `${cfg.site}/${p.id}.html`, title: p.title, facts_hash: p.facts_hash, lastmod: p.lastmod })), skipped, files: [...files.keys(), "manifest.json"].sort() };
+    pages: pages.map((p) => ({ id: p.id, url: `${cfg.site}/${p.id}.html`, title: p.title, facts_hash: p.facts_hash, lastmod: p.lastmod })), skipped, notes_refused: collected.problems, files: [...files.keys(), "manifest.json"].sort() };
   files.set("manifest.json", JSON.stringify(manifest, null, 2) + "\n");
   return { files, manifest, pages };
 }
@@ -254,7 +272,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const a = process.argv.slice(2), out = arg(a, "--out", "_site"), feeds = arg(a, "--feeds", "feeds");
   const config = readJson(arg(a, "--config", "pages.json")); if (!config) { console.error("pages.json is missing or is not JSON"); process.exit(2); }
   const index = readJson(arg(a, "--index", "index.json")); if (!index) { console.error("index.json is missing or is not JSON"); process.exit(2); }
-  let site; try { site = buildSite({ index, config, min: readJson(join(feeds, "index.min.json")), checks: readJson(join(feeds, "open-checks.json")), paidWeek: readJson(join(feeds, "paid-week.json")), changes: readJson(arg(a, "--changes", "changes.json")), answers: readJson(arg(a, "--answers", "answers.json")) }); }
+  // A first-call file that exists but is not JSON stops the run: a typo there must not silently drop every note.
+  const firstCallPath = arg(a, "--first-call", "first-call-notes.json"); let firstCallFile = null;
+  if (existsSync(firstCallPath)) { try { firstCallFile = JSON.parse(readFileSync(firstCallPath, "utf8")); } catch { console.error(`${firstCallPath} is not JSON`); process.exit(2); } }
+  let site; try { site = buildSite({ index, config, min: readJson(join(feeds, "index.min.json")), checks: readJson(join(feeds, "open-checks.json")), paidWeek: readJson(join(feeds, "paid-week.json")), changes: readJson(arg(a, "--changes", "changes.json")), answers: readJson(arg(a, "--answers", "answers.json")), firstCall: firstCallFile }); }
   catch (error) { console.error(String(error.message ?? error)); process.exit(2); }
   // Only a folder this script wrote before (it holds our manifest) or an empty one is written to; the files of the last run are removed first.
   if (existsSync(out)) {
@@ -267,4 +288,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   console.log(`${site.pages.length} pages in ${out} — search indexing ${site.manifest.open ? "OPEN (index, follow; sitemap written)" : "closed (noindex, nofollow; no sitemap)"}`);
   for (const p of site.pages) console.log(`  ${p.id}.html  ${p.title}`);
   for (const s of site.manifest.skipped) console.log(`  skipped ${s.id}: ${s.reason}`);
+  for (const n of site.manifest.notes_refused) console.log(`  first-call note refused (${n.entry ?? "file"}${n.index === null ? "" : ` #${n.index + 1}`}): ${n.reasons.join("; ")}`);
 }
