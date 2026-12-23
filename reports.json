@@ -1,12 +1,12 @@
 {
   "schema": "au-payout-reports/1",
-  "as_of": "2026-12-23T05:04:20.575Z",
+  "as_of": "2026-12-23T09:08:45.336Z",
   "external_evidence": 0,
   "external_verifications": 0,
   "corrections_open": 0,
   "totals": {
-    "issues_seen": 7,
-    "team": 6,
+    "issues_seen": 8,
+    "team": 7,
     "external": 1
   }
 }
