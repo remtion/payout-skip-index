@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // make-lifecycle.mjs — what happens to an entry after its deadline, and the small daily files built from that.
 //   node .github/scripts/make-lifecycle.mjs [--index index.json] [--deadlines deadlines.json] [--feeds feeds] [--changes changes.json] [--answers answers.json] [--now ISO]
+//   node .github/scripts/make-lifecycle.mjs --explain <entry id>     prints that entry's closing times, lifecycle and checks; writes nothing (use before and after editing an entry)
 // Reads index.json (never writes it) and writes, into the feeds directory:
 //   today.json        what changed since yesterday, under 3 KB         (au-payout-today/1)
 //   index.min.json    every listed entry, typed fields only            (au-payout-index-min/1)
@@ -24,10 +25,15 @@
 //     expected_by, results_due, payout checks and "overdue" apply only when it is true.
 //   - every open check carries an answer address (GET /answer?check=<id>&url=<public evidence URL>), today.json carries the next two checks,
 //     and answers.json (accepted answers, kept by the maintainers) feeds answers_accepted and the weekly ledger spot checks.
+//
+// au-104:
+//   - today.json lists claim windows closing within 14 days (payout.claim_by): the day by which a winner must claim, a rule of the
+//     platform that applies to any participant. It is not a payout date and never makes an entry overdue.
+//   - deadlines.json can switch on a payout_evidence check for an entry (ask_payout_evidence: true) while the index has no observed payout for it.
 import { mkdirSync } from "node:fs"; import { join } from "node:path"; import { pathToFileURL } from "node:url";
 import { iso, hostOf, readJsonFile, writeJsonFile, arg, DISCLAIMER } from "./lib-feeds.mjs";
 import { stampsIn, HOUR_MS } from "./make-closing.mjs";
-export const LEDGER_RECHECK_DAYS = 7;
+export const LEDGER_RECHECK_DAYS = 7, CLAIM_WINDOW_DAYS = 14;
 export const DAY_MS = 24 * HOUR_MS, ARCHIVE_AFTER_CLOSED_DAYS = 7, ARCHIVE_AFTER_PAID_DAYS = 30, STALE_AFTER_DAYS = 14, RECHECK_EVERY_DAYS = 7, TODAY_MAX_BYTES = 3072;
 export const SOURCE = "AU Payout & Skip Index — third-party observed payout index";
 export const REPO = "https://github.com/remtion/payout-skip-index";
@@ -99,7 +105,7 @@ const SUBMIT = {
   after_submitting: "Answers and submissions wait for review (pending_review). An accepted answer appears in /watch as check_answered with its ticket id, and is recorded in CHANGELOG.md.",
 };
 /** Things anyone can verify from a public page, taken from closing times and payout dates. */
-export function openChecks(rows, { nowMs, paidWeek = null, answers = null }) {
+export function openChecks(rows, { nowMs, paidWeek = null, answers = null, deadlines = {} }) {
   const today = kstDay(nowMs), tasks = [], accepted = acceptedByCheck(answers);
   const add = (e, kind, submit_kind, question, due, extra = {}) => { const id = `${e.id}:${kind}`, done = accepted.get(id); tasks.push({ id, kind, entry: e.id, name: clean(e.name, 60), url: clean(e.url, 300), question, due: due ?? null, submit_kind, answer: ANSWER_PATH(id), answers_accepted: done?.count ?? 0, ...(done ? { last_accepted_on: done.last } : {}), ...extra }); };
   for (const { e, life } of rows) {
@@ -112,6 +118,7 @@ export function openChecks(rows, { nowMs, paidWeek = null, answers = null }) {
     }
     if (life.state === "open" && (life.deadline === "zone_unknown" || life.deadline === "day")) add(e, "deadline_time", "CONTEST", life.deadline === "day" ? "The index has a closing date without a time or time zone. What exact closing time and time zone does the official page state?" : "The index has a closing time without a time zone. Which time zone does the official page state?", life.closes_at ? life.closes_at.slice(0, 10) : null, { closes_at_earliest: life.closes_at ?? null, closes_at_latest: life.closes_at_latest ?? null });
     if (life.deadline === "unknown" && life.state !== "closed") add(e, "deadline_time", "CONTEST", "The index has no closing date for this entry. Does the official page state a period or a closing date?", life.recheck_by ?? null);
+    if (deadlines?.[e.id]?.ask_payout_evidence === true && e.payout_observed === "none") add(e, "payout_evidence", "PAYOUT", "The index has no public page or transaction that shows a payout by this entry. Which public results page or block explorer transaction shows one?", null, { lifecycle: life.state });
     if (life.state === "open" && e.agents_allowed === "unclear" && life.closes_at && Date.parse(life.closes_at) - nowMs <= 7 * DAY_MS) add(e, "agents_terms", "TERMS", "This closes within 7 days and the index could not find what the terms say about AI agents taking part. Which page and section state it?", life.closes_at.slice(0, 10), { closes_at: life.closes_at });
   }
   // Ledger spot checks: an operator's own public payout ledger lists mainnet payouts; anyone can confirm one on a block explorer today.
@@ -142,7 +149,7 @@ function paidRows(paid) {
   for (const s of Array.isArray(paid?.sources) ? paid.sources : []) { if (typeof s?.id !== "string" || !Number.isFinite(s?.mainnet?.paid_7d)) continue; out.push({ id: s.id, name: clean(s.name, 40), mainnet_paid_7d: s.mainnet.paid_7d, last_paid_on: typeof s.mainnet.last_paid_at === "string" ? s.mainnet.last_paid_at.slice(0, 10) : null }); }
   return out.sort((a, b) => b.mainnet_paid_7d - a.mainnet_paid_7d || (a.id < b.id ? -1 : 1));
 }
-const GROUP = { listed: "status", delisted: "status", status: "status", lifecycle: "status", check_answered: "status", payout_observed: "payout", payout_status: "payout", payout_received_at: "payout", payout_expected_by: "payout", payout_rail: "payout", payout_amount_band: "payout", ledger_paid_mainnet: "payout", ledger_paid_testnet: "payout", ledger_paid_network_unstated: "payout", closes_at: "deadline", claim_deadline: "deadline", claim_by: "deadline", agents_allowed: "conditions", gate_added: "conditions", gate_removed: "conditions", terms_unverified: "conditions" };
+const GROUP = { listed: "status", delisted: "status", status: "status", lifecycle: "status", check_answered: "status", correction_accepted: "status", payout_observed: "payout", payout_status: "payout", payout_received_at: "payout", payout_expected_by: "payout", payout_rail: "payout", payout_amount_band: "payout", ledger_paid_mainnet: "payout", ledger_paid_testnet: "payout", ledger_paid_network_unstated: "payout", closes_at: "deadline", claim_deadline: "deadline", claim_by: "deadline", agents_allowed: "conditions", gate_added: "conditions", gate_removed: "conditions", terms_unverified: "conditions" };
 
 export function buildAll(index, { nowMs = Date.now(), deadlines = {}, closingFeed = null, paidWeek = null, changes = null, answers = null } = {}) {
   const rows = (index.entries ?? []).map((e) => ({ e, life: lifecycleOf(e, { nowMs, deadlines }) })), today = kstDay(nowMs), yesterday = addDays(today, -1), at = iso(nowMs);
@@ -154,7 +161,10 @@ export function buildAll(index, { nowMs = Date.now(), deadlines = {}, closingFee
     counts: { entries: inList.length, by_lifecycle: count(inList) }, entries: [...inList].sort(order).map((r) => slim(r.e, r.life)) };
   const archive = { schema: "au-payout-archive/1", ...common, note: `Entries that left the default list: closed for ${ARCHIVE_AFTER_CLOSED_DAYS} days with no payout tracked, paid more than ${ARCHIVE_AFTER_PAID_DAYS} days ago, or without a stated deadline and unchecked for ${STALE_AFTER_DAYS} days. They stay in /index.json. ${DISCLAIMER}`,
     counts: { entries: out.length, by_lifecycle: count(out) }, entries: out.map((r) => slim(r.e, r.life)) };
-  const tasks = openChecks(rows, { nowMs, paidWeek, answers });
+  const tasks = openChecks(rows, { nowMs, paidWeek, answers, deadlines });
+  // Claim windows: the day by which a winner must claim (payout.claim_by), for the next 14 days. A platform rule, shown whoever is eligible.
+  const claims = inList.filter((r) => r.life.state !== "excluded" && isDay(r.e.payout?.claim_by) && r.e.payout.claim_by >= today && r.e.payout.claim_by <= addDays(today, CLAIM_WINDOW_DAYS))
+    .sort((a, b) => (a.e.payout.claim_by < b.e.payout.claim_by ? -1 : a.e.payout.claim_by > b.e.payout.claim_by ? 1 : a.e.id < b.e.id ? -1 : 1)).map((r) => brief(r.e, { claim_by: r.e.payout.claim_by }));
   // The two checks today.json carries: the one due soonest, and one ledger spot check (a different ledger each day).
   const ledgerTasks = tasks.filter((t) => t.kind === "ledger_spot_check"), dated = tasks.filter((t) => t.kind !== "ledger_spot_check");
   const dayNumber = Math.floor(Date.parse(`${today}T00:00:00Z`) / DAY_MS);
@@ -171,14 +181,14 @@ export function buildAll(index, { nowMs = Date.now(), deadlines = {}, closingFee
   const groups = { status: 0, payout: 0, deadline: 0, conditions: 0 }, baseline = changes?.baseline_at ?? null;
   for (const ev of Array.isArray(changes?.events) ? changes.events : []) if (isDay(ev?.at) && ev.at >= yesterday && ev.at !== baseline && GROUP[ev.kind]) groups[GROUP[ev.kind]]++;
   const paid = paidRows(paidWeek);
-  const todayDoc = { schema: "au-payout-today/1", ...common, day: today, counts: { ...count(inList), closing_24h: c24.length, closing_72h: c24.length + c72.length, closed_last_24h: closedNow.length, results_due: due.length, just_opened: opened.length, open_checks: tasks.length },
+  const todayDoc = { schema: "au-payout-today/1", ...common, day: today, counts: { ...count(inList), closing_24h: c24.length, closing_72h: c24.length + c72.length, closed_last_24h: closedNow.length, results_due: due.length, claims_closing: claims.length, just_opened: opened.length, open_checks: tasks.length },
     closed_last_24h: closedNow.map((r) => brief(r.e, { closed_at: r.life.closed_at, now: r.life.state })), closing_24h: c24.map(closing), closing_72h: c72.map(closing),
-    results_due: due.map((r) => brief(r.e, { expected_by: r.life.expected_by, now: r.life.state })), paid_7d: paid.length ? { read_at: paidWeek?.as_of ?? paidWeek?.generated_at ?? null, by_source: paid } : null, just_opened: opened, changes_since_yesterday: groups,
+    results_due: due.map((r) => brief(r.e, { expected_by: r.life.expected_by, now: r.life.state })), claims_closing: claims, paid_7d: paid.length ? { read_at: paidWeek?.as_of ?? paidWeek?.generated_at ?? null, by_source: paid } : null, just_opened: opened, changes_since_yesterday: groups,
     open_checks_next: nextChecks,
     next: { poll: "/today.json", changes: `/watch?since=${today}`, open_checks: "/open-checks.json", answer_a_check: "/answer?check=<check id>&url=<public evidence URL>", list: "/index.min.json", full_record: "/index.json" },
     note: "Built every 6 hours. Times are UTC; the day is KST. Observed facts with dates, not a rating or a recommendation; no payment is promised." };
   // keep the file under 3 KB: shorten the lists (counts keep the full numbers), longest first
-  const lists = ["closing_72h", "closed_last_24h", "results_due", "just_opened", "closing_24h"]; let cap = 5;
+  const lists = ["closing_72h", "closed_last_24h", "results_due", "claims_closing", "just_opened", "closing_24h"]; let cap = 5;
   for (const k of lists) todayDoc[k] = todayDoc[k].slice(0, cap);
   while (Buffer.byteLength(JSON.stringify(todayDoc)) > TODAY_MAX_BYTES && cap > 1) { cap--; for (const k of lists) todayDoc[k] = todayDoc[k].slice(0, cap); if (todayDoc.paid_7d) todayDoc.paid_7d.by_source = todayDoc.paid_7d.by_source.slice(0, Math.max(3, cap)); if (cap <= 2) todayDoc.open_checks_next = todayDoc.open_checks_next.slice(0, 1); }
   return { today: todayDoc, min, archive, checks, rows };
@@ -190,6 +200,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const a = process.argv.slice(2), index = readJsonFile(arg(a, "--index", "index.json"));
   if (!index || !Array.isArray(index.entries)) { console.error("index.json could not be read"); process.exit(2); }
   const dir = arg(a, "--feeds", "feeds"), nowMs = arg(a, "--now") ? Date.parse(arg(a, "--now")) : Date.now();
+  const explain = arg(a, "--explain", null);
+  if (explain) {
+    const e = index.entries.find((x) => x.id === explain), dls = readJsonFile(arg(a, "--deadlines", "deadlines.json"), {});
+    if (!e) { console.error(`no entry with id ${explain}`); process.exit(2); }
+    const dl = deadlineOf(e, dls), all = buildAll(index, { nowMs, deadlines: dls, paidWeek: readJsonFile(join(dir, "paid-week.json")), answers: readJsonFile(arg(a, "--answers", "answers.json")) });
+    console.log(JSON.stringify({ id: e.id, as_of: iso(nowMs), closing_times: dl.kind === "exact" ? dl.stamps.map(iso) : dl.kind === "range" ? [iso(dl.earliest), iso(dl.latest)] : [], closing_times_from: dl.basis, deadline: dl.precision,
+      team_eligible: eligibleOf(e, dls), claim_by: e.payout?.claim_by ?? null, lifecycle: lifecycleOf(e, { nowMs, deadlines: dls }), checks: all.checks.checks.filter((c) => c.entry === e.id).map((c) => c.id) }, null, 2));
+    process.exit(0);
+  }
   const r = buildAll(index, { nowMs, deadlines: readJsonFile(arg(a, "--deadlines", "deadlines.json"), {}), closingFeed: readJsonFile(join(dir, "closing.json")), paidWeek: readJsonFile(join(dir, "paid-week.json")), changes: readJsonFile(arg(a, "--changes", "changes.json")), answers: readJsonFile(arg(a, "--answers", "answers.json")) });
   mkdirSync(dir, { recursive: true });
   await writeCompact(join(dir, "today.json"), r.today); await writeCompact(join(dir, "index.min.json"), r.min); writeJsonFile(join(dir, "archive.json"), r.archive); writeJsonFile(join(dir, "open-checks.json"), r.checks);

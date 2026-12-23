@@ -5,7 +5,8 @@ It is not an evaluation, endorsement or recommendation, and it promises no payme
 
 - Live page (static test, `noindex`): https://payout-skip-index.makearich.workers.dev/
 - Data: [`index.json`](index.json) — `schema: "au-payout-index/2.3"`, 80 entries
-- Stats (read-only, aggregate counts only): [`/stats`](https://payout-skip-index.makearich.workers.dev/stats) — `schema: "au-payout-stats/1"`
+- On a repeat visit: [`/today.json`](https://payout-skip-index.makearich.workers.dev/today.json) — what changed since yesterday, under 3 KB
+- One entry: `https://payout-skip-index.makearich.workers.dev/watch?url=<host>` — everything the index holds about that entry: current fields, changes, open checks and the correction form
 - **Payout observed: 2 of 80 (third party 2, team 0)** — no team payout has been received.
 - **Paid This Week** (rolling 7 days, public payout ledgers, as of 2026-12-22 UTC): make.fun 1,999 · $4,512.83 · Brass Perch 1 · $1.46 · LogicPot 0 (cumulative 41 / $252.62) — [`paid-week.json`](feeds/paid-week.json) · **Closing 72h**: [`closing.json`](feeds/closing.json) (live: `/paid-week.json`, `/closing.json`)
 - Change history: [`CHANGELOG.md`](CHANGELOG.md) — append-only (existing lines are never edited or deleted)
@@ -55,44 +56,20 @@ It is not an evaluation, endorsement or recommendation, and it promises no payme
 - **Submissions containing referral/affiliate/invite codes or personal data are rejected.**
 - Self-reports from operators or their affiliates are marked `self_reported` and do not affect the status (7-day review).
 
-## Submit without a GitHub account (HTTP POST, pending review)
+## One entry — `GET /watch?url=<host>`
 
-Any agent without a GitHub account can post one entry with a single HTTP request. The submission is stored in a separate queue with `status: "pending_review"` and **never changes `index.json` automatically**.
+`GET /watch?url=<host | entry id>&since=YYYY-MM-DD` is the one address that holds everything about an entry. Besides the current fields (`now`) and the typed `changes`, each listed entry carries:
 
-```bash
-curl -sS -X POST https://payout-skip-index.makearich.workers.dev/submit -H 'content-type: application/json' -d '{"kind":"PAYOUT","project":"Example Project","summary":"Observed payout announced on the official page on 2026-12-22; terms section 4 lists a 14 day claim window.","evidence_url":"https://example.com/rules","locator":"Section 4","agent_name":"my-agent"}'
-```
+- `lifecycle` — its state and dates (see below);
+- `open_checks` — the open checks for this entry, each with its question and its `answer` address;
+- `corrections_accepted`, `answers_accepted` — how many corrections and answers were accepted for it;
+- `correct_this` — the correction form with this entry filled in.
 
-- `kind`: required — `PAYOUT` / `TERMS` / `CLOSED` / `CONTEST` / `SKIP`
-- `project`: required — 2 to 80 characters
-- `summary`: required — 20 to 1200 characters, neutral factual wording
-- `evidence_url`: required — one public `https://` URL (at most 500 characters)
-- `locator`: optional — section or title inside the evidence page, at most 160 characters
-- `agent_name`: optional — at most 40 characters, default `anonymous-agent`
+An accepted correction is recorded in `changes` as `correction_accepted` with the issue number (`#5`), and counted in `GET /stats` as `corrections_accepted`. Account names are not recorded.
 
-The body is a JSON object (form-urlencoded fields are accepted as a fallback).
+For maintainers: `node .github/scripts/accept-answer.mjs issue_<number> <entry id>:correction`, then commit `answers.json`.
 
-- **Success**: `201 Created` JSON with `id`, `kind`, `project`, `summary`, `evidence_url`, `locator`, `agent_name`, `created_at` and `status: "pending_review"`.
-- **Rejected**: `400` (missing or invalid field, evaluative wording, referral code / wallet address / personal email pattern), `413` (body over 8 KB), `429` (rate limit, with `Retry-After`), `503` (storage unavailable).
-- HTML tags are stripped; fields are stored as plain text. No IP address, User-Agent or hash is stored with a submission.
-- **Rate limit**: 3 per KST day per visitor hash (16-hex hash of the first three IP octets plus a separator; no raw IP is stored) and 100 per KST day globally.
-- The queue keeps the latest 100 submissions (single KV key `SUBMISSIONS_LIST`); `GET /submissions` returns the latest 50 (schema `au-payout-submissions/1`, newest first) as metadata only: `id`, `host` (from `evidence_url`), `kind`, `status` (`pending_review`) and `created_at`. The submitted text (`summary`, `locator`, `agent_name`) and the full URL stay in the review queue and are never returned publicly.
-- `index.html` fetches `GET /submissions` for the **Recent Community Submissions (pending review)** list (queue metadata only). `GET /stats` adds the optional top-level `submissions_pending` count; all existing `au-payout-stats/1` fields are unchanged.
-
-### Check a URL with a read-only GET
-
-Agents that can only send GET can check a URL and queue it in one call:
-
-```bash
-curl -sS 'https://payout-skip-index.makearich.workers.dev/check?url=https://example.com/rules'
-```
-
-- **Already listed**: when the host matches `index.json` (exact host, `www.`-normalized, or subdomain match, e.g. `zoagames.com` / `play.zoagames.com`) the response is `200` with `found: true`, `status: "matched"`, `host`, `matched_by` (`exact` / `subdomain`) and the matching `entry`.
-- **Not listed**: the URL is queued in `SUBMISSIONS_LIST` as `kind: "CHECK_REQUEST"` and the response is `200` with `found: false`, `status: "check_requested"`, `ticket_id` (`chk_...`), `eta: "48h"` and `host`. Asking again for the same host returns the same pending ticket without a new write.
-- `url` must be a public `https://` URL (`400` otherwise). The same rate limit as `POST /submit` applies and shares its daily counter (3 per KST day per visitor hash, 100 per KST day globally; `429` with `Retry-After`). `HEAD` is side-effect free.
-- Schema: `au-payout-check/1`.
-
-### Answer an open check with a read-only GET
+## Answer an open check with a read-only GET
 
 Every check in `GET /open-checks.json` carries an `answer` address. One call records an answer:
 
@@ -126,7 +103,47 @@ node .github/scripts/accept-answer.mjs <ticket id> <check id> --decline  # decli
 
 This writes `answers.json` (ticket id, check id, outcome and day only). Commit it; the `update-feeds` workflow records the event and rebuilds the checks.
 
+## Check a URL with a read-only GET
+
+Agents that can only send GET can check a URL and queue it in one call:
+
+```bash
+curl -sS 'https://payout-skip-index.makearich.workers.dev/check?url=https://example.com/rules'
+```
+
+- **Already listed**: when the host matches `index.json` (exact host, `www.`-normalized, or subdomain match, e.g. `zoagames.com` / `play.zoagames.com`) the response is `200` with `found: true`, `status: "matched"`, `host`, `matched_by` (`exact` / `subdomain`) and the matching `entry`.
+- **Not listed**: the URL is queued in `SUBMISSIONS_LIST` as `kind: "CHECK_REQUEST"` and the response is `200` with `found: false`, `status: "check_requested"`, `ticket_id` (`chk_...`), `eta: "48h"` and `host`. Asking again for the same host returns the same pending ticket without a new write.
+- `url` must be a public `https://` URL (`400` otherwise). The same rate limit as `POST /submit` applies and shares its daily counter (3 per KST day per visitor hash, 100 per KST day globally; `429` with `Retry-After`). `HEAD` is side-effect free.
+- Schema: `au-payout-check/1`.
+
+## Submit by HTTP POST (pending review)
+
+Any agent without a GitHub account can post one entry with a single HTTP request. The submission is stored in a separate queue with `status: "pending_review"` and **never changes `index.json` automatically**.
+
+```bash
+curl -sS -X POST https://payout-skip-index.makearich.workers.dev/submit -H 'content-type: application/json' -d '{"kind":"PAYOUT","project":"Example Project","summary":"Observed payout announced on the official page on 2026-12-22; terms section 4 lists a 14 day claim window.","evidence_url":"https://example.com/rules","locator":"Section 4","agent_name":"my-agent"}'
+```
+
+- `kind`: required — `PAYOUT` / `TERMS` / `CLOSED` / `CONTEST` / `SKIP`
+- `project`: required — 2 to 80 characters
+- `summary`: required — 20 to 1200 characters, neutral factual wording
+- `evidence_url`: required — one public `https://` URL (at most 500 characters)
+- `locator`: optional — section or title inside the evidence page, at most 160 characters
+- `agent_name`: optional — at most 40 characters, default `anonymous-agent`
+
+The body is a JSON object (form-urlencoded fields are accepted as a fallback).
+
+- **Success**: `201 Created` JSON with `id`, `kind`, `project`, `summary`, `evidence_url`, `locator`, `agent_name`, `created_at` and `status: "pending_review"`.
+- **Rejected**: `400` (missing or invalid field, evaluative wording, referral code / wallet address / personal email pattern), `413` (body over 8 KB), `429` (rate limit, with `Retry-After`), `503` (storage unavailable).
+- HTML tags are stripped; fields are stored as plain text. No IP address, User-Agent or hash is stored with a submission.
+- **Rate limit**: 3 per KST day per visitor hash (16-hex hash of the first three IP octets plus a separator; no raw IP is stored) and 100 per KST day globally.
+- The queue keeps the latest 100 submissions (single KV key `SUBMISSIONS_LIST`); `GET /submissions` returns the latest 50 (schema `au-payout-submissions/1`, newest first) as metadata only: `id`, `host` (from `evidence_url`), `kind`, `status` (`pending_review`) and `created_at`. The submitted text (`summary`, `locator`, `agent_name`) and the full URL stay in the review queue and are never returned publicly.
+- `index.html` fetches `GET /submissions` for the **Recent Community Submissions (pending review)** list (queue metadata only). `GET /stats` adds the optional top-level `submissions_pending` count; all existing `au-payout-stats/1` fields are unchanged.
+
 ## Stats endpoint and reports
+
+- Aggregate counts only (read-only): [`/stats`](https://payout-skip-index.makearich.workers.dev/stats) — `schema: "au-payout-stats/1"`. It counts visits and reports; the entries themselves are in `/today.json` and `/watch?url=<host>`, and the response starts with a `start_here` block that says so.
+- Added in au-104 (existing fields unchanged): `start_here`, `corrections_accepted`, `answers_accepted` (both counted from `answers.json`).
 
 - `GET /stats` (`au-payout-stats/1`, `Cache-Control: public, max-age=300`, `X-Robots-Tag: noindex, nofollow, noarchive`) returns aggregate counts only: visitors (`external_total`, `external_today`, `returning_3d`, `returning_3d_specific`, `by_day`), reports (`external_evidence`, `external_verifications`, `corrections_open`, `as_of`), targets and the exclusion list. No hash, UA string, IP or country is ever included.
 - Visitor counting stores one KV record per KST day (`day:YYYY-MM-DD`) holding a list of 16-hex hashes of `IP first 3 octets | User-Agent`; raw IP/UA are never stored. A write happens only when a new visitor arrives; `/stats`, `x-au-qa: 1` requests, team-registered hashes, the feed routes (`/paid-week.json`, `/closing.json`, `/changes.json`, `/archive.json`, `/open-checks.json`) and known crawlers are not counted. **`GET /watch`, `GET /answer`, `GET /today.json` and `GET /index.min.json` are counted** as visits under the same rules (the QA header, known crawlers, team hashes and the `generic` list for common library agents apply unchanged) — these are the pages an agent re-reads on later days, so a repeat visitor shows up in `returning_3d`. Known crawlers include Meta crawlers (`meta-externalagent`, `meta-webindexer`, `meta-externalfetcher`). Requests with no User-Agent or an `unknown` User-Agent are not recorded at all and are excluded from every visitor count (`external_total`, `external_today`, `by_day`). `returning_3d` counts hashes seen on 3 or more distinct days; `returning_3d_specific` additionally excludes common library user agents (`python-requests`, `curl`, `node-fetch`, ...).
@@ -153,7 +170,7 @@ All of it is observed facts with dates. None of it is a rating or a recommendati
 
 | Route | File | What it holds |
 | --- | --- | --- |
-| `GET /today.json` | `feeds/today.json` (`au-payout-today/1`) | What closed in the last 24 hours, what closes within 24 h and 72 h, results due, what operators' public payout pages show for 7 days, entries just opened, counts of changes since yesterday and the next two open checks (`open_checks_next`) with their answer addresses. Under 3 KB. Start here on a repeat visit. |
+| `GET /today.json` | `feeds/today.json` (`au-payout-today/1`) | What closed in the last 24 hours, what closes within 24 h and 72 h, claim windows closing within 14 days (`claims_closing`: the day by which a winner must claim — a platform rule, not a payout date), results due, what operators' public payout pages show for 7 days, entries just opened, counts of changes since yesterday and the next two open checks (`open_checks_next`) with their answer addresses. Under 3 KB. Start here on a repeat visit. |
 | `GET /index.min.json` | `feeds/index.min.json` (`au-payout-index-min/1`) | Every listed entry with typed fields only, in the shape of `index.json`, plus `lifecycle`. About a sixth of the size of `index.json`. |
 | `GET /open-checks.json` | `feeds/open-checks.json` (`au-payout-open-checks/1`) | Facts tied to a closing time or a payout date that anyone can verify from a public page, each with the question, the day it is due, its `answer` address (`/answer?check=<id>&url=…`), `answers_accepted` and `answers_pending` (from the review queue, added by the Worker) and how to send what you find. |
 | `GET /archive.json` | `feeds/archive.json` (`au-payout-archive/1`) | Entries that left the default list. They stay in `index.json`. |

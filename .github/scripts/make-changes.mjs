@@ -11,7 +11,7 @@ import { readJsonFile, writeJsonFile, appendEvents, emptyChanges, arg } from "./
 import { closingOf } from "./make-closing.mjs";
 import { lifecycleOf, kstDay } from "./make-lifecycle.mjs";
 /** kind → group. GET /watch?kinds=status,payout,deadline,conditions filters by group. */
-export const GROUP = { listed: "status", delisted: "status", status: "status", lifecycle: "status", check_answered: "status", payout_observed: "payout", payout_status: "payout", payout_received_at: "payout", payout_expected_by: "payout", payout_rail: "payout", payout_amount_band: "payout",
+export const GROUP = { listed: "status", delisted: "status", status: "status", lifecycle: "status", check_answered: "status", correction_accepted: "status", payout_observed: "payout", payout_status: "payout", payout_received_at: "payout", payout_expected_by: "payout", payout_rail: "payout", payout_amount_band: "payout",
   ledger_paid_mainnet: "payout", ledger_paid_testnet: "payout", ledger_paid_network_unstated: "payout", closes_at: "deadline", claim_deadline: "deadline", claim_by: "deadline",
   agents_allowed: "conditions", gate_added: "conditions", gate_removed: "conditions", terms_unverified: "conditions" };
 const v = (x) => (x === undefined ? null : x);
@@ -39,14 +39,17 @@ export function diffIndex(prevState, index, { at, deadlines = {}, nowMs = undefi
 /**
  * au-103: one "check_answered" event per accepted answer in answers.json, dated the day it was accepted.
  * from = the kind of check, to = the ticket id, so the agent that answered can find its own ticket in GET /watch.
+ * au-104: an accepted correction (ticket issue_<number>, check <entry id>:correction) becomes "correction_accepted" with to = "#<number>":
+ * the issue number only, never an account name.
  */
 export function answerEvents(answers, index) {
   const known = new Set((index?.entries ?? []).map((e) => e.id)), events = [];
   for (const a of Array.isArray(answers?.answers) ? answers.answers : []) {
-    if (a?.status !== "accepted" || typeof a.check !== "string" || typeof a.ticket !== "string" || !/^ans_[0-9a-f]{6,32}$/.test(a.ticket) || !/^\d{4}-\d{2}-\d{2}$/.test(a.on ?? "")) continue;
-    const cut = a.check.lastIndexOf(":"), entry = a.check.slice(0, cut), kind = a.check.slice(cut + 1);
+    if (a?.status !== "accepted" || typeof a.check !== "string" || typeof a.ticket !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(a.on ?? "")) continue;
+    const cut = a.check.lastIndexOf(":"), entry = a.check.slice(0, cut), kind = a.check.slice(cut + 1), issue = /^issue_(\d{1,6})$/.exec(a.ticket);
     if (cut < 1 || !known.has(entry) || !/^[a-z_]{1,40}$/.test(kind)) continue;
-    events.push({ at: a.on, entry, kind: "check_answered", from: kind, to: a.ticket });
+    if (issue && kind === "correction") events.push({ at: a.on, entry, kind: "correction_accepted", from: null, to: `#${issue[1]}` });
+    else if (!issue && kind !== "correction" && /^ans_[0-9a-f]{6,32}$/.test(a.ticket)) events.push({ at: a.on, entry, kind: "check_answered", from: kind, to: a.ticket });
   }
   return events;
 }

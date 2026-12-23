@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-open-checks/1",
-  "generated_at": "2026-12-23T02:05:32Z",
+  "generated_at": "2026-12-23T02:24:32Z",
   "index_generated_at": "2026-12-22T21:42:03+09:00",
   "source": "AU Payout & Skip Index — third-party observed payout index",
   "note": "Open checks: facts tied to a closing time or a payout date that anyone can verify from a public page. Nothing is paid for a check and no result is promised. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
@@ -30,12 +30,13 @@
     "after_submitting": "Answers and submissions wait for review (pending_review). An accepted answer appears in /watch as check_answered with its ticket id, and is recorded in CHANGELOG.md."
   },
   "counts": {
-    "checks": 9,
+    "checks": 10,
     "by_kind": {
       "ledger_spot_check": 3,
       "deadline_time": 4,
       "result_after_close": 1,
-      "agents_terms": 1
+      "agents_terms": 1,
+      "payout_evidence": 1
     }
   },
   "checks": [
@@ -75,14 +76,14 @@
       "entry": "make-fun",
       "name": "make.fun",
       "url": "https://make.fun/",
-      "question": "The operator's public payout ledger lists 10627 payouts on Solana mainnet. Pick one and confirm on a public block explorer that the transfer exists. Which transaction page shows it?",
+      "question": "The operator's public payout ledger lists 10632 payouts on Solana mainnet. Pick one and confirm on a public block explorer that the transfer exists. Which transaction page shows it?",
       "due": "2026-12-23",
       "submit_kind": "PAYOUT",
       "answer": "/answer?check=make-fun:ledger_spot_check&url=<public evidence URL>",
       "answers_accepted": 0,
       "ledger": "https://make.fun/api/activity/payouts",
       "ledger_read_on": "2026-12-23",
-      "listed_mainnet_payouts": 10627
+      "listed_mainnet_payouts": 10632
     },
     {
       "id": "chipzen-ai:deadline_time",
@@ -164,6 +165,19 @@
       "answers_accepted": 0,
       "closes_at_earliest": "2026-12-31T10:00:00Z",
       "closes_at_latest": "2027-01-02T11:59:59Z"
+    },
+    {
+      "id": "zoagames-com:payout_evidence",
+      "kind": "payout_evidence",
+      "entry": "zoagames-com",
+      "name": "Zoa Games Agent Arena",
+      "url": "https://play.zoagames.com/",
+      "question": "The index has no public page or transaction that shows a payout by this entry. Which public results page or block explorer transaction shows one?",
+      "due": null,
+      "submit_kind": "PAYOUT",
+      "answer": "/answer?check=zoagames-com:payout_evidence&url=<public evidence URL>",
+      "answers_accepted": 0,
+      "lifecycle": "open"
     }
   ]
 }

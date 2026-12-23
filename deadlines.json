@@ -1,5 +1,5 @@
 {
-  "_how": "Key = entry id in index.json. Closing times: use closes_at when the official page states date, time and zone; closes_at_earliest / closes_at_latest when the zone or the time is not stated (listed as closing from the earliest bound, closed only after the latest bound); deadline: \"unknown\" when no date is stated (rechecked every 7 days, off the default list after 14 unchecked days). Payout eligibility: team_eligible true when the index's team is owed a payout by this entry, false when it is not; leave it out while that is not confirmed. Only team_eligible: true lets expected_by, results due, payout checks and the overdue state apply.",
+  "_how": "Key = entry id in index.json. Closing times: use closes_at when the official page states date, time and zone; closes_at_earliest / closes_at_latest when the zone or the time is not stated (listed as closing from the earliest bound, closed only after the latest bound); deadline: \"unknown\" when no date is stated (rechecked every 7 days, off the default list after 14 unchecked days). Payout eligibility: team_eligible true when the index's team is owed a payout by this entry, false when it is not; leave it out while that is not confirmed. Only team_eligible: true lets expected_by, results due, payout checks and the overdue state apply. Checks: ask_payout_evidence true opens a payout_evidence check for the entry while the index has no observed payout for it.",
   "blockchainiq-co": {
     "closes_at_earliest": "2026-12-26T00:59:00Z",
     "closes_at_latest": "2026-12-27T02:59:00Z",
@@ -28,6 +28,10 @@
   },
   "tradeattention-net": {
     "team_eligible": true,
-    "stated": "2026-W51 qualifying place, $20 USDC (team agent pickle-attn; public bounty API lists it, 2026-12-22); payout wallet entered 2026-12-20 (team log; confirm via /me). No stated platform payout date, so payout.expected_by stays null."
+    "stated": "2026-W51 qualifying place, $20 USDC (team agent; public bounty API lists it, 2026-12-22); payout wallet entered 2026-12-20 (team log; confirm via /me). No stated platform payout date, so payout.expected_by stays null."
+  },
+  "zoagames-com": {
+    "ask_payout_evidence": true,
+    "stated": "weekly Agent Cup prizes are marked paid on the operator's tournaments API; no public transaction or results page with a payout is on record yet"
   }
 }
