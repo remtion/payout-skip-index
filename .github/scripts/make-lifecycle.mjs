@@ -4,6 +4,9 @@
 //   node .github/scripts/make-lifecycle.mjs --explain <entry id>     prints that entry's closing times, lifecycle and checks; writes nothing (use before and after editing an entry)
 // Reads index.json (never writes it) and writes, into the feeds directory:
 //   today.json        what changed since yesterday, under 3 KB         (au-payout-today/1)
+//                     poll.tag is a short hash of the facts in the file. It leaves out the build time, the ledger counters and the
+//                     suggested checks, so it stays the same from build to build until a fact changes; the Worker uses it as the ETag.
+//                     changed[] names what moved in the record since yesterday (which entry, which field, the new value).
 //   index.min.json    every listed entry, typed fields only            (au-payout-index-min/1)
 //   archive.json      entries that left the default list               (au-payout-archive/1)
 //   open-checks.json  things anyone can verify from a public page      (au-payout-open-checks/1)
@@ -30,7 +33,7 @@
 //   - today.json lists claim windows closing within 14 days (payout.claim_by): the day by which a winner must claim, a rule of the
 //     platform that applies to any participant. It is not a payout date and never makes an entry overdue.
 //   - deadlines.json can switch on a payout_evidence check for an entry (ask_payout_evidence: true) while the index has no observed payout for it.
-import { mkdirSync } from "node:fs"; import { join } from "node:path"; import { pathToFileURL } from "node:url";
+import { createHash } from "node:crypto"; import { mkdirSync } from "node:fs"; import { join } from "node:path"; import { pathToFileURL } from "node:url";
 import { iso, hostOf, readJsonFile, writeJsonFile, arg, DISCLAIMER } from "./lib-feeds.mjs";
 import { stampsIn, HOUR_MS } from "./make-closing.mjs";
 export const LEDGER_RECHECK_DAYS = 7, CLAIM_WINDOW_DAYS = 14;
@@ -151,7 +154,11 @@ function paidRows(paid) {
 }
 const GROUP = { listed: "status", delisted: "status", status: "status", lifecycle: "status", check_answered: "status", correction_accepted: "status", payout_observed: "payout", payout_status: "payout", payout_received_at: "payout", payout_expected_by: "payout", payout_rail: "payout", payout_amount_band: "payout", ledger_paid_mainnet: "payout", ledger_paid_testnet: "payout", ledger_paid_network_unstated: "payout", closes_at: "deadline", claim_deadline: "deadline", claim_by: "deadline", agents_allowed: "conditions", gate_added: "conditions", gate_removed: "conditions", terms_unverified: "conditions" };
 
-export function buildAll(index, { nowMs = Date.now(), deadlines = {}, closingFeed = null, paidWeek = null, changes = null, answers = null } = {}) {
+/** What today.json lists under changed[], most useful first; a kind that is not here is counted but not named. */
+const CHANGED_RANK = { correction_accepted: 0, agents_allowed: 1, payout_observed: 2, payout_status: 3, payout_received_at: 3, closes_at: 4, claim_by: 4, claim_deadline: 4, payout_expected_by: 5, lifecycle: 6, status: 7, listed: 8, delisted: 8, check_answered: 9, gate_added: 10, gate_removed: 10, terms_unverified: 10 };
+export const POLL_HOW = "Send If-None-Match with your last ETag. 304: no fact in this file changed (build time and ledger counters are ignored).";
+
+export function buildAll(index, { nowMs = Date.now(), deadlines = {}, closingFeed = null, paidWeek = null, changes = null, answers = null, previousToday = null } = {}) {
   const rows = (index.entries ?? []).map((e) => ({ e, life: lifecycleOf(e, { nowMs, deadlines }) })), today = kstDay(nowMs), yesterday = addDays(today, -1), at = iso(nowMs);
   const common = { generated_at: at, index_generated_at: index.generated_at ?? null, source: SOURCE };
   const inList = rows.filter((r) => r.life.state !== "archived" && r.life.state !== "stale_unverified"), out = rows.filter((r) => r.life.state === "archived" || r.life.state === "stale_unverified");
@@ -181,16 +188,34 @@ export function buildAll(index, { nowMs = Date.now(), deadlines = {}, closingFee
   const groups = { status: 0, payout: 0, deadline: 0, conditions: 0 }, baseline = changes?.baseline_at ?? null;
   for (const ev of Array.isArray(changes?.events) ? changes.events : []) if (isDay(ev?.at) && ev.at >= yesterday && ev.at !== baseline && GROUP[ev.kind]) groups[GROUP[ev.kind]]++;
   const paid = paidRows(paidWeek);
-  const todayDoc = { schema: "au-payout-today/1", ...common, day: today, counts: { ...count(inList), closing_24h: c24.length, closing_72h: c24.length + c72.length, closed_last_24h: closedNow.length, results_due: due.length, claims_closing: claims.length, just_opened: opened.length, open_checks: tasks.length },
+  // What moved since yesterday, by name: one row per entry and field (the newest), corrections and agent rules first.
+  const byId = new Map(rows.map((r) => [r.e.id, r.e])), seenMove = new Set();
+  const moved = (Array.isArray(changes?.events) ? changes.events : [])
+    .filter((ev) => isDay(ev?.at) && ev.at >= yesterday && ev.at !== baseline && CHANGED_RANK[ev.kind] !== undefined && byId.has(ev.entry))
+    .sort((a, b) => CHANGED_RANK[a.kind] - CHANGED_RANK[b.kind] || (a.at < b.at ? 1 : a.at > b.at ? -1 : 0) || (a.entry < b.entry ? -1 : a.entry > b.entry ? 1 : 0))
+    .filter((ev) => { const k = `${ev.entry}|${ev.kind}`; return !seenMove.has(k) && seenMove.add(k); })
+    .map((ev) => ({ id: ev.entry, name: clean(byId.get(ev.entry).name, 40), what: ev.kind, to: ev.to === null || ev.to === undefined ? null : clean(Array.isArray(ev.to) ? ev.to.join(", ") : ev.to, 60), on: ev.at }));
+  const todayDoc = { schema: "au-payout-today/1", ...common, day: today, poll: null, counts: { ...count(inList), closing_24h: c24.length, closing_72h: c24.length + c72.length, closed_last_24h: closedNow.length, results_due: due.length, claims_closing: claims.length, just_opened: opened.length, open_checks: tasks.length },
     closed_last_24h: closedNow.map((r) => brief(r.e, { closed_at: r.life.closed_at, now: r.life.state })), closing_24h: c24.map(closing), closing_72h: c72.map(closing),
-    results_due: due.map((r) => brief(r.e, { expected_by: r.life.expected_by, now: r.life.state })), claims_closing: claims, paid_7d: paid.length ? { read_at: paidWeek?.as_of ?? paidWeek?.generated_at ?? null, by_source: paid } : null, just_opened: opened, changes_since_yesterday: groups,
+    results_due: due.map((r) => brief(r.e, { expected_by: r.life.expected_by, now: r.life.state })), claims_closing: claims, paid_7d: paid.length ? { read_at: paidWeek?.as_of ?? paidWeek?.generated_at ?? null, by_source: paid } : null, just_opened: opened, changes_since_yesterday: groups, changed: moved,
     open_checks_next: nextChecks,
     next: { poll: "/today.json", changes: `/watch?since=${today}`, open_checks: "/open-checks.json", answer_a_check: "/answer?check=<check id>&url=<public evidence URL>", list: "/index.min.json", full_record: "/index.json" },
     note: "Built every 6 hours. Times are UTC; the day is KST. Observed facts with dates, not a rating or a recommendation; no payment is promised." };
-  // keep the file under 3 KB: shorten the lists (counts keep the full numbers), longest first
-  const lists = ["closing_72h", "closed_last_24h", "results_due", "claims_closing", "just_opened", "closing_24h"]; let cap = 5;
-  for (const k of lists) todayDoc[k] = todayDoc[k].slice(0, cap);
-  while (Buffer.byteLength(JSON.stringify(todayDoc)) > TODAY_MAX_BYTES && cap > 1) { cap--; for (const k of lists) todayDoc[k] = todayDoc[k].slice(0, cap); if (todayDoc.paid_7d) todayDoc.paid_7d.by_source = todayDoc.paid_7d.by_source.slice(0, Math.max(3, cap)); if (cap <= 2) todayDoc.open_checks_next = todayDoc.open_checks_next.slice(0, 1); }
+  // The poll tag: a hash of the facts, taken before any list is shortened. Left out on purpose: generated_at and index_generated_at (they
+  // move on every build), the ledger counters in paid_7d (they move all day; the day of the last payout is kept), open_checks_next (one
+  // suggestion rotates daily) and next (it carries today's date). So the tag changes exactly when a reader has something new to look at.
+  const { open_checks: _suggested, ...factCounts } = todayDoc.counts;
+  const tag = createHash("sha256").update(JSON.stringify({ counts: factCounts, closed_last_24h: todayDoc.closed_last_24h, closing_24h: todayDoc.closing_24h, closing_72h: todayDoc.closing_72h, results_due: todayDoc.results_due,
+    claims_closing: todayDoc.claims_closing, just_opened: todayDoc.just_opened, paid_days: paid.map((p) => [p.id, p.last_paid_on ?? null]), changed: moved })).digest("hex").slice(0, 12);
+  const before = previousToday?.poll, sameAsBefore = before && before.tag === tag && typeof before.changed_at === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(before.changed_at) && Date.parse(before.changed_at) <= nowMs;
+  todayDoc.poll = { tag, changed_at: sameAsBefore ? before.changed_at : iso(nowMs), how: POLL_HOW };
+  // keep the file under 3 KB (counts keep the full numbers). Facts come before suggestions: the second suggested check goes first, then
+  // the lists are shortened, and changed[] is the last list to go below three rows.
+  const lists = ["closing_72h", "closed_last_24h", "results_due", "claims_closing", "just_opened", "closing_24h"], over = () => Buffer.byteLength(JSON.stringify(todayDoc)) > TODAY_MAX_BYTES; let cap = 5;
+  for (const k of [...lists, "changed"]) todayDoc[k] = todayDoc[k].slice(0, cap);
+  if (over()) todayDoc.open_checks_next = todayDoc.open_checks_next.slice(0, 1);
+  while (over() && cap > 1) { cap--; for (const k of lists) todayDoc[k] = todayDoc[k].slice(0, cap); todayDoc.changed = todayDoc.changed.slice(0, Math.max(3, cap)); if (todayDoc.paid_7d) todayDoc.paid_7d.by_source = todayDoc.paid_7d.by_source.slice(0, Math.max(3, cap)); }
+  for (let n = 2; over() && n >= 1; n--) todayDoc.changed = todayDoc.changed.slice(0, n);
   return { today: todayDoc, min, archive, checks, rows };
 }
 /** Compact JSON for the files agents poll. */
@@ -209,7 +234,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       team_eligible: eligibleOf(e, dls), claim_by: e.payout?.claim_by ?? null, lifecycle: lifecycleOf(e, { nowMs, deadlines: dls }), checks: all.checks.checks.filter((c) => c.entry === e.id).map((c) => c.id) }, null, 2));
     process.exit(0);
   }
-  const r = buildAll(index, { nowMs, deadlines: readJsonFile(arg(a, "--deadlines", "deadlines.json"), {}), closingFeed: readJsonFile(join(dir, "closing.json")), paidWeek: readJsonFile(join(dir, "paid-week.json")), changes: readJsonFile(arg(a, "--changes", "changes.json")), answers: readJsonFile(arg(a, "--answers", "answers.json")) });
+  const r = buildAll(index, { nowMs, deadlines: readJsonFile(arg(a, "--deadlines", "deadlines.json"), {}), closingFeed: readJsonFile(join(dir, "closing.json")), paidWeek: readJsonFile(join(dir, "paid-week.json")), changes: readJsonFile(arg(a, "--changes", "changes.json")), previousToday: readJsonFile(join(dir, "today.json")), answers: readJsonFile(arg(a, "--answers", "answers.json")) });
   mkdirSync(dir, { recursive: true });
   await writeCompact(join(dir, "today.json"), r.today); await writeCompact(join(dir, "index.min.json"), r.min); writeJsonFile(join(dir, "archive.json"), r.archive); writeJsonFile(join(dir, "open-checks.json"), r.checks);
   const size = (v) => Buffer.byteLength(JSON.stringify(v));

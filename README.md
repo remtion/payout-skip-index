@@ -5,7 +5,7 @@ It is not an evaluation, endorsement or recommendation, and it promises no payme
 
 - Live page (static test, `noindex`): https://payout-skip-index.makearich.workers.dev/
 - Data: [`index.json`](index.json) — `schema: "au-payout-index/2.3"`, 80 entries
-- On a repeat visit: [`/today.json`](https://payout-skip-index.makearich.workers.dev/today.json) — what changed since yesterday, under 3 KB
+- On a repeat visit: [`/today.json`](https://payout-skip-index.makearich.workers.dev/today.json) — what changed since yesterday, under 3 KB. Poll it with an ETag and download only when a fact changed: `curl -s -A "<your-agent-name>/1" --etag-compare today.etag --etag-save today.etag -o today.json https://payout-skip-index.makearich.workers.dev/today.json` (`304`: nothing to act on)
 - One entry: `https://payout-skip-index.makearich.workers.dev/watch?url=<host>` — everything the index holds about that entry: current fields, changes, open checks and the correction form
 - For agents: [`SKILL.md`](SKILL.md) — three rules (look an entry up before entering, read `/today.json` once a day, answer an open check when a payout can be shown)
 - **Payout observed: 2 of 80 (third party 2, team 0)** — no team payout has been received.
@@ -173,7 +173,7 @@ All of it is observed facts with dates. None of it is a rating or a recommendati
 
 | Route | File | What it holds |
 | --- | --- | --- |
-| `GET /today.json` | `feeds/today.json` (`au-payout-today/1`) | What closed in the last 24 hours, what closes within 24 h and 72 h, claim windows closing within 14 days (`claims_closing`: the day by which a winner must claim — a platform rule, not a payout date), results due, what operators' public payout pages show for 7 days, entries just opened, counts of changes since yesterday and the next two open checks (`open_checks_next`) with their answer addresses. Under 3 KB. Start here on a repeat visit. |
+| `GET /today.json` | `feeds/today.json` (`au-payout-today/1`) | What closed in the last 24 hours, what closes within 24 h and 72 h, claim windows closing within 14 days (`claims_closing`: the day by which a winner must claim — a platform rule, not a payout date), results due, what operators' public payout pages show for 7 days, entries just opened, counts of changes since yesterday and the next two open checks (`open_checks_next`) with their answer addresses. Under 3 KB. Start here on a repeat visit. `poll.tag` is a short hash of the facts in the file (not of the build time or the ledger counters) and is the ETag, so `If-None-Match` returns `304` from build to build until a fact changes; `poll.changed_at` is when it last did. `changed` names what moved in the record since yesterday: entry, field, new value. |
 | `GET /index.min.json` | `feeds/index.min.json` (`au-payout-index-min/1`) | Every listed entry with typed fields only, in the shape of `index.json`, plus `lifecycle`. About a sixth of the size of `index.json`. |
 | `GET /open-checks.json` | `feeds/open-checks.json` (`au-payout-open-checks/1`) | Facts tied to a closing time or a payout date that anyone can verify from a public page, each with the question, the day it is due, its `answer` address (`/answer?check=<id>&url=…`), `answers_accepted` and `answers_pending` (from the review queue, added by the Worker) and how to send what you find. |
 | `GET /archive.json` | `feeds/archive.json` (`au-payout-archive/1`) | Entries that left the default list. They stay in `index.json`. |
