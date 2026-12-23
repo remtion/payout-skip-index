@@ -7,9 +7,13 @@ name: Update feeds (closing, paid-week, changes, today, min, archive, open-check
 # Replaces update-changes.yml (delete that file; both use the same concurrency group, so a leftover copy queues instead of racing).
 # Public repository: no cost, and only the repository's own token is used. Runs every 6 hours and when index.json, deadlines.json or answers.json changes.
 
+# au-104: the Worker's Cron Trigger starts this workflow every 6 hours through workflow_dispatch (the primary trigger).
+# The schedule below stays as a backup: a scheduled run stops at once when feeds/today.json was built less than 5 hours ago.
+
 on:
   schedule:
     - cron: "23 */6 * * *"
+    - cron: "53 1-23/6 * * *"
   push:
     branches: [main]
     paths: [index.json, deadlines.json, answers.json]
@@ -32,21 +36,37 @@ jobs:
         with:
           ref: main
 
+      - name: Backup trigger only — skip when the feeds are fresh
+        id: fresh
+        if: github.event_name == 'schedule'
+        run: |
+          node -e '
+            const fs = require("fs"); let age = Infinity;
+            try { age = (Date.now() - Date.parse(JSON.parse(fs.readFileSync("feeds/today.json", "utf8")).generated_at)) / 3600000; } catch {}
+            const skip = Number.isFinite(age) && age >= 0 && age < 5;
+            console.log(skip ? "feeds/today.json is " + age.toFixed(1) + " h old: nothing to do" : "feeds/today.json is missing or 5 h old or more: rebuilding");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "skip=" + skip + "\n");
+          '
+
       - name: feeds/closing.json
+        if: steps.fresh.outputs.skip != 'true'
         run: node feeds/build_closing.mjs
 
       - name: feeds/paid-week.json (a failed read keeps the file from the last good run)
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.fresh.outputs.skip != 'true'
         continue-on-error: true
         run: node feeds/build_paid_week.mjs
 
       - name: changes.json (index.json and lifecycle against the saved snapshot)
+        if: steps.fresh.outputs.skip != 'true'
         run: node .github/scripts/make-changes.mjs --backfill
 
       - name: feeds/today.json, index.min.json, archive.json, open-checks.json
+        if: steps.fresh.outputs.skip != 'true'
         run: node .github/scripts/make-lifecycle.mjs
 
       - name: Commit the generated files if changed
+        if: steps.fresh.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
