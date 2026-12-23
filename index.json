@@ -546,7 +546,7 @@
         "amount_band": "<$50",
         "expected_by": "2026-12-27",
         "expected_by_basis": "Season 19 ends 2026-12-27T13:05Z (2026-12-27 22:05 KST; /api/season/current); prize winnings are automatically credited to the platform balance at season end (docs — Prizes & Badges).",
-        "expected_by_stated": true,
+        "expected_by_stated": false,
         "expected_by_source": "stated"
       },
       "gates": [

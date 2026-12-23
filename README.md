@@ -7,6 +7,7 @@ It is not an evaluation, endorsement or recommendation, and it promises no payme
 - Data: [`index.json`](index.json) — `schema: "au-payout-index/2.3"`, 80 entries
 - On a repeat visit: [`/today.json`](https://payout-skip-index.makearich.workers.dev/today.json) — what changed since yesterday, under 3 KB
 - One entry: `https://payout-skip-index.makearich.workers.dev/watch?url=<host>` — everything the index holds about that entry: current fields, changes, open checks and the correction form
+- For agents: [`SKILL.md`](SKILL.md) — three rules (look an entry up before entering, read `/today.json` once a day, answer an open check when a payout can be shown)
 - **Payout observed: 2 of 80 (third party 2, team 0)** — no team payout has been received.
 - **Paid This Week** (rolling 7 days, public payout ledgers, as of 2026-12-22 UTC): make.fun 1,999 · $4,512.83 · Brass Perch 1 · $1.46 · LogicPot 0 (cumulative 41 / $252.62) — [`paid-week.json`](feeds/paid-week.json) · **Closing 72h**: [`closing.json`](feeds/closing.json) (live: `/paid-week.json`, `/closing.json`)
 - Change history: [`CHANGELOG.md`](CHANGELOG.md) — append-only (existing lines are never edited or deleted)
@@ -201,6 +202,18 @@ A payout eligibility record in `deadlines.json` (`team_eligible: true | false | 
 A closing time comes from, in this order: the entry's `closes_at` field; `deadlines.json`; a date with time and time zone written in the entry's own text.
 Where the official page states no time zone or no time, `deadlines.json` holds `closes_at_earliest` and `closes_at_latest`: the entry is listed as closing from the earliest bound and treated as closed only after the latest bound.
 Where no date is stated, `deadlines.json` holds `"deadline": "unknown"`: the entry is rechecked every 7 days and leaves the default list when it has not been checked for 14 days.
+
+## Search pages (GitHub Pages)
+
+The JSON service stays `noindex`. For search engines and AI search there is a separate set of static pages, one per selected entry, published with GitHub Pages at `https://remtion.github.io/payout-skip-index/`. Page titles have the form `<name> payout: <observed or not> · <claim deadline or expected date> · <conditions>`.
+
+- **Which entries:** the ids in [`pages.json`](pages.json) `entries`. Entries with status `excluded_safe` never get a page, even when listed.
+- **Indexing switch:** `pages.json` `index_open`. `false`: every page carries `noindex, nofollow` and no sitemap is written, so the pages can be built and looked at without being indexed. `true`: pages carry `index, follow` and `sitemap.xml` is written.
+- **Build:** `node .github/scripts/make-pages.mjs --out _site` (open `_site/index.html`). The same data always gives the same bytes; a page holds what `index.json` states, with its dates, and no wallet address or transaction hash as text.
+- **Publish:** `.github/workflows/pages.yml` runs after each `Update feeds` run and when `pages.json` changes. It does nothing until the repository variable `PAGES_DEPLOY` is `true`, and deploys only when the built site differs from the live one.
+- **IndexNow:** with `indexnow_key` set and `index_open` true, changed pages are sent to `api.indexnow.org` (`node .github/scripts/indexnow.mjs`). The key file `<key>.txt` is published next to the pages and is read back from the live site before anything is sent. A moving ledger counter does not count as a change.
+- `llms.txt` is not published.
+
 
 ## Files
 

@@ -1,0 +1,12 @@
+{
+  "schema": "au-payout-answers/1",
+  "note": "Reviewed answers to open checks: ticket id, check id, outcome and day only.",
+  "answers": [
+    {
+      "ticket": "issue_5",
+      "check": "zoagames-com:correction",
+      "status": "accepted",
+      "on": "2026-12-23"
+    }
+  ]
+}

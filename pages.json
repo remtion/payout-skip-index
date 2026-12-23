@@ -1,0 +1,9 @@
+{
+  "_how": "Which entries get a search page, and whether search engines may index them. entries: entry ids from index.json (excluded entries never get a page, even when listed). index_open: false = every page says noindex and no sitemap is written; true = pages say index, follow and sitemap.xml is written. indexnow_key: 8–128 letters, digits or hyphens; when set, <key>.txt is published next to the pages and changed pages are sent to IndexNow while index_open is true. verification: optional site-verification tokens for the first page.",
+  "site": "https://remtion.github.io/payout-skip-index",
+  "worker": "https://payout-skip-index.makearich.workers.dev",
+  "index_open": false,
+  "entries": ["agentpit-dev", "dorahacks-io", "make-fun", "manual-frontieror", "manual-openpoker", "quote-trade", "zoagames-com", "logicpot-com", "brassperch-com"],
+  "indexnow_key": null,
+  "verification": {}
+}
