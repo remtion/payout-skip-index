@@ -1,0 +1,68 @@
+name: Pages (search pages for selected entries)
+
+# Builds the static pages for the entries named in pages.json and publishes them with GitHub Pages.
+#   - Runs after every "Update feeds" run, when pages.json or the page script changes, and by hand.
+#   - Does nothing until the repository variable PAGES_DEPLOY is "true" (Settings → Secrets and variables → Actions → Variables),
+#     so it cannot fail before Pages is switched on (Settings → Pages → Source: GitHub Actions).
+#   - Deploys only when the built site differs from the live one.
+#   - Sends changed pages to IndexNow only while pages.json has index_open true and an indexnow_key.
+# Public repository: no cost. Only the repository's own token is used; this workflow cannot write to the repository.
+
+on:
+  workflow_run:
+    workflows: ["Update feeds (closing, paid-week, changes, today, min, archive, open-checks)"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: [pages.json, .github/scripts/make-pages.mjs, .github/scripts/indexnow.mjs]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    if: vars.PAGES_DEPLOY == 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Build the pages
+        run: node .github/scripts/make-pages.mjs --out _site
+
+      - name: Compare with the live site
+        id: plan
+        run: node .github/scripts/indexnow.mjs plan --site-dir _site --out _plan.json
+
+      - name: Configure Pages
+        if: steps.plan.outputs.deploy == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload the site
+        if: steps.plan.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deploy
+        if: steps.plan.outputs.deploy == 'true'
+        uses: actions/deploy-pages@v4
+
+      - name: IndexNow (only while index_open is true and a key is set)
+        if: steps.plan.outputs.submit == 'true'
+        continue-on-error: true
+        run: node .github/scripts/indexnow.mjs submit --site-dir _site --plan _plan.json --wait 120
