@@ -561,6 +561,25 @@
         "discord"
       ]
     },
+    "aibtc-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "sBTC (Stacks)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "payout_address",
+        "wallet_signature"
+      ]
+    },
     "ammora-org": {
       "lifecycle": "open",
       "status": "open_read_only",
@@ -583,12 +602,12 @@
       "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "stated",
-      "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
       "payout_received_at": null,
       "payout_expected_by": null,
-      "payout_rail": "credits / USDC",
-      "payout_amount_band": "unverified",
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "<$50",
       "claim_deadline": null,
       "claim_by": null,
       "closes_at": null,
@@ -596,6 +615,25 @@
       "gates": [
         "free_entry",
         "paid_entry"
+      ]
+    },
+    "basedagents": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "deposit",
+        "payout_address"
       ]
     },
     "clawbluff-com": {

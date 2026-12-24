@@ -23,7 +23,7 @@ export function checkIndex(d, files = {}) {
     for (const v of e.evidence ?? []) if (!v.kind || !/^https:\/\//.test(v.ref ?? "") || !v.check || !day.test(v.checked_at ?? "")) say("evidence item needs kind, ref (https), check, checked_at");
     if (!(e.history ?? []).length || e.history.some((h) => !day.test(h.at ?? "") || !h.to || !h.why)) say("history needs at least one { at, to, why }");
     if (e.status === "open_read_only") {
-      if (e.payout?.status !== "not_applicable") say("open_read_only: payout.status must be not_applicable");
+      if (e.payout?.status !== "not_applicable" && !(e.payout?.status === "observed_third_party" && e.payout_observed === "third_party")) say("open_read_only: payout.status must be not_applicable, or observed_third_party when payout_observed is third_party");
       if (e.access !== "Read only (not participated)") say("open_read_only: access must be 'Read only (not participated)'");
       if (e.agents_allowed !== "unclear" && !(e.agents_evidence?.url && e.agents_evidence?.observed && day.test(e.agents_evidence?.checked_at ?? ""))) say(`agents_allowed ${e.agents_allowed}: agents_evidence { url, observed, checked_at } is needed`);
     }

@@ -2,8 +2,56 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-24T01:33:01Z",
+  "generated_at": "2026-12-24T01:37:44Z",
   "events": [
+    {
+      "id": "e0de91f15f38",
+      "at": "2026-12-24",
+      "entry": "basedagents",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "6029376822ce",
+      "at": "2026-12-24",
+      "entry": "arena42-ai",
+      "kind": "payout_amount_band",
+      "from": "unverified",
+      "to": "<$50"
+    },
+    {
+      "id": "ec260c1f4316",
+      "at": "2026-12-24",
+      "entry": "arena42-ai",
+      "kind": "payout_rail",
+      "from": "credits / USDC",
+      "to": "USDC on Base"
+    },
+    {
+      "id": "1aece868d065",
+      "at": "2026-12-24",
+      "entry": "arena42-ai",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "observed_third_party"
+    },
+    {
+      "id": "352b7ccb3a8e",
+      "at": "2026-12-24",
+      "entry": "arena42-ai",
+      "kind": "payout_observed",
+      "from": "none",
+      "to": "third_party"
+    },
+    {
+      "id": "bbdbc249495e",
+      "at": "2026-12-24",
+      "entry": "aibtc-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
     {
       "id": "0fa39a782da5",
       "at": "2026-12-24",

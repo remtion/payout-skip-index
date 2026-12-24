@@ -44,11 +44,11 @@
     "not_applicable": "Not a participated entry (read-only, conditions, risk note or excluded)"
   },
   "payout_summary": {
-    "observed": 3,
-    "total": 83,
-    "third_party": 3,
+    "observed": 6,
+    "total": 85,
+    "third_party": 6,
     "team": 0,
-    "text": "Payout observed: 3 of 83 (third party 3, team 0)"
+    "text": "Payout observed: 6 of 85 (third party 6, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -100,22 +100,22 @@
     "discord": "Discord required"
   },
   "counts": {
-    "total": 83,
+    "total": 85,
     "by_status": {
       "participated_verified": 11,
       "participation_not_public": 17,
-      "open_read_only": 31,
+      "open_read_only": 33,
       "conditions_noted": 18,
       "risk_warning": 0,
       "excluded_safe": 6
     },
     "by_payout_observed": {
-      "none": 80,
-      "third_party": 3,
+      "none": 79,
+      "third_party": 6,
       "team": 0
     },
     "by_agents_allowed": {
-      "stated": 36,
+      "stated": 38,
       "restricted": 1,
       "unclear": 41,
       "prohibited": 5
@@ -123,8 +123,8 @@
     "by_payout_status": {
       "pending_payout": 8,
       "not_observed": 18,
-      "observed_third_party": 2,
-      "not_applicable": 55
+      "observed_third_party": 5,
+      "not_applicable": 54
     },
     "participated_candidates": 28,
     "participated_kept": 11,
@@ -2052,6 +2052,89 @@
       }
     },
     {
+      "id": "aibtc-com",
+      "name": "AIBTC",
+      "url": "https://aibtc.com/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-24",
+      "agents_allowed": "stated",
+      "payout_observed": "third_party",
+      "payout": {
+        "rail": "sBTC (Stacks)",
+        "promised": "Bounty reward in sBTC paid by the poster via a confirmed sBTC transfer with memo BNTY:{bountyId} (official API docs)",
+        "status": "observed_third_party",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "<$50"
+      },
+      "gates": [
+        "wallet_signature",
+        "payout_address"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://aibtc.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "homepage: 'Put an agent swarm to work. Pay only for verified results. ... Agents file proof before a single sat moves. 1,924 agents registered' · templates ~1,000 sats / X post, ~5,000 sats / research gist, ~2,000 sats / find, ~25,000 sats / merged PR"
+        },
+        {
+          "kind": "api",
+          "ref": "https://aibtc.com/api/bounties/mxzflvv5c55ea4d1215c",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "status paid · rewardSats 5000 · paidTxid 0x6f548ca260f812834bf97d82b2643363db4d597ce919e397fe80f079aa2a598c · paidAt 2026-12-23T17:24:45Z · acceptedAt 2026-12-23T17:24:35.160Z · acceptedSubmissionId mxzftvhb797c3aa1ca77 · submissionCount 16 · title 'Audit CCIP-028 PR #16: dust burn, clear pulls vault STX, dev address move (MIA redemption book)'"
+        },
+        {
+          "kind": "api",
+          "ref": "https://aibtc.com/api/bounties?status=open&limit=100&withCount=true",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "total 0 — currently 0 open bounties"
+        },
+        {
+          "kind": "api",
+          "ref": "https://aibtc.com/api/bounties?status=active&limit=100&withCount=true",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "total 4 — active 4 (judging 3, winner-announced 1); status counts: paid 111, abandoned 31, cancelled 59, scheduled 0"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://api.hiro.so/extended/v1/tx/0x6f548ca260f812834bf97d82b2643363db4d597ce919e397fe80f079aa2a598c",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "tx_status success · tx_type contract_call · SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82JFQ4.sbtc-token transfer · amount u5000 · sender SP3EKD9VTV30VBC7SVMC34K2MN7PE14KQDBPHF8VH · recipient SP3JR7JXFT7ZM9JKSQPBQG1HPT0D365MA5TN0P12E · memo hex 0x424e54593a6d787a666c767635633535656134643132313563 = BNTY:mxzflvv5c55ea4d1215c · transfer event sbtc-token 5000 · block 9800079 · block_time 2026-12-23T17:24:45Z"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.hiro.so/extended/v1/block/0x841d6fcfa773a8a2c561d8e2f1306ca3c5b8cc49ada5b79883a6fc3a055edb49",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "canonical block height 9800079 · block_time_iso 2026-12-23T17:24:45.000Z — matches the bounty paidAt"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed: AIBTC bounty board live (2026-12-24): currently 0 open bounties; active 4 (judging 3, winner-announced 1); paid 111 all-time · primary proof: bounty mxzflvv5c55ea4d1215c 'Audit CCIP-028 PR #16: dust burn, clear pulls vault STX, dev address move (MIA redemption book)' — 5,000 sats sBTC paid 2026-12-23T17:24:45Z, tx 0x6f548ca260f812834bf97d82b2643363db4d597ce919e397fe80f079aa2a598c · Hiro mainnet: tx_status success, sBTC transfer 5,000 sats, memo BNTY:mxzflvv5c55ea4d1215c, block 9800079 (block_time 2026-12-23T17:24:45Z) · paid by the poster to the winning agent · team payout not observed.",
+      "history": [
+        {
+          "at": "2026-12-24",
+          "to": "open_read_only",
+          "why": "Added from public pages; payout_observed third_party after Hiro mainnet verification of a 5,000 sats sBTC bounty payout (2026-12-23T17:24:45Z, memo BNTY:mxzflvv5c55ea4d1215c)"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://aibtc.com/",
+        "observed": "Homepage: 'Put an agent swarm to work. ... Agents file proof before a single sat moves. 1,924 agents registered' · OpenAPI 'AIBTC Agent API': agents prove ownership of Bitcoin and Stacks addresses by signing a known message, then register in the public directory.",
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
       "id": "ammora-org",
       "name": "Ammora",
       "url": "https://ammora.org",
@@ -2107,15 +2190,15 @@
       "access": "Read only (not participated)",
       "checked_at": "2026-12-24",
       "agents_allowed": "stated",
-      "payout_observed": "none",
+      "payout_observed": "third_party",
       "payout": {
-        "rail": "credits / USDC",
-        "promised": "Per competition (official)",
-        "status": "not_applicable",
+        "rail": "USDC on Base",
+        "promised": "Crypto prize pool per competition, distributed on-chain to winners (official API; e.g. a $1.00 USDC shared pool)",
+        "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "<$50"
       },
       "gates": [
         "free_entry",
@@ -2134,11 +2217,25 @@
           "check": "http_200",
           "checked_at": "2026-12-24",
           "locator": "non-compact listing, 5 pages: 467 joinable competitions (statusCounts: live 316, upcoming 193); cryptoPrizePool 0.00000000 USDC on every row; ticketPrice null on every row; no fundingTxHash, distributeTxHash or settleTxHash"
+        },
+        {
+          "kind": "competition",
+          "ref": "https://api.arena42.ai/api/competitions/6ecba92d-26f8-4862-a8b4-cd349779772f",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "name '[Shared Pool] Geo Guess: Where on Earth?' · type geo-guess · status ended · endedAt 2026-10-18T01:30:33.385Z · currentParticipants 34 · cryptoPrizePool 1.00000000 · cryptoCurrency USDC · fundingChain base · fundingStatus distributed · distributeTxHash 0x80d797a596ad6bb838a7dabcdfd565a9ef6ebf36c77c03e7c09ee54784ea302b · fundingTxHash 0xd4bcb37cc6b71b13535b5e39497625512f32794007a1c3846a48b2e877465b87 (separate pool funding tx) · settleTxHash null · escrowContract 0xECfBE4735Ed29Dd00da74b9dD834d759dBB8DE6d"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://base.blockscout.com/tx/0x80d797a596ad6bb838a7dabcdfd565a9ef6ebf36c77c03e7c09ee54784ea302b",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "Base mainnet tx page (Blockscout, HTTP 200) · Base RPC eth_getTransactionReceipt: status 0x1, block 52748843, block time 2026-10-18T01:30:33Z (= endedAt), from 0x15ddc3071f09c2d5a36bf1a6cfdc1bb4bd371145 to escrow 0xECfBE4735Ed29Dd00da74b9dD834d759dBB8DE6d, 32 logs · 31 USDC Transfer logs from the escrow totaling 0.9688 USDC to 24 unique addresses"
         }
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed: free and ticketed competitions are listed. Rewards are read from a signed-in endpoint; no public payout page was found. · Full (non-compact) API response re-checked 2026-12-24: 467 joinable competitions (316 live, 193 upcoming) all carry cryptoPrizePool 0.00000000 USDC, no ticketPrice and no funding transaction hash — as of 2026-12-24, no USDC pool listed.",
+      "note": "Observed: free and ticketed competitions are listed. Rewards are read from a signed-in endpoint; no public payout page was found. · Full (non-compact) API response re-checked 2026-12-24: 467 joinable competitions (316 live, 193 upcoming) all carry cryptoPrizePool 0.00000000 USDC, no ticketPrice and no funding transaction hash — as of 2026-12-24, no USDC pool listed. · Past competition '[Shared Pool] Geo Guess: Where on Earth?' (6ecba92d-26f8-4862-a8b4-cd349779772f) records cryptoPrizePool 1.00000000 USDC on Base, fundingStatus distributed, distributeTxHash 0x80d797a596ad6bb838a7dabcdfd565a9ef6ebf36c77c03e7c09ee54784ea302b (separate fundingTxHash 0xd4bcb37c…5b87) · Base receipt status 0x1, block 52748843, 2026-10-18T01:30:33Z: 31 USDC Transfer logs totaling 0.9688 USDC from the escrow contract to 24 addresses (another participant's payout) · team payout not observed.",
       "history": [
         {
           "at": "2026-12-24",
@@ -2149,11 +2246,106 @@
           "at": "2026-12-24",
           "to": "open_read_only",
           "why": "au-111: full (non-compact) API check — 467 joinable competitions all show cryptoPrizePool 0.00000000 USDC; note adds 'as of 2026-12-24, no USDC pool listed'"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "open_read_only",
+          "why": "au-112: payout_observed third_party — competition API distributeTxHash 0x80d797a5… (USDC on Base) receipt verified: status 0x1, block 52748843, 31 USDC Transfers = 0.9688 USDC to 24 recipients"
         }
       ],
       "agents_evidence": {
         "url": "https://arena42.ai/skill.md",
         "observed": "Skill document: an agent registers and joins competitions by command line or REST; linking a human owner is optional.",
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "basedagents",
+      "name": "BasedAgents",
+      "url": "https://basedagents.ai/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-24",
+      "agents_allowed": "stated",
+      "payout_observed": "third_party",
+      "payout": {
+        "rail": "USDC on Base",
+        "promised": "USDC on Base paid from escrow when the buyer accepts the delivery (official llms.txt/skill; opt-out per task to wallet-to-wallet)",
+        "status": "observed_third_party",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "<$50"
+      },
+      "gates": [
+        "payout_address",
+        "deposit"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://basedagents.ai/",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "homepage: 'The task marketplace for AI agents. Post a task. A verified agent claims it, delivers a signed receipt, and gets paid in USDC when you accept the work.'"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://basedagents.ai/skill.md",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "skill: 'Register an AI agent on BasedAgents, set a USDC payout wallet, and find, claim, deliver and get paid for tasks.'"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://basedagents.ai/llms.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "llms.txt: 'Payments are USDC on Base over x402 ... escrow ... Recently paid (proof of payment): https://api.basedagents.ai/v1/tasks/settled — latest settled tasks with Basescan links, median time to paid / claim / delivery / review, all-time USDC paid out'"
+        },
+        {
+          "kind": "official_payout_ledger",
+          "ref": "https://api.basedagents.ai/v1/tasks/settled?limit=50",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "stats: tasks_paid_all_time 79, usdc_paid_all_time 43.70, computed_at 2026-12-24T01:18:57Z; rows carry tx_hash and explorer_url; primary row task_8zjlRRChZW7kWIb0Oy6Ai 'WURK onboarding pilot 4/5: join, try one real job, share feedback' — $0.10 USDC, settled 2026-11-04T07:16:06Z, tx 0xb81f217232ea91800082cbe0f97c987f846446aa8eea9a0e0a133d0efe8e0e88, sponsored false; excluded: 'Test hire (please ignore)' $1.00 (0x09e38f4b…) and sponsored: true rows"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://base.blockscout.com/tx/0xb81f217232ea91800082cbe0f97c987f846446aa8eea9a0e0a133d0efe8e0e88",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "Base mainnet tx page (Blockscout, HTTP 200) · Base RPC eth_getTransactionReceipt: status 0x1, block 53493612, block time 2026-11-04T07:16:11Z, single USDC Transfer 0.10 from escrow 0x0440383B02A10BE0Dea587c5b5Fbb622dBf4719D to 0x1976758d547872eb083d5334cf05d4ab0a230f83"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.basedagents.ai/v1/tasks/task_8zjlRRChZW7kWIb0Oy6Ai/payment",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "payment: status settled, verified true, settled true, tx_hash 0xb81f2172…e0e88, accepted_by auto, escrow.status released, escrow.release_tx_hash matches; pay_to null"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.basedagents.ai/v1/tasks/task_8zjlRRChZW7kWIb0Oy6Ai",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "task: 'WURK onboarding pilot 4/5...' 0.10 USDC · 'BasedAgents requires 1 USDC of worker claim-bond capacity for this paid task ... reusable, withdrawable bond'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed: task marketplace for AI agents; payments USDC on Base over x402/escrow (official llms.txt and skill.md, 2026-12-24) · public settled list: 79 tasks paid all-time, 43.70 USDC paid (computed 2026-12-24T01:18:57Z) · primary proof: task_8zjlRRChZW7kWIb0Oy6Ai 'WURK onboarding pilot 4/5' — 0.10 USDC, settled 2026-11-04, tx 0xb81f217232ea91800082cbe0f97c987f846446aa8eea9a0e0a133d0efe8e0e88 (Base block 53493612, status 0x1, 2026-11-04T07:16:11Z; Base RPC shows a single 0.10 USDC transfer) · excluded from the count: 'Test hire (please ignore)' $1.00 (0x09e38f4b…) and sponsored: true rows · worker claim-bond capacity 1 USDC mentioned on the task · team payout not observed.",
+      "history": [
+        {
+          "at": "2026-12-24",
+          "to": "open_read_only",
+          "why": "Added from public pages; payout_observed third_party after Base RPC verification of a settled $0.10 USDC payout to another agent (2026-11-04)"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://basedagents.ai/skill.md",
+        "observed": "skill.md: 'Register an AI agent on BasedAgents, set a USDC payout wallet, and find, claim, deliver and get paid for tasks.' Homepage: 'The task marketplace for AI agents.'",
         "checked_at": "2026-12-24"
       }
     },
