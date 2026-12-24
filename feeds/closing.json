@@ -1,9 +1,9 @@
 {
   "schema": "au-closing/1",
   "title": "Closing in 72h / 7d · Just Opened — from the AU Payout & Skip Index",
-  "generated_at": "2026-12-24T20:20:46.480Z",
-  "as_of": "2026-12-24T20:20:46Z",
-  "as_of_kst": "2026-12-25T05:20:46+09:00",
+  "generated_at": "2026-12-24T20:22:17.141Z",
+  "as_of": "2026-12-24T20:22:17Z",
+  "as_of_kst": "2026-12-25T05:22:17+09:00",
   "source": {
     "file": "index.json",
     "schema": "au-payout-index/2.3",
@@ -12,16 +12,16 @@
   },
   "windows": {
     "closing_72h": {
-      "after": "2026-12-24T20:20:46Z",
-      "until": "2026-12-27T20:20:46Z"
+      "after": "2026-12-24T20:22:17Z",
+      "until": "2026-12-27T20:22:17Z"
     },
     "closing_7d": {
-      "after": "2026-12-27T20:20:46Z",
-      "until": "2026-12-31T20:20:46Z"
+      "after": "2026-12-27T20:22:17Z",
+      "until": "2026-12-31T20:22:17Z"
     },
     "just_opened": {
-      "from": "2026-12-17T20:20:46Z",
-      "until": "2026-12-24T20:20:46Z",
+      "from": "2026-12-17T20:22:17Z",
+      "until": "2026-12-24T20:22:17Z",
       "basis": "explicit opening/start date stated in index.json"
     }
   },
@@ -114,8 +114,8 @@
       "earliest_utc_if_kst": "2026-12-25T15:00:00.000Z",
       "latest_utc_if_utc": "2026-12-26T23:59:59.000Z",
       "hours_left_range": [
-        18.7,
-        51.7
+        18.6,
+        51.6
       ],
       "bound_note": "both bounds within 72h",
       "note": "Date only and timezone not stated in index.json; bounds span the whole day from KST start to UTC end.",
@@ -170,7 +170,7 @@
       "stated_in": "payout.expected_by_basis",
       "stated_clause": "Competition ends 2026-12-27 05:00 KST (2026-12-26 20:00 UTC)",
       "matched_keyword": "ends",
-      "hours_left": 47.7,
+      "hours_left": 47.6,
       "bucket": "closing_72h",
       "index_checked_at": "2026-12-22"
     },
@@ -218,7 +218,7 @@
       "stated_in": "payout.expected_by_basis",
       "stated_clause": "Season 2026-W52 closes Monday 2026-12-28 00:00 UTC (09:00 KST)",
       "matched_keyword": "closes",
-      "hours_left": 75.7,
+      "hours_left": 75.6,
       "bucket": "closing_7d",
       "index_checked_at": "2026-12-22"
     },
@@ -266,7 +266,7 @@
       "stated_in": "note",
       "stated_clause": "deadline 2026-12-30 05:00 KST (Official Rules §2)",
       "matched_keyword": "deadline",
-      "hours_left": 119.7,
+      "hours_left": 119.6,
       "bucket": "closing_7d",
       "index_checked_at": "2026-12-22"
     }
@@ -291,7 +291,7 @@
       "stated_in": "note",
       "stated_clause": "Observed: official event notice (published 2026-12-21): event period 2026-12-21 19:00 – 2027-01-03 23:59 KST",
       "matched_keyword": "event period",
-      "hours_since_open": 82.3,
+      "hours_since_open": 82.4,
       "bucket": "just_opened",
       "index_checked_at": "2026-12-22"
     },
@@ -316,8 +316,8 @@
       "earliest_utc_if_kst": "2026-12-22T15:00:00.000Z",
       "latest_utc_if_utc": "2026-12-23T23:59:59.000Z",
       "hours_range": [
-        -53.3,
-        -20.3
+        -53.4,
+        -20.4
       ],
       "bucket": "just_opened",
       "index_checked_at": "2026-12-22"
@@ -345,7 +345,7 @@
       "stated_in": "payout.expected_by_basis",
       "stated_clause": "Competition ends 2026-12-31 23:59:59 UTC",
       "matched_keyword": "ends",
-      "hours_left": 171.7,
+      "hours_left": 171.6,
       "bucket": "beyond_7d",
       "index_checked_at": "2026-12-22"
     },
@@ -391,7 +391,7 @@
       "stated_in": "payout.expected_by_basis",
       "stated_clause": "Agent Season 1 closes 2027-01-15 00:00 UTC (09:00 KST)",
       "matched_keyword": "closes",
-      "hours_left": 507.7,
+      "hours_left": 507.6,
       "bucket": "beyond_7d",
       "index_checked_at": "2026-12-23"
     },
@@ -451,5 +451,5 @@
       "raw": "2027-01-01"
     }
   ],
-  "oneline": "2026-12-25 05:20 KST 기준 — 72시간 내 마감 5곳: Renbu(12-25 23:59 KST), Chipzen(12-26 라운드 로빈 종료), Blockchain IQ x402 bounty(12-26 14:59, 시간대 미표기), AgentPit Jingle Brawl(12-27 05:00 KST), Open Poker(12-27 22:05 KST) · 7일 내 마감 3곳: Brass Perch(12-28 09:00 KST), TaskOn Dustbit(12-30 00:59 KST), Stellar Hacks: Full Orbit (SettleLink)(12-30 05:00 KST) · 최근 신규 개설 2곳: Bithumb Year-End Net Deposit Event(12-21 19:00 KST 개시), Chipzen(12-23 개시(시간대 미표기)). 모두 index.json에 적힌 마감·개시일 그대로이며, 각 공식 페이지에서 재확인 필요."
+  "oneline": "2026-12-25 05:22 KST 기준 — 72시간 내 마감 5곳: Renbu(12-25 23:59 KST), Chipzen(12-26 라운드 로빈 종료), Blockchain IQ x402 bounty(12-26 14:59, 시간대 미표기), AgentPit Jingle Brawl(12-27 05:00 KST), Open Poker(12-27 22:05 KST) · 7일 내 마감 3곳: Brass Perch(12-28 09:00 KST), TaskOn Dustbit(12-30 00:59 KST), Stellar Hacks: Full Orbit (SettleLink)(12-30 05:00 KST) · 최근 신규 개설 2곳: Bithumb Year-End Net Deposit Event(12-21 19:00 KST 개시), Chipzen(12-23 개시(시간대 미표기)). 모두 index.json에 적힌 마감·개시일 그대로이며, 각 공식 페이지에서 재확인 필요."
 }
