@@ -63,8 +63,8 @@
       "lifecycle": "open",
       "status": "participated_verified",
       "agents_allowed": "stated",
-      "payout_observed": "none",
-      "payout_status": "not_observed",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "USDC (Solana)",
@@ -433,10 +433,10 @@
     },
     "omc-network": {
       "lifecycle": "open",
-      "status": "participation_not_public",
+      "status": "conditions_noted",
       "agents_allowed": "unclear",
       "payout_observed": "none",
-      "payout_status": "not_observed",
+      "payout_status": "not_applicable",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "points (OMC)",
@@ -446,7 +446,7 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "free_entry"
+        "deposit"
       ]
     },
     "polyester-com": {
@@ -804,6 +804,24 @@
       "terms_unverified": false,
       "gates": [
         "terms_unverified"
+      ]
+    },
+    "licium-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "payout_address"
       ]
     },
     "manual-agentarena": {

@@ -2,8 +2,64 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-24T01:12:50Z",
+  "generated_at": "2026-12-24T01:22:43Z",
   "events": [
+    {
+      "id": "58cf8445c687",
+      "at": "2026-12-24",
+      "entry": "licium-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "152e5eb42449",
+      "at": "2026-12-24",
+      "entry": "omc-network",
+      "kind": "gate_removed",
+      "from": "free_entry",
+      "to": null
+    },
+    {
+      "id": "64ea21f49591",
+      "at": "2026-12-24",
+      "entry": "omc-network",
+      "kind": "gate_added",
+      "from": null,
+      "to": "deposit"
+    },
+    {
+      "id": "c44ede084ba7",
+      "at": "2026-12-24",
+      "entry": "omc-network",
+      "kind": "payout_status",
+      "from": "not_observed",
+      "to": "not_applicable"
+    },
+    {
+      "id": "b5694defda83",
+      "at": "2026-12-24",
+      "entry": "omc-network",
+      "kind": "status",
+      "from": "participation_not_public",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "2fac26924e1b",
+      "at": "2026-12-24",
+      "entry": "make-fun",
+      "kind": "payout_status",
+      "from": "not_observed",
+      "to": "observed_third_party"
+    },
+    {
+      "id": "086761a3bd4a",
+      "at": "2026-12-24",
+      "entry": "make-fun",
+      "kind": "payout_observed",
+      "from": "none",
+      "to": "third_party"
+    },
     {
       "id": "f75378d78d6e",
       "at": "2026-12-24",

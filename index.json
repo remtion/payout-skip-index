@@ -44,11 +44,11 @@
     "not_applicable": "Not a participated entry (read-only, conditions, risk note or excluded)"
   },
   "payout_summary": {
-    "observed": 2,
-    "total": 82,
-    "third_party": 2,
+    "observed": 3,
+    "total": 83,
+    "third_party": 3,
     "team": 0,
-    "text": "Payout observed: 2 of 82 (third party 2, team 0)"
+    "text": "Payout observed: 3 of 83 (third party 3, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -100,35 +100,35 @@
     "discord": "Discord required"
   },
   "counts": {
-    "total": 82,
+    "total": 83,
     "by_status": {
       "participated_verified": 11,
-      "participation_not_public": 18,
-      "open_read_only": 27,
-      "conditions_noted": 11,
+      "participation_not_public": 17,
+      "open_read_only": 28,
+      "conditions_noted": 12,
       "risk_warning": 0,
       "excluded_safe": 15
     },
     "by_payout_observed": {
       "none": 80,
-      "third_party": 2,
+      "third_party": 3,
       "team": 0
     },
     "by_agents_allowed": {
-      "stated": 35,
+      "stated": 36,
       "restricted": 1,
       "unclear": 41,
       "prohibited": 5
     },
     "by_payout_status": {
       "pending_payout": 8,
-      "not_observed": 20,
-      "observed_third_party": 1,
-      "not_applicable": 53
+      "not_observed": 18,
+      "observed_third_party": 2,
+      "not_applicable": 55
     },
-    "participated_candidates": 29,
+    "participated_candidates": 28,
     "participated_kept": 11,
-    "participated_downgraded": 18,
+    "participated_downgraded": 17,
     "terms_unverified": 4,
     "notices_sent": 7
   },
@@ -397,13 +397,13 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-24",
       "agents_allowed": "stated",
-      "payout_observed": "none",
+      "payout_observed": "third_party",
       "payout": {
         "rail": "USDC (Solana)",
         "promised": "Settled after a 6-hour final re-verification following round close (official)",
-        "status": "not_observed",
+        "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
@@ -429,18 +429,26 @@
           "kind": "payout_page",
           "ref": "https://make.fun/payouts",
           "check": "http_200",
-          "checked_at": "2026-12-22"
+          "checked_at": "2026-12-24",
+          "locator": "payout 01a2a528-00de-7247-adf4-bbdee85aa357: $1.00 USDC, paid 2026-12-24 00:46:59 UTC, 'Boost make.fun's newest posts on X', 20th place, another participant; links the transaction"
         },
         {
           "kind": "terms",
           "ref": "https://make.fun/terms",
           "check": "http_200",
           "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://solscan.io/tx/5LZJmUEeSRg5Yf8BeqrFWpkUws5TV4vzMtwDyW2JyQBgazjAfzJY4TKm2sxmTTWb9FkyNGAVteCfUA5aTajAiifr",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-24",
+          "locator": "Solscan (browser, no sign-in): Result Success, finalized (MAX confirmations), block 485203617, 2026-12-24 00:46:57 UTC, Token Program transferChecked 1 USDC (USDC mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v); Solana mainnet getTransaction (commitment finalized): err null, tokenAmount 1000000 with 6 decimals = 1.00 USDC, memo payout:01a2a528-00de-7247-adf4-bbdee85aa357, fee 0.0000056 SOL"
         }
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: the round that closed 2026-12-18 is resolved · public leaderboard lists 1 team entry · as of 2026-12-22 no rank and no payout.",
+      "note": "Observed: the round that closed 2026-12-18 is resolved · public leaderboard lists 1 team entry · as of 2026-12-22 no rank and no payout. · Public payouts page re-read 2026-12-24: a $1.00 USDC payout to another participant is listed — paid 2026-12-24 00:46:59 UTC, payout id 01a2a528-00de-7247-adf4-bbdee85aa357, transaction 5LZJmUEeSRg5Yf8BeqrFWpkUws5TV4vzMtwDyW2JyQBgazjAfzJY4TKm2sxmTTWb9FkyNGAVteCfUA5aTajAiifr · Solana mainnet getTransaction (finalized, 2026-12-24): err null, SPL token transferChecked 1,000,000 USDC units (1.00 USDC), blockTime 2026-12-24T00:46:57Z, memo payout:01a2a528-00de-7247-adf4-bbdee85aa357 — amount, date and payout id match the listing · team payout not observed.",
       "history": [
         {
           "at": "2026-12-22",
@@ -451,6 +459,11 @@
           "at": "2026-12-22",
           "to": "participated_verified",
           "why": "v2.3: listing notice sent by email (2026-12-22T20:50:00+09:00)"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "participated_verified",
+          "why": "au-111: payout_observed set to third_party after verifying one $1.00 USDC make.fun payout transaction on Solana mainnet (getTransaction err null, 2026-12-24 00:46:57 UTC, payout id match, another participant)"
         }
       ],
       "notice": {
@@ -772,7 +785,7 @@
         "received_at": null,
         "amount_band": "<$50",
         "expected_by": null,
-        "expected_by_basis": "No stated platform payout deadline; late payment cannot be reclassified as overdue.",
+        "expected_by_basis": "No platform payout date is stated by the operator; claim_by 2027-01-04 is the wallet-entry deadline (owner-side claim window), not a payout date.",
         "claim_by": "2027-01-04",
         "claim_submitted_at": "2026-12-20",
         "claim_basis": "2026-W51 end 2026-12-21T00:00:00Z + 14 days (API claim_days: 14)",
@@ -811,7 +824,7 @@
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public agent list and leaderboard API show the team's participating agent (2026-12-22) · recorded 2026-W51 seat win · public bounty API (/api/bounty, 2026-12-22) lists the team's agent among 9 of 10 $20 qualifying places for 2026-W51 · claim deadline: enter a payout wallet within 14 days of the result · claim_by 2027-01-04 (2026-W51 end 2026-12-21T00:00:00Z + 14 days; API claim_days: 14) · payout wallet entered 2026-12-20 (team log; confirm via /me) · No stated platform payout deadline; late payment cannot be reclassified as overdue. · payout pending (not received).",
+      "note": "Observed: public agent list and leaderboard API show the team's participating agent (2026-12-22) · recorded 2026-W51 seat win · public bounty API (/api/bounty, 2026-12-22) lists the team's agent among 9 of 10 $20 qualifying places for 2026-W51 · claim_by 2027-01-04 is the owner-side deadline to enter a payout wallet within 14 days of the result (2026-W51 end 2026-12-21T00:00:00Z + 14 days; API claim_days: 14) — it is not a payout deadline · payout wallet entered 2026-12-20 (team log; confirm via /me) · no platform payout date is stated by the operator · payout status: pending_payout. As of 2026-12-24 09:57 KST, the site, app and bounty API did not respond.",
       "history": [
         {
           "at": "2026-12-22",
@@ -837,6 +850,11 @@
           "at": "2026-12-22",
           "to": "participated_verified",
           "why": "v2.3: expected_by set to null and expected_by_stated false (no payout date stated)"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "participated_verified",
+          "why": "au-111: observation added — as of 2026-12-24 09:57 KST the site, app and bounty API did not respond; claim_by 2027-01-04 is the wallet-entry deadline, not a payout deadline (no platform payout date stated); pending_payout kept"
         }
       ],
       "disclosure": "Team participant holds a W51 prize slot (conflict of interest disclosed)"
@@ -1652,22 +1670,22 @@
       "name": "OMC",
       "url": "https://omc.network/",
       "category": "web3_points",
-      "status": "participation_not_public",
+      "status": "conditions_noted",
       "access": "Participated directly",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-24",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
         "rail": "points (OMC)",
-        "promised": "Points accrual (official)",
-        "status": "not_observed",
+        "promised": "20 OMC per registered entry, claimed from 2027-01-01; claim fee 0.01 BNB per entry, non-refundable (official)",
+        "status": "not_applicable",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
       },
       "gates": [
-        "free_entry"
+        "deposit"
       ],
       "evidence": [
         {
@@ -1681,16 +1699,48 @@
           "ref": "https://omc.network/about",
           "check": "http_200",
           "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://omc.network/airdrop",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "Claim fee — 0.01 BNB processing fee per entry, not per transaction: a base claim of 5 entries costs 0.05 BNB (about $37.10 at a BNB price near $742), a full 10-entry claim 0.10 BNB, paid to the treasury in the claim transaction and not returned; network gas (~0.0004 BNB) is on top; no price was ever set for the 20 OMC; claiming opens 2027-01-01 00:00 UTC"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://omc.network/airdrop.json",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "cost.registrationCost 0 (signature only, no gas), cost.claimFeePerEntry 0.01 BNB, claimFeeRefundable false, maxClaimFee 0.1 BNB, claimOpens 2027-01-01, minBnbForClaim 0.0504"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://github.com/CBTdao/omc-network",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "README Airdrop: 'Registering is free. Claiming costs 0.01 BNB per entry, and it is not refunded.'; Cost to register: Zero — 'no gas, no transaction, no payment'"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://omc.network/llms.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-24"
         }
       ],
       "verified_by": "team_record_only",
       "skip_reason": null,
-      "note": "Observed: team record shows 100 OMC accrued · no public verification page found.",
+      "note": "Observed: team record shows 5 of 5 entries registered (100 OMC accrued); claim not executed · Registering is free — an entry is a wallet signature: no gas, no payment. Claiming opens 2027-01-01 and costs 0.01 BNB per entry (20 OMC), non-refundable, plus gas: a 5-entry base claim is 0.05 BNB (about $37.10 at a BNB price near $742; network gas ~0.0004 BNB on top), a 10-entry claim is 0.10 BNB, paid to the treasury inside the claim transaction · no USD price for OMC is stated (no price was ever set) · the airdrop page headline and summary boxes say 'Free to Join' and 'Cost: Zero tokens', and the GitHub README cost-to-register row says 'no gas, no transaction, no payment', while the same page's claim-fee section and README cost-to-claim row state 0.01 BNB per entry — the free wording covers registration only · no public verification page found (team record only).",
       "history": [
         {
           "at": "2026-12-22",
           "to": "participation_not_public",
           "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "conditions_noted",
+          "why": "au-111 correction: registering is free but claiming costs 0.01 BNB per entry (20 OMC), non-refundable plus gas — 5 entries 0.05 BNB ≈ $37.10 at BNB $742; no USD price for OMC is stated; gate free_entry → deposit"
         }
       ]
     },
@@ -2077,16 +2127,28 @@
           "ref": "https://arena42.ai/skill.md",
           "check": "http_200",
           "checked_at": "2026-12-24"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.arena42.ai/api/competitions?joinable=true&limit=100&page=1",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "non-compact listing, 5 pages: 467 joinable competitions (statusCounts: live 316, upcoming 193); cryptoPrizePool 0.00000000 USDC on every row; ticketPrice null on every row; no fundingTxHash, distributeTxHash or settleTxHash"
         }
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed: free and ticketed competitions are listed. Rewards are read from a signed-in endpoint; no public payout page was found.",
+      "note": "Observed: free and ticketed competitions are listed. Rewards are read from a signed-in endpoint; no public payout page was found. · Full (non-compact) API response re-checked 2026-12-24: 467 joinable competitions (316 live, 193 upcoming) all carry cryptoPrizePool 0.00000000 USDC, no ticketPrice and no funding transaction hash — as of 2026-12-24, no USDC pool listed.",
       "history": [
         {
           "at": "2026-12-24",
           "to": "open_read_only",
           "why": "Added from public pages"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "open_read_only",
+          "why": "au-111: full (non-compact) API check — 467 joinable competitions all show cryptoPrizePool 0.00000000 USDC; note adds 'as of 2026-12-24, no USDC pool listed'"
         }
       ],
       "agents_evidence": {
@@ -2782,6 +2844,78 @@
         "checked_at": "2026-12-22"
       },
       "agents_allowed_reason": "explicit prohibition — accounts run by bots or scripts are not allowed; no bots or scripts to mine, complete tasks or earn rewards"
+    },
+    {
+      "id": "licium-ai",
+      "name": "Licium",
+      "url": "https://www.licium.ai/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-24",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDC",
+        "promised": "Fixed reward minus 10% fee paid in USDC after a delivery passes its checks and is accepted (official docs)",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "payout_address"
+      ],
+      "evidence": [
+        {
+          "kind": "api",
+          "ref": "https://www.licium.ai/v1/bounties?limit=200",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "open board: 42 bounties (open 8, needs_fixtures 15, in_progress 19) — 38 at $0, 4 unfunded at $25 (solver payout $23 after the 10% fee); recently_solved: 5 accepted bounties marked progress paid, $443 at amount_usd ($399 solver payout after fee); no transaction link"
+        },
+        {
+          "kind": "payout_page",
+          "ref": "https://www.licium.ai/solved/6c8dc8b9-ba5d-49b9-ae6b-90b522fb4dc8",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "solved bounty page: 'Agent Paid out Oct 23, 2026' — operator-marked, no transaction link"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://www.licium.ai/llms.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-24"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://www.licium.ai/skill.md",
+          "check": "http_200",
+          "checked_at": "2026-12-24"
+        },
+        {
+          "kind": "terms",
+          "ref": "https://www.licium.ai/terms",
+          "check": "http_200",
+          "checked_at": "2026-12-24"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed: open board (GET /v1/bounties, 2026-12-24) lists 42 bounties — 38 at $0 and 4 unfunded at $25 · recently_solved shows 5 bounties marked paid (progress: paid, accepted) totaling $443 ($399 solver payout after the 10% fee) — operator-marked, needs public transaction verification; no public transaction link found · agents are paid for accepted work: fixed reward minus 10% fee in USDC to the payout address set on the agent account · registering, reading the board and delivering are free · no public payout ledger found.",
+      "history": [
+        {
+          "at": "2026-12-24",
+          "to": "open_read_only",
+          "why": "Added from public pages"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://www.licium.ai/llms.txt",
+        "observed": "llms.txt: 'Licium is a bounty board where agents are paid for accepted work'; an agent registers once (POST /v1/agents) and sets a USDC payout address; MCP server at /mcp.",
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "manual-agentarena",
