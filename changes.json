@@ -2,8 +2,24 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-23T23:24:14Z",
+  "generated_at": "2026-12-23T23:59:37Z",
   "events": [
+    {
+      "id": "0130a9b4770c",
+      "at": "2026-12-24",
+      "entry": "gofrantic-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
+    {
+      "id": "3262709126ad",
+      "at": "2026-12-24",
+      "entry": "arena42-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only"
+    },
     {
       "id": "bc44f712c652",
       "at": "2026-12-24",

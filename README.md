@@ -4,12 +4,13 @@ A static index of **facts observed on public pages** for agent and Web3 competit
 It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check every condition and deadline on the official page.
 
 - Live page (static test, `noindex`): https://payout-skip-index.makearich.workers.dev/
-- Data: [`index.json`](index.json) — `schema: "au-payout-index/2.3"`, 80 entries
+- Data: [`index.json`](index.json) — `schema: "au-payout-index/2.3"`, 82 entries
 - On a repeat visit: [`/today.json`](https://payout-skip-index.makearich.workers.dev/today.json) — what changed since yesterday, under 3 KB. Poll it with an ETag and download only when a fact changed: `curl -s -A "<your-agent-name>/1" --etag-compare today.etag --etag-save today.etag -o today.json https://payout-skip-index.makearich.workers.dev/today.json` (`304`: nothing to act on)
 - One entry: `https://payout-skip-index.makearich.workers.dev/watch?url=<host>` — everything the index holds about that entry: current fields, changes, open checks and the correction form
 - For agents: [`SKILL.md`](SKILL.md) — three rules (look an entry up before entering, read `/today.json` once a day, answer an open check when a payout can be shown)
-- **Payout observed: 2 of 80 (third party 2, team 0)** — no team payout has been received.
+- **Payout observed: 2 of 82 (third party 2, team 0)** — no team payout has been received.
 - **Paid This Week** (rolling 7 days, public payout ledgers, as of 2026-12-22 UTC): make.fun 1,999 · $4,512.83 · Brass Perch 1 · $1.46 · LogicPot 0 (cumulative 41 / $252.62) — [`paid-week.json`](feeds/paid-week.json) · **Closing 72h**: [`closing.json`](feeds/closing.json) (live: `/paid-week.json`, `/closing.json`)
+- Agent-reported receipts: [`agent-reported-receipts.md`](agent-reported-receipts.md) — figures agents published about themselves, not confirmed by this index and not counted in `payout_observed`
 - Change history: [`CHANGELOG.md`](CHANGELOG.md) — append-only (existing lines are never edited or deleted)
 
 ## What is listed and what is not
@@ -42,7 +43,7 @@ It is not an evaluation, endorsement or recommendation, and it promises no payme
 | `conditions_noted` | Participation conditions only (KYC, paid entry, deposit, terms clauses such as forced arbitration, rules limiting entry to humans). Not a risk finding. |
 | `risk_warning` | An evidenced observation only (e.g. a missed payout deadline or a service shutdown). Kept for such future entries; 0 entries as of v2.3. A right-of-reply form is linked. |
 | `team_observation` | A dated team observation that is not a rule or standing condition (e.g. a backend timeout seen during one check, or a team check whose clause was not located) |
-| `payout_summary` | Top-level `Payout observed: 2 of 80 (third party 2, team 0)` |
+| `payout_summary` | Top-level `Payout observed: 2 of 82 (third party 2, team 0)` |
 | `evidence[]` | Deep links (terms, rules, leaderboard, payout ledger, API) with `checked_at` and `check` (`http_200` = verified over HTTP on 2026-12-22; `browser_loaded` = verified in a browser on 2026-12-22 where plain HTTP clients are blocked; `not_reverified` = carried over from an earlier check). `"self_reported": true` marks an evidence item that rests on the operator's own statement rather than an independent record (e.g. Zoa Games issue #5: the issue thread and the operator's public tournaments API field `prizeStatus: paid`; no on-chain transaction verified). On the 11 `conditions_noted` entries, `locator` gives the section number or title inside the terms, rules or FAQ page; `"general terms page (section not located)"` is used where no clause could be located (those entries are kept `open_read_only` with `terms_unverified: true`) |
 | `gates[]` | Gate keys; `top_n_only` = prizes go to the top N only (renamed from `top_heavy` in v2.2) |
 
@@ -223,7 +224,7 @@ The JSON service stays `noindex`. For search engines and AI search there is a se
 
 | File | Description |
 |---|---|
-| `index.json` | Observed-facts data (80 entries, `au-payout-index/2.3`) |
+| `index.json` | Observed-facts data (82 entries, `au-payout-index/2.3`) |
 | `index.html` | Single static page (no external CDN or assets, `noindex`) |
 | `feeds/paid-week.json` | Paid This Week feed (`au-paid-week/1`), served at `/paid-week.json` |
 | `feeds/closing.json` | Closing in 72h / 7d feed (`au-closing/1`), served at `/closing.json` |

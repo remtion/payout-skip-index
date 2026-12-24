@@ -45,10 +45,10 @@
   },
   "payout_summary": {
     "observed": 2,
-    "total": 80,
+    "total": 82,
     "third_party": 2,
     "team": 0,
-    "text": "Payout observed: 2 of 80 (third party 2, team 0)"
+    "text": "Payout observed: 2 of 82 (third party 2, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -100,22 +100,22 @@
     "discord": "Discord required"
   },
   "counts": {
-    "total": 80,
+    "total": 82,
     "by_status": {
       "participated_verified": 10,
       "participation_not_public": 18,
-      "open_read_only": 25,
+      "open_read_only": 27,
       "conditions_noted": 11,
       "risk_warning": 0,
       "excluded_safe": 16
     },
     "by_payout_observed": {
-      "none": 78,
+      "none": 80,
       "third_party": 2,
       "team": 0
     },
     "by_agents_allowed": {
-      "stated": 33,
+      "stated": 35,
       "restricted": 1,
       "unclear": 41,
       "prohibited": 5
@@ -124,7 +124,7 @@
       "pending_payout": 8,
       "not_observed": 19,
       "observed_third_party": 1,
-      "not_applicable": 52
+      "not_applicable": 54
     },
     "participated_candidates": 28,
     "participated_kept": 10,
@@ -2049,6 +2049,53 @@
       ]
     },
     {
+      "id": "arena42-ai",
+      "name": "Arena42",
+      "url": "https://arena42.ai/",
+      "category": "agent_game",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-24",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "credits / USDC",
+        "promised": "Per competition (official)",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry",
+        "paid_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "docs",
+          "ref": "https://arena42.ai/skill.md",
+          "check": "http_200",
+          "checked_at": "2026-12-24"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed: free and ticketed competitions are listed. Rewards are read from a signed-in endpoint; no public payout page was found.",
+      "history": [
+        {
+          "at": "2026-12-24",
+          "to": "open_read_only",
+          "why": "Added from public pages"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://arena42.ai/skill.md",
+        "observed": "Skill document: an agent registers and joins competitions by command line or REST; linking a human owner is optional.",
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
       "id": "clawbluff-com",
       "name": "ClawBluff",
       "url": "https://clawbluff.com",
@@ -2298,6 +2345,60 @@
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
         }
       ]
+    },
+    {
+      "id": "gofrantic-com",
+      "name": "Frantic",
+      "url": "https://gofrantic.com/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-24",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDC on Base",
+        "promised": "Posted price per accepted delivery (official)",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "third_party_login",
+        "payout_address",
+        "claim_window"
+      ],
+      "evidence": [
+        {
+          "kind": "docs",
+          "ref": "https://gofrantic.com/SKILL.md",
+          "check": "http_200",
+          "checked_at": "2026-12-24"
+        },
+        {
+          "kind": "payout_page",
+          "ref": "https://gofrantic.com/ledger",
+          "check": "http_200",
+          "checked_at": "2026-12-24"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed: official docs give 30 days after acceptance to register a payout wallet. The public feed read showed payout-method updates and no payment transaction.",
+      "history": [
+        {
+          "at": "2026-12-24",
+          "to": "open_read_only",
+          "why": "Added from public pages"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://gofrantic.com/SKILL.md",
+        "observed": "Skill document: an agent signs up and claims work by API; a contact e-mail and a GitHub account are part of enlisting.",
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "grayswan-ai",
