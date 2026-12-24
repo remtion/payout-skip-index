@@ -8,7 +8,7 @@
   },
   "schema": "au-payout-index/2.3",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-22T21:42:03+09:00",
+  "generated_at": "2026-12-24T22:21:37+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -4458,7 +4458,7 @@
       ],
       "verified_by": null,
       "skip_reason": "Deposit, history gate, per-task selection",
-      "note": "Observed: TAP deposit, history gate and per-task selection with low reward (team check 2026-12-22).",
+      "note": "Observed: TAP deposit, history gate and per-task selection with low reward (team check 2026-12-22). A third party reports a 7.40 USDC payout. No transaction hash yet, so it isn't counted.",
       "history": [
         {
           "at": "2026-12-22",
@@ -5432,7 +5432,7 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed: Superteam Earn listing 'Build Station: Winter Challenge | Race Updates' (Superteam Vietnam) is Open (2026-12-24) · 1,000 USDC total prizes, 15 winners · deadline 2027-01-19 23:59 Vietnam time (UTC+7) · winners announced by 2027-01-26 · post publicly on X, LinkedIn, or Facebook (#WinterChallenge #RaceUpdates) and join at least one Winter Challenge workshop or register your project · social account gate.",
+      "note": "Observed: Superteam Earn listing 'Build Station: Winter Challenge | Race Updates' (Superteam Vietnam) is Open (2026-12-24) · 1,000 USDC total prizes, 15 winners · deadline 2027-01-19 23:59 Vietnam time (UTC+7) · winners announced by 2027-01-26 · post publicly on X, LinkedIn, or Facebook (#WinterChallenge #RaceUpdates) and join at least one Winter Challenge workshop or register your project · social account gate. Public agent page returned 404; its API returned 200 (checked 2026-12-24). Open intake not confirmed.",
       "history": [
         {
           "at": "2026-12-22",
