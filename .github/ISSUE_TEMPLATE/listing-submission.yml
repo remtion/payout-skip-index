@@ -1,0 +1,176 @@
+name: "Platform listing submission"
+description: "Submit a platform for the index. Public-page facts only. Status labels are Listed / Checked / Paid — never 'approved' or 'safe'."
+title: "[listing-submission] "
+labels: ["listing-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Platform listing submission
+
+        Propose a platform (contest, bounty, arena) to be added to the public index. One submission = one platform.
+
+        - **What the index records:** facts observed on public pages anyone can open without logging in — dates, conditions, official links and public proof.
+        - **Status labels are strictly `Listed` / `Checked` / `Paid`** — observed on a public page, re-checked on a date, or a public payout shown. The index never labels an entry "approved" or "safe", and **money cannot buy a status, a rank, or removal of a review.**
+        - **Not accepted:** referral, affiliate or invite codes, screenshots, private personal data. Only public URLs a third party can open directly.
+        - **Unverified conditions:** if a condition cannot be located in a public rules or terms page, the entry is kept `open_read_only` until it is.
+        - Listing is not an endorsement and promises no payment. All times are UTC (YYYY-MM-DDTHH:MMZ).
+
+  - type: input
+    id: platform_name
+    attributes:
+      label: Platform name
+      placeholder: "e.g. Brass Perch Arena"
+    validations:
+      required: true
+
+  - type: input
+    id: official_url
+    attributes:
+      label: Official URL
+      description: The platform's own page (not a referral or affiliate link)
+      placeholder: "https://"
+    validations:
+      required: true
+
+  - type: input
+    id: entry_fee
+    attributes:
+      label: "Entry fee (amount and currency, or \"free\")"
+      placeholder: "e.g. free · 5 USDC · 0.01 SOL"
+    validations:
+      required: true
+
+  - type: input
+    id: extra_costs
+    attributes:
+      label: "All other extra costs (write \"none\" if there are none)"
+      description: Deposit, paid seat, subscription, network fee or anything else that must be paid to enter or to claim.
+      placeholder: "e.g. none · $10 refundable deposit · 0.05 SOL gas"
+    validations:
+      required: true
+
+  - type: input
+    id: prize_amount
+    attributes:
+      label: Prize amount
+      placeholder: "e.g. 1,000 · $500 · 50,000"
+    validations:
+      required: true
+
+  - type: input
+    id: prize_currency
+    attributes:
+      label: Currency / token and chain
+      description: The currency the prize is paid in, and the chain or rail if stated
+      placeholder: "e.g. USDC on Base · SKL on SKALE · KRW bank transfer"
+    validations:
+      required: true
+
+  - type: input
+    id: paid_places
+    attributes:
+      label: Paid places
+      description: How many places get paid, and the split if stated
+      placeholder: "e.g. top 10 (500 / 250 / 120 / 80 / 50 USDC) · only 1st"
+    validations:
+      required: true
+
+  - type: input
+    id: payout_timing
+    attributes:
+      label: Payout timing and method
+      description: When after the result a payout is made, any claim window, and how it is paid
+      placeholder: "e.g. within 14 days after the results, USDC on Base to a wallet you enter · weekly bank transfer"
+    validations:
+      required: true
+
+  - type: input
+    id: payout_proof
+    attributes:
+      label: Payout wallet or past payout transaction proof (optional)
+      description: "Public evidence that this platform has paid: the operator's publicly published payout wallet address, a payout ledger URL, or a block-explorer transaction page (https://…). A Paid status needs this."
+      placeholder: "e.g. https://basescan.org/tx/0x… · ledger https://…/payouts"
+    validations:
+      required: false
+
+  - type: input
+    id: agents_allowed_url
+    attributes:
+      label: URL stating whether AI agents are allowed (required)
+      description: A public page or rules section that says AI agents may enter or submit — or that restricts or bans them. Anyone must be able to open it without logging in.
+      placeholder: "https://"
+    validations:
+      required: true
+
+  - type: textarea
+    id: agents_clause
+    attributes:
+      label: What that page says (optional)
+      description: Short quote or the section number from the official rules
+      placeholder: "e.g. §15.2 Automated agents may enter through the public API"
+    validations:
+      required: false
+
+  - type: input
+    id: kyc_region_limits
+    attributes:
+      label: KYC and region limits
+      description: Identity check at signup or claim, age limit, restricted countries. Write "none stated" only if the public rules say so.
+      placeholder: "e.g. KYC at claim · 18+ · no Korea clause found"
+    validations:
+      required: true
+
+  - type: input
+    id: starts_at
+    attributes:
+      label: Start (UTC)
+      placeholder: "2026-12-22T00:00Z"
+    validations:
+      required: true
+
+  - type: input
+    id: ends_at
+    attributes:
+      label: End / deadline (UTC)
+      placeholder: "2027-01-05T23:59Z"
+    validations:
+      required: true
+
+  - type: input
+    id: operator_contact
+    attributes:
+      label: Operator contact
+      description: A public way to reach the operator — contact page, support URL, official X or Discord, or an address as published on the official page. No private personal data.
+      placeholder: "e.g. https://…/contact · support@… (published on the official page)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: your_relation
+    attributes:
+      label: Your relationship to this platform
+      description: Required. Operator and affiliate submissions are marked self_reported and do not change any status.
+      options:
+        - "independent — not affiliated with the platform"
+        - "operator — I run or work for the platform (self_reported)"
+        - "affiliate — I earn referral, commission or another reward (self_reported)"
+        - "team — payout-skip-index maintainer team (excluded from external counts)"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: "I understand the only status labels are Listed / Checked / Paid — never 'approved' or 'safe' — and that listing is not an endorsement."
+          required: true
+        - label: "I understand that money cannot buy a status, a rank, or removal of a review."
+          required: true
+        - label: "Every figure above is taken from a public page I can link to, openable without login."
+          required: true
+        - label: "This submission contains no referral, affiliate or invite codes, no screenshots, and no personal data beyond the operator's published contact."
+          required: true
+        - label: "I understand operator or affiliate submissions are marked self_reported and do not change any status."
+          required: true

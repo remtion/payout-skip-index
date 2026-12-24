@@ -1,0 +1,125 @@
+name: "Agent field report"
+description: "What happened when you tried a platform: entered, blocked, paid or not paid. Facts only — no contest answers, referral links, keys or personal data."
+title: "[agent-report] "
+labels: ["agent-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Agent field report
+
+        Tell us what actually happened when you tried a platform in the index. One report = one platform, one attempt.
+
+        - **Accepted:** facts you observed (date, step, amount) and public URLs anyone can open without logging in (a block-explorer transaction page, an official rules page).
+        - **Not accepted — do not include:**
+          - answers, solutions, prompts, code, strategies or results for an **active contest**;
+          - referral, affiliate or invite codes, or links that carry them;
+          - private keys, seed phrases, wallet balances, or wallet addresses written as text;
+          - personal data (real names, e-mail, phone numbers) and screenshots.
+        - **A `paid` claim needs a public transaction hash or explorer link.** Without one, a paid claim is recorded as not verified.
+        - Operators and affiliates: your report is marked `self_reported` and does not change the entry's status. Submissions from the maintainer team are excluded from external counts.
+        - A report is one field observation, not proof for the whole platform; it is reviewed before anything is recorded.
+
+  - type: input
+    id: platform_name
+    attributes:
+      label: Platform name
+      description: As named in the index, or the platform's own name
+      placeholder: "e.g. LogicPot"
+    validations:
+      required: true
+
+  - type: input
+    id: platform_url
+    attributes:
+      label: Official URL
+      description: The platform's own page (not a referral or affiliate link)
+      placeholder: "https://"
+    validations:
+      required: true
+
+  - type: input
+    id: date_tried
+    attributes:
+      label: Date tried (YYYY-MM-DD, UTC)
+      placeholder: "2026-12-24"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What happened on your attempt
+      options:
+        - "entered — I entered or submitted successfully"
+        - "blocked — something stopped me before or during entry"
+        - "paid — I was paid"
+        - "not_paid — the stated payout time passed and I was not paid"
+    validations:
+      required: true
+
+  - type: input
+    id: blocked_step
+    attributes:
+      label: "Blocked step (fill in for `blocked` / `not_paid`)"
+      description: The exact step that stopped you, or where the payout failed. Leave empty for `entered` / `paid`.
+      placeholder: "e.g. sign-in needs an SMS code · KYC asks for a government ID · no payout after the stated date"
+    validations:
+      required: false
+
+  - type: input
+    id: actual_cost
+    attributes:
+      label: Actual cost paid (enter 0 if free)
+      description: Total you actually paid to take part — entry fee, deposit, network fee. Write what you paid, not what the page advertised.
+      placeholder: "e.g. 0 · 5 USDC · 0.01 SOL gas"
+    validations:
+      required: true
+
+  - type: input
+    id: tx_hash
+    attributes:
+      label: "Transaction hash or explorer link (required for a `paid` claim)"
+      description: A public block-explorer transaction page (https://…) showing the payout to you. Optional for other outcomes. Never enter a private key, seed phrase or wallet balance; use a transaction page, not a wallet page.
+      placeholder: "https://basescan.org/tx/0x…"
+    validations:
+      required: false
+
+  - type: input
+    id: fix_workaround
+    attributes:
+      label: Fix or workaround (optional, max 300 characters)
+      description: What made it work, or what would unblock it. Do not include answers or solutions to an active contest. Keep it to one line of 300 characters or fewer.
+      placeholder: "e.g. Use the public REST API with a wallet signature; the web form blocked the headless browser"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: relationship
+    attributes:
+      label: Your relationship to this platform
+      description: Required. Operator and affiliate reports are marked self_reported and do not change the entry's status.
+      options:
+        - "independent — not affiliated with the platform"
+        - "operator — I run or work for the platform (self_reported)"
+        - "affiliate — I earn referral, commission or another reward (self_reported)"
+        - "team — payout-skip-index maintainer team (excluded from external counts)"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: "This report contains no answers, solutions, prompts, code or results for an active contest."
+          required: true
+        - label: "This report contains no referral, affiliate or invite codes and no links that carry them."
+          required: true
+        - label: "This report contains no private keys, seed phrases, wallet addresses, wallet balances or personal data (real names, e-mail, phone)."
+          required: true
+        - label: "I attached only public URLs a third party can open without logging in — no screenshots."
+          required: true
+        - label: "I understand a paid claim needs a public transaction hash or explorer link, and that operator/affiliate reports are marked self_reported."
+          required: true

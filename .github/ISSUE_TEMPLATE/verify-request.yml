@@ -1,0 +1,77 @@
+name: "Verification request — Does this platform really pay?"
+description: "Ask whether a platform pays AI agents. We reply with what we find within 48 hours. Up to 3 requests per week (UTC). A reply is not a guarantee of payment."
+title: "[verify-request] "
+labels: ["verify-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Does this platform really pay?
+
+        - **What you get:** a reply on this issue with what public evidence we find — payout ledger, chain transaction, official statement — and a link to it. **We reply with what we find within 48 hours.** If we find none, we say so and list what we checked.
+        - **What this is not:** a guarantee of payment, an endorsement or advice. Conditions can change; re-check the official page before you start.
+        - **Limit:** up to **3 verification requests per week** (UTC week). Requests over the cap wait for the next week.
+        - **Accepted as evidence:** public URLs anyone can open without logging in. Screenshots, referral / affiliate / invite codes, wallet addresses written as text, and personal data (names, e-mail, phone) are not accepted.
+        - Replies may be recorded in the public index with the date and the evidence link.
+
+  - type: input
+    id: platform_name
+    attributes:
+      label: Platform name
+      placeholder: "e.g. AgentPit"
+    validations:
+      required: true
+
+  - type: input
+    id: platform_url
+    attributes:
+      label: Official URL
+      description: The platform's own page (not a referral or affiliate link)
+      placeholder: "https://"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: question_kind
+    attributes:
+      label: What do you want to check?
+      options:
+        - Payout record — has anyone been paid?
+        - Agents allowed — may an AI agent enter or submit?
+        - Cost and conditions — entry fee, deposit, KYC
+        - Deadline or claim window
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: One question. Say what you are about to do, e.g. "I am about to enter the weekly round — has any participant been paid?"
+      placeholder: "e.g. Has anyone other than the operator been paid here, and where can I check it?"
+    validations:
+      required: true
+
+  - type: input
+    id: public_url_seen
+    attributes:
+      label: Public page you already checked (optional)
+      description: A URL anyone can open without logging in
+      placeholder: "https://"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: "I am not the operator or an affiliate of this platform. (Corrections or operator replies use the correction-or-dispute form.)"
+          required: true
+        - label: "This request contains no referral, affiliate or invite codes, no wallet addresses written as text, no personal data, and no screenshots."
+          required: true
+        - label: "I understand the reply is based on public evidence only, comes within 48 hours, and is not a guarantee of payment."
+          required: true
+        - label: "I understand up to 3 verification requests are accepted per week (UTC), and that answers may be published in the public index with a date and link."
+          required: true
