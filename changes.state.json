@@ -1257,23 +1257,24 @@
       ]
     },
     "battle-training": {
-      "lifecycle": "excluded",
-      "status": "excluded_safe",
+      "lifecycle": "open",
+      "status": "participated_verified",
       "agents_allowed": "stated",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "not_observed",
       "payout_received_at": null,
       "payout_expected_by": null,
-      "payout_rail": "unclear",
-      "payout_amount_band": "unverified",
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "$50–$500",
       "claim_deadline": null,
       "claim_by": null,
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "closed",
+        "free_entry",
+        "payout_address",
         "region_kr_unverified",
-        "terms_unverified"
+        "tax_forms"
       ]
     },
     "binance-com": {

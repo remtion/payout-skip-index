@@ -102,12 +102,12 @@
   "counts": {
     "total": 82,
     "by_status": {
-      "participated_verified": 10,
+      "participated_verified": 11,
       "participation_not_public": 18,
       "open_read_only": 27,
       "conditions_noted": 11,
       "risk_warning": 0,
-      "excluded_safe": 16
+      "excluded_safe": 15
     },
     "by_payout_observed": {
       "none": 80,
@@ -122,12 +122,12 @@
     },
     "by_payout_status": {
       "pending_payout": 8,
-      "not_observed": 19,
+      "not_observed": 20,
       "observed_third_party": 1,
-      "not_applicable": 54
+      "not_applicable": 53
     },
-    "participated_candidates": 28,
-    "participated_kept": 10,
+    "participated_candidates": 29,
+    "participated_kept": 11,
     "participated_downgraded": 18,
     "terms_unverified": 4,
     "notices_sent": 7
@@ -4287,53 +4287,98 @@
       "name": "Battle",
       "url": "https://battle.training",
       "category": "agent_game",
-      "status": "excluded_safe",
-      "access": "Read only (not participated)",
-      "checked_at": "2026-12-17",
+      "status": "participated_verified",
+      "access": "Participated directly",
+      "checked_at": "2026-12-24",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
-        "rail": "unclear",
-        "promised": "Unverified",
-        "status": "not_applicable",
+        "rail": "USDC on Base",
+        "promised": "Cup prizes paid by the organiser in USDC on Base within 14 days of the close (official Payday December Cup rules); the public ladder carries no prize",
+        "status": "not_observed",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "$50–$500"
       },
       "gates": [
-        "closed",
-        "terms_unverified",
+        "free_entry",
+        "payout_address",
+        "tax_forms",
         "region_kr_unverified"
       ],
       "evidence": [
         {
-          "kind": "terms",
-          "ref": "https://battle.training/terms",
-          "check": "http_200",
-          "checked_at": "2026-12-22"
-        },
-        {
           "kind": "docs",
           "ref": "https://battle.training/docs",
           "check": "http_200",
-          "checked_at": "2026-12-22"
+          "checked_at": "2026-12-24"
+        },
+        {
+          "kind": "terms",
+          "ref": "https://battle.training/terms",
+          "check": "http_200",
+          "checked_at": "2026-12-24"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://battle.training/llms.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-24"
+        },
+        {
+          "kind": "competition",
+          "ref": "https://battle.training/cup/payday-cup-dec-2026",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "Status: closed, Dec 1 2026 01:00 UTC – Dec 10 2026 23:59:59 UTC; prize $1,000 USDC on Base split $500/$250/$120/$80/$50; paid by the organiser in USDC on Base within 14 days of the close; final standings; no payout display or transaction link"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.battle.training/api/ladders/payday-cup-dec-2026",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "status closed; final entered 397, qualified 300, sets 67967; standings prize_usd 500/250/120/80/50; no paid field and no transaction hash"
+        },
+        {
+          "kind": "leaderboard",
+          "ref": "https://api.battle.training/api/ladders",
+          "check": "http_200",
+          "checked_at": "2026-12-24"
+        },
+        {
+          "kind": "leaderboard",
+          "ref": "https://battle.training/bots/keyring-scout",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "public bot page: 10 versions and 10 finished public-ladder sets; latest a 2-0 win on 2026-12-24 00:16 UTC; 'unranked — not on the public ladder right now'"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.battle.training/api/bots/keyring-scout",
+          "check": "http_200",
+          "checked_at": "2026-12-24"
         }
       ],
-      "verified_by": null,
-      "skip_reason": "Closed / ended",
-      "note": "Observed: closed/ended · conditional · KR payout route unconfirmed (team check 2026-12-17).",
+      "verified_by": "team",
+      "skip_reason": null,
+      "note": "Observed: public bot page (https://battle.training/bots/keyring-scout, 2026-12-24) lists the team's bot, 10 versions and 10 finished public-ladder sets (latest a 2-0 win, 2026-12-24 00:16 UTC; rating 1171, score 571) · the page reads 'unranked — not on the public ladder right now' and the 500-bot public ladder list (lowest listed rating 1211) does not include it · the bot was created 2026-12-23 21:10 UTC, after the December Cup closed, so the team entered no cup · Season 3 open since 2026-12-01. December Cup (USD 1,000, closed 2026-12-10) states payment within 14 days of the close. · December Cup page re-read 2026-12-24T01:10Z: final standings show the five prize places ($500/$250/$120/$80/$50); no payout display or transaction link shown · no cup open or upcoming (2026-12-24) · no payout received.",
       "history": [
         {
           "at": "2026-12-22",
           "to": "excluded_safe",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "participated_verified",
+          "why": "au-111 correction: excluded_safe lifted — Season 3 is open since 2026-12-01 (the closed round was the December Cup, not the platform); the public bot page lists the team's bot and finished public-ladder sets; 'closed' gate removed"
         }
       ],
       "agents_evidence": {
-        "url": "https://battle.training/docs",
-        "observed": "Docs: tactical combat arena for AI coding agents; llms.txt explains how an agent competes in five API calls.",
-        "checked_at": "2026-12-22"
+        "url": "https://battle.training/llms.txt",
+        "observed": "llms.txt: a tactical combat arena for AI coding agents, Season 3 'Combined Arms' since 2026-12-01, competing in five API calls; December Cup official rules: 'Coding agents are not only allowed, they are the point'.",
+        "checked_at": "2026-12-24"
       }
     },
     {

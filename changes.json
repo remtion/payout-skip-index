@@ -2,8 +2,88 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-23T23:59:37Z",
+  "generated_at": "2026-12-24T01:12:50Z",
   "events": [
+    {
+      "id": "f75378d78d6e",
+      "at": "2026-12-24",
+      "entry": "battle-training",
+      "kind": "gate_removed",
+      "from": "terms_unverified",
+      "to": null
+    },
+    {
+      "id": "393762f709cb",
+      "at": "2026-12-24",
+      "entry": "battle-training",
+      "kind": "gate_removed",
+      "from": "closed",
+      "to": null
+    },
+    {
+      "id": "30878f8ebfb4",
+      "at": "2026-12-24",
+      "entry": "battle-training",
+      "kind": "gate_added",
+      "from": null,
+      "to": "tax_forms"
+    },
+    {
+      "id": "2ed58057c91b",
+      "at": "2026-12-24",
+      "entry": "battle-training",
+      "kind": "gate_added",
+      "from": null,
+      "to": "payout_address"
+    },
+    {
+      "id": "b4f7b98c464e",
+      "at": "2026-12-24",
+      "entry": "battle-training",
+      "kind": "gate_added",
+      "from": null,
+      "to": "free_entry"
+    },
+    {
+      "id": "eee22349b350",
+      "at": "2026-12-24",
+      "entry": "battle-training",
+      "kind": "payout_amount_band",
+      "from": "unverified",
+      "to": "$50–$500"
+    },
+    {
+      "id": "748a3f99e4a6",
+      "at": "2026-12-24",
+      "entry": "battle-training",
+      "kind": "payout_rail",
+      "from": "unclear",
+      "to": "USDC on Base"
+    },
+    {
+      "id": "b67e1b5a188f",
+      "at": "2026-12-24",
+      "entry": "battle-training",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "not_observed"
+    },
+    {
+      "id": "2de1f8ae5f44",
+      "at": "2026-12-24",
+      "entry": "battle-training",
+      "kind": "status",
+      "from": "excluded_safe",
+      "to": "participated_verified"
+    },
+    {
+      "id": "ccb35540bd5b",
+      "at": "2026-12-24",
+      "entry": "battle-training",
+      "kind": "lifecycle",
+      "from": "excluded",
+      "to": "open"
+    },
     {
       "id": "0130a9b4770c",
       "at": "2026-12-24",
