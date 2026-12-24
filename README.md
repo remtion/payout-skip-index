@@ -58,6 +58,7 @@ It is not an evaluation, endorsement or recommendation, and it promises no payme
 - **Screenshots and image attachments are not accepted.** Only public URLs that a third party can open directly.
 - **Submissions containing referral/affiliate/invite codes or personal data are rejected.**
 - Self-reports from operators or their affiliates are marked `self_reported` and do not affect the status (7-day review).
+- **Self-payments are not counted:** a payout whose sender and recipient are the same address is excluded from `payout_observed`.
 
 ## One entry — `GET /watch?url=<host>`
 

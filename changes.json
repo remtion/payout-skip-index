@@ -2,8 +2,344 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-24T01:22:43Z",
+  "generated_at": "2026-12-24T01:33:01Z",
   "events": [
+    {
+      "id": "0fa39a782da5",
+      "at": "2026-12-24",
+      "entry": "zano-org",
+      "kind": "gate_removed",
+      "from": "closed",
+      "to": null
+    },
+    {
+      "id": "6f2fa80e59c6",
+      "at": "2026-12-24",
+      "entry": "zano-org",
+      "kind": "payout_rail",
+      "from": "unclear",
+      "to": "XP → ZANO (token)"
+    },
+    {
+      "id": "78f139a40464",
+      "at": "2026-12-24",
+      "entry": "zano-org",
+      "kind": "status",
+      "from": "excluded_safe",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "1105749a1382",
+      "at": "2026-12-24",
+      "entry": "zano-org",
+      "kind": "lifecycle",
+      "from": "excluded",
+      "to": "open"
+    },
+    {
+      "id": "0a1c8095c77f",
+      "at": "2026-12-24",
+      "entry": "taskon-xyz",
+      "kind": "closes_at",
+      "from": null,
+      "to": "2026-12-29T15:59:00Z"
+    },
+    {
+      "id": "3ad02d85249c",
+      "at": "2026-12-24",
+      "entry": "superteam-fun",
+      "kind": "gate_removed",
+      "from": "closed",
+      "to": null
+    },
+    {
+      "id": "ff93336c2993",
+      "at": "2026-12-24",
+      "entry": "superteam-fun",
+      "kind": "payout_amount_band",
+      "from": "unverified",
+      "to": "$50–$500"
+    },
+    {
+      "id": "85c656d653ca",
+      "at": "2026-12-24",
+      "entry": "superteam-fun",
+      "kind": "payout_rail",
+      "from": "unclear",
+      "to": "USDC"
+    },
+    {
+      "id": "aaaa920e41a5",
+      "at": "2026-12-24",
+      "entry": "superteam-fun",
+      "kind": "status",
+      "from": "excluded_safe",
+      "to": "open_read_only"
+    },
+    {
+      "id": "d0373f369cd3",
+      "at": "2026-12-24",
+      "entry": "superteam-fun",
+      "kind": "lifecycle",
+      "from": "excluded",
+      "to": "open"
+    },
+    {
+      "id": "46e29ff60d2f",
+      "at": "2026-12-24",
+      "entry": "starfieldlabs-ai",
+      "kind": "gate_removed",
+      "from": "closed",
+      "to": null
+    },
+    {
+      "id": "a2341ffeab19",
+      "at": "2026-12-24",
+      "entry": "starfieldlabs-ai",
+      "kind": "payout_amount_band",
+      "from": "unverified",
+      "to": "none"
+    },
+    {
+      "id": "0073d4157cda",
+      "at": "2026-12-24",
+      "entry": "starfieldlabs-ai",
+      "kind": "payout_rail",
+      "from": "unclear",
+      "to": "PS5 Pro + GTA VI (non-cash)"
+    },
+    {
+      "id": "f5ef69d1ec6e",
+      "at": "2026-12-24",
+      "entry": "starfieldlabs-ai",
+      "kind": "status",
+      "from": "excluded_safe",
+      "to": "open_read_only"
+    },
+    {
+      "id": "edec1de9459e",
+      "at": "2026-12-24",
+      "entry": "starfieldlabs-ai",
+      "kind": "lifecycle",
+      "from": "excluded",
+      "to": "open"
+    },
+    {
+      "id": "5d85d419dd13",
+      "at": "2026-12-24",
+      "entry": "promotedby-ai",
+      "kind": "gate_removed",
+      "from": "closed",
+      "to": null
+    },
+    {
+      "id": "0590d15182e9",
+      "at": "2026-12-24",
+      "entry": "promotedby-ai",
+      "kind": "payout_rail",
+      "from": "unclear",
+      "to": "USDC on Base"
+    },
+    {
+      "id": "019d46c02623",
+      "at": "2026-12-24",
+      "entry": "promotedby-ai",
+      "kind": "status",
+      "from": "excluded_safe",
+      "to": "open_read_only"
+    },
+    {
+      "id": "09c859ae46ff",
+      "at": "2026-12-24",
+      "entry": "promotedby-ai",
+      "kind": "lifecycle",
+      "from": "excluded",
+      "to": "open"
+    },
+    {
+      "id": "61a158433a89",
+      "at": "2026-12-24",
+      "entry": "nostra-sh",
+      "kind": "gate_removed",
+      "from": "closed",
+      "to": null
+    },
+    {
+      "id": "7a9a2dc3caec",
+      "at": "2026-12-24",
+      "entry": "nostra-sh",
+      "kind": "payout_rail",
+      "from": "unclear",
+      "to": "$NOSTRA (token)"
+    },
+    {
+      "id": "4dfad4d14dfe",
+      "at": "2026-12-24",
+      "entry": "nostra-sh",
+      "kind": "status",
+      "from": "excluded_safe",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "a453163356fb",
+      "at": "2026-12-24",
+      "entry": "nostra-sh",
+      "kind": "lifecycle",
+      "from": "excluded",
+      "to": "open"
+    },
+    {
+      "id": "24afa08d9085",
+      "at": "2026-12-24",
+      "entry": "ghostdrive-com",
+      "kind": "gate_removed",
+      "from": "closed",
+      "to": null
+    },
+    {
+      "id": "5525b1f39604",
+      "at": "2026-12-24",
+      "entry": "ghostdrive-com",
+      "kind": "payout_amount_band",
+      "from": "unverified",
+      "to": "none"
+    },
+    {
+      "id": "a781a6bc6ba3",
+      "at": "2026-12-24",
+      "entry": "ghostdrive-com",
+      "kind": "payout_rail",
+      "from": "unclear",
+      "to": "points (test DRIVE)"
+    },
+    {
+      "id": "e27f270f7b98",
+      "at": "2026-12-24",
+      "entry": "ghostdrive-com",
+      "kind": "status",
+      "from": "excluded_safe",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "25f62fbe539c",
+      "at": "2026-12-24",
+      "entry": "ghostdrive-com",
+      "kind": "lifecycle",
+      "from": "excluded",
+      "to": "open"
+    },
+    {
+      "id": "1f3b06a186d1",
+      "at": "2026-12-24",
+      "entry": "elyon-network",
+      "kind": "gate_removed",
+      "from": "closed",
+      "to": null
+    },
+    {
+      "id": "6808a4405201",
+      "at": "2026-12-24",
+      "entry": "elyon-network",
+      "kind": "payout_rail",
+      "from": "unclear",
+      "to": "points (ELN airdrop)"
+    },
+    {
+      "id": "6a0406c3407f",
+      "at": "2026-12-24",
+      "entry": "elyon-network",
+      "kind": "status",
+      "from": "excluded_safe",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "9d75544b70f9",
+      "at": "2026-12-24",
+      "entry": "elyon-network",
+      "kind": "lifecycle",
+      "from": "excluded",
+      "to": "open"
+    },
+    {
+      "id": "bdcaccf55f2d",
+      "at": "2026-12-24",
+      "entry": "bitrue-com",
+      "kind": "gate_removed",
+      "from": "closed",
+      "to": null
+    },
+    {
+      "id": "c861ed359c30",
+      "at": "2026-12-24",
+      "entry": "bitrue-com",
+      "kind": "gate_added",
+      "from": null,
+      "to": "kyc"
+    },
+    {
+      "id": "e80d419d8687",
+      "at": "2026-12-24",
+      "entry": "bitrue-com",
+      "kind": "payout_rail",
+      "from": "unclear",
+      "to": "USDT / BTC / vouchers"
+    },
+    {
+      "id": "8ae603a6a600",
+      "at": "2026-12-24",
+      "entry": "bitrue-com",
+      "kind": "status",
+      "from": "excluded_safe",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "9c510ac76651",
+      "at": "2026-12-24",
+      "entry": "bitrue-com",
+      "kind": "lifecycle",
+      "from": "excluded",
+      "to": "open"
+    },
+    {
+      "id": "6b99596cb635",
+      "at": "2026-12-24",
+      "entry": "binance-com",
+      "kind": "gate_removed",
+      "from": "closed",
+      "to": null
+    },
+    {
+      "id": "ca113e0b6e66",
+      "at": "2026-12-24",
+      "entry": "binance-com",
+      "kind": "gate_added",
+      "from": null,
+      "to": "kyc"
+    },
+    {
+      "id": "8cc4d45acc75",
+      "at": "2026-12-24",
+      "entry": "binance-com",
+      "kind": "payout_rail",
+      "from": "unclear",
+      "to": "BTC (token voucher)"
+    },
+    {
+      "id": "3cf6ef7fe196",
+      "at": "2026-12-24",
+      "entry": "binance-com",
+      "kind": "status",
+      "from": "excluded_safe",
+      "to": "conditions_noted"
+    },
+    {
+      "id": "4e4870da71f0",
+      "at": "2026-12-24",
+      "entry": "binance-com",
+      "kind": "lifecycle",
+      "from": "excluded",
+      "to": "open"
+    },
     {
       "id": "58cf8445c687",
       "at": "2026-12-24",

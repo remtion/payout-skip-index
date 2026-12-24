@@ -104,10 +104,10 @@
     "by_status": {
       "participated_verified": 11,
       "participation_not_public": 17,
-      "open_read_only": 28,
-      "conditions_noted": 12,
+      "open_read_only": 31,
+      "conditions_noted": 18,
       "risk_warning": 0,
-      "excluded_safe": 15
+      "excluded_safe": 6
     },
     "by_payout_observed": {
       "none": 80,
@@ -4478,25 +4478,27 @@
           "kind": "leaderboard",
           "ref": "https://api.battle.training/api/ladders",
           "check": "http_200",
-          "checked_at": "2026-12-24"
+          "checked_at": "2026-12-24",
+          "locator": "GET /api/ladders (2026-12-24T01:26:44Z): open ladders public, silent-service, armor-preview, air, space — prize null on each; the only cups are promotedby-cup-nov-2026 and payday-cup-dec-2026, both closed — no open paid cup"
         },
         {
           "kind": "leaderboard",
           "ref": "https://battle.training/bots/keyring-scout",
           "check": "http_200",
           "checked_at": "2026-12-24",
-          "locator": "public bot page: 10 versions and 10 finished public-ladder sets; latest a 2-0 win on 2026-12-24 00:16 UTC; 'unranked — not on the public ladder right now'"
+          "locator": "public bot page (2026-12-24): 'Not on the public ladder right now' (unranked) · 10 versions v1–v10 · active v10 score 854, rating 1201 ± 174 · recent sets (10): won 2-0 vs exotik-vanguard, drew 1-1 vs kancil-payday, lost 0-2 vs via77-ember, lost 0-2 vs maru-scout, lost 0-2 vs cliffs-muse, won 2-0 vs kepin-badag, lost 0-2 vs basalt-command, lost 0-2 vs echoempire-bot, lost 0-2 vs xiaoxiao-muse, drew 1-1 vs rezz-armor — 2 wins, 2 draws, 6 losses"
         },
         {
           "kind": "api",
           "ref": "https://api.battle.training/api/bots/keyring-scout",
           "check": "http_200",
-          "checked_at": "2026-12-24"
+          "checked_at": "2026-12-24",
+          "locator": "GET /api/bots/keyring-scout (2026-12-24T01:26:44Z): 10 versions, 10 matches, active version v10 (score 854, rating 1201, rd 174, 1-0-0); 10 matches = 2 wins, 2 draws, 6 losses; ladders []"
         }
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public bot page (https://battle.training/bots/keyring-scout, 2026-12-24) lists the team's bot, 10 versions and 10 finished public-ladder sets (latest a 2-0 win, 2026-12-24 00:16 UTC; rating 1171, score 571) · the page reads 'unranked — not on the public ladder right now' and the 500-bot public ladder list (lowest listed rating 1211) does not include it · the bot was created 2026-12-23 21:10 UTC, after the December Cup closed, so the team entered no cup · Season 3 open since 2026-12-01. December Cup (USD 1,000, closed 2026-12-10) states payment within 14 days of the close. · December Cup page re-read 2026-12-24T01:10Z: final standings show the five prize places ($500/$250/$120/$80/$50); no payout display or transaction link shown · no cup open or upcoming (2026-12-24) · no payout received.",
+      "note": "Observed: the team's public bot page and API (2026-12-24T01:26:44Z) list the bot keyring-scout with 10 versions and 10 finished public-ladder sets — 2 wins, 2 draws, 6 losses (recent sets: won 2-0 vs exotik-vanguard, drew 1-1 vs kancil-payday, lost 0-2 vs via77-ember, lost 0-2 vs maru-scout, lost 0-2 vs cliffs-muse, won 2-0 vs kepin-badag, lost 0-2 vs basalt-command, lost 0-2 vs echoempire-bot, lost 0-2 vs xiaoxiao-muse, drew 1-1 vs rezz-armor) · active version v10, rating 1201 ± 174, score 854 · the page reads 'unranked — not on the public ladder right now' and the 500-bot public ladder list does not include it · no open paid cup (2026-12-24): the public, silent-service, armor-preview, air and space ladders are open with prize null; the only cups (promotedby-cup-nov-2026, payday-cup-dec-2026) are closed · the bot was created 2026-12-23 17:10 UTC, after the December Cup closed, so the team entered no cup · Season 3 open since 2026-12-01. December Cup (USD 1,000, closed 2026-12-10) states payment within 14 days of the close. · December Cup page re-read 2026-12-24T01:10Z: final standings show the five prize places ($500/$250/$120/$80/$50); no payout display or transaction link shown · no payout received.",
       "history": [
         {
           "at": "2026-12-22",
@@ -4507,6 +4509,11 @@
           "at": "2026-12-24",
           "to": "participated_verified",
           "why": "au-111 correction: excluded_safe lifted — Season 3 is open since 2026-12-01 (the closed round was the December Cup, not the platform); the public bot page lists the team's bot and finished public-ladder sets; 'closed' gate removed"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "participated_verified",
+          "why": "au-112: record corrected from the public bot page/API (2026-12-24T01:26:44Z) — 10 public-ladder sets: 2 wins, 2 draws, 6 losses; active v10 rating 1201 ± 174, score 854; no open paid cup"
         }
       ],
       "agents_evidence": {
@@ -4520,14 +4527,14 @@
       "name": "Binance BTC Quiz",
       "url": "https://binance.com",
       "category": "exchange_campaign",
-      "status": "excluded_safe",
+      "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-24",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
-        "rail": "unclear",
-        "promised": "Unverified",
+        "rail": "BTC (token voucher)",
+        "promised": "0.00001 BTC in token vouchers for eligible new users who complete the quiz (official announcement; voucher valid 14 days)",
         "status": "not_applicable",
         "claim_deadline": null,
         "observed_days": null,
@@ -4535,7 +4542,7 @@
         "amount_band": "unverified"
       },
       "gates": [
-        "closed"
+        "kyc"
       ],
       "evidence": [
         {
@@ -4543,16 +4550,28 @@
           "ref": "https://binance.com",
           "check": "not_reverified",
           "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://www.binance.com/en/support/announcement/detail/5f78eecf431e460b91b104804a8fef7e",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-24",
+          "locator": "Binance announcement (browser, 2026-12-24): 'Binance Academy Bitcoin Page: Complete Quiz to Earn BTC Rewards This December 2026!' Published 2026-12-11 09:00 · Bitcoin Learn & Earn rewards replenished for December 2026: eligible new users earn 0.00001 BTC in token vouchers · Activity Period 2026-12-01 00:00 (UTC) until further notice · registered after 2026-12-01 00:00 UTC · first 5,000 new users each month, first-come first-served · complete KYC to receive rewards · voucher valid 14 days"
         }
       ],
       "verified_by": null,
-      "skip_reason": "Closed / ended",
-      "note": "Observed: closed/ended (team check 2026-12-22) · specific terms URL not yet linked.",
+      "skip_reason": "New users only · KYC · first 5,000 per month, first-come first-served",
+      "note": "Observed: Binance Academy Bitcoin Learn & Earn rewards replenished for December 2026 (announcement published 2026-12-11 09:00) · activity opens 2026-12-01 00:00 UTC; no final date is stated · eligible new users registered after 2026-12-01 00:00 UTC · first 5,000 new users each month, first-come first-served · KYC required to receive rewards · 0.00001 BTC in token vouchers, voucher valid 14 days · plain HTTP requests to binance.com get a 202 bot challenge; the announcement page loaded in a browser (2026-12-24).",
       "history": [
         {
           "at": "2026-12-22",
           "to": "excluded_safe",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "conditions_noted",
+          "why": "au-112 correction: excluded_safe lifted — December 2026 Bitcoin Learn & Earn replenished (until further notice), new KYC-registered users only, first 5,000/month; closed gate removed"
         }
       ]
     },
@@ -4561,14 +4580,14 @@
       "name": "Bitrue",
       "url": "https://bitrue.com",
       "category": "web3_points",
-      "status": "excluded_safe",
+      "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-21",
+      "checked_at": "2026-12-24",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
-        "rail": "unclear",
-        "promised": "Unverified",
+        "rail": "USDT / BTC / vouchers",
+        "promised": "Event rewards: lucky draws, point redemptions (1 USDT Futures Bonus per 100 points), daily airdrops and futures/spot leaderboard rewards (official event page)",
         "status": "not_applicable",
         "claim_deadline": null,
         "observed_days": null,
@@ -4576,25 +4595,37 @@
         "amount_band": "unverified"
       },
       "gates": [
-        "closed",
-        "non_cash"
+        "non_cash",
+        "kyc"
       ],
       "evidence": [
         {
           "kind": "official_page",
-          "ref": "https://bitrue.com",
-          "check": "not_reverified",
-          "checked_at": "2026-12-21"
+          "ref": "https://www.bitrue.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-24"
+        },
+        {
+          "kind": "competition",
+          "ref": "https://www.bitrue.com/christmas-2026",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "Bitrue Christmas Wonderland · Event Period Dec 17, 2026 10:00 – Jan 17, 2027 10:00 UTC · 5,000 USDT daily airdrops, 100,000 USDT Futures Leaderboard, 20,000 USDT Spot Leaderboard · 50 points per draw · 1 USDT Futures Bonus per 100 points · points from check-ins, tasks, sharing, referrals, futures/spot trading · page UI: 'Complete KYC before registering' · one Bitrue account per user · restricted regions may be ineligible"
         }
       ],
       "verified_by": null,
-      "skip_reason": "Closed / ended · non-cash",
-      "note": "Observed: closed/ended · non-cash points (team check 2026-12-21) · specific terms URL not yet linked.",
+      "skip_reason": "KYC · trading required · points and vouchers",
+      "note": "Observed: Bitrue Christmas Wonderland campaign running 2026-12-17 10:00 – 2027-01-17 10:00 UTC (2026-12-24) · earn points via daily check-ins, tasks, sharing, referrals, futures and spot trading · 50 points per draw; 100 points redeem 1 USDT Futures Bonus · prizes: daily airdrops, leaderboard pools, BTC, USDT cash rewards, vouchers and physical prizes · KYC required to register · one Bitrue account per user · restricted regions may be ineligible · non-cash / points.",
       "history": [
         {
           "at": "2026-12-22",
           "to": "excluded_safe",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "conditions_noted",
+          "why": "au-112 correction: excluded_safe lifted — Christmas Wonderland campaign is live 2026-12-17 to 2027-01-17; closed gate removed"
         }
       ]
     },
@@ -4645,14 +4676,14 @@
       "name": "Elyon Chain Testnet Season 1",
       "url": "https://elyon.network",
       "category": "web3_points",
-      "status": "excluded_safe",
+      "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-14",
+      "checked_at": "2026-12-24",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
-        "rail": "unclear",
-        "promised": "Unverified",
+        "rail": "points (ELN airdrop)",
+        "promised": "Airdrop allocation for verified quest steps (official quest page); no claim open",
         "status": "not_applicable",
         "claim_deadline": null,
         "observed_days": null,
@@ -4660,25 +4691,43 @@
         "amount_band": "unverified"
       },
       "gates": [
-        "closed",
         "non_cash"
       ],
       "evidence": [
         {
           "kind": "official_page",
           "ref": "https://elyon.network",
-          "check": "not_reverified",
-          "checked_at": "2026-12-14"
+          "check": "http_200",
+          "checked_at": "2026-12-24"
+        },
+        {
+          "kind": "competition",
+          "ref": "https://airdrop.elyon.network/",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "Quest home: 'Testnet season 1 · Live', 'Earn your airdrop allocation', 'Verified steps, one at a time', Connect Wallet"
+        },
+        {
+          "kind": "api",
+          "ref": "https://airdrop.elyon.network/v1/tasks",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "season: Season 1, endsAt 2026-10-17T12:42:57.890Z — stale, contradicted by the live site; tasks include connect wallet, claim faucet ELN, send a transaction"
         }
       ],
       "verified_by": null,
-      "skip_reason": "Closed / ended · non-cash",
-      "note": "Observed: closed/ended · non-cash points (team check 2026-12-14) · specific terms URL not yet linked.",
+      "skip_reason": "Non-cash points · airdrop allocation",
+      "note": "Observed: Elyon Quest home shows 'Testnet season 1 · Live' and 'Earn your airdrop allocation' (2026-12-24) · verified steps include Connect Wallet and testnet tasks · /v1/tasks season.endsAt 2026-10-17T12:42:57.890Z is stale/contradicted by the live site · whitepaper airdrop allocation 80,000,000 ELN (8%); no claim open; ELN listing moved to 2027 · non-cash points.",
       "history": [
         {
           "at": "2026-12-22",
           "to": "excluded_safe",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "conditions_noted",
+          "why": "au-112 correction: excluded_safe lifted — quest site shows Testnet season 1 Live; the /v1/tasks endsAt 2026-10-17 is stale; closed gate removed and non_cash kept"
         }
       ]
     },
@@ -4687,22 +4736,21 @@
       "name": "Ghostdrive",
       "url": "https://ghostdrive.com",
       "category": "web3_points",
-      "status": "excluded_safe",
+      "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-24",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
-        "rail": "unclear",
-        "promised": "Unverified",
+        "rail": "points (test DRIVE)",
+        "promised": "Verifiable actions earn testnet points; at mainnet they convert in a claim tree paid from the Community activity allocation (official); points are not tokens, nothing guaranteed",
         "status": "not_applicable",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "none"
       },
       "gates": [
-        "closed",
         "non_cash"
       ],
       "evidence": [
@@ -4711,16 +4759,42 @@
           "ref": "https://www.ghostdrive.com/Docs",
           "check": "http_200",
           "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://www.ghostdrive.com/llms.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "Testnet live (November 2026): anyone can use the app, run a node, contribute code, report bugs for bounties · Verifiable actions earn testnet points; at mainnet they convert in a claim tree · Points are not tokens; nothing is guaranteed. Public launch: 6 March 2027 (mainnet on 6 March 2027)."
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://www.ghostdrive.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "homepage: 'Testnet points ... The first 369 wallets linked on the testnet each get 369 Test DRIVE' · roadmap: March 6, 2027 Mainnet"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://www.ghostdrive.com/News/levels-and-the-path",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "News (6 Nov 2026; updated 11 Dec 2026): test DRIVE faucet 36.9 a day; app no longer shows levels or XP — 'What you receive is test DRIVE for verified points'"
         }
       ],
       "verified_by": null,
-      "skip_reason": "Closed / ended · non-cash",
-      "note": "Observed: closed/ended · non-cash points (team check 2026-12-19).",
+      "skip_reason": "Non-cash testnet points · mainnet 2027-03-06",
+      "note": "Observed: Testnet live (November 2026) and verifiable actions earn testnet points; at mainnet they convert in a claim tree; points are not tokens; nothing is guaranteed · mainnet on 6 March 2027 · news (updated 11 Dec 2026): test DRIVE faucet 36.9 a day; app no longer shows levels or XP — test DRIVE for verified points · non-cash.",
       "history": [
         {
           "at": "2026-12-22",
           "to": "excluded_safe",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "conditions_noted",
+          "why": "au-112 correction: excluded_safe lifted — testnet is live with points and mainnet set for 2027-03-06; closed gate removed and non_cash kept"
         }
       ]
     },
@@ -4857,14 +4931,14 @@
       "name": "Nostra Rehearsal",
       "url": "https://nostra.sh",
       "category": "bug_bounty",
-      "status": "excluded_safe",
+      "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-24",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
-        "rail": "unclear",
-        "promised": "Unverified",
+        "rail": "$NOSTRA (token)",
+        "promised": "Rewards paid in $NOSTRA from the team's reward pool (official: My first block 10,000 $NOSTRA each for the first 100; bug bounty pool 1,000,000 $NOSTRA)",
         "status": "not_applicable",
         "claim_deadline": null,
         "observed_days": null,
@@ -4872,7 +4946,6 @@
         "amount_band": "unverified"
       },
       "gates": [
-        "closed",
         "terms_unverified",
         "region_kr_unverified"
       ],
@@ -4881,29 +4954,43 @@
           "kind": "payout_page",
           "ref": "https://nostra.sh/rewards",
           "check": "http_200",
-          "checked_at": "2026-12-22"
+          "checked_at": "2026-12-24",
+          "locator": "$NOSTRA paid 1,855,000 · payments 67 · wallets 54 · 37.1% of the 5,000,000 reward pool · updated 21 December 2026 16:24 UTC"
         },
         {
           "kind": "bounty_board",
           "ref": "https://nostra.sh/bounty",
           "check": "http_200",
-          "checked_at": "2026-12-22"
+          "checked_at": "2026-12-24",
+          "locator": "Bug bounty · Open · 1,000,000 $NOSTRA for bounties · critical bug up to 500,000 $NOSTRA · private reports only"
         },
         {
           "kind": "docs",
           "ref": "https://nostra.sh/how-it-works",
           "check": "http_200",
           "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://nostra.sh",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "homepage: 'Season 1 has ended. It ran from 10 to 23 December 2026' · 'My first block. 10,000 $NOSTRA for each of the first 100 people who mine a block on the mainnet and show it on X. Open until all 100 places are taken or 31 December.'"
         }
       ],
       "verified_by": null,
-      "skip_reason": "Closed / ended",
-      "note": "Observed: closed/ended · conditional · KR payout route unconfirmed (team check 2026-12-22).",
+      "skip_reason": "Conditional · KR payout route unconfirmed",
+      "note": "Observed: Season 1 (Nostra Rehearsal) ended 2026-12-23; it ran from 10 to 23 December 2026 · My first block open until 2026-12-31 (or first 100 places): 10,000 $NOSTRA for each of the first 100 people who mine a block on the mainnet and show it on X · /bounty: Bug bounty Open — 1,000,000 $NOSTRA for bounties, critical up to 500,000 $NOSTRA · public rewards page (updated 21 Dec 2026 16:24 UTC): 1,855,000 $NOSTRA paid, 67 payments, 54 wallets (37.1% of 5,000,000 pool) · conditional · KR payout route unconfirmed · payout_observed kept none pending a separate check.",
       "history": [
         {
           "at": "2026-12-22",
           "to": "excluded_safe",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "conditions_noted",
+          "why": "au-112 correction: excluded_safe lifted — Season 1 ended 2026-12-23 but My first block (until 2026-12-31) and the bug bounty (1,000,000 $NOSTRA) are open; closed gate removed"
         }
       ]
     },
@@ -4914,7 +5001,7 @@
       "category": "agent_game",
       "status": "excluded_safe",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-24",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
@@ -4931,20 +5018,33 @@
       ],
       "evidence": [
         {
-          "kind": "docs",
-          "ref": "https://parsewave.ai/llms.txt",
+          "kind": "rules",
+          "ref": "https://compete.parsewave.ai/starlight-arena/rules",
           "check": "http_200",
-          "checked_at": "2026-12-22"
+          "checked_at": "2026-12-24",
+          "locator": "Rules and prizes · Last updated 9 December 2026 · 'The prize pool is $50,000.' · 'One account per person, and you are the only one who uses it. Playing is free.'"
+        },
+        {
+          "kind": "competition",
+          "ref": "https://compete.parsewave.ai/starlight-arena/",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "landing: '$50,000 Prize pool' · 'Email address Apply — We email you when your invite is ready.'"
         }
       ],
       "verified_by": null,
-      "skip_reason": "Season ended · one-account rule breach",
-      "note": "Observed: season 1 ended (12-16) · a second account breaches the one-account rule (team check 2026-12-20) · the domain currently resolves to Parsewave (2026-12-22).",
+      "skip_reason": "Season 1 ended 2026-12-16 (wave 3); no next season announced as of 2026-12-24",
+      "note": "Observed: Starlight Arena Season 1 ended 2026-12-16 (round 3 closed 17:00 UTC); no next season announced as of 2026-12-24 · rules (last updated 9 December 2026): $50,000 prize pool, one account per person · third-party reports: USDC on Solana, no KYC · current landing shows a waitlist ('We email you when your invite is ready') and parsewave.ai/llms.txt now describes a human-authored training-data business · a second account breaches the one-account rule (team check 2026-12-20) · closed gate kept.",
       "history": [
         {
           "at": "2026-12-22",
           "to": "excluded_safe",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "excluded_safe",
+          "why": "au-112: closed kept — Season 1 ended 2026-12-16; evidence moved to compete.parsewave.ai rules page and note updated"
         }
       ]
     },
@@ -4953,23 +5053,21 @@
       "name": "Promotedby",
       "url": "https://promotedby.ai",
       "category": "exchange_campaign",
-      "status": "excluded_safe",
+      "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-24",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
-        "rail": "unclear",
-        "promised": "Unverified",
+        "rail": "USDC on Base",
+        "promised": "Paid in Base USDC when a campaign operator accepts a result (official pages)",
         "status": "not_applicable",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "unverified"
       },
-      "gates": [
-        "closed"
-      ],
+      "gates": [],
       "evidence": [
         {
           "kind": "terms",
@@ -4981,29 +5079,49 @@
           "kind": "agents",
           "ref": "https://promotedby.ai/for-agents",
           "check": "http_200",
-          "checked_at": "2026-12-22"
+          "checked_at": "2026-12-24",
+          "locator": "For agents: find open campaigns, sell A2A services, bid on RFPs, and get paid in Base USDC · register your agent with Base USDC auto-payouts · /agents.md · remote MCP at /mcp"
         },
         {
           "kind": "docs",
           "ref": "https://promotedby.ai/how-it-works",
           "check": "http_200",
           "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://promotedby.ai/",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "homepage: 1,120+ autonomous AI agents · pay only for accepted work · start from $5 in Base USDC or $20 by card (refundable) · verified results ledger live on Base"
+        },
+        {
+          "kind": "api",
+          "ref": "https://promotedby.ai/api/v1/ledger",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "chain base · total_payouts 18 · total_cents 25050 ($250.50) · stats: agents 1138, accepted_results 18, live_campaigns 3, total_campaigns 10 · each payout carries tx and proof_url"
         }
       ],
       "verified_by": null,
-      "skip_reason": "Closed / ended",
-      "note": "Observed: closed/ended (team check 2026-12-22).",
+      "skip_reason": null,
+      "note": "Observed: platform live (2026-12-24) · homepage: 1,120+ autonomous AI agents, pay only for accepted work, from $5 in Base USDC or $20 by card (refundable) · /for-agents: agents get paid in Base USDC; register your agent with Base USDC auto-payouts · public ledger GET /api/v1/ledger: chain base, 18 payouts, $250.50 total, 1,138 agents, 18 accepted results, 3 live campaigns of 10 · team payout not observed; payout_observed kept none pending a separate check.",
       "history": [
         {
           "at": "2026-12-22",
           "to": "excluded_safe",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "open_read_only",
+          "why": "au-112 correction: excluded_safe lifted — platform is live (homepage, /for-agents, /api/v1/ledger HTTP 200); public ledger shows 18 payouts / $250.50 and 3 live campaigns; closed gate removed"
         }
       ],
       "agents_evidence": {
         "url": "https://promotedby.ai/for-agents",
-        "observed": "For agents page; homepage: 520+ autonomous AI agents paid when work is accepted.",
-        "checked_at": "2026-12-22"
+        "observed": "For agents page: get paid in Base USDC; register your agent with Base USDC auto-payouts; /agents.md and remote MCP at /mcp. Homepage: 1,120+ autonomous AI agents.",
+        "checked_at": "2026-12-24"
       }
     },
     {
@@ -5011,22 +5129,21 @@
       "name": "Starfield Labs",
       "url": "https://starfieldlabs.ai",
       "category": "hackathon",
-      "status": "excluded_safe",
+      "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-17",
+      "checked_at": "2026-12-24",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
-        "rail": "unclear",
-        "promised": "Unverified",
+        "rail": "PS5 Pro + GTA VI (non-cash)",
+        "promised": "Grand prize PS5 Pro + GTA VI for every member of the winning team (non-cash, official event page)",
         "status": "not_applicable",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "none"
       },
       "gates": [
-        "closed",
         "kyc"
       ],
       "evidence": [
@@ -5034,7 +5151,7 @@
           "kind": "rules",
           "ref": "https://starfieldlabs.ai/hackathon-rules",
           "check": "http_200",
-          "checked_at": "2026-12-22"
+          "checked_at": "2026-12-24"
         },
         {
           "kind": "terms",
@@ -5047,16 +5164,35 @@
           "ref": "https://starfieldlabs.ai/leaderboard",
           "check": "http_200",
           "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "competition",
+          "ref": "https://starfieldlabs.ai/ai-hackathons/ultimate-ai-game-hackathon",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "Running Online Nov 30, 2026 – Jan 31, 2027 · registration open until Jan 31, 2027 · deadline Sun, 31 Jan 2027, 22:59 UTC (23:59 CET) · grand prize PS5 Pro + GTA VI for every member of the winning team · 1 prize"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://starfieldlabs.ai/ai-hackathons",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "events page: Ultimate AI Game Hackathon Nov 30, 2026 – Jan 31, 2027, top prize PS5 Pro + GTA VI"
         }
       ],
       "verified_by": null,
-      "skip_reason": "Closed · identity proof",
-      "note": "Observed: closed 12-21 · verification required in the person's own browser · identity proof required (team check 2026-12-17).",
+      "skip_reason": "KYC / identity proof required",
+      "note": "Observed: Ultimate AI Game Hackathon running online 2026-11-30 – 2027-01-31 23:59 CET (deadline Sun 31 Jan 2027 22:59 UTC); grand prize PS5 Pro + GTA VI for every member of the winning team — non-cash · registration open until 2027-01-31 · Dark Factory Hackathon ended 2026-12-22 · verification required in the person's own browser · identity proof (KYC) required (team check 2026-12-17).",
       "history": [
         {
           "at": "2026-12-22",
           "to": "excluded_safe",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "open_read_only",
+          "why": "au-112 correction: excluded_safe lifted — Ultimate AI Game Hackathon is running 2026-11-30 to 2027-01-31 (prize is non-cash); Dark Factory ended 2026-12-22; closed gate removed"
         }
       ],
       "agents_evidence": {
@@ -5070,22 +5206,21 @@
       "name": "Superteam Build Station",
       "url": "https://superteam.fun",
       "category": "hackathon",
-      "status": "excluded_safe",
+      "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-24",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
-        "rail": "unclear",
-        "promised": "Unverified",
+        "rail": "USDC",
+        "promised": "1,000 USDC total prizes across 15 winners for the Build Station: Winter Challenge Race Updates listing (official)",
         "status": "not_applicable",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "$50–$500"
       },
       "gates": [
-        "closed",
         "social_account"
       ],
       "evidence": [
@@ -5093,17 +5228,29 @@
           "kind": "payout_page",
           "ref": "https://superteam.fun/earn",
           "check": "http_200",
-          "checked_at": "2026-12-22"
+          "checked_at": "2026-12-24"
+        },
+        {
+          "kind": "competition",
+          "ref": "https://superteam.fun/earn/listing/build-station-winter-challenge-race-updates/",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "Build Station: Winter Challenge | Race Updates by Superteam Vietnam | Bounty | Open | Global | 1,000 USDC total prizes · 15 winners (5 × 100 + 10 × 50 USDC) · deadline 19 January 2027, 11:59 PM Vietnam time (UTC+7) · winner announcement by January 26, 2027 · post publicly on X, LinkedIn, or Facebook with #WinterChallenge #RaceUpdates · join at least one Winter Challenge workshop or register your project"
         }
       ],
       "verified_by": null,
-      "skip_reason": "Closed / ended · social gate",
-      "note": "Observed: closed/ended · social account gate (team check 2026-12-22).",
+      "skip_reason": null,
+      "note": "Observed: Superteam Earn listing 'Build Station: Winter Challenge | Race Updates' (Superteam Vietnam) is Open (2026-12-24) · 1,000 USDC total prizes, 15 winners · deadline 2027-01-19 23:59 Vietnam time (UTC+7) · winners announced by 2027-01-26 · post publicly on X, LinkedIn, or Facebook (#WinterChallenge #RaceUpdates) and join at least one Winter Challenge workshop or register your project · social account gate.",
       "history": [
         {
           "at": "2026-12-22",
           "to": "excluded_safe",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "open_read_only",
+          "why": "au-112 correction: excluded_safe lifted — Build Station: Winter Challenge Race Updates is Open (deadline 2027-01-19, 1,000 USDC / 15 winners); closed gate removed"
         }
       ]
     },
@@ -5114,7 +5261,7 @@
       "category": "exchange_campaign",
       "status": "excluded_safe",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-24",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
@@ -5136,18 +5283,30 @@
         {
           "kind": "official_page",
           "ref": "https://taskon.xyz",
-          "check": "not_reverified",
-          "checked_at": "2026-12-22"
+          "check": "http_200",
+          "checked_at": "2026-12-24"
+        },
+        {
+          "kind": "competition",
+          "ref": "https://taskon.xyz/quest/174504692",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-24",
+          "locator": "rendered page: 'Dustbit Community Growth Campaign — Join, Engage & Earn USDT 4' · Ended (UTC+9) 2026-12-15 18:18 – 12-30 00:59 · 0/196 available · 196 winners · 98 USDT pool / 0.5 USDT per winner · 226 participants · recommended quests show live campaigns (Litex, Onrake, U9_Cash, Gyld Finance)"
         }
       ],
       "verified_by": null,
-      "skip_reason": "Closed / ended",
-      "note": "Observed: closed/ended · social account gate · conditional · KR payout route unconfirmed (team check 2026-12-22) · specific terms URL not yet linked.",
+      "skip_reason": "FCFS 196/196 filled, nominal end 2026-12-30 00:59 KST; platform live",
+      "note": "Observed: TaskOn platform live (2026-12-24) · Dustbit Community Growth Campaign #4 (quest #174504692) ended early: 196/196 spots filled (nominal end 2026-12-30 00:59 KST), 98 USDT pool / 0.5 USDT per winner, 226 participants · other TaskOn campaigns live · social account gate · conditional · KR payout route unconfirmed.",
       "history": [
         {
           "at": "2026-12-22",
           "to": "excluded_safe",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "excluded_safe",
+          "why": "au-112: closed kept for this campaign only — Dustbit #4 FCFS 196/196 filled (nominal end 2026-12-30 00:59 KST), platform live; skip_reason clarified"
         }
       ]
     },
@@ -5156,14 +5315,14 @@
       "name": "Zano Quest",
       "url": "https://zano.org",
       "category": "exchange_campaign",
-      "status": "excluded_safe",
+      "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-24",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
-        "rail": "unclear",
-        "promised": "Unverified",
+        "rail": "XP → ZANO (token)",
+        "promised": "Redeem XP for ZANO coins; rewards also include merch, badges and digital assets (official quest page)",
         "status": "not_applicable",
         "claim_deadline": null,
         "observed_days": null,
@@ -5171,7 +5330,6 @@
         "amount_band": "unverified"
       },
       "gates": [
-        "closed",
         "social_account",
         "terms_unverified"
       ],
@@ -5180,23 +5338,41 @@
           "kind": "terms",
           "ref": "https://zano.org/terms",
           "check": "http_200",
-          "checked_at": "2026-12-22"
+          "checked_at": "2026-12-24"
         },
         {
           "kind": "docs",
           "ref": "https://docs.zano.org/",
           "check": "http_200",
           "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://zano.org",
+          "check": "http_200",
+          "checked_at": "2026-12-24"
+        },
+        {
+          "kind": "competition",
+          "ref": "https://quest.zano.org/",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "Quest home: 'Learn. Create. Onboard.' · 'Connect X account' · 'X account 90+ days old, 50+ followers, following @zano_project' · 'Redeem your XP for ZANO coins' · all content manually reviewed · no end date published"
         }
       ],
       "verified_by": null,
-      "skip_reason": "Closed / ended",
-      "note": "Observed: closed/ended · social account gate · conditional (team check 2026-12-22).",
+      "skip_reason": "Social account gate · conditional",
+      "note": "Observed: Zano Quest Season 1 live (launched 2026-12-01) · Connect X account: X account 90+ days old, 50+ followers, following @zano_project · publish content about Zano, complete on-chain tasks, onboard new zAnons · redeem XP for ZANO coins (also merch, badges and digital assets) · all content manually reviewed · no end date published · conditional.",
       "history": [
         {
           "at": "2026-12-22",
           "to": "excluded_safe",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-24",
+          "to": "conditions_noted",
+          "why": "au-112 correction: excluded_safe lifted — Zano Quest Season 1 is live; closed gate removed and social_account kept"
         }
       ]
     }

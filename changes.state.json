@@ -1296,39 +1296,39 @@
       ]
     },
     "binance-com": {
-      "lifecycle": "excluded",
-      "status": "excluded_safe",
+      "lifecycle": "open",
+      "status": "conditions_noted",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout_status": "not_applicable",
       "payout_received_at": null,
       "payout_expected_by": null,
-      "payout_rail": "unclear",
+      "payout_rail": "BTC (token voucher)",
       "payout_amount_band": "unverified",
       "claim_deadline": null,
       "claim_by": null,
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "closed"
+        "kyc"
       ]
     },
     "bitrue-com": {
-      "lifecycle": "excluded",
-      "status": "excluded_safe",
+      "lifecycle": "open",
+      "status": "conditions_noted",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout_status": "not_applicable",
       "payout_received_at": null,
       "payout_expected_by": null,
-      "payout_rail": "unclear",
+      "payout_rail": "USDT / BTC / vouchers",
       "payout_amount_band": "unverified",
       "claim_deadline": null,
       "claim_by": null,
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "closed",
+        "kyc",
         "non_cash"
       ]
     },
@@ -1352,40 +1352,38 @@
       ]
     },
     "elyon-network": {
-      "lifecycle": "excluded",
-      "status": "excluded_safe",
+      "lifecycle": "open",
+      "status": "conditions_noted",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout_status": "not_applicable",
       "payout_received_at": null,
       "payout_expected_by": null,
-      "payout_rail": "unclear",
+      "payout_rail": "points (ELN airdrop)",
       "payout_amount_band": "unverified",
       "claim_deadline": null,
       "claim_by": null,
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "closed",
         "non_cash"
       ]
     },
     "ghostdrive-com": {
-      "lifecycle": "excluded",
-      "status": "excluded_safe",
+      "lifecycle": "open",
+      "status": "conditions_noted",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout_status": "not_applicable",
       "payout_received_at": null,
       "payout_expected_by": null,
-      "payout_rail": "unclear",
-      "payout_amount_band": "unverified",
+      "payout_rail": "points (test DRIVE)",
+      "payout_amount_band": "none",
       "claim_deadline": null,
       "claim_by": null,
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "closed",
         "non_cash"
       ]
     },
@@ -1429,21 +1427,20 @@
       ]
     },
     "nostra-sh": {
-      "lifecycle": "excluded",
-      "status": "excluded_safe",
+      "lifecycle": "open",
+      "status": "conditions_noted",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout_status": "not_applicable",
       "payout_received_at": null,
       "payout_expected_by": null,
-      "payout_rail": "unclear",
+      "payout_rail": "$NOSTRA (token)",
       "payout_amount_band": "unverified",
       "claim_deadline": null,
       "claim_by": null,
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "closed",
         "region_kr_unverified",
         "terms_unverified"
       ]
@@ -1467,58 +1464,54 @@
       ]
     },
     "promotedby-ai": {
-      "lifecycle": "excluded",
-      "status": "excluded_safe",
+      "lifecycle": "open",
+      "status": "open_read_only",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout_status": "not_applicable",
       "payout_received_at": null,
       "payout_expected_by": null,
-      "payout_rail": "unclear",
+      "payout_rail": "USDC on Base",
       "payout_amount_band": "unverified",
       "claim_deadline": null,
       "claim_by": null,
       "closes_at": null,
       "terms_unverified": false,
-      "gates": [
-        "closed"
-      ]
+      "gates": []
     },
     "starfieldlabs-ai": {
-      "lifecycle": "excluded",
-      "status": "excluded_safe",
+      "lifecycle": "open",
+      "status": "open_read_only",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout_status": "not_applicable",
       "payout_received_at": null,
       "payout_expected_by": null,
-      "payout_rail": "unclear",
-      "payout_amount_band": "unverified",
+      "payout_rail": "PS5 Pro + GTA VI (non-cash)",
+      "payout_amount_band": "none",
       "claim_deadline": null,
       "claim_by": null,
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "closed",
         "kyc"
       ]
     },
     "superteam-fun": {
-      "lifecycle": "excluded",
-      "status": "excluded_safe",
+      "lifecycle": "open",
+      "status": "open_read_only",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout_status": "not_applicable",
       "payout_received_at": null,
       "payout_expected_by": null,
-      "payout_rail": "unclear",
-      "payout_amount_band": "unverified",
+      "payout_rail": "USDC",
+      "payout_amount_band": "$50–$500",
       "claim_deadline": null,
       "claim_by": null,
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "closed",
         "social_account"
       ]
     },
@@ -1534,7 +1527,7 @@
       "payout_amount_band": "unverified",
       "claim_deadline": null,
       "claim_by": null,
-      "closes_at": null,
+      "closes_at": "2026-12-29T15:59:00Z",
       "terms_unverified": false,
       "gates": [
         "closed",
@@ -1544,21 +1537,20 @@
       ]
     },
     "zano-org": {
-      "lifecycle": "excluded",
-      "status": "excluded_safe",
+      "lifecycle": "open",
+      "status": "conditions_noted",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout_status": "not_applicable",
       "payout_received_at": null,
       "payout_expected_by": null,
-      "payout_rail": "unclear",
+      "payout_rail": "XP → ZANO (token)",
       "payout_amount_band": "unverified",
       "claim_deadline": null,
       "claim_by": null,
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "closed",
         "social_account",
         "terms_unverified"
       ]
