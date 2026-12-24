@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-open-checks/1",
-  "generated_at": "2026-12-24T01:37:59Z",
+  "generated_at": "2026-12-24T07:16:28Z",
   "index_generated_at": "2026-12-22T21:42:03+09:00",
   "source": "AU Payout & Skip Index — third-party observed payout index",
   "note": "Open checks: facts tied to a closing time or a payout date that anyone can verify from a public page. Nothing is paid for a check and no result is promised. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
@@ -52,7 +52,7 @@
       "answer": "/answer?check=brassperch-com:ledger_spot_check&url=<public evidence URL>",
       "answers_accepted": 0,
       "ledger": "https://brassperch.com/api/proof",
-      "ledger_read_on": "2026-12-23",
+      "ledger_read_on": "2026-12-24",
       "listed_mainnet_payouts": 1
     },
     {
@@ -67,7 +67,7 @@
       "answer": "/answer?check=logicpot-com:ledger_spot_check&url=<public evidence URL>",
       "answers_accepted": 0,
       "ledger": "https://logicpot.com/api/payouts",
-      "ledger_read_on": "2026-12-23",
+      "ledger_read_on": "2026-12-24",
       "listed_mainnet_payouts": 41
     },
     {
@@ -76,14 +76,14 @@
       "entry": "make-fun",
       "name": "make.fun",
       "url": "https://make.fun/",
-      "question": "The operator's public payout ledger lists 10771 payouts on Solana mainnet. Pick one and confirm on a public block explorer that the transfer exists. Which transaction page shows it?",
+      "question": "The operator's public payout ledger lists 11015 payouts on Solana mainnet. Pick one and confirm on a public block explorer that the transfer exists. Which transaction page shows it?",
       "due": "2026-12-24",
       "submit_kind": "PAYOUT",
       "answer": "/answer?check=make-fun:ledger_spot_check&url=<public evidence URL>",
       "answers_accepted": 0,
       "ledger": "https://make.fun/api/activity/payouts",
-      "ledger_read_on": "2026-12-23",
-      "listed_mainnet_payouts": 10771
+      "ledger_read_on": "2026-12-24",
+      "listed_mainnet_payouts": 11015
     },
     {
       "id": "chipzen-ai:deadline_time",
