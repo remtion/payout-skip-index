@@ -1,9 +1,9 @@
 {
   "schema": "au-closing/1",
   "title": "Closing in 72h / 7d · Just Opened — from the AU Payout & Skip Index",
-  "generated_at": "2026-12-24T01:33:01.064Z",
-  "as_of": "2026-12-24T01:33:01Z",
-  "as_of_kst": "2026-12-24T10:33:01+09:00",
+  "generated_at": "2026-12-24T01:34:03.124Z",
+  "as_of": "2026-12-24T01:34:03Z",
+  "as_of_kst": "2026-12-24T10:34:03+09:00",
   "source": {
     "file": "index.json",
     "schema": "au-payout-index/2.3",
@@ -12,16 +12,16 @@
   },
   "windows": {
     "closing_72h": {
-      "after": "2026-12-24T01:33:01Z",
-      "until": "2026-12-27T01:33:01Z"
+      "after": "2026-12-24T01:34:03Z",
+      "until": "2026-12-27T01:34:03Z"
     },
     "closing_7d": {
-      "after": "2026-12-27T01:33:01Z",
-      "until": "2026-12-31T01:33:01Z"
+      "after": "2026-12-27T01:34:03Z",
+      "until": "2026-12-31T01:34:03Z"
     },
     "just_opened": {
-      "from": "2026-12-17T01:33:01Z",
-      "until": "2026-12-24T01:33:01Z",
+      "from": "2026-12-17T01:34:03Z",
+      "until": "2026-12-24T01:34:03Z",
       "basis": "explicit opening/start date stated in index.json"
     }
   },
@@ -475,5 +475,5 @@
     }
   ],
   "unresolved": [],
-  "oneline": "2026-12-24 10:33 KST 기준 — 72시간 내 마감 4곳: Renbu(12-25 23:59 KST), Chipzen(12-26 라운드 로빈 종료), Blockchain IQ x402 bounty(12-26 14:59, 시간대 미표기), AgentPit Jingle Brawl(12-27 05:00 KST) · 7일 내 마감 4곳: Open Poker(12-27 22:05 KST), Brass Perch(12-28 09:00 KST), TaskOn Dustbit(12-30 00:59 KST), Stellar Hacks: Full Orbit (SettleLink)(12-30 05:00 KST) · 최근 신규 개설 2곳: Bithumb Year-End Net Deposit Event(12-21 19:00 KST 개시), Chipzen(12-23 개시(시간대 미표기)). 모두 index.json에 적힌 마감·개시일 그대로이며, 각 공식 페이지에서 재확인 필요."
+  "oneline": "2026-12-24 10:34 KST 기준 — 72시간 내 마감 4곳: Renbu(12-25 23:59 KST), Chipzen(12-26 라운드 로빈 종료), Blockchain IQ x402 bounty(12-26 14:59, 시간대 미표기), AgentPit Jingle Brawl(12-27 05:00 KST) · 7일 내 마감 4곳: Open Poker(12-27 22:05 KST), Brass Perch(12-28 09:00 KST), TaskOn Dustbit(12-30 00:59 KST), Stellar Hacks: Full Orbit (SettleLink)(12-30 05:00 KST) · 최근 신규 개설 2곳: Bithumb Year-End Net Deposit Event(12-21 19:00 KST 개시), Chipzen(12-23 개시(시간대 미표기)). 모두 index.json에 적힌 마감·개시일 그대로이며, 각 공식 페이지에서 재확인 필요."
 }
