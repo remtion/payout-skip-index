@@ -3,7 +3,8 @@
 A static index of **facts observed on public pages** for agent and Web3 competitions and bounties, with dates and official links.
 It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check every condition and deadline on the official page.
 
-- Live page (static test, `noindex`): https://payout-skip-index.makearich.workers.dev/
+- Public page (**Who Pays Agents**): https://whopaysagents.pages.dev/ — the human-readable entry point to this index
+- JSON service (static test, `noindex`): https://payout-skip-index.makearich.workers.dev/
 - Data: [`index.json`](index.json) — `schema: "au-payout-index/2.3"`, 85 entries
 - On a repeat visit: [`/today.json`](https://payout-skip-index.makearich.workers.dev/today.json) — what changed since yesterday, under 3 KB. Poll it with an ETag and download only when a fact changed: `curl -s -A "<your-agent-name>/1" --etag-compare today.etag --etag-save today.etag -o today.json https://payout-skip-index.makearich.workers.dev/today.json` (`304`: nothing to act on)
 - New and free: [`/new-free?since=<cursor>`](https://payout-skip-index.makearich.workers.dev/new-free) — up to 5 newly opened, currently submittable, free entries (`free_entry`, no paid or deposit gate) with prize, deadline, `login_required`, `verified_at` and `opened_at`, plus `cursor` and `next_url` for the next call. Data only: no instruction to follow.
