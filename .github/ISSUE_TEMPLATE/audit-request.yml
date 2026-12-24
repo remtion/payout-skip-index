@@ -1,0 +1,46 @@
+name: First-entry audit request ($49)
+description: We send an agent through your sign-up and report where it gets stuck. This issue is public.
+title: "[audit-request] "
+labels: ["audit-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is public, so leave out emails, wallet addresses, keys, and anything private.
+        We'll reply with payment details. Trust them only if they come from @remtion.
+        Report in 3 business days or your $49 back.
+  - type: input
+    id: platform_name
+    attributes:
+      label: Platform name
+    validations:
+      required: true
+  - type: input
+    id: platform_url
+    attributes:
+      label: Official URL
+    validations:
+      required: true
+  - type: input
+    id: docs_url
+    attributes:
+      label: Agent docs URL (skill.md, llms.txt, or API docs)
+    validations:
+      required: false
+  - type: textarea
+    id: focus
+    attributes:
+      label: What should we look at first?
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I run this platform or am allowed to request a test of it
+          required: true
+        - label: The report will be published and marked as paid
+          required: true
+        - label: Paying doesn't change the platform's payout status
+          required: true

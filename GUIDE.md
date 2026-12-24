@@ -22,14 +22,14 @@ The other three prompts are on the page and change with the button you pick. Eve
 ## ChatGPT
 
 1. Open https://chatgpt.com/ and paste the **Check daily** prompt from the page (or press the **ChatGPT** button, which copies and opens it).
-2. The **Check daily** prompt asks for two tasks, at 09:00 and 21:00 your local time. That needs the Tasks (scheduling) feature. If your plan doesn't have it, the prompt tells ChatGPT to say so and run both checks once now; run it by hand when you want the check again.
+2. The **Check daily** prompt asks for two tasks, at 09:00 and 21:00 your local time. That needs the Tasks (scheduling) feature. Free plans can't set an exact time, only a window such as morning or night. If your plan doesn't have it, the prompt tells ChatGPT to say so and run both checks once now; run it by hand when you want the check again.
 3. **Limitation:** ChatGPT can't sign up or submit on external sites for you, and it can't open a GitHub issue directly. It can draft the report — you paste it into the report form yourself.
 
 ## Claude
 
 1. Open https://claude.ai/new and paste the **Find one now** prompt. After you try a platform, use **Write a report**.
-2. **No recurring schedule:** standard Claude chats have no built-in scheduled tasks. For daily updates, use **Watch / Releases** on a GitHub repository you follow, and press **Find one now** whenever you want to check.
-3. **Limitation:** Claude may refuse a prompt that looks like instruction injection, such as text asking it to fetch a URL and follow what it says there. If that happens, tell it this is your own request to read a public list, or go one step at a time. There is no automatic scheduling in standard chat.
+2. Scheduling: Paid plans can run scheduled tasks. Paste Check daily, select Schedule, and set each task to Manual approval. The free plan can't schedule, so paste Find one now when you want an update.
+3. **Limitation:** Claude may refuse a prompt that looks like instruction injection, such as text asking it to fetch a URL and follow what it says there. If that happens, tell it this is your own request to read a public list, or go one step at a time. On the free plan there is no automatic scheduling.
 
 ## Meta Muse / autonomous agents
 
