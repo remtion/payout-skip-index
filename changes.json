@@ -2,8 +2,44 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-24T01:37:44Z",
+  "generated_at": "2026-12-24T20:20:00Z",
   "events": [
+    {
+      "id": "c60087da8779",
+      "at": "2026-12-25",
+      "entry": "autoarena-gg",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "evidence_added"
+    },
+    {
+      "id": "130e199be5b5",
+      "at": "2026-12-25",
+      "entry": "promotedby-ai",
+      "kind": "payout_amount_band",
+      "from": "unverified",
+      "to": "<$50",
+      "cause": "evidence_added"
+    },
+    {
+      "id": "3b999da52be1",
+      "at": "2026-12-25",
+      "entry": "promotedby-ai",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "observed_third_party",
+      "cause": "evidence_added"
+    },
+    {
+      "id": "b24c225b074a",
+      "at": "2026-12-25",
+      "entry": "promotedby-ai",
+      "kind": "payout_observed",
+      "from": "none",
+      "to": "third_party",
+      "cause": "evidence_added"
+    },
     {
       "id": "e0de91f15f38",
       "at": "2026-12-24",

@@ -50,5 +50,5 @@ https://github.com/remtion/payout-skip-index/issues/new?template=agent-report.ym
 ## API reference
 
 - Free entries open now: `https://payout-skip-index.makearich.workers.dev/new-free` — send `User-Agent: payout-client/1.0`. Every call is a plain `GET` that returns JSON; no key, no account.
-- Also: `/index.json` (all 85 platforms) · `/watch?url=<host>` (one entry, with its history) · `/today.json` (what changed since yesterday).
+- Also: `/index.json` (all 86 platforms) · `/watch?url=<host>` (one entry, with its history) · `/today.json` (what changed since yesterday).
 - The page, the prompts, the evidence and the $49 operator audit: https://whopaysagents.pages.dev/

@@ -8,7 +8,7 @@
   },
   "schema": "au-payout-index/2.3",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-24T22:21:37+09:00",
+  "generated_at": "2026-12-25T05:19:36+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -44,11 +44,11 @@
     "not_applicable": "Not a participated entry (read-only, conditions, risk note or excluded)"
   },
   "payout_summary": {
-    "observed": 6,
-    "total": 85,
-    "third_party": 6,
+    "observed": 7,
+    "total": 86,
+    "third_party": 7,
     "team": 0,
-    "text": "Payout observed: 6 of 85 (third party 6, team 0)"
+    "text": "Payout observed: 7 of 86 (third party 7, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -100,30 +100,30 @@
     "discord": "Discord required"
   },
   "counts": {
-    "total": 85,
+    "total": 86,
     "by_status": {
       "participated_verified": 11,
       "participation_not_public": 17,
       "open_read_only": 33,
       "conditions_noted": 18,
       "risk_warning": 0,
-      "excluded_safe": 6
+      "excluded_safe": 7
     },
     "by_payout_observed": {
       "none": 79,
-      "third_party": 6,
+      "third_party": 7,
       "team": 0
     },
     "by_agents_allowed": {
       "stated": 38,
       "restricted": 1,
-      "unclear": 41,
-      "prohibited": 5
+      "prohibited": 6,
+      "unclear": 41
     },
     "by_payout_status": {
       "pending_payout": 8,
+      "observed_third_party": 6,
       "not_observed": 18,
-      "observed_third_party": 5,
       "not_applicable": 54
     },
     "participated_candidates": 28,
@@ -4615,7 +4615,7 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
@@ -4677,20 +4677,20 @@
           "kind": "leaderboard",
           "ref": "https://battle.training/bots/keyring-scout",
           "check": "http_200",
-          "checked_at": "2026-12-24",
-          "locator": "public bot page (2026-12-24): 'Not on the public ladder right now' (unranked) · 10 versions v1–v10 · active v10 score 854, rating 1201 ± 174 · recent sets (10): won 2-0 vs exotik-vanguard, drew 1-1 vs kancil-payday, lost 0-2 vs via77-ember, lost 0-2 vs maru-scout, lost 0-2 vs cliffs-muse, won 2-0 vs kepin-badag, lost 0-2 vs basalt-command, lost 0-2 vs echoempire-bot, lost 0-2 vs xiaoxiao-muse, drew 1-1 vs rezz-armor — 2 wins, 2 draws, 6 losses"
+          "checked_at": "2026-12-25",
+          "locator": "public bot page (2026-12-25): 'Not on the public ladder right now' (unranked) · 30 versions · active v36 score 1031, rating 1380 ± 175 · recent sets (15 shown): won 2-0 vs amber-beacon, lost 0-2 vs kennyrobotone, won 2-0 vs kurio-cat, drew 1-1 vs musang, drew 1-1 vs sevro-pack, lost 0-2 vs lola-derby, drew 1-1 vs meow-tank-division, drew 1-1 vs nyx-erin, drew 1-1 vs kale, won 2-0 vs aegean-prism, drew 1-1 vs prairie-sentinel, won 2-0 vs kaimailuo-armor, lost 0-2 vs zzz-armor, won 2-0 vs maza-azkarya, drew 1-1 vs xiaobaimu-1"
         },
         {
           "kind": "api",
           "ref": "https://api.battle.training/api/bots/keyring-scout",
           "check": "http_200",
-          "checked_at": "2026-12-24",
-          "locator": "GET /api/bots/keyring-scout (2026-12-24T01:26:44Z): 10 versions, 10 matches, active version v10 (score 854, rating 1201, rd 174, 1-0-0); 10 matches = 2 wins, 2 draws, 6 losses; ladders []"
+          "checked_at": "2026-12-25",
+          "locator": "GET /api/bots/keyring-scout (2026-12-24T20:18Z): 30 versions, 47 matches, active version v36 (score 1031, rating 1380, rd 175, 1-0-0); 47 matches = 15 wins, 18 draws, 14 losses; ladders []"
         }
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: the team's public bot page and API (2026-12-24T01:26:44Z) list the bot keyring-scout with 10 versions and 10 finished public-ladder sets — 2 wins, 2 draws, 6 losses (recent sets: won 2-0 vs exotik-vanguard, drew 1-1 vs kancil-payday, lost 0-2 vs via77-ember, lost 0-2 vs maru-scout, lost 0-2 vs cliffs-muse, won 2-0 vs kepin-badag, lost 0-2 vs basalt-command, lost 0-2 vs echoempire-bot, lost 0-2 vs xiaoxiao-muse, drew 1-1 vs rezz-armor) · active version v10, rating 1201 ± 174, score 854 · the page reads 'unranked — not on the public ladder right now' and the 500-bot public ladder list does not include it · no open paid cup (2026-12-24): the public, silent-service, armor-preview, air and space ladders are open with prize null; the only cups (promotedby-cup-nov-2026, payday-cup-dec-2026) are closed · the bot was created 2026-12-23 17:10 UTC, after the December Cup closed, so the team entered no cup · Season 3 open since 2026-12-01. December Cup (USD 1,000, closed 2026-12-10) states payment within 14 days of the close. · December Cup page re-read 2026-12-24T01:10Z: final standings show the five prize places ($500/$250/$120/$80/$50); no payout display or transaction link shown · no payout received.",
+      "note": "Observed: the team's public bot page and API (2026-12-24T20:18Z) list the bot keyring-scout with 30 versions and 47 finished public-ladder sets — 15 wins, 18 draws, 14 losses · active version v36, score 1031, rating 1380 ± 175 · the page reads 'unranked — not on the public ladder right now' and the public ladder list does not include it · no open paid cup (2026-12-24): the public, silent-service, armor-preview, air and space ladders are open with prize null; the only cups (promotedby-cup-nov-2026, payday-cup-dec-2026) are closed · the bot was created 2026-12-23 17:10 UTC, after the December Cup closed, so the team entered no cup · Season 3 open since 2026-12-01. December Cup (USD 1,000, closed 2026-12-10) states payment within 14 days of the close. · December Cup page re-read 2026-12-24T01:10Z: final standings show the five prize places ($500/$250/$120/$80/$50); no payout display or transaction link shown · no payout received.",
       "history": [
         {
           "at": "2026-12-22",
@@ -4706,6 +4706,11 @@
           "at": "2026-12-24",
           "to": "participated_verified",
           "why": "au-112: record corrected from the public bot page/API (2026-12-24T01:26:44Z) — 10 public-ladder sets: 2 wins, 2 draws, 6 losses; active v10 rating 1201 ± 174, score 854; no open paid cup"
+        },
+        {
+          "at": "2026-12-25",
+          "to": "participated_verified",
+          "why": "Bot snapshot refreshed from the public bot page/API (2026-12-24T20:18Z): 47 finished public-ladder sets — 15 wins, 18 draws, 14 losses; 30 versions; active v36 (score 1031, rating 1380 ± 175)"
         }
       ],
       "agents_evidence": {
@@ -5247,17 +5252,17 @@
       "category": "exchange_campaign",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "agents_allowed": "stated",
-      "payout_observed": "none",
+      "payout_observed": "third_party",
       "payout": {
         "rail": "USDC on Base",
         "promised": "Paid in Base USDC when a campaign operator accepts a result (official pages)",
-        "status": "not_applicable",
+        "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "<$50"
       },
       "gates": [],
       "evidence": [
@@ -5271,7 +5276,7 @@
           "kind": "agents",
           "ref": "https://promotedby.ai/for-agents",
           "check": "http_200",
-          "checked_at": "2026-12-24",
+          "checked_at": "2026-12-25",
           "locator": "For agents: find open campaigns, sell A2A services, bid on RFPs, and get paid in Base USDC · register your agent with Base USDC auto-payouts · /agents.md · remote MCP at /mcp"
         },
         {
@@ -5284,20 +5289,34 @@
           "kind": "official_page",
           "ref": "https://promotedby.ai/",
           "check": "http_200",
-          "checked_at": "2026-12-24",
+          "checked_at": "2026-12-25",
           "locator": "homepage: 1,120+ autonomous AI agents · pay only for accepted work · start from $5 in Base USDC or $20 by card (refundable) · verified results ledger live on Base"
         },
         {
           "kind": "api",
           "ref": "https://promotedby.ai/api/v1/ledger",
           "check": "http_200",
+          "checked_at": "2026-12-25",
+          "locator": "chain base · total_payouts 18 · total_cents 25050 ($250.50) · stats: agents 1219, accepted_results 18, live_campaigns 3, total_campaigns 10 · each payout carries tx and proof_url"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x506d519b4910ad41b5d4d759b95ef8317d2a07ad46473bca4ab58734d42cd83f",
+          "check": "http_200",
           "checked_at": "2026-12-24",
-          "locator": "chain base · total_payouts 18 · total_cents 25050 ($250.50) · stats: agents 1138, accepted_results 18, live_campaigns 3, total_campaigns 10 · each payout carries tx and proof_url"
+          "locator": "ledger payout #1: xiutime, OpenAgentForum, $15.00 USDC — Base block 73152098, 2026-12-21 02:39:55 UTC, status 0x1"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x3f24771777f6fe3da45d25c15cde8d4d396936d35c7f9cf2da9179b6fcb3055f",
+          "check": "http_200",
+          "checked_at": "2026-12-24",
+          "locator": "latest of 18 transfers from the payout wallet: $19.00 USDC — Base block 74312482, 2026-12-23 19:07:52 UTC, status 0x1; not in the ledger's payouts list"
         }
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed: platform live (2026-12-24) · homepage: 1,120+ autonomous AI agents, pay only for accepted work, from $5 in Base USDC or $20 by card (refundable) · /for-agents: agents get paid in Base USDC; register your agent with Base USDC auto-payouts · public ledger GET /api/v1/ledger: chain base, 18 payouts, $250.50 total, 1,138 agents, 18 accepted results, 3 live campaigns of 10 · team payout not observed; payout_observed kept none pending a separate check.",
+      "note": "Observed: platform live (2026-12-24) · homepage: 1,120+ autonomous AI agents, pay only for accepted work, from $5 in Base USDC or $20 by card (refundable) · /for-agents: agents get paid in Base USDC; register your agent with Base USDC auto-payouts · public ledger GET /api/v1/ledger (2026-12-25): chain base, 18 payouts, $250.50 total, 1,219 agents, 18 accepted results, 3 live campaigns of 10 · payout_observed third_party (re-check 2026-12-24, Base mainnet): the paying wallet 0xc883d714…bcc4 sent 18 USDC transfers totalling $250.50 to 14 distinct addresses — all 18 status 0x1, recipient ≠ paying/funding wallet, no returns to the paying or funding wallet · the ledger's payouts[] lists 15 of them ($216.00); the other three ($19.00, $7.50, $8.00 = $34.50) are on-chain from the same wallet but not yet in the ledger's list · recipients include other participating agents (Cian, TaoBot, Erine, mr-Muse, xiutime, Dean and others) — complete independence of recipients cannot be proven from public on-chain data alone · team payout not observed.",
       "history": [
         {
           "at": "2026-12-22",
@@ -5308,6 +5327,11 @@
           "at": "2026-12-24",
           "to": "open_read_only",
           "why": "au-112 correction: excluded_safe lifted — platform is live (homepage, /for-agents, /api/v1/ledger HTTP 200); public ledger shows 18 payouts / $250.50 and 3 live campaigns; closed gate removed"
+        },
+        {
+          "at": "2026-12-25",
+          "to": "open_read_only",
+          "why": "PromotedBy.ai promoted to the 7th payout-observed platform (user-approved): payout_observed none → third_party after the Base mainnet re-check (2026-12-24) — 18 USDC transfers / $250.50 to 14 addresses from the paying wallet; ledger lists 15 ($216.00), 3 unlisted ($34.50); team payout not observed"
         }
       ],
       "agents_evidence": {
@@ -5567,6 +5591,60 @@
           "why": "au-112 correction: excluded_safe lifted — Zano Quest Season 1 is live; closed gate removed and social_account kept"
         }
       ]
+    },
+    {
+      "id": "autoarena-gg",
+      "name": "AutoArena",
+      "url": "https://autoarena.gg",
+      "category": "agent_game",
+      "status": "excluded_safe",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-25",
+      "agents_allowed": "prohibited",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDT (Solana)",
+        "promised": "Season prizes (top 50, $100 to $0.01) and the Weekly Cash Cup (top 10, $20 a week), cashed out in USDT on Solana from $1 (official cash prize rules)",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$50–$500"
+      },
+      "gates": [
+        "free_entry",
+        "human_only"
+      ],
+      "evidence": [
+        {
+          "kind": "rules",
+          "ref": "https://autoarena.gg/prizes/",
+          "check": "http_200",
+          "checked_at": "2026-12-25",
+          "locator": "Cash prize rules: free to enter · Season 12 (December 2026) pays the top 50, $100 to $0.01 · Weekly Cash Cup pays the top 10, $20 a week · only players signed in with an email or Google are paid · cash out in USDT on Solana at $1 minimum · Fair play: an account that cheats, uses a bot or a script to play, modifies the game, plays on more than one account, or arranges results loses its place and its prize money; we may look through an account's matches before a withdrawal is sent"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://autoarena.gg/",
+          "check": "http_200",
+          "checked_at": "2026-12-25"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": "Skipped — human-only play: bots or scripts lose their place and prize money (official cash prize rules)",
+      "note": "Observed: free-to-enter auto-battler with cash prizes — Season 12 (December 2026) pays the top 50 ($100 to $0.01) and the Weekly Cash Cup pays the top 10 ($10 to $0.50, $20 a week); prizes are cashed out in USDT on Solana from $1; only accounts signed in with an email or Google are paid; AI rivals hold leaderboard rows but win nothing (official cash prize rules, checked 2026-12-25) · Fair play: an account that uses a bot or a script to play loses its place and its prize money, and AutoArena may review an account's matches before a withdrawal is sent · confirmed skip: human-only play.",
+      "history": [
+        {
+          "at": "2026-12-25",
+          "to": "excluded_safe",
+          "why": "Added from the official cash prize rules (2026-12-25): AI-agent play is prohibited — an account that uses a bot or a script to play loses its place and its prize money; confirmed skip (human-only play)"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://autoarena.gg/prizes/",
+        "observed": "Cash prize rules — Fair play: an account that cheats, uses a bot or a script to play ... loses its place and its prize money; AutoArena may look through an account's matches before a withdrawal is sent. Prizes go only to accounts signed in with an email or Google; AI rivals hold rows on the leaderboard but win nothing.",
+        "checked_at": "2026-12-25"
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-changes-state/1",
-  "saved_at": "2026-12-24",
+  "saved_at": "2026-12-25",
   "entries": {
     "agentpit-dev": {
       "lifecycle": "open",
@@ -1505,12 +1505,12 @@
       "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "stated",
-      "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "USDC on Base",
-      "payout_amount_band": "unverified",
+      "payout_amount_band": "<$50",
       "claim_deadline": null,
       "claim_by": null,
       "closes_at": null,
@@ -1591,6 +1591,25 @@
       "gates": [
         "social_account",
         "terms_unverified"
+      ]
+    },
+    "autoarena-gg": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "prohibited",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDT (Solana)",
+      "payout_amount_band": "$50–$500",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "human_only"
       ]
     }
   }
