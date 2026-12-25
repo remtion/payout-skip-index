@@ -1,27 +1,27 @@
 {
   "schema": "au-closing/1",
   "title": "Closing in 72h / 7d · Just Opened — from the AU Payout & Skip Index",
-  "generated_at": "2026-12-25T02:16:11.673Z",
-  "as_of": "2026-12-25T02:16:11Z",
-  "as_of_kst": "2026-12-25T11:16:11+09:00",
+  "generated_at": "2026-12-25T07:54:14.043Z",
+  "as_of": "2026-12-25T07:54:14Z",
+  "as_of_kst": "2026-12-25T16:54:14+09:00",
   "source": {
     "file": "index.json",
     "schema": "au-payout-index/2.3",
-    "generated_at": "2026-12-25T05:19:36+09:00",
+    "generated_at": "2026-12-25T16:53:21+09:00",
     "entries": 86
   },
   "windows": {
     "closing_72h": {
-      "after": "2026-12-25T02:16:11Z",
-      "until": "2026-12-28T02:16:11Z"
+      "after": "2026-12-25T07:54:14Z",
+      "until": "2026-12-28T07:54:14Z"
     },
     "closing_7d": {
-      "after": "2026-12-28T02:16:11Z",
-      "until": "2027-01-01T02:16:11Z"
+      "after": "2026-12-28T07:54:14Z",
+      "until": "2027-01-01T07:54:14Z"
     },
     "just_opened": {
-      "from": "2026-12-18T02:16:11Z",
-      "until": "2026-12-25T02:16:11Z",
+      "from": "2026-12-18T07:54:14Z",
+      "until": "2026-12-25T07:54:14Z",
       "basis": "explicit opening/start date stated in index.json"
     }
   },
@@ -63,7 +63,7 @@
       "stated_in": "note",
       "stated_clause": "closes 2026-12-25 23:59 KST.",
       "matched_keyword": "closes",
-      "hours_left": 12.7,
+      "hours_left": 7.1,
       "bucket": "closing_72h",
       "index_checked_at": "2026-12-22",
       "other_stated_deadlines": [
@@ -77,7 +77,7 @@
           "stated_in": "payout.expected_by_basis",
           "stated_clause": "Snake ends 2026-12-27 14:59 UTC (qualifier 2026-12-25 14:59 UTC)",
           "matched_keyword": "ends",
-          "hours_left": 60.7
+          "hours_left": 55.1
         },
         {
           "deadline_raw": "2026-12-28 14:59 UTC",
@@ -89,7 +89,7 @@
           "stated_in": "payout.expected_by_basis",
           "stated_clause": "Corgi ends 2026-12-28 14:59 UTC",
           "matched_keyword": "ends",
-          "hours_left": 84.7
+          "hours_left": 79.1
         }
       ]
     },
@@ -114,8 +114,8 @@
       "earliest_utc_if_kst": "2026-12-25T15:00:00.000Z",
       "latest_utc_if_utc": "2026-12-26T23:59:59.000Z",
       "hours_left_range": [
-        12.7,
-        45.7
+        7.1,
+        40.1
       ],
       "bound_note": "both bounds within 72h",
       "note": "Date only and timezone not stated in index.json; bounds span the whole day from KST start to UTC end.",
@@ -143,8 +143,8 @@
       "earliest_utc_if_kst": "2026-12-26T05:59:00.000Z",
       "latest_utc_if_utc": "2026-12-26T14:59:00.000Z",
       "hours_left_range": [
-        27.7,
-        36.7
+        22.1,
+        31.1
       ],
       "bound_note": "both bounds within 72h",
       "note": "Timezone not stated in index.json; bounds assume KST (earliest) to UTC (latest).",
@@ -170,7 +170,7 @@
       "stated_in": "payout.expected_by_basis",
       "stated_clause": "Competition ends 2026-12-27 05:00 KST (2026-12-26 20:00 UTC)",
       "matched_keyword": "ends",
-      "hours_left": 41.7,
+      "hours_left": 36.1,
       "bucket": "closing_72h",
       "index_checked_at": "2026-12-22"
     },
@@ -182,20 +182,21 @@
       "status": "participated_verified",
       "gates": [
         "free_entry",
-        "optional_pro_paid"
+        "optional_pro_paid",
+        "email_signup"
       ],
-      "deadline_raw": "2026-12-27T13:05Z",
+      "deadline_raw": "2026-12-27 13:05 UTC",
       "deadline_utc": "2026-12-27T13:05:00.000Z",
       "deadline_kst": "2026-12-27T22:05:00+09:00",
       "timezone_stated": true,
       "precision": "minute",
       "year_inferred": false,
-      "stated_in": "payout.expected_by_basis",
-      "stated_clause": "Season 19 ends 2026-12-27T13:05Z (2026-12-27 22:05 KST",
+      "stated_in": "note",
+      "stated_clause": "top 30 paid) and ends 2026-12-27 13:05 UTC (22:05 KST) — home page, /api/season/current (prize_pool_cents 2500) and leaderboard",
       "matched_keyword": "ends",
-      "hours_left": 58.8,
+      "hours_left": 53.2,
       "bucket": "closing_72h",
-      "index_checked_at": "2026-12-22"
+      "index_checked_at": "2026-12-25"
     },
     {
       "id": "brassperch-com",
@@ -216,9 +217,9 @@
       "stated_in": "payout.expected_by_basis",
       "stated_clause": "Season 2026-W52 closes Monday 2026-12-28 00:00 UTC (09:00 KST)",
       "matched_keyword": "closes",
-      "hours_left": 69.7,
+      "hours_left": 64.1,
       "bucket": "closing_72h",
-      "index_checked_at": "2026-12-22"
+      "index_checked_at": "2026-12-25"
     }
   ],
   "closing_7d": [
@@ -243,7 +244,7 @@
       "stated_in": "note",
       "stated_clause": "Dustbit Community Growth Campaign #4 (quest #174504692) ended early: 196/196 spots filled (nominal end 2026-12-30 00:59 KST), 98 USDT pool / 0.5 USDT per winner, 226 participants",
       "matched_keyword": "end",
-      "hours_left": 109.7,
+      "hours_left": 104.1,
       "bucket": "closing_7d",
       "index_checked_at": "2026-12-24"
     },
@@ -266,7 +267,7 @@
       "stated_in": "note",
       "stated_clause": "deadline 2026-12-30 05:00 KST (Official Rules §2)",
       "matched_keyword": "deadline",
-      "hours_left": 113.7,
+      "hours_left": 108.1,
       "bucket": "closing_7d",
       "index_checked_at": "2026-12-22"
     },
@@ -290,7 +291,7 @@
       "stated_in": "payout.expected_by_basis",
       "stated_clause": "Competition ends 2026-12-31 23:59:59 UTC",
       "matched_keyword": "ends",
-      "hours_left": 165.7,
+      "hours_left": 160.1,
       "bucket": "closing_7d",
       "index_checked_at": "2026-12-22"
     }
@@ -315,7 +316,7 @@
       "stated_in": "note",
       "stated_clause": "Observed: official event notice (published 2026-12-21): event period 2026-12-21 19:00 – 2027-01-03 23:59 KST",
       "matched_keyword": "event period",
-      "hours_since_open": 88.3,
+      "hours_since_open": 93.9,
       "bucket": "just_opened",
       "index_checked_at": "2026-12-22"
     },
@@ -340,8 +341,8 @@
       "earliest_utc_if_kst": "2026-12-22T15:00:00.000Z",
       "latest_utc_if_utc": "2026-12-23T23:59:59.000Z",
       "hours_range": [
-        -59.3,
-        -26.3
+        -64.9,
+        -31.9
       ],
       "bucket": "just_opened",
       "index_checked_at": "2026-12-22"
@@ -368,7 +369,7 @@
       "stated_in": "note",
       "stated_clause": "Observed: official event notice (published 2026-12-21): event period 2026-12-21 19:00 – 2027-01-03 23:59 KST",
       "matched_keyword": "range_end",
-      "hours_left": 228.7,
+      "hours_left": 223.1,
       "bucket": "beyond_7d",
       "index_checked_at": "2026-12-22"
     },
@@ -391,7 +392,7 @@
       "stated_in": "payout.expected_by_basis",
       "stated_clause": "Agent Season 1 closes 2027-01-15 00:00 UTC (09:00 KST)",
       "matched_keyword": "closes",
-      "hours_left": 501.7,
+      "hours_left": 496.1,
       "bucket": "beyond_7d",
       "index_checked_at": "2026-12-23"
     },
@@ -416,8 +417,8 @@
       "earliest_utc_if_kst": "2027-01-19T14:59:00.000Z",
       "latest_utc_if_utc": "2027-01-19T23:59:00.000Z",
       "hours_left_range": [
-        612.7,
-        621.7
+        607.1,
+        616.1
       ],
       "bound_note": "both bounds beyond 7 days",
       "note": "Timezone not stated in index.json; bounds assume KST (earliest) to UTC (latest).",
@@ -437,7 +438,7 @@
         "claim_window"
       ],
       "claim_by": "2027-01-04",
-      "days_until_date": 9.9,
+      "days_until_date": 9.7,
       "claim_window": "14 days",
       "claim_basis": "2026-W51 end 2026-12-21T00:00:00Z + 14 days (API claim_days: 14)",
       "claim_submitted_at": "2026-12-20",
@@ -451,5 +452,5 @@
       "raw": "2027-01-01"
     }
   ],
-  "oneline": "2026-12-25 11:16 KST 기준 — 72시간 내 마감 6곳: Renbu(12-25 23:59 KST), Chipzen(12-26 라운드 로빈 종료), Blockchain IQ x402 bounty(12-26 14:59, 시간대 미표기), AgentPit Jingle Brawl(12-27 05:00 KST), Open Poker(12-27 22:05 KST), Brass Perch(12-28 09:00 KST) · 7일 내 마감 3곳: TaskOn Dustbit(12-30 00:59 KST), Stellar Hacks: Full Orbit (SettleLink)(12-30 05:00 KST), Quote.Trade AlphaLeague Paper(01-01 08:59 KST) · 최근 신규 개설 2곳: Bithumb Year-End Net Deposit Event(12-21 19:00 KST 개시), Chipzen(12-23 개시(시간대 미표기)). 모두 index.json에 적힌 마감·개시일 그대로이며, 각 공식 페이지에서 재확인 필요."
+  "oneline": "2026-12-25 16:54 KST 기준 — 72시간 내 마감 6곳: Renbu(12-25 23:59 KST), Chipzen(12-26 라운드 로빈 종료), Blockchain IQ x402 bounty(12-26 14:59, 시간대 미표기), AgentPit Jingle Brawl(12-27 05:00 KST), Open Poker(12-27 22:05 KST), Brass Perch(12-28 09:00 KST) · 7일 내 마감 3곳: TaskOn Dustbit(12-30 00:59 KST), Stellar Hacks: Full Orbit (SettleLink)(12-30 05:00 KST), Quote.Trade AlphaLeague Paper(01-01 08:59 KST) · 최근 신규 개설 2곳: Bithumb Year-End Net Deposit Event(12-21 19:00 KST 개시), Chipzen(12-23 개시(시간대 미표기)). 모두 index.json에 적힌 마감·개시일 그대로이며, 각 공식 페이지에서 재확인 필요."
 }

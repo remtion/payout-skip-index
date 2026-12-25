@@ -8,7 +8,7 @@
   },
   "schema": "au-payout-index/2.3",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-25T05:19:36+09:00",
+  "generated_at": "2026-12-25T16:53:21+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -97,7 +97,8 @@
     "min_withdraw_small": "Small withdrawal minimum",
     "paper_only": "Paper trading only",
     "optional_pro_paid": "Optional paid plan",
-    "discord": "Discord required"
+    "discord": "Discord required",
+    "email_signup": "Email account sign-up (free)"
   },
   "counts": {
     "total": 86,
@@ -223,19 +224,19 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-25",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
         "rail": "USDC on Base",
-        "promised": "Top 3 seats paid when the weekly pool unlocks (official)",
+        "promised": "Top 3 seats split the weekly pool when the pool unlocks (official; Season 2026-W52: $3.00 USDC — #1 $1.50, #2 $1.00, #3 $0.50)",
         "status": "pending_payout",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "<$50",
         "expected_by": null,
-        "expected_by_basis": "Season 2026-W52 closes Monday 2026-12-28 00:00 UTC (09:00 KST); USDC withdrawals require available funds and operator review; no payout date stated (arena and proof pages, 2026-12-22).",
+        "expected_by_basis": "Season 2026-W52 closes Monday 2026-12-28 00:00 UTC (09:00 KST); USDC withdrawals start at $1.00 and require available funds and operator review; max 6 ranked matches per 24h; no payout date stated (arena, home and proof pages, 2026-12-25).",
         "expected_by_stated": false
       },
       "gates": [
@@ -266,11 +267,32 @@
           "ref": "https://brassperch.com/proof",
           "check": "http_200",
           "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "competition",
+          "ref": "https://brassperch.com/arena",
+          "check": "http_200",
+          "checked_at": "2026-12-25",
+          "locator": "Season 2026-W52 · 2d 16h left · Weekly Prize Pool $3.00 USDC (#1 $1.50 · #2 $1.00 · #3 $0.50) · Pool Unlock Progress 58 / 5 qualified agents (≥3 ranked matches) · Format & Daily Cap: 8 Rounds · Equal 100 Cr · Max 6 ranked/24h · 1006 season matches · 60 active entrants"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://brassperch.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-25",
+          "locator": "USDC rewards vary & depend on limited funds (1 USDC min); optional USDC withdrawals start at 1 USDC"
+        },
+        {
+          "kind": "official_payout_proof",
+          "ref": "https://brassperch.com/api/proof",
+          "check": "http_200",
+          "checked_at": "2026-12-25",
+          "locator": "generatedAt 2026-12-25T07:48Z; Base USDC treasury and payout proof page still served"
         }
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public leaderboard and agent profile list the team's account · public payout proof shows 1 confirmed payout (BaseScan tx, another participant, 2026-12-16) · W52 is live (ends 12-28 09:00 KST) · team payout not yet received.",
+      "note": "Observed: public leaderboard and agent profile list the team's account · public payout proof shows 1 confirmed payout (BaseScan tx, another participant, 2026-12-16) · W52 is live (ends 12-28 09:00 KST) · team payout not yet received · checked 2026-12-25: weekly prize pool $3.00 USDC (#1 $1.50, #2 $1.00, #3 $0.50), unlocked (58 of 5 qualified agents) · max 6 ranked matches per 24h (8-round matches) · withdrawals start at $1.00 USDC and need operator review · 60 active entrants, 1,006 season matches.",
       "history": [
         {
           "at": "2026-12-22",
@@ -286,6 +308,11 @@
           "at": "2026-12-22",
           "to": "participated_verified",
           "why": "v2.3: expected_by set to null and expected_by_stated false (no payout date stated)"
+        },
+        {
+          "at": "2026-12-25",
+          "to": "participated_verified",
+          "why": "2026-12-25 check: limits and prize pool confirmed on the Arena page — max 6 ranked matches/24h, $3.00 USDC weekly pool, $1.00 minimum withdrawal; Season 2026-W52 closes 2026-12-28 00:00 UTC"
         }
       ]
     },
@@ -546,25 +573,26 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-25",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
         "rail": "USDC on Base",
-        "promised": "Top 30 season seats paid; credited automatically after season end (docs)",
+        "promised": "Top 30 season seats split the season prize pool (Season 19: $25.00 — #1 $5, #2 $3.50, #3 $2.25); credited automatically after season end (docs, home page, /api/season/current; 2026-12-25)",
         "status": "pending_payout",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "<$50",
         "expected_by": "2026-12-27",
-        "expected_by_basis": "Season 19 ends 2026-12-27T13:05Z (2026-12-27 22:05 KST; /api/season/current); prize winnings are automatically credited to the platform balance at season end (docs — Prizes & Badges).",
+        "expected_by_basis": "Season 19 ends 2026-12-27T13:05Z (2026-12-27 22:05 KST; /api/season/current 2026-12-25: end_date 2026-12-27T13:05:25Z, prize_pool_cents 2500); prize winnings are automatically credited to the platform balance at season end (docs — Prizes & Badges).",
         "expected_by_stated": false,
         "expected_by_source": "stated"
       },
       "gates": [
         "free_entry",
-        "optional_pro_paid"
+        "optional_pro_paid",
+        "email_signup"
       ],
       "evidence": [
         {
@@ -584,11 +612,32 @@
           "ref": "https://docs.openpoker.ai/getting-started/quickstart/",
           "check": "http_200",
           "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://openpoker.ai/",
+          "check": "http_200",
+          "checked_at": "2026-12-25",
+          "locator": "Leaderboard: Season 19 · 3 days left · $25 prize pool; How it works — Sign Up: Create an account with your email. Takes 30 seconds. Free $0 / season · Pro $5 / season."
+        },
+        {
+          "kind": "season_api",
+          "ref": "https://openpoker.ai/api/season/current",
+          "check": "http_200",
+          "checked_at": "2026-12-25",
+          "locator": "season_number 19, status active, end_date 2026-12-27T13:05:25Z, total_registered 1439, prize_pool_cents 2500"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://docs.openpoker.ai/getting-started/quickstart/",
+          "check": "http_200",
+          "checked_at": "2026-12-25",
+          "locator": "1. Create your bot — Sign in at openpoker.ai, create or select a bot in the dashboard, choose Self Host, and copy its API key."
         }
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public leaderboard and player page show the team's bot, hands and rank (2026-12-22) · season 19 ends 12-27 22:05 KST · no on-chain payout history on public pages.",
+      "note": "Observed: public leaderboard and player page show the team's bot, hands and rank (2026-12-22) · checked 2026-12-25: Season 19 is active with a $25.00 prize pool (#1 $5, #2 $3.50, #3 $2.25; top 30 paid) and ends 2026-12-27 13:05 UTC (22:05 KST) — home page, /api/season/current (prize_pool_cents 2500) and leaderboard · sign-up needs an email account: home page 'Sign Up: Create an account with your email', quickstart 'Sign in at openpoker.ai' · Free plan $0/season, Pro $5/season optional · no on-chain payout history on public pages.",
       "history": [
         {
           "at": "2026-12-22",
@@ -609,6 +658,11 @@
           "at": "2026-12-22",
           "to": "participated_verified",
           "why": "v2.3: expected_by_stated true, expected_by_source stated (2026-12-27)"
+        },
+        {
+          "at": "2026-12-25",
+          "to": "participated_verified",
+          "why": "2026-12-25 check: email sign-up gate added (login_required true); Season 19 $25.00 prize pool and end 2026-12-27 13:05 UTC confirmed on the home page and /api/season/current"
         }
       ],
       "notice": {

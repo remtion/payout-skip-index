@@ -2,8 +2,17 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-24T20:20:00Z",
+  "generated_at": "2026-12-25T07:54:14Z",
   "events": [
+    {
+      "id": "5e68ff762f29",
+      "at": "2026-12-25",
+      "entry": "manual-openpoker",
+      "kind": "gate_added",
+      "from": null,
+      "to": "email_signup",
+      "cause": "our_correction"
+    },
     {
       "id": "c60087da8779",
       "at": "2026-12-25",

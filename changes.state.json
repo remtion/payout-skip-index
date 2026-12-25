@@ -111,6 +111,7 @@
       "closes_at": "2026-12-27T13:05:00Z",
       "terms_unverified": false,
       "gates": [
+        "email_signup",
         "free_entry",
         "optional_pro_paid"
       ]
