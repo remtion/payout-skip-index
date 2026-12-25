@@ -3,7 +3,8 @@
   "site": "https://remtion.github.io/payout-skip-index",
   "worker": "https://payout-skip-index.makearich.workers.dev",
   "index_open": false,
-  "entries": ["agentpit-dev", "dorahacks-io", "make-fun", "manual-frontieror", "manual-openpoker", "quote-trade", "zoagames-com", "logicpot-com", "brassperch-com"],
+  "entries": [
+    "basedagents-ai","agentpit-dev", "dorahacks-io", "make-fun", "manual-frontieror", "manual-openpoker", "quote-trade", "zoagames-com", "logicpot-com", "brassperch-com"],
   "indexnow_key": null,
   "verification": {}
 }
