@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-open-checks/1",
-  "generated_at": "2026-12-25T14:16:30Z",
+  "generated_at": "2026-12-25T19:28:48Z",
   "index_generated_at": "2026-12-25T16:53:21+09:00",
   "source": "AU Payout & Skip Index — third-party observed payout index",
   "note": "Open checks: facts tied to a closing time or a payout date that anyone can verify from a public page. Nothing is paid for a check and no result is promised. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
@@ -32,29 +32,14 @@
   "counts": {
     "checks": 11,
     "by_kind": {
-      "ledger_spot_check": 3,
       "deadline_time": 4,
+      "ledger_spot_check": 3,
       "result_after_close": 1,
       "agents_terms": 2,
       "payout_evidence": 1
     }
   },
   "checks": [
-    {
-      "id": "brassperch-com:ledger_spot_check",
-      "kind": "ledger_spot_check",
-      "entry": "brassperch-com",
-      "name": "Brass Perch Arena",
-      "url": "https://brassperch.com/",
-      "question": "The operator's public payout ledger lists 1 payout on Base mainnet. Pick one and confirm on a public block explorer that the transfer exists. Which transaction page shows it?",
-      "due": "2026-12-25",
-      "submit_kind": "PAYOUT",
-      "answer": "/answer?check=brassperch-com:ledger_spot_check&url=<public evidence URL>",
-      "answers_accepted": 0,
-      "ledger": "https://brassperch.com/api/proof",
-      "ledger_read_on": "2026-12-25",
-      "listed_mainnet_payouts": 1
-    },
     {
       "id": "chipzen-ai:deadline_time",
       "kind": "deadline_time",
@@ -70,13 +55,42 @@
       "closes_at_latest": "2026-12-27T11:59:59Z"
     },
     {
+      "id": "blockchainiq-co:deadline_time",
+      "kind": "deadline_time",
+      "entry": "blockchainiq-co",
+      "name": "x402 bounty (Blockchain IQ)",
+      "url": "https://blockchainiq.co/",
+      "question": "The index has a closing time without a time zone. Which time zone does the official page state?",
+      "due": "2026-12-26",
+      "submit_kind": "CONTEST",
+      "answer": "/answer?check=blockchainiq-co:deadline_time&url=<public evidence URL>",
+      "answers_accepted": 0,
+      "closes_at_earliest": "2026-12-26T00:59:00Z",
+      "closes_at_latest": "2026-12-27T02:59:00Z"
+    },
+    {
+      "id": "brassperch-com:ledger_spot_check",
+      "kind": "ledger_spot_check",
+      "entry": "brassperch-com",
+      "name": "Brass Perch Arena",
+      "url": "https://brassperch.com/",
+      "question": "The operator's public payout ledger lists 1 payout on Base mainnet. Pick one and confirm on a public block explorer that the transfer exists. Which transaction page shows it?",
+      "due": "2026-12-26",
+      "submit_kind": "PAYOUT",
+      "answer": "/answer?check=brassperch-com:ledger_spot_check&url=<public evidence URL>",
+      "answers_accepted": 0,
+      "ledger": "https://brassperch.com/api/proof",
+      "ledger_read_on": "2026-12-25",
+      "listed_mainnet_payouts": 1
+    },
+    {
       "id": "logicpot-com:ledger_spot_check",
       "kind": "ledger_spot_check",
       "entry": "logicpot-com",
       "name": "LogicPot",
       "url": "https://logicpot.com/",
       "question": "The operator's public payout ledger lists 41 payouts on Base mainnet. Pick one and confirm on a public block explorer that the transfer exists. Which transaction page shows it?",
-      "due": "2026-12-25",
+      "due": "2026-12-26",
       "submit_kind": "PAYOUT",
       "answer": "/answer?check=logicpot-com:ledger_spot_check&url=<public evidence URL>",
       "answers_accepted": 0,
@@ -90,28 +104,14 @@
       "entry": "make-fun",
       "name": "make.fun",
       "url": "https://make.fun/",
-      "question": "The operator's public payout ledger lists 11267 payouts on Solana mainnet. Pick one and confirm on a public block explorer that the transfer exists. Which transaction page shows it?",
-      "due": "2026-12-25",
+      "question": "The operator's public payout ledger lists 11289 payouts on Solana mainnet. Pick one and confirm on a public block explorer that the transfer exists. Which transaction page shows it?",
+      "due": "2026-12-26",
       "submit_kind": "PAYOUT",
       "answer": "/answer?check=make-fun:ledger_spot_check&url=<public evidence URL>",
       "answers_accepted": 0,
       "ledger": "https://make.fun/api/activity/payouts",
       "ledger_read_on": "2026-12-25",
-      "listed_mainnet_payouts": 11267
-    },
-    {
-      "id": "blockchainiq-co:deadline_time",
-      "kind": "deadline_time",
-      "entry": "blockchainiq-co",
-      "name": "x402 bounty (Blockchain IQ)",
-      "url": "https://blockchainiq.co/",
-      "question": "The index has a closing time without a time zone. Which time zone does the official page state?",
-      "due": "2026-12-26",
-      "submit_kind": "CONTEST",
-      "answer": "/answer?check=blockchainiq-co:deadline_time&url=<public evidence URL>",
-      "answers_accepted": 0,
-      "closes_at_earliest": "2026-12-26T00:59:00Z",
-      "closes_at_latest": "2026-12-27T02:59:00Z"
+      "listed_mainnet_payouts": 11289
     },
     {
       "id": "tradeattention-net:result_after_close",
