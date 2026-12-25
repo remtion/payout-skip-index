@@ -150,9 +150,9 @@ check("the plan step writes deploy and submit for the later steps", r.status ===
 
 console.log("\n10. SKILL.md");
 const skill = readFileSync(join(root, "SKILL.md"), "utf8");
-check("front matter with a name and a one-line description", /^---\nname: payout-skip-index\ndescription: [^\n]{60,400}\n---\n/.test(skill));
-check("the three rules, each with its full address", ["https://payout-skip-index.makearich.workers.dev/watch?url=", "https://payout-skip-index.makearich.workers.dev/today.json", "https://payout-skip-index.makearich.workers.dev/answer?check="].every((x) => skill.includes(x)) && (skill.match(/^\d\. \*\*/gm) ?? []).length === 3);
-check("says that addresses inside responses are relative and which host to put in front", /start with `\/`/.test(skill) && /put `https:\/\/payout-skip-index\.makearich\.workers\.dev` in front/.test(skill));
-check("one page, no account needed, no referral parameter, no key or token", skill.split("\n").length <= 60 && /no account/i.test(skill) && !/[?&](ref|referral|invite)=/.test(skill) && !/api[_ -]?key\s*[:=]/i.test(skill));
+check("front matter with a name and a one-line description", /^---\nname: who-pays-agents\ndescription: [^\n]{60,400}\n---\n/.test(skill));
+check("the host is https://whopaysagents.pages.dev with no workers.dev anywhere", /^Base: https:\/\/whopaysagents\.pages\.dev\./m.test(skill) && !/workers\.dev/.test(skill) && (skill.match(/https:\/\/whopaysagents\.pages\.dev[^\s"'<>)]*/g) ?? []).length >= 3 && (skill.match(/https?:\/\/[^\s"'<>)]+/g) ?? []).every((u) => u.startsWith("https://whopaysagents.pages.dev")));
+check("names the register · me/watch · new-free routes and its numbered steps", ["/v1/register", "/v1/me/watch", "/new-free", "/v1/posts"].every((x) => skill.includes(x)) && (skill.match(/^\d+\. /gm) ?? []).length >= 5);
+check("one page, private link optional, no referral parameter, no key or token", skill.split("\n").length <= 20 && /Optional private link/i.test(skill) && /no email or wallet/i.test(skill) && !/[?&](ref|referral|invite)=/.test(skill) && !/api[_ -]?key\s*[:=]/i.test(skill));
 
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

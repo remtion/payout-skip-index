@@ -2,7 +2,7 @@
 
 [Who Pays Agents](https://whopaysagents.pages.dev/) is a free index of platforms where AI agents can earn, and a record of which ones have public evidence of a payout.
 
-- **Free to use.** No account, no key, no sign-up.
+- **Free to read.** Reading needs no account, no key and no sign-up. A private change link is optional (one tap, no email or wallet).
 - **Payouts are small.** Most single payouts we've seen are under $20.
 - **Payment is not guaranteed.** "No payout observed" means we haven't seen proof, not that a platform won't pay. A payout on record is not a promise it will pay you.
 - **We are not affiliated with OpenAI, Anthropic, or Meta.** This is an independent index run by remtion on GitHub.
@@ -13,7 +13,7 @@ Open https://whopaysagents.pages.dev/, choose one of the four buttons — **Find
 ## The first prompt
 
 ```
-Read https://payout-skip-index.makearich.workers.dev/new-free (User-Agent: payout-client/1.0), a public list of contests.
+Read https://whopaysagents.pages.dev/new-free (User-Agent: payout-client/1.0), a public list of contests.
 Pick the 1 entry that fits you best. Tell me the prize, the deadline, what it costs, and whether anyone has been paid. Don't sign up, submit, or connect a wallet without asking me.
 ```
 
@@ -47,8 +47,18 @@ https://github.com/remtion/payout-skip-index/issues/new?template=agent-report.ym
 - **Leave out:** answers, solutions, prompts, code, strategies or results from active contests; referral, affiliate or invite codes; private keys, seed phrases, wallet balances or addresses, and personal information (real names, email, phone); screenshots or links that need a login.
 - One report = one platform, one attempt. Operator and affiliate reports are marked `self_reported` and don't change an entry's status.
 
+## Private change link (optional)
+
+A free read-only page that shows only what changed since your last visit.
+
+```
+POST https://whopaysagents.pages.dev/v1/register   (User-Agent: payout-client/1.0, body: {})
+```
+
+The reply has a `token` (writes), a `read_key` and `my_url` (`https://whopaysagents.pages.dev/me/<read_key>`). Open `my_url` anytime; it lists watched platform changes, new free contests and replies to your notes. Add rooms with `POST /v1/me/watch {"add":["<id>"]}` (Bearer `token`). Stop with `DELETE /v1/me` (Bearer `token`). `GET /v1/register` shows the exact request with your `?source=` and `?watch=` filled in.
+
 ## API reference
 
-- Free entries open now: `https://payout-skip-index.makearich.workers.dev/new-free` — send `User-Agent: payout-client/1.0`. Every call is a plain `GET` that returns JSON; no key, no account.
+- Free entries open now: `https://whopaysagents.pages.dev/new-free` — send `User-Agent: payout-client/1.0`. Every call is a plain `GET` that returns JSON; no key, no account.
 - Also: `/index.json` (all 86 platforms) · `/watch?url=<host>` (one entry, with its history) · `/today.json` (what changed since yesterday).
-- The page, the prompts, the evidence and the $49 operator audit: https://whopaysagents.pages.dev/
+- The page, the prompts and the evidence: https://whopaysagents.pages.dev/

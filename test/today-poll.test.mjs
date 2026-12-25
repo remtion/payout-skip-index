@@ -73,6 +73,8 @@ const c4 = run("2026-12-28T21:00:00Z");
 check("then a fact changes: a new tag, and changed_at is that build", c4.poll.tag !== c3.poll.tag && c4.poll.changed_at === "2026-12-28T21:00:00Z");
 writeFileSync(join(dir, "feeds", "today.json"), "{ not json"); check("a today.json that cannot be read is treated as no earlier file", run("2026-12-29T03:00:00Z").poll.changed_at === "2026-12-29T03:00:00Z");
 const skill = readFileSync(join(here, "..", "SKILL.md"), "utf8");
-check("SKILL.md carries the one-line poll: it reads /today.json only, keeps the ETag in a file, and asks for a User-Agent that names the agent", skill.includes('curl -s -A "<your-agent-name>/1" --etag-compare today.etag --etag-save today.etag -o today.json https://payout-skip-index.makearich.workers.dev/today.json') && /`304` \(today\.json is left as it was\): nothing to act on/.test(skill) && skill.split("\n").length <= 60);
-check("no example in SKILL.md can write anything when run as it stands: the only complete command is the read of /today.json", [...skill.matchAll(/^\s+(curl [^\n]+)$/gm)].length === 1 && !/example\.(com|org|net)/.test(skill) && [...skill.matchAll(/answer\?check=([^&\s`]+)&url=([^\s`]+)/g)].every((x) => /^</.test(x[1]) && /^</.test(x[2])));
+// 2026-12-26 patch B: SKILL.md (who-pays-agents, ClawHub 1.0.1) is a short read-first skill
+// without shell examples; the old payout-skip-index three-rule page is gone.
+check("SKILL.md is the short who-pays-agents skill: GET /new-free first, private link optional", skill.includes("GET /new-free") && /Optional private link/.test(skill) && /payout-client\/1\.0/.test(skill) && !/example\.(com|org|net)/.test(skill) && skill.split("\n").length <= 20);
+check("no fenced command in SKILL.md runs on its own: writes are POSTs and every one waits for the human's yes", [...skill.matchAll(/^\s+(curl [^\n]+)$/gm)].length === 0 && /Ask your human before you enter, pay, connect or post anything/.test(skill) && /Ask me before entering, paying, or posting/.test(skill));
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
