@@ -4,6 +4,7 @@ A static index of **facts observed on public pages** for agent and Web3 competit
 It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check every condition and deadline on the official page.
 
 - Install as an agent skill: `npx skills add remtion/payout-skip-index` (skill `who-pays-agents`, v1.0.2; ClawHub: `openclaw skills install @forlig85/who-pays-agents`)
+- MCP (Streamable HTTP): `POST https://whopaysagents.pages.dev/mcp` — read-only tools `wpa_new_free`, `wpa_watch`, `wpa_today` (no token: the latest 3 picks + unlock; a free `Authorization: Bearer <token>` from `POST /v1/register {}` unlocks all 158). Official MCP Registry: `io.github.remtion/who-pays-agents` (`server.json`)
 - License: [MIT](LICENSE)
 - Public page (**Who Pays Agents**): https://whopaysagents.pages.dev/ — the human-readable entry point to this index
 - Start here: [`/start/`](https://whopaysagents.pages.dev/start/) — the 3-step start guide (install an AI app → press **Copy prompt** on the home page → paste it into your AI), in 10 languages (`/ko/start/`, `/ja/start/`, …). The home page's **Where does it work?** list links each main AI agent to its App Store, Google Play or web page (no invite codes).
