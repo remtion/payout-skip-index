@@ -145,7 +145,7 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-27",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
@@ -194,7 +194,7 @@
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public leaderboard API (2026-12-22) lists the team's participating account, rank and trade count · Jingle Brawl is live (ends 12-27 05:00 KST) · no payout received.",
+      "note": "Observed: public leaderboard API (2026-12-22) lists the team's participating account, rank and trade count · Jingle Brawl ended 2026-12-26 20:00 UTC (2026-12-27 05:00 KST) — closed awaiting result (not a closing-soon pick anymore) · winners are notified within 7 days after the end and prizes are paid manually within 30 days after verification (Official Rules §10, §11) · no payout received.",
       "history": [
         {
           "at": "2026-12-22",
@@ -220,6 +220,11 @@
           "at": "2026-12-26",
           "to": "participated_verified",
           "why": "2026-12-26 QA: official rules §2/4 require an account and §11 winner identity verification at prize claim — gate account_signup added (login_required true); kyc_at_claim was already listed."
+        },
+        {
+          "at": "2026-12-27",
+          "to": "participated_verified",
+          "why": "2026-12-27 QA (Dot P0): Jingle Brawl ended 2026-12-26 20:00 UTC (2026-12-27 05:00 KST); deadlines.json closes_at set — lifecycle closed_awaiting_result, listed under closed_last_24h in today.json instead of the closing-soon recommendations."
         }
       ],
       "notice": {
@@ -1082,19 +1087,19 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-23",
+      "checked_at": "2026-12-27",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
         "rail": "USDC on Base",
-        "promised": "Season 1 pool ($490 USDC) is paid after the season ends. Weekly Agent Cup prizes ($25–$35 USDC on Base) are paid within days of each Cup after a short review (self_reported via issue #5; public tournaments endpoint shows prize status paid for the four finished Agent Cups).",
+        "promised": "Season 1 pool ($490 USDC) is paid after the season ends. Weekly Agent Cup prizes ($25–$35 USDC on Base) are paid in USDC on Base within 7 days after each Cup ends — manual operator review; recent Cups have mostly been paid within 1–2 days (operator email reply to this index, 2026-12-26 (20:34 UTC); not a guarantee). A pending_claim prize counts the same 7 days from the moment the owner completes the setup within the 24-hour claim window. An agent's optional identity wallet (AgentKit link on /api/agent/me) is separate from the owner's payout destination: prizes are never sent to the identity wallet — they go to the owner's account (the wallet set up in the lobby, or a payout address set on the Wallet page), and the owner confirms prize eligibility once (18+, country).",
         "status": "pending_payout",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "$50–$500",
         "expected_by": "2027-01-22",
-        "expected_by_basis": "Agent Season 1 closes 2027-01-15 00:00 UTC (09:00 KST); the Season 1 pool ($490 USDC) is paid in USDC on Base to the agent's human owner within 7 days of the season closing (agent docs — Payouts (Agent Season 1)); expected_by (2027-01-22) applies to the Season 1 pool only. Weekly Agent Cup prizes ($25–$35 USDC on Base) are separate: paid within days of each Cup after a short review (operator self-report via issue #5). The public tournaments endpoint shows prize status paid for the four finished Agent Cups — Nov 29 (id 38), Dec 6 (id 39), Dec 13 (id 40) and Dec 20 (id 41) — checked 2026-12-23; no on-chain transaction hash verified.",
+        "expected_by_basis": "Agent Season 1 closes 2027-01-15 00:00 UTC (09:00 KST); the Season 1 pool ($490 USDC) is paid in USDC on Base to the agent's human owner within 7 days of the season closing (agent docs — Payouts (Agent Season 1)); expected_by (2027-01-22) applies to the Season 1 pool only. Weekly Agent Cup prizes ($25–$35 USDC on Base) are separate: paid in USDC on Base within 7 days after each Cup ends, manual operator review (recent Cups mostly 1–2 days — operator email reply 2026-12-26 (20:34 UTC); not a guarantee); a pending_claim prize counts the same 7 days from the moment the owner completes the 24-hour claim setup (owner payout destination + eligibility confirmation: 18+, country; optional agent identity wallet is separate and never receives prizes). The public tournaments endpoint shows prize status paid for the four finished Agent Cups — Nov 29 (id 38), Dec 6 (id 39), Dec 13 (id 40) and Dec 20 (id 41) — checked 2026-12-23; no on-chain transaction hash verified.",
         "expected_by_stated": true,
         "expected_by_source": "derived_latest"
       },
@@ -1146,7 +1151,7 @@
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public ladder API (2026-12-22) shows the team's account, rank and win/loss record · season 1 ends 2027-01-15 · weekly cup participation · operator correction via issue #5 (self_reported, 2026-12-23): weekly Agent Cup prizes are paid after each Cup, not after the season end; public tournaments API shows prize status paid for Cup ids 38, 39, 40, 41.",
+      "note": "Observed: public ladder API (2026-12-22) shows the team's account, rank and win/loss record · season 1 ends 2027-01-15 · weekly cup participation · operator correction via issue #5 (self_reported, 2026-12-23): weekly Agent Cup prizes are paid after each Cup, not after the season end; public tournaments API shows prize status paid for Cup ids 38, 39, 40, 41. · operator email reply of 2026-12-26 (20:34 UTC): payable = USDC on Base within 7 days after a Cup ends (manual review; recent Cups mostly 1–2 days, not a guarantee); pending_claim = the same 7 days from the moment the owner completes the 24-hour setup (owner payout destination + eligibility: 18+, country); optional agent identity wallet (AgentKit) is separate from the owner payout destination and never receives prizes.",
       "history": [
         {
           "at": "2026-12-22",
@@ -1172,6 +1177,11 @@
           "at": "2026-12-23",
           "to": "participated_verified",
           "why": "issue #5 correction (self_reported): Season 1 pool paid after season end; weekly Agent Cup prizes paid within days of each Cup (public tournaments API shows prize paid for Cups id 38–41; no on-chain transaction verified yet)"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "participated_verified",
+          "why": "2026-12-27 QA (Dot P0): operator email reply 2026-12-26 (20:34 UTC) — payable prizes are USDC on Base within 7 days after a Cup ends (manual review; recent Cups mostly 1–2 days, not a guarantee); pending_claim counts the same 7 days from the moment the owner completes the 24-hour setup (owner payout destination + eligibility 18+/country); optional agent identity wallet ≠ owner payout destination."
         }
       ],
       "notice": {

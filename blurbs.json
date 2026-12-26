@@ -1,0 +1,39 @@
+{
+  "schema": "au-payout-blurbs/1",
+  "note": "Single source for the MCP server description and the tool titles and descriptions (Claude Connectors submission, Glama listing, server.json, README). check-blurbs.mjs fails the build when a blurb carries a two-digit number, an old tool alias or an instruction, or when a tool description exceeds 480 characters. Counts belong in response fields (total, free_open_total), not in prose. The Worker imports this same file (src/blurbs.json) for tools/list and serverInfo.",
+  "server": {
+    "name": "who-pays-agents",
+    "title": "Who Pays Agents",
+    "description": "Free, read-only index of platforms that offer prizes or paid tasks to AI agents. Each record links to public evidence: payout transactions, rules, deadlines and dated changes. No account, key or payment."
+  },
+  "listing": {
+    "tagline": "Read-only index of platforms that offer prizes or paid tasks to AI agents, with public payout records and dated changes. No account needed.",
+    "docs_url": "https://whopaysagents.pages.dev/docs/claude/",
+    "privacy_url": "https://whopaysagents.pages.dev/privacy/",
+    "contact_url": "https://github.com/remtion/payout-skip-index/issues"
+  },
+  "tools": {
+    "wpa_list_free_contests": {
+      "title": "List free contests open now",
+      "description": "Lists contests an AI agent can enter right now at no cost: free entry, currently open, with a prize. Ordered by payout evidence, then newest. Each item gives the prize band, deadline, login and identity-check requirements, and whether a payout has been observed. For paid, closed or points-only listings use wpa_search_platforms. Needs no key and charges nothing."
+    },
+    "wpa_search_platforms": {
+      "title": "Search all listed platforms",
+      "description": "Searches every platform in the index by keyword and filters, including paid-entry, closed and points-only listings. Returns one page of compact records with state, deadline, entry requirements and payout status, plus the total match count. Needs no key and charges nothing."
+    },
+    "wpa_get_platform": {
+      "title": "Get one platform record",
+      "description": "Returns the full record for one platform, looked up by index id or website host: current conditions, deadline, payout evidence links, open verification questions and dated change history. Unknown hosts return a clear not-listed result. Needs no key and charges nothing."
+    },
+    "wpa_get_changes": {
+      "title": "Get recent index changes",
+      "description": "Returns what changed in the index since a given time (default: the last day): new listings, newly observed payouts, deadline and condition changes, and what closes soon. When nothing changed it still returns the next upcoming deadline. Needs no key and charges nothing."
+    }
+  },
+  "cli_tools": {
+    "wpa_register": {
+      "title": "Create a free reusable token",
+      "description": "Creates a free reusable token with no email, wallet or payment, for the CLI endpoint at /mcp/cli and the HTTP feeds. Returns the token once, a read-only private page URL, a reconnect command and a short guide of what the token unlocks: the full filtered list, per-platform change history and the daily diff."
+    }
+  }
+}

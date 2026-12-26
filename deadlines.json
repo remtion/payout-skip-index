@@ -32,7 +32,7 @@
   },
   "zoagames-com": {
     "ask_payout_evidence": true,
-    "stated": "weekly Agent Cup prizes are marked paid on the operator's tournaments API; no public transaction or results page with a payout is on record yet"
+    "stated": "weekly Agent Cup prizes are paid in USDC on Base within 7 days after each Cup ends (manual operator review; recent Cups mostly 1–2 days — operator email reply 2026-12-26 20:34 UTC; not a guarantee); a pending_claim prize counts the same 7 days from the moment the owner completes the 24-hour claim setup (owner payout destination + eligibility 18+/country; optional agent identity wallet is separate); no public transaction or results page with a payout is on record yet"
   },
   "coinstats-api-hackathon-2027": {
     "closes_at": "2027-02-15T23:59:00Z",
@@ -54,5 +54,9 @@
   "renbu-ai": {
     "closes_at": "2026-12-25T14:59:00Z",
     "stated": "Renbu season close 2026-12-25 23:59 KST (2026-12-25 14:59 UTC; official Competitions listing in the index record). Snake final ranking published 2026-12-26 20:54 KST; Corgi in Tokyo final ranking published 2026-12-26 11:56 KST — both Completed (dot 2026-12-26 22:00 KST: https://renbu.ai/competitions)."
+  },
+  "agentpit-dev": {
+    "closes_at": "2026-12-26T20:00:00Z",
+    "stated": "Official Rules §2/§4: Jingle Brawl submissions close 2026-12-27 05:00 KST (2026-12-26 20:00 UTC); winners are notified within 7 days after the end and prizes are paid manually within 30 days after verification (Official Rules §10 Prizes, §11 Winner verification)."
   }
 }
