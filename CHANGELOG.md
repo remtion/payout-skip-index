@@ -380,3 +380,11 @@
 - **Counts (94 → 158)**: `by_status` participated_verified 11, participation_not_public 17, open_read_only 34 → 98, conditions_noted 20, excluded_safe 12; `by_payout_observed` none 86 → 150, third_party 8, team 0; `by_agents_allowed` stated 42 → 63, restricted 1 → 3, prohibited 8, unclear 43 → 84; `by_payout_status` pending_payout 8, observed_third_party 7, not_observed 18, not_applicable 61 → 125. `payout_summary` and the README/GUIDE/index.html headline: **Payout observed: 8 of 158 (third party 8, team 0)**.
 - `README.md` / `GUIDE.md` counts 94 → 158; `index.html` embedded data + hero headline refreshed. `deadlines.json` not extended in this merge.
 - Tests: `index-shape` 158 entries, 0 problem(s); lifecycle 126, first-call 75, pages 76, today-poll 32, receipts-table 20 rows passing. `generated_at` 2026-12-26T10:25:07+09:00.
+
+---
+
+## [2026-12-26] SEO ownership — Google Search Console token + IndexNow key (`index_open` stays false)
+
+- **`pages.json`**: `indexnow_key` `null` → `wpa-idx-20261226-9a7f3c8e4b1d5f20`; `verification` `{}` → `{"google": "bcwWacvE-r76Ts3KnbgqSNnCIim6u6tVh1oqUOLk3QI"}`. **`index_open` stays `false`** (opens 2026-12-29): every page keeps `noindex, nofollow` and no `sitemap.xml` is written; `<key>.txt` is published next to the pages and the hub page carries `<meta name="google-site-verification" content="bcwWacvE-r76Ts3KnbgqSNnCIim6u6tVh1oqUOLk3QI">`.
+- Cloudflare Pages site (`https://whopaysagents.pages.dev/`) carries the same meta in its `<head>` plus `google9ed52b897e931212.html` (`google-site-verification: google9ed52b897e931212.html`) and `wpa-idx-20261226-9a7f3c8e4b1d5f20.txt` (`wpa-idx-20261226-9a7f3c8e4b1d5f20`).
+- Tests: `index-shape` 158 entries, 0 problem(s); lifecycle 126, first-call 75, pages 76, today-poll 32, receipts-table 20 rows passing (pages tests updated for the shipped IndexNow key).

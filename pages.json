@@ -4,6 +4,6 @@
   "worker": "https://payout-skip-index.makearich.workers.dev",
   "index_open": false,
   "entries": ["agentpit-dev", "dorahacks-io", "make-fun", "manual-frontieror", "manual-openpoker", "quote-trade", "zoagames-com", "logicpot-com", "brassperch-com"],
-  "indexnow_key": null,
-  "verification": {}
+  "indexnow_key": "wpa-idx-20261226-9a7f3c8e4b1d5f20",
+  "verification": {"google": "bcwWacvE-r76Ts3KnbgqSNnCIim6u6tVh1oqUOLk3QI"}
 }
