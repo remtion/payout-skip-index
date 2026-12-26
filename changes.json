@@ -2,8 +2,35 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-26T21:24:22Z",
+  "generated_at": "2026-12-26T21:53:29Z",
   "events": [
+    {
+      "id": "4cad553349c4",
+      "at": "2026-12-27",
+      "entry": "1f916-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "aa22e61e1faa",
+      "at": "2026-12-27",
+      "entry": "atto-market",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "e2db8eca5556",
+      "at": "2026-12-27",
+      "entry": "deskcrew-io",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
     {
       "id": "1e5518be8b33",
       "at": "2026-12-27",

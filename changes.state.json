@@ -2956,6 +2956,64 @@
       "gates": [
         "free_entry"
       ]
+    },
+    "deskcrew-io": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "paid_entry",
+        "payout_address",
+        "wallet_signature"
+      ]
+    },
+    "atto-market": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "XNO (Nano) · ATTO (unverified)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "payout_address",
+        "wallet_signature"
+      ]
+    },
+    "1f916-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "$50–$500",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "payout_address",
+        "wallet_signature"
+      ]
     }
   }
 }
