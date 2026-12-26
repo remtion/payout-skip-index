@@ -2,8 +2,89 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-25T07:54:14Z",
+  "generated_at": "2026-12-26T01:03:22Z",
   "events": [
+    {
+      "id": "21f0cf370395",
+      "at": "2026-12-26",
+      "entry": "mozilla-speaking-fast-and-slow",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "3a206500c893",
+      "at": "2026-12-26",
+      "entry": "coinstats-api-hackathon-2027",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "7a37399bed23",
+      "at": "2026-12-26",
+      "entry": "adversa-ctf",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "e93d5d4ff05d",
+      "at": "2026-12-26",
+      "entry": "okona-couch-jam-1",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "b9e6ccef3b4f",
+      "at": "2026-12-26",
+      "entry": "agentarena-stackflow",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "9777bdf80fde",
+      "at": "2026-12-26",
+      "entry": "spore-agent-arena",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "b08734cd3c0c",
+      "at": "2026-12-26",
+      "entry": "beesi-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "90fbeddaa3bf",
+      "at": "2026-12-26",
+      "entry": "qie-hackathon",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "75545ed085a7",
+      "at": "2026-12-26",
+      "entry": "make-fun",
+      "kind": "gate_added",
+      "from": null,
+      "to": "paid_entry",
+      "cause": "site_change"
+    },
     {
       "id": "5e68ff762f29",
       "at": "2026-12-25",

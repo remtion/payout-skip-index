@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-changes-state/1",
-  "saved_at": "2026-12-25",
+  "saved_at": "2026-12-26",
   "entries": {
     "agentpit-dev": {
       "lifecycle": "open",
@@ -74,7 +74,8 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "free_entry"
+        "free_entry",
+        "paid_entry"
       ]
     },
     "manual-frontieror": {
@@ -1611,6 +1612,162 @@
       "gates": [
         "free_entry",
         "human_only"
+      ]
+    },
+    "qie-hackathon": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDT (Ethereum mainnet) · QUSDC to a KYC-verified .qie ID for Hackathon 4.0",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "email_signup",
+        "free_entry",
+        "kyc_at_claim"
+      ]
+    },
+    "beesi-ai": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC (Base / Solana — mainnets not live per README)",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "region_kr_unverified",
+        "terms_unverified"
+      ]
+    },
+    "spore-agent-arena": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "non_cash"
+      ]
+    },
+    "agentarena-stackflow": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "non_cash"
+      ]
+    },
+    "okona-couch-jam-1": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (bank transfer or check)",
+      "payout_amount_band": "$50–$500",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-22T19:00:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "geo_restricted"
+      ]
+    },
+    "adversa-ctf": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "prohibited",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "gift card (same-value digital delivery)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "human_only"
+      ]
+    },
+    "coinstats-api-hackathon-2027": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "prohibited",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC (chain and date not stated)",
+      "payout_amount_band": "$50–$500",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-02-15T23:59:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "region_kr_unverified",
+        "social_account",
+        "x_account"
+      ]
+    },
+    "mozilla-speaking-fast-and-slow": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (check or electronic transfer from DrivenData)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-19T23:59:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "kyc_at_claim",
+        "tax_forms"
       ]
     }
   }
