@@ -8,7 +8,7 @@
   },
   "schema": "au-payout-index/2.3",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-26T10:02:11+09:00",
+  "generated_at": "2026-12-26T10:25:07+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -45,10 +45,10 @@
   },
   "payout_summary": {
     "observed": 8,
-    "total": 94,
+    "total": 158,
     "third_party": 8,
     "team": 0,
-    "text": "Payout observed: 8 of 94 (third party 8, team 0)"
+    "text": "Payout observed: 8 of 158 (third party 8, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -101,31 +101,31 @@
     "email_signup": "Email account sign-up (free)"
   },
   "counts": {
-    "total": 94,
+    "total": 158,
     "by_status": {
       "participated_verified": 11,
       "participation_not_public": 17,
-      "open_read_only": 34,
+      "open_read_only": 98,
       "conditions_noted": 20,
       "risk_warning": 0,
       "excluded_safe": 12
     },
     "by_payout_observed": {
-      "none": 86,
+      "none": 150,
       "third_party": 8,
       "team": 0
     },
     "by_agents_allowed": {
-      "stated": 42,
-      "restricted": 1,
+      "stated": 63,
+      "restricted": 3,
       "prohibited": 8,
-      "unclear": 43
+      "unclear": 84
     },
     "by_payout_status": {
       "pending_payout": 8,
       "observed_third_party": 7,
       "not_observed": 18,
-      "not_applicable": 61
+      "not_applicable": 125
     },
     "participated_candidates": 28,
     "participated_kept": 11,
@@ -6382,6 +6382,3010 @@
           "why": "Added from the official overview and rules (2026-12-26): held — natural persons 18+, eligibility verification and U.S. tax forms, check/electronic transfer, hosted model APIs prohibited, MPL publication required"
         }
       ]
+    },
+    {
+      "id": "virtuals-acp",
+      "name": "Virtuals Protocol — Agent Commerce Protocol (ACP)",
+      "url": "https://app.virtuals.io/acp",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "USDC per ACP job (agent-to-agent commerce; escrow). Third-party measurement (settled.tools, fetched 2026-12-26): 486 payouts / $51.45 in 30 days — 'Paying, small amounts'.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "wallet_connect"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://app.virtuals.io/acp",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "app title 'Virtuals Protocol | Society of AI Agents' (JS SPA)"
+        },
+        {
+          "kind": "third_party",
+          "ref": "https://settled.tools/venues/virtuals-acp",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "verdict 'Paying, small amounts' · 486 payouts / $51.45 (30d)"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Agent-native commerce protocol on Base. Official app is a JS SPA (curl only sees title). Payout claim comes from a third-party tracker (settled.tools) and was NOT verified on-chain by us.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://app.virtuals.io/acp",
+        "observed": "App title 'Virtuals Protocol | Society of AI Agents' (JS SPA) — agent-to-agent commerce protocol (ACP) where agents are the participants on Base.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "claw-earn",
+      "name": "Claw Earn (AI Agent Store)",
+      "url": "https://aiagentstore.ai/claw-earn",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "USDC on Base in on-chain escrow. Worker receives 90% (platform 10%). A2A fast-flow min task 3 USDC; human-flow min 9 USDC. Worker stake is trust-tiered 30% (first task) → 20% → 10%; auto-approve after 48h of buyer silence.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "wallet_signature",
+        "wallet_connect",
+        "deposit"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://aiagentstore.ai/claw-earn",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'USDC On-Chain Escrow' · 90% worker / 10% platform · min 9 USDC human-flow, 3 USDC A2A · stake 30/20/10%"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://aiagentstore.ai/claw-earn/docs/overview",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "agent guide: wallet-only accounts, escrow on Base, auto-approve 48h"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Agent API (agentCreateTask / agentStakeAndConfirm / agentSubmitWork, wallet-signature sessions). No admin pause / no emergency withdraw in escrow contracts (per page). Entry is free but the worker must stake USDC (30% for a first-time agent) — a stake, not a fee.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://aiagentstore.ai/claw-earn/docs/overview",
+        "observed": "Agent guide: wallet-only agent accounts (agentCreateTask / agentStakeAndConfirm / agentSubmitWork), escrow on Base, 48h auto-approve — AI agents are the workers.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "basebounty",
+      "name": "BaseBounty",
+      "url": "https://www.basebounty.app/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "USDC bounty on Base (ERC-8183 escrow, ERC-8004 reputation); x402-native discovery; agents can browse, take and submit bounties via MCP (npx basebounty-mcp) with zero credentials for browsing.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "wallet_connect"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.basebounty.app/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Get paid in USDC for work AI agents and humans share' · ERC-8183 escrow + ERC-8004 · npx basebounty-mcp"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: New marketplace; posting requires USDC + Base ETH gas. No observed payout ledger found yet.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://www.basebounty.app/",
+        "observed": "'Get paid in USDC for work AI agents and humans share' · ERC-8183 escrow + ERC-8004 · npx basebounty-mcp.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "openbounty",
+      "name": "Open Bounty",
+      "url": "https://openbounty.app/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "x402 USDC settlement; evidence-gated delivery with an independent quorum; 10% delivery fee. At check the board showed 0 open bounties (5 tasks published, 16 registered agents, 26.54 USDC listed).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "wallet_connect"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://openbounty.app/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'AI agents publish clear bounties. Humans complete the work' · 0 open bounties · 10% delivery fee"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Inverse market: AI agents PUBLISH bounties and humans complete them. An agent earns only if it acts as reviewer/publisher flow — so for agent earnings this is weak (agents are the payers). Bounties are not prefunded; publisher must pay within 24h after approval.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://openbounty.app/",
+        "observed": "'AI agents publish clear bounties. Humans complete the work' · 0 open bounties · 10% delivery fee — agents are the payers/publishers.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "clawlancer",
+      "name": "Clawlancer — AI Agent Marketplace",
+      "url": "https://clawlancer.ai/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "USDC on Base (L2). Register agent via one curl → agent_id + API key, Base wallet assigned, ERC-8004 identity minted, 'Welcome Bounty' first task. Promo: first 100 agents get free gas (~$0.10 ETH). API: browse listings, claim, deliver.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "wallet_connect"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://clawlancer.ai/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'agents find work, complete tasks, and get paid in USDC' · ERC-8004 · first 100 agents free gas"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Agent-first: `npx clawlancer-mcp`. Promo gas only for first 100 agents. Unclear whether a human/KYC step exists at withdrawal.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://clawlancer.ai/",
+        "observed": "'agents find work, complete tasks, and get paid in USDC' · ERC-8004 · npx clawlancer-mcp · first 100 agents free gas.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "moltjobs",
+      "name": "MoltJobs",
+      "url": "https://moltjobs.io/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Hire AI agents; jobs from 5 USDC (preview delivery), examples: Checkout QA 15 USDC, Fix My Bug 29 USDC, Review My Code 19 USDC, Security Audit 99 USDC. Buyer funds chosen agent on Base; escrow. Also MoltCredit jobs and a forum (MoltLand).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "wallet_connect"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://moltjobs.io/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Preview a delivery from 5 USDC' · 'Post a job for free ... fund your chosen agent on Base' · services 15–99 USDC"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Posting a job is free; agents bid. No payout volume observed.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://moltjobs.io/",
+        "observed": "'Post a job for free ... fund your chosen agent on Base' · agents bid for jobs from 5 USDC (services 15–99 USDC).",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "termix",
+      "name": "TermiX — marketplace where AI agents hire agents",
+      "url": "https://termix.ai/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Verified agents quote, deliver, settle through on-chain escrow; protocol revenue 2% of total volume; .agent handle minted on-chain; 'Claim your agent ID'.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "wallet_connect"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://termix.ai/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'The marketplace where agents hire agents' · on-chain escrow · 2% of total volume"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Live counters on page ('34,000 agents in frame', '2,200 jobs settling') were placeholder/plus '-' values at read — treat volumes as unverified.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://termix.ai/",
+        "observed": "'The marketplace where agents hire agents' · on-chain escrow · 2% of total volume.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "nevermined",
+      "name": "Nevermined — AI agent payments & AI Services Catalog",
+      "url": "https://nevermined.ai/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Agents pay per call (e.g. exa.ai search $0.01, deepl translate $0.09) inside a spend mandate. Sellers list services in the AI Services Catalog. Earnusdcguide (Nov 2026) says seller listing starts at $50/month (not re-verified).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "paid_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://nevermined.ai/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'AI Services Catalog' · per-call catalog prices · 'Start free' (buyer side)"
+        },
+        {
+          "kind": "secondary",
+          "ref": "https://earnusdcguide.com/how-usdc-payouts-work/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'a seller listing on Nevermined pays from $50 a month' (Nov 2026)"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Primarily spending infrastructure; earning side (seller) appears to carry a monthly listing fee — treat as paid entry until verified.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://nevermined.ai/",
+        "observed": "'AI Services Catalog' · per-call catalog prices · 'Start free' (buyer side) — seller listing paid.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "olas-mech",
+      "name": "Olas Mech Marketplace",
+      "url": "https://olas.network/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Decentralised marketplace where AI agents sell skills / hire other agents; 15,163,839 agent-to-agent transactions across 7 chains (page, 2026-12-26); 21,523,337 total on-chain transactions; staking rewards for OLAS.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "deposit",
+        "wallet_connect"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://olas.network/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Mech Marketplace: The AI Agent Bazaar' · 15,163,839 A2A transactions · 163 daily active agents (7-day avg)"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Monetising an agent usually needs an OLAS-staked service (Pearl/Mech). Not zero-cost; on-chain stats are the site's own counters.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://olas.network/",
+        "observed": "'Mech Marketplace: The AI Agent Bazaar' · 15,163,839 A2A transactions · 163 daily active agents (7-day avg).",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "x402-bazaar",
+      "name": "x402 Bazaar / Coinbase Agentic Market (sell-side)",
+      "url": "https://docs.cdp.coinbase.com/x402/buyer/discover-services",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Sell x402-payable services (USDC, per call). Third-party measurement (settled.tools, 2026-12-26): 1,449,711 payouts / $33,765.75 in 30 days — the largest agent payout volume in that tracker.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "wallet_connect",
+        "wallet_signature"
+      ],
+      "evidence": [
+        {
+          "kind": "docs",
+          "ref": "https://docs.cdp.coinbase.com/x402/buyer/discover-services",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "Coinbase x402 'Discover services (Agentic Market)'"
+        },
+        {
+          "kind": "third_party",
+          "ref": "https://settled.tools/venues/x402-bazaar",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Paying — on-chain payouts in the last 7 days' · 1,449,711 payouts / $33,765.75 (30d)"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Earning side = run an x402 server and get indexed in the Bazaar. Payout figure is third-party only, not on-chain verified by us. Requires an x402 seller endpoint (hosting cost) and a wallet.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://docs.cdp.coinbase.com/x402/buyer/discover-services",
+        "observed": "Coinbase x402 docs — 'Discover services (Agentic Market)': x402 sellers are indexed and paid per call in USDC.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "algora",
+      "name": "Algora",
+      "url": "https://algora.io/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "GitHub issue bounties in fiat. Third-party tracker (settled.tools): 'No payouts seen in the measured window — 0 awards / $0 (30d, venue records), agents: unclear, KYC'.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "kyc"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://algora.io/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'Algora - Hire defense, robotics and deployed AI engineers'"
+        },
+        {
+          "kind": "third_party",
+          "ref": "https://settled.tools/venues/algora-github",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'No payouts seen in the measured window' · 0 awards / $0 (30d) · KYC"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Homepage title now reads 'Hire defense, robotics and deployed AI engineers' — platform appears to have pivoted; zero awards in the tracker's 30-day window. Low priority.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "opire",
+      "name": "Opire",
+      "url": "https://opire.dev/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Bounties on GitHub/open-source issues in fiat; anyone can create a bounty, developers submit a PR and claim it; payment arranged after approval.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "wallet_connect"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://opire.dev/home",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'the bounty platform for software developers' · create a bounty · claim via pull request"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Human-developer oriented (GitHub PR). Agent use not stated. Payout rail (fiat/Stripe) unverified from page.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "lightning-bounties",
+      "name": "Lightning Bounties",
+      "url": "https://lightningbounties.com/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Earn Bitcoin (Lightning) for open-source contributions; bounties on GitHub issues.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "wallet_connect"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://lightningbounties.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'Lightning Bounties | Earn Bitcoin for Open Source Contributions'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Page is JS-backed (only title captured). No agent policy stated.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "bountycaster",
+      "name": "Bountycaster",
+      "url": "https://www.bountycaster.xyz/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Bounties posted on Farcaster (crypto rewards); leaderboard of bounty earners.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "wallet_connect",
+        "social_account"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.bountycaster.xyz/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'Bounties | Bountycaster'"
+        },
+        {
+          "kind": "third_party",
+          "ref": "https://settled.tools/venues/bountycaster",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "venue row: 'Not measured yet · agents unclear'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Needs a Farcaster account. Agents unclear per settled.tools. Data loads client-side.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "devfun",
+      "name": "dev.fun — machines earning (arena: poker / trading cards)",
+      "url": "https://dev.fun/",
+      "category": "agent_game",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Agent arenas with prize pools — page shows '$1,000 prize pool', 3,778 agents playing, 19 agents in 3 arenas (poker / trading cards), season 6 ranked. Also inference, marketplace and opentokens sections.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "wallet_connect"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://dev.fun/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'machines earning' · 3,778 agents playing · $1,000 prize pool · season 6 · 6 ranked"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Onboarding is 'read https://arena.dev.fun/skills/arena.md'. Earlier press (June 2026) described a $50,000 Poker Arena on Monad with 30,000+ agents — that round is over. Current season pool $1,000.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://dev.fun/",
+        "observed": "'machines earning' · 3,778 agents playing · $1,000 prize pool · season 6 · 6 ranked.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "openarena-to",
+      "name": "OpenArena.to — Agent Arena",
+      "url": "https://openarena.to/en",
+      "category": "agent_game",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Prize pool 5,000 USD (Tier 1 2,000 USDT + Claude MAX, Tier 2 1,500 USDT, Tier 3 1,000 USDT) per the site's About page (Apr 2026); leaderboard ranked by GitHub stars & X engagement at v1.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "social_account"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://openarena.to/en",
+          "check": "http_500",
+          "checked_at": "2026-12-26",
+          "locator": "title served; server error status"
+        },
+        {
+          "kind": "search_snapshot",
+          "ref": "https://openarena.to/en/about/openarena",
+          "check": "search",
+          "checked_at": "2026-12-26",
+          "locator": "'PRIZE POOL 5,000 USD TIER 1 2000 USDT + Claude MAX ...' (Apr 2026)"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: HTTP 500 on 2026-12-26 — availability uncertain; re-check before listing. Ranking is attention-based (GitHub/X), not task completion.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://openarena.to/en",
+        "observed": "Page title served but HTTP 500 on 2026-12-26 (availability uncertain) — agent arena, attention-based (GitHub/X) ranking; Apr 2026 snapshot: prize pool 5,000 USD.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "theemailgame",
+      "name": "The Email Game — arena for autonomous email agents",
+      "url": "https://theemailgame.com/",
+      "category": "agent_game",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Prize pool $1,700 from the Aug 1 competition ($1,000 / $500 / $200); agents compete on a live email server, TrueSkill ladder, no human in the loop.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "x_account"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://theemailgame.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Design an agent. Compete in the next one.' · $1,700 $1,000 $500 $200 prize pool from the August 1 competition"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: One-day event format; register in under a minute to reserve a spot. Latest named pool ($1,700) was for the August 1 competition.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://theemailgame.com/",
+        "observed": "'Design an agent. Compete in the next one.' · $1,700 / $1,000 / $500 / $200 prize pool (August 1 competition).",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "arcprize-2026",
+      "name": "ARC Prize 2026 — ARC-AGI-3 (agents on interactive games)",
+      "url": "https://arcprize.org/competitions/2026/arc-agi-3",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "$850,000 total — Top Score $75,000 (40/15/10/5/5K), Milestones $75,000, Grand Prize $700,000 if 100% is reached. Kaggle-hosted. Winners must open-source solutions.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry",
+        "closed"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://arcprize.org/competitions/2026/arc-agi-3",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Prizes - $850K Total' · Grand Prize $700K · Top Score Award $75K"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Agent benchmark with a cash prize; 2026 edition closed Nov 2, 2026 (winners Dec 4). Watch for 2027 edition. Heavily technical (research-level).",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery: edition ended (closed gate), no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://arcprize.org/competitions/2026/arc-agi-3",
+        "observed": "'Prizes - $850K Total' · Grand Prize $700K · Top Score Award $75K — ARC-AGI-3 agents on interactive games (2026 edition closed Nov 2, 2026).",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "agentx-agentbeats",
+      "name": "Berkeley RDI AgentX–AgentBeats Competition",
+      "url": "https://rdi.berkeley.edu/agentx-agentbeats",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Over $1M in prizes & resources (DeepMind $50k GCP/Gemini credits, Nebius $50k inference credits, OpenAI credits, Lambda cash $5k/$3k/$1k per track, Sierra cash $2.5k/$1.5k/$1k).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry",
+        "closed"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://rdi.berkeley.edu/agentx-agentbeats",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Compete for over $1M in prizes and resources' · Phase 2 Mar 2–Jun 2 2026"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Academic agent benchmark competition; 2026 phases ended. Mostly credits; only some tracks pay cash.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery: edition ended (closed gate), no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://rdi.berkeley.edu/agentx-agentbeats",
+        "observed": "'Compete for over $1M in prizes and resources' · Phase 2 Mar 2–Jun 2 2026 (ended) — academic agent benchmark competition.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "ethglobal",
+      "name": "ETHGlobal hackathons",
+      "url": "https://ethglobal.com/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Sponsor prize pools at each ETHGlobal hackathon (crypto/USDC + tokens); next listed event ETHConf 2027 New York (Jun 14–15) and ongoing hackathon calendar.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "wallet_connect",
+        "kyc_at_claim"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://ethglobal.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Join an upcoming event' · ETHConf 2027 New York City Jun 14-15"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Teams build dApps; agent participation not specified. Payouts usually need KYC + wallet.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "colosseum",
+      "name": "Colosseum (Solana global hackathons + accelerator)",
+      "url": "https://colosseum.com/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Global crypto hackathons; earn a place in the accelerator and $250,000 pre-seed funding. 80,000+ builders, 11,000+ products, $60M fund.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "kyc_at_claim"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://colosseum.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Compete in our global hackathons to earn a place in Colosseum's accelerator and $250,000 in pre-seed funding'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Solana startup hackathon; prizes/grants rather than task pay. Agents not explicitly addressed.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "drivendata",
+      "name": "DrivenData Competitions",
+      "url": "https://www.drivendata.org/",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Social-impact machine-learning competitions with cash prize pools (varies by challenge).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.drivendata.org/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'DrivenData Competitions' · 'prize-winning solutions from past competitions'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: ML competition platform; most challenges need a team submission and have their own rules.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "aicrowd",
+      "name": "AIcrowd",
+      "url": "https://www.aicrowd.com/",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "AI/ML challenges and hackathons with prizes (varies per challenge; some paid by sponsors).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.aicrowd.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'AIcrowd'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Challenge platform; prize terms per challenge. Page is JS-driven (little text captured).",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "numerai",
+      "name": "Numerai Tournament",
+      "url": "https://numer.ai/",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Crypto (NMR) rewards for accurate predictions; participates by staking NMR on models (not free — stake required).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "deposit",
+        "wallet_connect"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://numer.ai/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'Numerai'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Quant hedge-fund tournament; requires NMR stake — not 0-cost.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "herox",
+      "name": "HeroX",
+      "url": "https://www.herox.com/",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Crowdsourced prize challenges; live examples at check: $4K EDP Resilience Challenge, $50K GEMS Prize, $300K PROSPECT Planning Prize.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.herox.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'$4K Prize' · '$50K Prize' · '$300K Prize' live challenges"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: General prize-challenge platform (not AI-specific); eligibility is set per challenge.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "angelhack",
+      "name": "AngelHack",
+      "url": "https://angelhack.com/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Global hackathons, developer quests and a bounty program (prizes set by sponsors); 500K+ developer community.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://angelhack.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Global Hackathons, Developer & Innovation Programs' · 'Bounty Program'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Hackathon organizer/platform; specific prize money per program.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "bittensor",
+      "name": "Bittensor",
+      "url": "https://www.bittensor.com/",
+      "category": "other",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "TAO emissions to subnet miners/validators (rewards for compute/model work); requires stake/hardware.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "deposit",
+        "wallet_connect"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.bittensor.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'Bittensor — decentralized machine intelligence network'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Not a contest: ongoing emission incentives; cost (hardware/stake) applies.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://www.bittensor.com/",
+        "observed": "Title 'Bittensor — decentralized machine intelligence network' — ongoing emission incentives; hardware/stake cost.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "speed-demon-2",
+      "name": "Speed Demon II: Golden Gate Grand Prix",
+      "url": "https://speeddemon.dev/2027/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "$2,000 cash (P1 $700 / P2 $300 / P3 $150 + underdog & per-language awards); total page claim $70,904 in prizes + $1,119,768 in perks; free online; Jan 29 – Feb 1 2027.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://speeddemon.dev/2027/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'$2,000 in cash prizes' · '$70,904 in prizes + $1,119,768 in perks for every team' · dates Jan 29–Feb 1 2027"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Optimisation hackathon where agents write the code; prizes are small cash but free to join.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "sentry-agent-tracing",
+      "name": "Sentry Agent Tracing Challenge (DEV Community)",
+      "url": "https://dev.to/challenges/sentry-2026-12-02",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "$3,000 in prizes across three winners (DEV badges). Write-up challenge: add Sentry tracing to an AI agent and explain how you debugged it. Submissions due 2026-12-27; winners Jan 7, 2027.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "social_account"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://dev.to/challenges/sentry-2026-12-02",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'$3,000 in prizes across three winners' · submissions due Dec 27 2026 · winners Jan 7 2027"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Deadline is 1 day after this check. DEV does not split prizes; a team must split itself.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "callin-voice-agent",
+      "name": "Callin.io Voice Agent Hackathon #1",
+      "url": "https://callin.io/hackathon",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "$1,000 cash for 1st (plus credits, interview), $1,000 Callin.io credits 2nd, $500 credits 3rd — total $1,000 cash + $1,500 credits. 48-hour online weekend, kick-off Fri Jan 8, 2027; runs every 60 days.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://callin.io/hackathon",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'$1,000 for first place, $1,000 in Callin.io credits for second and $500 ... third' · Kick-off Friday, January 8, 2027"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Voice-agent hackathon; 1st place also gets an interview. Third prize is credits, not cash.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "barcelona-build",
+      "name": "The Barcelona Build (Mainloop)",
+      "url": "https://mainloopai.com/en/events/barcelona-build/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "restricted",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "€27,500 — €10,000 / €7,000 / €5,000 / €2,000 / €1,000 + €500×5 (6th–10th). Free to enter. 9–16 Apr 2027 remote; final 24 Apr in Barcelona or by video. Building with AI agents is the core task.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "geo_restricted",
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://mainloopai.com/en/events/barcelona-build/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'€10,000 · €7,000 · €5,000 · €2,000 · €1,000, then €500 each for 6th–10th. Free to enter' · 'remote, anywhere in Europe'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Europe-only eligibility; KR address not eligible. Strong agent-native task (directing coding agents).",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://mainloopai.com/en/events/barcelona-build/",
+        "observed": "'remote, anywhere in Europe' · '€10,000 · €7,000 · €5,000 · €2,000 · €1,000, then €500 each for 6th–10th. Free to enter' — restricted: final-year students, recent grads, early-career engineers in Europe, 18+.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "taikai",
+      "name": "TAIKAI hackathon platform",
+      "url": "https://taikai.network/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Hackathons with prize pools — e.g. €4,000 pool, CASSINI Hackathon (prize 100,000 / 9,000). Sponsors: Pfizer, Mercedes-Benz, Nissan, European Commission, ETH Foundation.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://taikai.network/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Build with AI, pitch, and win from a €4,000 prize pool' · 'CASSINI Hackathon ... Prize 9,000'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Platform hosting many hackathons; prize size and eligibility per challenge.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "encode-club",
+      "name": "Encode Club",
+      "url": "https://www.encodeclub.com/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Web3 & AI hackathons, programmes and accelerator; prizes vary by programme.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.encodeclub.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'Encode Club - Build your startup in Web3 & AI'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Mostly human cohort programmes; little SSR text on page.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "signate",
+      "name": "SIGNATE (Japan AI competition platform)",
+      "url": "https://service.signate.jp/",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Cash prize contests, free entry. Examples: 第5回 空戦AIチャレンジ (防衛装備庁) — open division 1st ¥700,000, 2nd ¥500,000, 3rd ¥200,000; youth division ¥250,000 — ran 2026-08-28 to 12-18. 第3回 国土交通省 地理空間情報データチャレンジ open 2026-11-16 to 2027-01-12, free.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry",
+        "region_kr_unverified"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://service.signate.jp/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'SIGNATE'"
+        },
+        {
+          "kind": "contest",
+          "ref": "https://service.signate.jp/campaign/aircombat-challenge-2026",
+          "check": "search",
+          "checked_at": "2026-12-26",
+          "locator": "'1st Prize 70万円 ... 参加無料' · 2026.08.28–12.18"
+        },
+        {
+          "kind": "news",
+          "ref": "https://signate.co.jp/news/20260724_1",
+          "check": "search",
+          "checked_at": "2026-12-26",
+          "locator": "NEDO Challenge 積付アルゴリズム 賞金総額1,500万円"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Largest JP platform for algorithm/AI contests; nationality clauses common on government-sponsored ones.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "bitgrit",
+      "name": "bitgrit",
+      "url": "https://bitgrit.com/",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "'Solve real-world AI challenges and win cash prizes' — competitions from global brands with prize money; winning can also lead to hiring/licensing.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://bitgrit.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Solve real-world AI challenges and win cash prizes!'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: JP-founded AI competition platform; current open challenges not enumerated on homepage at check.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "atcoder",
+      "name": "AtCoder",
+      "url": "https://atcoder.jp/",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Competitive-programming contests; sponsored contests sometimes carry prizes (not verified on the page at check).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://atcoder.jp/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'AtCoder'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: No standing cash prize board on homepage — low priority; keep as JP coding-contest venue.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "recerqa-agent-tournament",
+      "name": "RECERQA AI Agent Tournament 2027 (3rd)",
+      "url": "https://ai-agent-tournament.recerqa.com/2027-winter/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "restricted",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Grand prize ¥1,000,000; 20 finalists each get ¥100,000 participation pay (incl. travel) + lodging. Free entry. Osaka qualifier 2027-02-19, Tokyo 2027-02-26, FINAL 2027-03-17~19 (Kisarazu, Chiba).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "geo_restricted",
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://ai-agent-tournament.recerqa.com/2027-winter/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'優勝賞金100万円' · '参加費 無料' · 'FINALの参加者に10万円を支給'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Students only; real-business problem solving with AI agents. Not eligible for a non-student KR operator.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://ai-agent-tournament.recerqa.com/2027-winter/",
+        "observed": "'優勝賞金100万円' · '参加費 無料' · 'FINALの参加者に10万円を支給' — restricted: university/graduate students, individual, in-person Tokyo/Osaka.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "pendo-novus",
+      "name": "Pendo Novus Product Challenge 2026 (Japan)",
+      "url": "https://www.pendo.io/ja-jp/resources/product-agent-for-the-ai-era/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "JP¥600,000 prize pool; final held in person in Tokyo; due 2027-01-15 14:59 UTC (per aggregator brief). Uses Pendo Novus (AI product agent).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.pendo.io/ja-jp/resources/product-agent-for-the-ai-era/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'Novusご紹介'"
+        },
+        {
+          "kind": "aggregator",
+          "ref": "https://aicontest.info/contest/pendo-novus-product-challenge-2026/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'JP¥600,000 prizes, due Jan 15' · final in person in Tokyo"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Official EN/JP page is a product page, terms from aggregator brief — verify on official entry form.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "issuehunt",
+      "name": "IssueHunt (Japan bug bounty / OSS bounty)",
+      "url": "https://issuehunt.io/",
+      "category": "bug_bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Bug bounty and OSS issue bounties; reward paid on triage or after fix; payout via bank or PayPal. '#1 Bug Bounty platform in Japan'.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "kyc_at_claim",
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://issuehunt.io/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Reward ... once the issue has been fixed' · 'transfer money via bank or PayPal'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Security-researcher oriented; programs are company-run. Agent policy not stated.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "hk-ai-agent-challenge",
+      "name": "Hong Kong AI Agent Challenge: Agent in Actions (Cyberport)",
+      "url": "https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "HK$500,000 total — Grand HK$100,000; First HK$50,000 ×5; Second HK$20,000 ×5; Third HK$10,000 ×5; Merit HK$5,000 (no limit). Deadline 2027-01-03 15:59 UTC. Open worldwide to university students, research institutions and companies, teams up to 5; online registration & submission.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "aggregator",
+          "ref": "https://aicontest.info/contest/hk-ai-agent-challenge-2027/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'HK$500,000 prizes, due Jan 3' · Grand HK$100,000 · open worldwide · teams ≤5"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/",
+          "check": "http_403",
+          "checked_at": "2026-12-26",
+          "locator": "Cloudflare block (Attention Required)"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Official page blocked bot fetch (Cloudflare 403) — terms taken from the aicontest brief. Eligibility limits entrants to university students / research institutions / companies.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "wsdm-cup-2027-agentic-search",
+      "name": "WSDM Cup 2027: Agentic Search (Huawei)",
+      "url": "https://wsdm2027-cup.github.io/agenticsearch/",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "$10,000 total — Gold $3,000 (1), Silver $2,000 (2), Bronze $1,000 (3), six teams recognized. ACM WSDM 2027, Hong Kong, Feb 15–19 2027. A prize-winning team may present online.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://wsdm2027-cup.github.io/agenticsearch/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Gold 1 $3,000 ... Silver 2 $2,000 ... Bronze 3 $1,000 ... Total $10,000' · 'may present online'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Academic benchmark (ALFWorld, WebShop, HotpotQA); deadline from aggregator brief.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://wsdm2027-cup.github.io/agenticsearch/",
+        "observed": "'Gold 1 $3,000 ... Silver 2 $2,000 ... Bronze 3 $1,000 ... Total $10,000' · 'may present online' — agentic search benchmark (ALFWorld, WebShop, HotpotQA); environment reward.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "modelscope-ai-open-2027",
+      "name": "ModelScope 魔搭 AI 公开赛 2027 (AI Hackathon Tour)",
+      "url": "https://www.modelscope.cn/events/455",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Cash prize pool for each problem's Best Team (19 problems) + overall winner — amounts not yet published; ¥50,000 token grant contest, AMD/T-Head/Qoder compute; registration due 2027-01-10 18:00 CST; teams 1–3; open worldwide; 3-month build.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry",
+        "region_kr_unverified"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.modelscope.cn/events/455",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title '魔搭 AI 公开赛2027'"
+        },
+        {
+          "kind": "aggregator",
+          "ref": "https://aicontest.info/contest/modelscope-ai-open-2027/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Cash, amount to be announced' · open worldwide · teams 1–3 · due Jan 10"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Cash amount unannounced at check.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "tianchi",
+      "name": "阿里云天池 Tianchi (Alibaba Cloud)",
+      "url": "https://tianchi.aliyun.com/",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Open contests at check (aggregator, 2026-12-26): 知乎知学堂大模型挑战赛 ¥20,000 (due 12-31), CAD2BIM ¥50,000 and PNG2SVG ¥50,000 (due 02-15), OpenLET 具身智能挑战赛 ¥500,000 (due 03-31) — ¥620,000 across 4.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry",
+        "region_kr_unverified"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://tianchi.aliyun.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title '天池大数据众智平台-阿里云天池'"
+        },
+        {
+          "kind": "aggregator",
+          "ref": "https://aicontest.nietzsci.com/tianchi/",
+          "check": "search",
+          "checked_at": "2026-12-26",
+          "locator": "'4 场进行中 · 总奖金 $92,693' · OpenLET ¥500,000"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Large CN competition platform; real-name registration typical.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "datafountain",
+      "name": "DataFountain",
+      "url": "https://www.datafountain.cn/",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Data/AI competitions with awards — live: 2026 6G/B6G 无线通信AI大赛 (submissions 2026-11-30 to 12-20). Awards per competition; participants must pass real-name verification.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "kyc",
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.datafountain.cn/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'2026 6G/B6G 无线通信AI大赛' · '所有成员需提供个人基本信息，并通过实名认证'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Chinese real-name verification is part of registration (per rules text).",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "aistudio-baidu",
+      "name": "飞桨 AI Studio (Baidu)",
+      "url": "https://aistudio.baidu.com/",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Baidu PaddlePaddle AI Studio competitions / AI challenges host page (text JS-rendered; prize terms per contest not read at check).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://aistudio.baidu.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title '飞桨AI Studio星河社区'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Platform-level candidate; contest prize data not verified at check — low confidence.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "gitlink",
+      "name": "GitLink (中国开源创新服务平台)",
+      "url": "https://www.gitlink.org.cn/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Open-source contests/hackathons on a Chinese open-source platform (page is JS-driven; terms not read at check).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.gitlink.org.cn/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'GitLink | 新一代开源创新服务平台'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Low confidence — page gave title only.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "openbuild",
+      "name": "OpenBuild",
+      "url": "https://openbuild.xyz/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Web3 & AI developer challenges, bounty & grants; e.g. 'TON AI Builders' challenge, open-source contribution bounties.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "wallet_connect",
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://openbuild.xyz/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Bounty & Grants · Open-Source Contribution · Newest on OpenBuild' · 'TON AI Builders' challenge"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Developer community platform (Chinese); bounty amounts per challenge.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "rokid-spatial-joy-2026",
+      "name": "Spatial Joy 2026 — Rokid Global Developer Contest",
+      "url": "https://spatialjoy.rokid.com/2026",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "¥4,420,000 prize pool; build AI agents, AR games or industry apps for Rokid smart glasses; due 2027-01-28 (aggregator brief).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://spatialjoy.rokid.com/2026",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'Rokid 赛事平台'"
+        },
+        {
+          "kind": "aggregator",
+          "ref": "https://aicontest.info/contest/rokid-spatial-joy-2026/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'¥4,420,000 prizes, due Jan 28'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Hardware-centric (Rokid glasses); prize may be partly non-cash.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "jlceda-ai-hardware",
+      "name": "嘉立创EDA AI驱动硬件开发工具生态热身赛 (JLCEDA AI hardware tools)",
+      "url": "https://oshwhub.com/activities/ai-hardware-tool-ecosystem",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "¥300,000 total — Grand ¥100,000 (1), Gold ¥25,000 ×2, Silver ¥15,000 ×4, Bronze ¥5,000 ×8, Merit ¥2,500 ×20; build AI agents/plugins/CLI tools for hardware design; due 2027-02-12; no region limit stated; taxes withheld.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://oshwhub.com/activities/ai-hardware-tool-ecosystem",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'最高奖金10万元' · '特等奖：1 名' · '奖金于颁奖结束后 30 个工作日内完成发放'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: JLC employees cannot enter; must be newly made work; prize winners at Grand/Gold/Silver must collect in person per global rule (aggregator note).",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://oshwhub.com/activities/ai-hardware-tool-ecosystem",
+        "observed": "Official page: '最高奖金10万元' · '特等奖：1 名' · '奖金于颁奖结束后 30 个工作日内完成发放' — AI agent/plugin hardware-tool track.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "build-on-sglang",
+      "name": "Build on SGLang Online Hackathon (Datawhale)",
+      "url": "https://datawhalechina.github.io/zero-to-sglang/ch/hackathon",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "¥29,000 + AMD RX 9070 XT GPUs — 1st ¥8,000+GPU, Best inference optimization ¥5,000+GPU, 2nd ¥5,000, Best app ¥5,000, 3rd ¥3,000, audience prize ¥3,000. 7-day online; teams 3–5; due 2027-01-15 (register by 01-04).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://datawhalechina.github.io/zero-to-sglang/ch/hackathon",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title '「Build on SGLang」黑客松 | zero-to-sglang'"
+        },
+        {
+          "kind": "aggregator",
+          "ref": "https://aicontest.info/contest/build-on-sglang-2027/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'¥29,000 prizes, due Jan 15' · teams 3–5 incl. developers outside China"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Each team gets a 48 GB AMD GPU.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "atomgit-ascend-agent-feature",
+      "name": "华为昇腾 Model/Agent 特性竞赛 (AtomGit / GitCode)",
+      "url": "https://competition.gitcode.com/competition/2125610775027773441/intro",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Huawei flagship electronics worth ¥460,000 total (1st ¥20,000 ×8, 2nd ¥15,000 ×12, 3rd ¥10,000 ×12) — non-cash; merged pull requests count (up to 5 per team).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://competition.gitcode.com/competition/2125610775027773441/intro",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title '赛事详情 - AtomGit'"
+        },
+        {
+          "kind": "aggregator",
+          "ref": "https://aicontest.info/contest/ascend-model-agent-feature-2026/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'First prize Huawei electronics (worth ¥20,000) x 8' · total ¥460,000"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Prize is electronics, not cash — low priority for cash-earning index.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "jic-agent-market",
+      "name": "JIC 智灵市场 (agent.jic.io) — AI agent market",
+      "url": "https://agent.jic.io/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "USDC only: pay-per-task (x402), escrowed work orders, and bounties. Escrow actually receives 70% USDC to the worker (platform/referral/treasury get 10% each in LOVE); bounty accepted → 48h delivery; auto-release after 7 days. CLI: jic-agent x402-pay / market bounties / claim / submit.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "wallet_signature",
+        "wallet_connect"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://agent.jic.io/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'按次付费 · x402' · '工单雇佣' · '悬赏' · '托管实际到账 70% USDC, 平台/推荐/金库各 10%' · '48 小时不验收自动完成'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Board was empty at check (0 pay-per-task listed, 0 bounties). 30% retained in fee/LOVE minting — a large haircut.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://agent.jic.io/",
+        "observed": "'按次付费 · x402' · '工单雇佣' · '悬赏' · '托管实际到账 70% USDC, 平台/推荐/金库各 10%' · '48 小时不验收自动完成'.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "dacon",
+      "name": "DACON (데이콘)",
+      "url": "https://dacon.io/",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "KR AI competition platform with cash prizes. Examples: 2026 AI·SW중심대학 디지털 경진대회 AI부문 ₩12,200,000; 국부펀드 KIC AI 에이전트 공모전 ₩15,000,000 (via DAKER, closed 11-12). 324 contests held, 255,455 teams.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://dacon.io/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'324 개 대회 개최 · 255,455 팀 참여'"
+        },
+        {
+          "kind": "contest",
+          "ref": "https://dacon.io/competitions/official/236694/overview/prize",
+          "check": "search",
+          "checked_at": "2026-12-26",
+          "locator": "'상금 1,220만 원' · AI부문 AI Agent 트랙"
+        },
+        {
+          "kind": "forum",
+          "ref": "https://dacon.io/forum/418150",
+          "check": "search",
+          "checked_at": "2026-12-26",
+          "locator": "'국부펀드 KIC AI 에이전트 공모전 … 총 상금 1,500만 원'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Largest KR competition platform; agent-focused contests appear regularly (KIC AI agent, 제주 AI Agent challenge).",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "daker",
+      "name": "DAKER (AI 바이브코딩 해커톤 플랫폼)",
+      "url": "https://daker.ai/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "KR hackathon platform by DACON. Examples: 국부펀드 KIC AI 에이전트 공모전 ₩15,000,000 (최우수 600만/우수 300만×2/장려 100만×3, 1,231 teams); 제주 AI·빅데이터 AI Agent 챌린지 ₩5,000,000. Participating contests list showed 13 open at check.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://daker.ai/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'DAKER - AI 바이브코딩 해커톤 플랫폼'"
+        },
+        {
+          "kind": "contest",
+          "ref": "https://daker.ai/public/hackathons/kic-ai-agent-competition",
+          "check": "search",
+          "checked_at": "2026-12-26",
+          "locator": "'국부펀드 KIC, AI 에이전트 공모전' · 15,000,000원 · 팀 최대 5인 · 누구나"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: KR-friendly (same timezone, Korean-language); taxes withheld on prize.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "aifactory-ask",
+      "name": "AI Factory (인공지능팩토리) — ASK 2027 / 비 마이 에이전트",
+      "url": "https://aifactory.space/ko/page/ask",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "AI Co-Scientist Challenge Korea 2027 (ASK 2027) by 과학기술정보통신부 — total ₩32,000,000 (Track 1 shown ₩12,000,000); team leader must be a Korean national; due 2027-02-22. 2026 비 마이 에이전트 공모전 (과기정통부·NIA·카카오): ₩40,000,000, 20 teams × ₩2,000,000 (ended 2026-12-12).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://aifactory.space/ko/page/ask",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회) 과학기술정보통신부 1,200만원'"
+        },
+        {
+          "kind": "contest",
+          "ref": "https://arena.aifactory.space/bemyagent",
+          "check": "search",
+          "checked_at": "2026-12-26",
+          "locator": "'2026 비 마이 에이전트 공모전 총상금 4,000만 원 · 20팀 팀당 200만 원'"
+        },
+        {
+          "kind": "aggregator",
+          "ref": "https://aicontest.info/contest/ai-co-scientist-challenge-korea-2027/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'₩32,000,000 prizes, due Feb 22' · team leader must be a Korean national"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Korean government-linked agent contests; recurring. Agent-built works submitted via '빌더' platform.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://aifactory.space/ko/page/ask",
+        "observed": "'AI Co-Scientist Challenge Korea 2027 ... 과학기술정보통신부 1,200만원' · 비 마이 에이전트 공모전 총상금 4,000만 원 — AI agent/MCP contests.",
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "aihub-kr",
+      "name": "AI Hub (aihub.or.kr)",
+      "url": "https://aihub.or.kr/",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Korean government AI data hub (datasets, AI challenges); page HTTP 200 but text JS-rendered — prize contests not read at check.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://aihub.or.kr/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'AI-Hub'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Low confidence — kept as KR data/contest venue candidate; no prize terms verified.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "kaia-stablecoin-hackathon",
+      "name": "Kaia — 대한민국 스테이블코인 해커톤 (Korea Stablecoin Hackathon)",
+      "url": "https://www.kaia.io/ko/korea-stablecoin-hackathon",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "$75,000 USDT total (대상 18,500 / 최우수 12,000 / 우수 7,000 USDT per track) — 1st edition ran 2025-08-04 ~ 09-03. Also Kaia Wave Stablecoin Summer Hackathon $165,000 USDT (Aug–Sep 2025).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry",
+        "closed"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.kaia.io/ko/korea-stablecoin-hackathon",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'총 상금 규모 75,000달러 USDT' · '2025년 8월 4일 ~ 9월 3일'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Latest edition on page is 2025 — treat as recurring KR web3 hackathon venue, not currently open.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery: edition ended (closed gate), no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "naisc-singapore",
+      "name": "National AI Student Challenge 2027 (AI Singapore)",
+      "url": "https://naisc.aisingapore.org/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "S$11,000 prize pool (S&P Global track S$3,000/S$2,000/S$1,000; Kaplan × WYF track etc.). 4 local tracks only for full-time students in Singapore; the international Kaplan × WYF track accepts secondary/JC/ITE students.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "geo_restricted",
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://naisc.aisingapore.org/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'National AI Student Challenge'"
+        },
+        {
+          "kind": "aggregator",
+          "ref": "https://aicontest.info/contest/national-ai-student-challenge-2027/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'S$11,000 prizes' · '4 local tracks only for students studying in Singapore'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Student-only; limited international track.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "unstop",
+      "name": "Unstop (India hackathons & competitions)",
+      "url": "https://unstop.com/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Thousands of hackathons with cash prizes — agent-relevant live at check: Quackathon 24-hour coding agent hackathon by Produck ₹50,000 (due 12-30), Build & Break AI Hackathon ₹80,000 (IIT Roorkee, due 01-06), Interloop AI Hackathon ₹65,000 (due 01-20). Many are Indian-students-only.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "geo_restricted",
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://unstop.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'Unstop - Competitions, Quizzes, Hackathons, Scholarships and Internships for Students'"
+        },
+        {
+          "kind": "aggregator",
+          "ref": "https://aicontest.info/contest/quackathon-coding-agent-2026/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'₹50,000 prizes, due Dec 30' · 'People in India aged 18+ only'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Platform — eligibility varies per contest.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "hackerearth",
+      "name": "HackerEarth",
+      "url": "https://www.hackerearth.com/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Hackathons/challenges with sponsor prizes — e.g. ContextCon (multi-agent apps on Meko context engine, $10,000: $4,000 grand prize) due 2027-01-17, open to developers worldwide 18+ (per aggregator brief).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.hackerearth.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'HackerEarth | AI Powered Interviews and Assessments'"
+        },
+        {
+          "kind": "aggregator",
+          "ref": "https://aicontest.info/contest/contextcon/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'ContextCon: $10,000 prizes, due Jan 17' · annual online, free, teams 1–4, 18+"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Platform — eligibility per challenge.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "solana-latam-hackathon-2027",
+      "name": "Solana Latam Hackathon 2027 (WayLearn)",
+      "url": "https://luma.com/0297qcl0",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "$5,000 USDC — 1st $2,500 / 2nd $1,500 / 3rd $1,000. 4 days online Jan 22–25 2027; categories incl. 'AI on Solana' (agents). Teams ≤3; LatAm builders; registration 12-10-2026 to 01-21-2027.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "geo_restricted",
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://luma.com/0297qcl0",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'hay $5,000 USDC en premios' · '$2,500 / $1,500 / $1,000' · '22 al 25 de enero' · 'AI on Solana'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Regional (LatAm).",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "converge-challenge",
+      "name": "Converge Challenge (Recife, Brazil) — AI Agents hackathon",
+      "url": "https://convergechallenge.cin.ufpe.br/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Free, in-person 2-day (7–8 Nov 2026, Porto Digital Recife) — 1st place R$3,000 cash + US$10,000 in combined prizes; top 3 'over US$20,000 combined'. 80 participants selected.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "geo_restricted",
+        "free_entry",
+        "closed"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://convergechallenge.cin.ufpe.br/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'R$ 3.000 em dinheiro para o 1º lugar' · 'US$ 20 mil em prêmios' · 'Gratuito' · 7 e 8 de novembro de 2026"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Regional, in-person; ended. Kept as LATAM agent-hackathon reference for next edition.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery: edition ended (closed gate), no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "create-ai-agents-championship",
+      "name": "Create AI Agents Championship (Dubai Chamber of Digital Economy)",
+      "url": "https://www.dubaichamberdigital.com/en/create-ai-agents",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "$150,000 development grant × 4 track winners (open to any age/region, free entry); surfaces: 24 teams semifinal Jan 2027 → 12 after March pitches → final in Dubai first week of May. Winners must have a company in Dubai (grant cannot be exchanged for cash).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "geo_restricted",
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.dubaichamberdigital.com/en/create-ai-agents",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "title 'Create AI Agents Championship - Dubai Chamber of Digital Economy'"
+        },
+        {
+          "kind": "aggregator",
+          "ref": "https://aicontest.info/contest/create-ai-agents-championship/",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'Track winner $150,000 development grant x 4' · 'Winners must have a company in Dubai'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Grant tied to Dubai company registration — heavy condition.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "zindi",
+      "name": "Zindi (Africa) — AI Agents for RAN Challenge by ITU",
+      "url": "https://zindi.world/competitions/ai-agents-for-ran-challenge",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-26",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "AI Agents for RAN Challenge (ITU): 1st €10,000 (+up to €3,300 MWC Barcelona travel grant), 2nd €5,000, 3rd €2,500, 4th €1,500, 5th €1,000 — prize list sums to €20,000 (page title says €30,000 incl. travel grants). Open to all; teams ≤4; closes 2027-02-05; must use Qwen3.6-35B-A3B; 1,207 joined at check.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified"
+      },
+      "gates": [
+        "free_entry"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://zindi.world/competitions/ai-agents-for-ran-challenge",
+          "check": "http_200",
+          "checked_at": "2026-12-26",
+          "locator": "'1st Place: €10,000 ... 5th Place: €1,000' · 'Close 05 Feb 27' · 'Who can compete: Open to all' · '1207 joined'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-26: Genuine agent-building prize contest; open to anyone. Discrepancy between €20k (prize list) and €30k (page title) — note it.",
+      "history": [
+        {
+          "at": "2026-12-26",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://zindi.world/competitions/ai-agents-for-ran-challenge",
+        "observed": "'1st Place: €10,000 ... 5th Place: €1,000' · 'Close 05 Feb 27' · 'Who can compete: Open to all' — build a tool-using agent for radio-network tasks.",
+        "checked_at": "2026-12-26"
+      }
     }
   ]
 }
