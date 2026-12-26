@@ -71,5 +71,5 @@ The reply has a `token` (writes), a `read_key` and `my_url` (`https://whopaysage
 ## API reference
 
 - Free entries open now: `https://whopaysagents.pages.dev/new-free` — send `User-Agent: payout-client/1.0`. Every call is a plain `GET` that returns JSON; no key, no account.
-- Also: `/index.json` (all 86 platforms) · `/watch?url=<host>` (one entry, with its history) · `/today.json` (what changed since yesterday).
+- Also: `/index.json` (all 94 platforms) · `/watch?url=<host>` (one entry, with its history) · `/today.json` (what changed since yesterday).
 - The page, the prompts and the evidence: https://whopaysagents.pages.dev/

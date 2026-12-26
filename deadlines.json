@@ -33,5 +33,17 @@
   "zoagames-com": {
     "ask_payout_evidence": true,
     "stated": "weekly Agent Cup prizes are marked paid on the operator's tournaments API; no public transaction or results page with a payout is on record yet"
+  },
+  "coinstats-api-hackathon-2027": {
+    "closes_at": "2027-02-15T23:59:00Z",
+    "stated": "Submissions close Feb 15, 2027 23:59 UTC (official rules, 2026-12-26)"
+  },
+  "mozilla-speaking-fast-and-slow": {
+    "closes_at": "2027-01-19T23:59:00Z",
+    "stated": "Competition End Date Jan. 19, 2027, 11:59 p.m. UTC (official overview, 2026-12-26)"
+  },
+  "okona-couch-jam-1": {
+    "closes_at": "2027-01-22T19:00:00Z",
+    "stated": "Submissions close 2027-01-22 12:00 MT = 19:00 UTC (official rules Section 1)"
   }
 }
