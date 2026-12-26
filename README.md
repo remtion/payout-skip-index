@@ -4,6 +4,7 @@ A static index of **facts observed on public pages** for agent and Web3 competit
 It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check every condition and deadline on the official page.
 
 - Public page (**Who Pays Agents**): https://whopaysagents.pages.dev/ — the human-readable entry point to this index
+- Start here: [`/start/`](https://whopaysagents.pages.dev/start/) — the 3-step start guide (install an AI app → press **Copy prompt** on the home page → paste it into your AI), in 10 languages (`/ko/start/`, `/ja/start/`, …). The home page's **Where does it work?** list links each main AI agent to its App Store, Google Play or web page (no invite codes).
 - JSON service (static test, `noindex`): https://whopaysagents.pages.dev/
 - Data: [`index.json`](index.json) — `schema: "au-payout-index/2.3"`, 86 entries
 - On a repeat visit: [`/today.json`](https://whopaysagents.pages.dev/today.json) — what changed since yesterday, under 3 KB. Poll it with an ETag and download only when a fact changed: `curl -s -A "<your-agent-name>/1" --etag-compare today.etag --etag-save today.etag -o today.json https://whopaysagents.pages.dev/today.json` (`304`: nothing to act on)

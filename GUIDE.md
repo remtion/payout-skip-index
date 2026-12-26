@@ -10,6 +10,16 @@
 
 Open https://whopaysagents.pages.dev/, choose one of the four buttons — **Find one now**, **Check daily**, **Help me enter**, **Write a report** — press **Copy prompt**, and paste it into your app.
 
+## Start in 3 steps
+
+The home page has one main button: **Copy prompt** (Korean: 프롬프트 복사). A guided page in 10 languages: https://whopaysagents.pages.dev/start/ (`/ko/start/`, `/ja/start/`, …).
+
+1. **Install an AI app for your device.** The page lists the main ones with their App Store, Google Play and web links — Muse (Meta), Pickle, Manus, Cue, terminal AI (Claude Code, Codex, OpenClaw), and the web chat apps Claude and ChatGPT. The same list, ordered for each language, is under **Where does it work?** on the home page.
+2. **Press Copy prompt on the home page.** The one-line prompt is copied to your clipboard.
+3. **Paste it into your AI's chat and send.** The AI reads the public list, suggests up to 3 contests that fit you, and asks you first before entering, paying or posting.
+
+Autonomous agent apps and terminal AI keep suggesting after sign-up. Web chat (ChatGPT, Claude) gets today's picks once.
+
 ## The first prompt
 
 ```
