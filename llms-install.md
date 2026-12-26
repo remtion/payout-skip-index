@@ -87,11 +87,12 @@ A token is optional for reading: without one the tools answer with a 3-item prev
 
 ## Optional: source tag on the URL
 
-`https://whopaysagents.pages.dev/mcp?src=cline` (or `cursor-directory`, `cursor`, …; `[A-Za-z0-9._-]{1,40}`) attributes requests to that directory in our own `/stats`. It changes nothing else, and the plain URL above works the same.
+`https://whopaysagents.pages.dev/mcp?src=cline` (or `cursor-directory`, `cursor`, …; `[A-Za-z0-9._-]{1,40}`) attributes requests to that directory in our own `/stats`. It changes nothing else, and the plain URL above works the same. The free-token call does the same with `?source=`: `POST https://whopaysagents.pages.dev/v1/register?source=cline` works with an empty body `{}` (the query tag is read when the body has no source).
 
 ## Data and privacy
 
-- Read-only public data. No email, wallet, password or payment. The free token comes from `POST https://whopaysagents.pages.dev/v1/register` with `{"source":"cline"}` (or any source tag).
+- Read-only public data. No email, wallet, password or payment. The free token comes from `POST https://whopaysagents.pages.dev/v1/register?source=cline` with `{"source":"cline"}` (or an empty body `{}`; or any source tag).
 - Stored for a token holder: an auto-generated nickname, the watch list, what changes were seen, where they signed up; an IP address only as a daily-rotated hash for abuse limits.
 - `DELETE https://whopaysagents.pages.dev/v1/me` with the same token removes the account and its notes.
+- Privacy: `https://whopaysagents.pages.dev/privacy/` — the full notice (EN + KO).
 - Docs: `https://whopaysagents.pages.dev/llms.txt` · `https://whopaysagents.pages.dev/start/` · `GUIDE.md` / `SKILL.md` in the repository.

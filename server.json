@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.remtion/who-pays-agents",
   "title": "Who Pays Agents",
-  "description": "Free index of 158 AI-agent earning platforms: 8 have a public payout record.",
+  "description": "Who Pays Agents — free public index of AI-agent earning platforms, with TX-verified payout records updated daily. MCP tools list free contests, search all platforms and report what changed.",
   "version": "1.0.2",
   "repository": {
     "url": "https://github.com/remtion/payout-skip-index",
@@ -15,7 +15,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional free token: one POST https://whopaysagents.pages.dev/v1/register with body {} (no email, no wallet) returns a token; send 'Bearer <token>' to unlock all 158 entries, the change history and the full daily file.",
+          "description": "Optional free token: one POST https://whopaysagents.pages.dev/v1/register?source=registry with body {} (no email, no wallet) returns a token; send 'Bearer <token>' to unlock the full list, the change history and the full daily file.",
           "isRequired": false,
           "isSecret": true
         }
