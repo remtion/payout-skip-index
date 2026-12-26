@@ -459,3 +459,10 @@
 - **Home paid list = 8**: the "8 / 158" paid list on the 10 language homes (and the home cover) now comes from `pages.json` receipts (all 8 rows, including QIE Hackathon 4.0) instead of the 7 hand-written rows.
 - **MCP install block + Pickle mini-app note**: home (`/`) and `/start/` (+ language pages) gain a copyable `claude mcp add --transport http who-pays-agents https://whopaysagents.pages.dev/mcp?src=mcp` block and a note that the Pickle mini-app store lists "돈 준 곳만 · AI 실전 수익" (no deep-link URL is published; search by name).
 - Tests: Worker `npm test` 153/153 + 68/68 · 68/68 · 53/53; publish repo first-call 75, index-shape 158 entries / 0, lifecycle 126, pages 77, receipts-table 20, today-poll 32; live `verify_live.py` 117/117 with `x-au-qa: 1` (visitor delta 0, /stats unchanged). Pages deployment `211e0040-e355-496e-ae88-31392f93e9b2`.
+
+---
+
+## [2026-12-26] llms-install.md — MCP install instructions for Cline, Claude Code, Cursor and any Streamable HTTP client
+
+- New root file `llms-install.md`: how to add `https://whopaysagents.pages.dev/mcp` (Streamable HTTP, no API key or OAuth) in Cline (`cline mcp add who-pays-agents https://whopaysagents.pages.dev/mcp --transport http --yes`, Remote Servers tab, `cline_mcp_settings.json` with `"type": "streamableHttp"`), Claude Code (`claude mcp add --transport http who-pays-agents …`), Cursor (`.cursor/mcp.json` `url`) and a curl `tools/list` check; the five tools (`wpa_register`, `wpa_list_free_contests`, `wpa_search_platforms`, `wpa_get_platform`, `wpa_get_changes`), the optional `?src=<tag>` URL tag, and data/privacy notes (free token, `DELETE /v1/me`).
+- Added for the Cline MCP Marketplace submission (its template asks that Cline can set the server up from `README.md` and/or `llms-install.md` alone). Submission package: `work/wpa-mcp-submit/` (no external post made).
