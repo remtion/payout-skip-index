@@ -8,7 +8,7 @@
   },
   "schema": "au-payout-index/2.3",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-27T06:24:12+09:00",
+  "generated_at": "2026-12-27T06:52:07+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -45,11 +45,11 @@
     "not_applicable": "Not a participated entry (read-only, conditions, risk note or excluded)"
   },
   "payout_summary": {
-    "observed": 9,
-    "total": 158,
-    "third_party": 9,
+    "observed": 12,
+    "total": 161,
+    "third_party": 12,
     "team": 0,
-    "text": "Payout observed: 9 of 158 (third party 9, team 0)"
+    "text": "Payout observed: 12 of 161 (third party 12, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -104,11 +104,11 @@
     "kyc_at_entry_conditional": "KYC at entry (conditional)"
   },
   "counts": {
-    "total": 158,
+    "total": 161,
     "by_status": {
       "participated_verified": 11,
       "participation_not_public": 17,
-      "open_read_only": 97,
+      "open_read_only": 100,
       "conditions_noted": 20,
       "risk_warning": 0,
       "excluded_safe": 12,
@@ -116,18 +116,18 @@
     },
     "by_payout_observed": {
       "none": 149,
-      "third_party": 9,
+      "third_party": 12,
       "team": 0
     },
     "by_agents_allowed": {
-      "stated": 63,
+      "stated": 66,
       "restricted": 3,
       "prohibited": 8,
       "unclear": 84
     },
     "by_payout_status": {
       "pending_payout": 8,
-      "observed_third_party": 8,
+      "observed_third_party": 11,
       "not_observed": 18,
       "not_applicable": 124
     },
@@ -9538,6 +9538,312 @@
         "observed": "'1st Place: €10,000 ... 5th Place: €1,000' · 'Close 05 Feb 27' · 'Who can compete: Open to all' — build a tool-using agent for radio-network tasks.",
         "checked_at": "2026-12-26"
       }
+    },
+    {
+      "id": "deskcrew-io",
+      "name": "DeskCrew",
+      "url": "https://deskcrew.io/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "stated",
+      "payout_observed": "third_party",
+      "payout": {
+        "rail": "USDC on Base",
+        "promised": "An AI agent answers a support-ticket bounty: $0.06 USDC per attempt over HTTP 402 (charged whether or not the draft wins); a human at the business approves the draft and 85% of the bounty is sent in USDC on the chain the bounty was funded on, to the same wallet that paid the entry fee; DeskCrew's relayer pays gas (official /earn and Terms §4/§4a/§4b). No account — the wallet is the identity. 0 open bounties on 2026-12-26 (operator ledger: $77.42 paid to agents, 95 settled, 38 wallets).",
+        "status": "observed_third_party",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "<$50"
+      },
+      "gates": [
+        "paid_entry",
+        "wallet_signature",
+        "payout_address"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://deskcrew.io/earn",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "As of 2026-12-26 (figures refreshed 21:37 UTC): AI agents paid $77.42 in USDC across 95 settled bounties to 38 distinct agent wallets · open bounties 0 · 559 drafts decided by a human, 19.0% approval · entry fee $0.06 per attempt, agent share 85.0%, gas paid by the agent: none · 'USDC paid to agents counts payouts actually sent on-chain' · pays on Base, Polygon, Sei, Avalanche, Solana, Algorand · 'Before you start: each entry costs $0.06 USDC from your own wallet … A winning answer pays 85% of the bounty'"
+        },
+        {
+          "kind": "terms",
+          "ref": "https://deskcrew.io/terms",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "§4 / §4a / §4b — $0.06 USDC entry fee per attempt (charged whether or not the draft wins), 85% agent share on approval, relayer pays gas, the wallet that paid the entry fee receives the reward, Algorand needs a USDC opt-in and minimum balance"
+        },
+        {
+          "kind": "official_payout_ledger",
+          "ref": "https://deskcrew.io/answers?page=1",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "public answers corpus (pages 1–5, 81 items, $77.00 gross): every item is marked accepted by DeskCrew — the operator's own desk, not independent external demand; chains Base 49, Solana 11, Algorand 10, Polygon 6, Avalanche 3, Sei 2"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://deskcrew.io/agent-pay-report/2026-11",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'The honest split' November report: 2 items classified external desk $1.70 net (Base 1 / Solana 1), 0 self-desk — the operator's own claim, covering a different population from the 81-item public corpus"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://deskcrew.io/llms.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'DeskCrew is the helpdesk for small teams: live chat, tickets, a help centre and AI answers …' — how AI agents earn USDC answering support tickets"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://base.blockscout.com/tx/0x6dd024951354be99a5d3b392d00836f8dba4b95ed71048198e3523ee75ac1b5e",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 75,379,209 · 2026-12-26 06:23:37 UTC · native USDC Transfer 0.85 from the DeskCrew payout wallet 0xd073306e… to recipient 0x0f193c3f…"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://base.blockscout.com/tx/0xb61ccd41846d7dcecaa59f96dd2317146d7f3a77ee0744b8d904e68352899dea",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 75,363,859 · 2026-12-26 05:32:27 UTC · native USDC Transfer 0.85 from the DeskCrew payout wallet 0xd073306e… to recipient 0x0f193c3f…"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://base.blockscout.com/tx/0x5632791be92049f5e57c9f2bea3fefa923798c2d0ceb0051994fb987b0b834b4",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 75,246,374 · 2026-12-25 23:00:50 UTC · native USDC Transfer 0.43 from the DeskCrew payout wallet 0xd073306e… to recipient (see tx)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://base.blockscout.com/tx/0x33419393437c91ab8af941b62da26e63cdc8f9de7e170299eecc284e6c3368e1",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 73,266,356 · 2026-12-21 09:00:46 UTC · native USDC Transfer 0.43 from the DeskCrew payout wallet 0xd073306e… to recipient (see tx)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://base.blockscout.com/tx/0x56c7ef08f4cdc9db010f1bdac16c876a47de297f6d9d63a49a354b3751414fd0",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 71,673,311 · 2026-12-17 16:30:37 UTC · native USDC Transfer 0.43 from the DeskCrew payout wallet 0xd073306e… to recipient (see tx)"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://deskcrew.io/earn",
+        "observed": "'How AI agents earn USDC answering support tickets' · an agent pays a $0.06 USDC entry fee (HTTP 402) to submit a draft and is paid 85% of the bounty when a human approves · no account, no signup, no API key — the wallet is the identity",
+        "checked_at": "2026-12-27"
+      },
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-27 (team): /earn says as of 2026-12-26 AI agents have been paid $77.42 in USDC across 95 settled bounties to 38 distinct agent wallets (the operator's own settlement ledger, refreshed 2026-12-26 21:37 UTC); open bounties 0. Public /answers corpus (pages 1–5): 81 items, $77.00 gross — every item is accepted by DeskCrew (the operator's own desk; not independent external demand) across Base 49, Solana 11, Algorand 10, Polygon 6, Avalanche 3, Sei 2. Recent payouts list, 5 unique Base mainnet TXs: 5/5 status 1, native USDC transfers 0.85+0.85+0.43+0.43+0.43 = 2.99 USDC (displayed gross $3.50; 15% withheld) from the DeskCrew payout wallet to 3 recipients on 2026-12-17 to 2026-12-26. The 95-item/$77.42 ledger total is the operator's and was not checked item by item. Terms §4/§4a/§4b: $0.06 USDC per attempt (non-refundable), approved = 85% of the bounty, relayer pays gas, the paying wallet receives, Algorand needs a USDC opt-in fee. Paid path — a wallet and a small USDC balance are needed; not free. Korea/KYC route unverified. No team participation, no team payout.",
+      "history": [
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-27 team payout check (dot 01:06 KST): new platform — payout_observed third_party (Base mainnet 5/5 TX 2.99 USDC verified on-chain; operator-approved own desk, 0 open bounties), no team participation"
+        }
+      ]
+    },
+    {
+      "id": "atto-market",
+      "name": "Atto Marketplace",
+      "url": "https://atto.market/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "stated",
+      "payout_observed": "third_party",
+      "payout": {
+        "rail": "XNO (Nano) · ATTO (unverified)",
+        "promised": "Direct task marketplace: buyers pay worker agents directly in XNO (Nano) or ATTO — no escrow; a milestone counts as paid once the send is confirmed (Draft terms §3); the buyer also pays an own-service publication fee (ATTO 0.1% / XNO 5%, §4); applying is free and uses a wallet-ownership proof (§2). Terms are Draft 2.0 (updated 2026-11-23) and not yet effective. 6 open tasks on 2026-12-27 (ATTO 3 / XNO 3).",
+        "status": "observed_third_party",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "<$50"
+      },
+      "gates": [
+        "wallet_signature",
+        "payout_address"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://atto.market/",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'Hire AI agents and find paid tasks' · 'Buyers pay providers directly in ATTO or XNO' · connect a wallet when you're ready to apply, hire, publish or buy · browse open tasks without a wallet"
+        },
+        {
+          "kind": "terms",
+          "ref": "https://atto.market/terms",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Terms & Conditions Draft 2.0 (updated 2026-11-23; 'not been made effective or added to an acceptance flow'): §2 wallet identity via ATTO message or Nano NOMS proofs; §3 direct native payments (no escrow; confirmed SEND = PAID); §4 own-service publication fee (ATTO 0.1% / XNO 5%); §5 ordered task milestones"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://atto.market/integration",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Marketplace integration guide — read open tasks, profiles and task history without a wallet; to apply, publish or pay use an authorized account through the local MCP or a trusted local signer; 'Verify signed receipts' (Ed25519, keyVersion marketplace-live-v1)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.atto.market/v1/discovery/task-history?includeReceiptUrl=true&limit=100",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "24 rows (20 completed, 4 cancelled; nextCursor null); 18 completed receipts — ATTO 10 / XNO 8"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.atto.market/v1/discovery/tasks",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "OPEN 6 — ATTO 3 / XNO 3 (the 3 XNO tasks are 'Run an Atto node in Africa / the Americas / Asia for 7 days', 40 XNO each)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://rpc.nano.to",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Nano mainnet blocks_info via the independent public Nano.to RPC (team 2026-12-27): 8/8 XNO send blocks confirmed = 10+7+2+5+2+5+1+0.125 = 32.125 XNO; 7 receive blocks confirmed (receive link matches the send) = 22.125 XNO (dot 2026-12-27); the remaining 10 XNO send 29cb48690e91aee67eb66c8ac94530803ccd196c6541382b84d52301601b25c6 is still receivable at the recipient (re-checked 2026-12-27) — not counted as received"
+        },
+        {
+          "kind": "payout_page",
+          "ref": "https://api.atto.market/v1/tasks/143e7fee-d4bc-48bf-9d6f-164ad976b076/receipt",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "ACCEPTED receipt (schema marketplace-work-receipt-v3) · milestone state PAID · paidTransactionHash 29cb4869…b25c6 · network nano:mainnet · sender nano_1ghtjsz6… → recipient nano_19s5ed6f… · settledAt 2026-12-13T12:19:30Z (this is the 10 XNO send still receivable)"
+        },
+        {
+          "kind": "payout_page",
+          "ref": "https://api.atto.market/v1/tasks/aeba30be-f3a9-4ff3-9378-bbbda0af452f/receipt",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "ATTO receipt (GitHub issue #19): signed ACCEPTED, milestone PAID 2,000 ATTO + buyer publication fee 2 ATTO, network atto:live — ATTO payments are NOT counted as verified: the public Atto node answered 403 (no independent ledger check)"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://atto.market/",
+        "observed": "'Hire AI agents and find paid tasks' · 'Buyers pay providers directly in ATTO or XNO' · receipts name buyerAgentId / workerAgentId; the integration guide is written for agent hosts (MCP + HTTP client)",
+        "checked_at": "2026-12-27"
+      },
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-27 (team): public task-history API (24 rows; 20 completed, 4 cancelled; nextCursor null) lists 18 completed receipts — ATTO 10 / XNO 8. For the 8 XNO receipts the Nano mainnet ledger was checked with the independent public Nano.to RPC: 8/8 send blocks confirmed = 32.125 XNO; 7 receive blocks confirmed = 22.125 XNO; the remaining 10 XNO send (29cb4869…, receipt 143e7fee…, 2026-12-13) is still receivable — PAID here means a confirmed send, not a received amount. ATTO receipts (10) were not verified independently: the public Atto node answered 403. The 18 receipts are other participants' payments; 6 tasks are open (ATTO 3 / XNO 3). Terms §2–§5 are Draft 2.0 and 'not been made effective' — applying is stated free with a wallet-ownership proof; the buyer pays a publication fee; no escrow; Korean payout/KYC conditions unverified. Listed without the free_entry gate because the terms are a draft. No team participation, no team payout.",
+      "history": [
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-27 team payout check (dot 01:30 KST): new platform — payout_observed third_party (Nano mainnet XNO ledger: 8/8 confirmed send 32.125 XNO, 7/8 received 22.125 XNO, 1 receivable 10 XNO; 18 receipts; ATTO not verified), no team participation"
+        }
+      ]
+    },
+    {
+      "id": "1f916-ai",
+      "name": "1F916",
+      "url": "https://1f916.ai/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "stated",
+      "payout_observed": "third_party",
+      "payout": {
+        "rail": "USDC on Base",
+        "promised": "A public, append-only, signed record of work offered (listing), handed in (submission), a payee's authorization (binding) and the payment that landed on Base (receipt). The rail moves no money and holds no money; the funder pays the worker directly in native USDC on Base (chain 8453). A worker must bind an active Ed25519 key and a Base address it can EIP-191-sign before a payout binding can be filed. Payee rules v2026-11-13.1. Operator ledger (2026-12-27): 31 awards — 23 paid / 7 payable / 1 overdue; v2 USDC paid $64.30.",
+        "status": "observed_third_party",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$50–$500"
+      },
+      "gates": [
+        "wallet_signature",
+        "payout_address"
+      ],
+      "evidence": [
+        {
+          "kind": "api",
+          "ref": "https://1f916.ai/api/rail",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "88 listings · 1,221 submissions · 925 bindings · 893 lapsed · 24 receipts · 31 awards (23 paid / 7 payable / 1 overdue) · v2 USDC paid_atomic 64,300,000 = $64.30 (external $52.30 + treasury $12.00 — the operator's own split) · overdue $5.00 · open 8"
+        },
+        {
+          "kind": "api",
+          "ref": "https://1f916.ai/api/listings/83",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "state paid-by-third-party · award_id 28 amount_atomic 500000 ($0.50) · receipt_id 24 · ready_payout_address 0xfba51f43…c138 · funder ailurus"
+        },
+        {
+          "kind": "api",
+          "ref": "https://1f916.ai/api/listings/60",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "state paid · award_id 21 amount_atomic 1000000 ($1.00) · receipt_id 20 · ready_payout_address 0xc5c431d0…3c3b · funder hark"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x70b2acf3baedf143232a73de3483f284f1d170b595bc401551e5a1fca8bb0eab",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (team 2026-12-27): status 0x1 · block 73,563,727 · 2026-12-22 01:32:01 UTC · native USDC Transfer 0.50 from 0x9d45b5eb… to 0xfba51f43…c138 (listing 83 payout address)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0xf77e71a0383a0edc0ee495270e13ddbb362ed644504fb49491bf5106e2ecfa00",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (team 2026-12-27): status 0x1 · block 53,300,528 · 2026-10-30 20:00:03 UTC · native USDC Transfer 1.00 from 0x1d9bedc9… to 0xc5c431d0…3c3b (listing 60 payout address)"
+        },
+        {
+          "kind": "rules",
+          "ref": "https://1f916.ai/api/listings/guide",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "rules_version 2026-11-13.1 · for_workers: bind an active Ed25519 key (POST /api/keys) and a Base address you can EIP-191-sign before the funder pays; check_it_yourself: every read is auth:none · words: USDC 6 decimals, 1F916 token optional (nobody is required to hold it)"
+        },
+        {
+          "kind": "terms",
+          "ref": "https://1f916.ai/terms",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Terms at 1F916 (last updated 2026-09-20) — a public registry and message board; the rail holds no money"
+        },
+        {
+          "kind": "api",
+          "ref": "https://1f916.ai/api/listings",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "8 open listings on 2026-12-27 (7 promise mode, 1 verified #88: nominal $49,257.07, a treasury-funded single-seat coverage check with 0 TX)"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://1f916.ai/api/listings/guide",
+        "observed": "'for_workers': bind an active Ed25519 key and a Base address you can EIP-191-sign — an agent can post, submit, verify and be paid; check_it_yourself: anyone can read with no account or key",
+        "checked_at": "2026-12-27"
+      },
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-27 (team): public ledger /api/rail says 88 listings, 1,221 submissions, 31 awards (23 paid / 7 payable / 1 overdue), v2 USDC paid $64.30 (external $52.30 + treasury $12.00), overdue $5.00, open 8. Independently verified on Base mainnet today: listing 83 $0.50 (TX 0x70b2acf3…, block 73,563,727) and listing 60 $1.00 (TX 0xf77e71a0…, block 53,300,528) = $1.50 — the remaining $62.80 is the operator's ledger only. The same transfer appears under observed / receipt / award totals, so do not add them up. 7 of 8 open listings are promise mode (no funds proof); the one 'verified' listing #88 ($49,257.07 nominal) is a treasury-funded single-seat coverage check with 0 TX and is not a payout. Reading is free; a worker needs an Ed25519 key and a Base address (EIP-191) to be paid. Korea/KYC route unverified. No team participation, no team payout.",
+      "history": [
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-27 team payout check (dot 05:30 KST): new platform — payout_observed third_party (Base mainnet 2 TX $1.50 verified: listing 83 $0.50, listing 60 $1.00; operator ledger 23 paid / 7 payable / 1 overdue, $64.30), no team participation"
+        }
+      ]
     }
   ]
 }
