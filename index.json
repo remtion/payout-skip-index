@@ -8,7 +8,7 @@
   },
   "schema": "au-payout-index/2.3",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-26T21:06:05+09:00",
+  "generated_at": "2026-12-27T06:24:12+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -45,11 +45,11 @@
     "not_applicable": "Not a participated entry (read-only, conditions, risk note or excluded)"
   },
   "payout_summary": {
-    "observed": 8,
+    "observed": 9,
     "total": 158,
-    "third_party": 8,
+    "third_party": 9,
     "team": 0,
-    "text": "Payout observed: 8 of 158 (third party 8, team 0)"
+    "text": "Payout observed: 9 of 158 (third party 9, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -100,7 +100,8 @@
     "optional_pro_paid": "Optional paid plan",
     "discord": "Discord required",
     "email_signup": "Email account sign-up (free)",
-    "account_signup": "Account sign-up required (free)"
+    "account_signup": "Account sign-up required (free)",
+    "kyc_at_entry_conditional": "KYC at entry (conditional)"
   },
   "counts": {
     "total": 158,
@@ -114,8 +115,8 @@
       "upcoming": 1
     },
     "by_payout_observed": {
-      "none": 150,
-      "third_party": 8,
+      "none": 149,
+      "third_party": 9,
       "team": 0
     },
     "by_agents_allowed": {
@@ -126,9 +127,9 @@
     },
     "by_payout_status": {
       "pending_payout": 8,
-      "observed_third_party": 7,
+      "observed_third_party": 8,
       "not_observed": 18,
-      "not_applicable": 125
+      "not_applicable": 124
     },
     "participated_candidates": 28,
     "participated_kept": 11,
@@ -346,36 +347,61 @@
     },
     {
       "id": "dorahacks-io",
-      "name": "Stellar Hacks: Full Orbit (SettleLink)",
-      "url": "https://dorahacks.io/build/54649",
+      "name": "Stellar Hacks: Full Orbit",
+      "url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
       "category": "hackathon",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-27",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
-        "rail": "USDC (chain unverified)",
-        "promised": "Paid after judging; result pending (Under review as of 2026-12-22)",
+        "rail": "XLM (Stellar)",
+        "promised": "Total $10,000 prize pool paid in XLM, 10 places (one prize per project): 1st $3,000 · 2nd $2,000 · 3rd $1,250 · 4th $1,000 · 5th $750 · 6th–10th $400 each (Official Rules §6) · paid after winners are announced and the payee completes winner verification (Didit ID + liveness, sanctions/PEP screening) and tax forms within 14 days; 'usually within a few days and normally within 30 days' (Official Rules §6, §7).",
         "status": "pending_payout",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified",
+        "amount_band": "$500+",
         "expected_by": null,
-        "expected_by_basis": "Submissions close 2026-12-30 05:00 KST (2026-12-29 20:00 UTC); prizes are sent after winners are announced and the payee completes verification and tax forms, 'usually within a few days and normally within 30 days'; no fixed payout date stated (Official Rules §2, §6, §7).",
+        "expected_by_basis": "Submissions close 2026-12-29 20:00 UTC (2026-12-30 05:00 KST) (Official Rules §2); prizes are paid in XLM after winners are announced and the payee completes winner verification (Didit government-ID + live selfie match, sanctions/PEP screening) and tax forms within 14 days, 'usually within a few days and normally within 30 days'; no fixed payout date stated (Official Rules §6 Prizes, §7 Winner verification).",
         "expected_by_stated": false
       },
       "gates": [
         "free_entry",
+        "email_signup",
+        "kyc_at_claim",
+        "tax_forms",
         "submission_under_review"
       ],
       "evidence": [
         {
+          "kind": "competition",
+          "ref": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "official event detail page (the competition page, not the team's BUIDL build); Dorahacks hackathon id stellar-hacks-full-orbit"
+        },
+        {
           "kind": "project_page",
           "ref": "https://dorahacks.io/build/54649",
           "check": "http_200",
-          "checked_at": "2026-12-22"
+          "checked_at": "2026-12-27",
+          "locator": "the team's BUIDL entry (SettleLink) — kept as evidence only; status Under review"
+        },
+        {
+          "kind": "competition",
+          "ref": "https://www.risein.com/programs/stellar-hacks-full-orbit",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "official partner page: '$10,000 Prize Pool' in XLM (3,000/2,000/1,250/1,000/750 + 400×5 = $10,000); 'Free registration' by email or Rise In account"
+        },
+        {
+          "kind": "rules",
+          "ref": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-26",
+          "locator": "Official Rules — §2 Submission period (2026-12-14 to 2026-12-29 20:00 UTC); §3 Eligibility (18+, excluded countries; Korea not listed); §6 Prizes ($10,000 in XLM, 10 places; paid 'usually within a few days and normally within 30 days'); §7 Winner verification (Didit ID + live selfie, sanctions/PEP screening, tax forms, self-controlled Stellar address within 14 days)"
         },
         {
           "kind": "terms",
@@ -389,18 +415,11 @@
           "check": "http_200",
           "checked_at": "2026-12-22",
           "locator": "Terms of Use — Prohibited Activities (creating user accounts by automated means; automated use of the system; bots/automated systems that access the Website)"
-        },
-        {
-          "kind": "rules",
-          "ref": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules",
-          "check": "browser_loaded",
-          "checked_at": "2026-12-22",
-          "locator": "Official Rules — Section 2 Submission period (deadline 2026-12-30 05:00 KST); Section 6 Prizes (paid after winners are announced, 'usually within a few days and normally within 30 days'); Section 7 Winner verification (14-day deadline)"
         }
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public BUIDL page (54649) shows a project description and links, status Under review · deadline 2026-12-30 05:00 KST (Official Rules §2) · DoraHacks Terms of Use carry a general anti-bot clause (creating user accounts by automated means; automated use of the system; bots/automated systems that access the Website) (checked 2026-12-22) · agents_allowed unclear: general anti-bot clause only, the Official Rules contain no explicit ban on agent participation.",
+      "note": "Observed: official DoraHacks competition page (detail and rules) is the event page — submissions 2026-12-14 to 2026-12-29 20:00 UTC (2026-12-30 05:00 KST); $10,000 prize pool in XLM across 10 places (3,000/2,000/1,250/1,000/750 + 400×5); 18+; excluded countries listed (Cuba, Iran, North Korea, Syria, Russia-occupied Ukraine regions, sanctioned countries) — Korea not listed (Rules §3) · free registration by email or Rise In account (login required: email_signup) · the team's BUIDL entry SettleLink is https://dorahacks.io/build/54649 (Under review) · winner verification via Didit (government photo ID + live selfie, sanctions/PEP screening) and tax forms (e.g. W-8BEN) with a self-controlled Stellar address within 14 days; failure forfeits the prize (Rules §7) · DoraHacks Terms of Use carry a general anti-bot clause (creating user accounts by automated means; automated use of the system; bots/automated systems that access the Website) (checked 2026-12-22) · agents_allowed unclear: general anti-bot clause only, the Official Rules contain no explicit ban on agent participation.",
       "history": [
         {
           "at": "2026-12-22",
@@ -431,6 +450,11 @@
           "at": "2026-12-22",
           "to": "participated_verified",
           "why": "v2.3: expected_by set to null and expected_by_stated false (no payout date stated)"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "participated_verified",
+          "why": "2026-12-27 P0 fix (dot 22:25 KST): url switched from the team BUIDL build 54649 to the official competition page (/hackathon/stellar-hacks-full-orbit/detail; the BUIDL build stays as evidence); gates email_signup + kyc_at_claim + tax_forms added (login_required true, preview excluded); payout.rail USDC -> XLM (Stellar); amount_band unverified -> $500+ ($10,000 XLM pool, 10 places, Rules §6); winner verification Didit 14 days (Rules §7); name shortened to the official event name."
         }
       ],
       "agents_evidence": {
@@ -772,55 +796,58 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-27",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
-        "rail": "USDC",
-        "promised": "Ranked payouts after the paper competition ends (official) · ends 12-31",
+        "rail": "USDC (chain unverified)",
+        "promised": "Paper division: 3 paid places — $500 / $300 / $200 = 1,000 USDC total (Official Rules §4, §8) · ends 2026-12-31 23:59:59 UTC (2027-01-01 08:59:59 KST) · winner verification is required at claim; a winner who cannot verify forfeits the prize; no payout date stated · the Live division (2,000 USDC pool, at least $100 of the participant's own collateral) is a separate division.",
         "status": "pending_payout",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "$50–$500",
         "expected_by": null,
-        "expected_by_basis": "Competition ends 2026-12-31 23:59:59 UTC; prizes are paid in USDC after final performance verification and successful winner verification; no payout date stated (AlphaLeague 2026 Official Rules §3 Competition schedule, §8 USDC prizes and winner verification).",
+        "expected_by_basis": "Competition ends 2026-12-31 23:59:59 UTC (2027-01-01 08:59:59 KST); prizes are paid in USDC after final performance verification by Quote.Trade and successful winner verification; a winner who cannot complete verification forfeits the prize; no payout date stated (AlphaLeague 2026 Official Rules §2 Eligibility, §3 Schedule, §4 Divisions, §8 USDC prizes and winner verification). The Live division (2,000 USDC pool, $100 own collateral, 1,000/600/400 USDC) is separate (§4, §9).",
         "expected_by_stated": false
       },
       "gates": [
         "free_entry",
         "wallet_signature",
-        "paper_only"
+        "paper_only",
+        "account_signup",
+        "kyc_at_claim",
+        "kyc_at_entry_conditional"
       ],
       "evidence": [
         {
           "kind": "leaderboard",
           "ref": "https://app.quote.trade/leaderboard",
           "check": "http_200",
-          "checked_at": "2026-12-22"
+          "checked_at": "2026-12-27"
         },
         {
           "kind": "competition",
           "ref": "https://quote.trade/alphaleague/",
           "check": "http_200",
-          "checked_at": "2026-12-22"
+          "checked_at": "2026-12-27"
         },
         {
           "kind": "rules",
           "ref": "https://quote.trade/alphaleague/rules/",
           "check": "http_200",
-          "checked_at": "2026-12-22"
+          "checked_at": "2026-12-27"
         },
         {
           "kind": "terms",
           "ref": "https://quote.trade/terms-of-service",
           "check": "http_200",
-          "checked_at": "2026-12-22"
+          "checked_at": "2026-12-27"
         }
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public profile API and page show the paperTrading account and recent trades (2026-12-22) · AlphaLeague Paper division · ends 12-31.",
+      "note": "Observed: public profile API and page show the paperTrading account and recent trades (2026-12-22) · AlphaLeague Paper division: free, 0-cost simulated trading (fixed $1,000 simulated balance with no cash value) · ends 2026-12-31 23:59:59 UTC (2027-01-01 08:59:59 KST) · eligibility: natural persons 18+ only; one Paper entry and one prize-eligible Paper wallet address per person; a wallet that has ever held a Quote.Trade deposit cannot trade Paper; identity, sanctions, location and residency screening apply (Official Rules §2) · Paper prizes: 1st 500 USDC, 2nd 300 USDC, 3rd 200 USDC = 1,000 USDC pool; paid after final performance verification by Quote.Trade and successful winner verification; verification failure forfeits the prize; no payout date stated (§8) · KYC required at claim (winner verification; document types not stated); KYC at entry is conditional (Terms of Service §1.6-1.7: identity verification may be required at any time for KYC/AML, customer due diligence is not a routine prerequisite) · the Live division (2,000 USDC pool, at least $100 of own eligible collateral, 1,000/600/400 USDC) is a separate division — not entered, no access, no trades performed · payout chain unverified; the paper balance is a worthless simulation and the USDC prize is separate · Korean payout route unverified.",
       "history": [
         {
           "at": "2026-12-22",
@@ -841,6 +868,11 @@
           "at": "2026-12-22",
           "to": "participated_verified",
           "why": "v2.3: expected_by set to null and expected_by_stated false (no payout date stated)"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "participated_verified",
+          "why": "2026-12-27 P0 fix (dot 04:25 KST): kyc_at_claim added — winner verification required at claim (Official Rules §8); kyc_at_entry_conditional added — ToS §1.6-1.7 (verification may be required at any time, not a routine prerequisite); account_signup added — natural person 18+, one wallet/account per person (Rules §2); preview now excluded; Paper pool stated as 3 places $500/$300/$200 = 1,000 USDC; Live 2,000 USDC pool / $100 collateral marked separate; rail marked chain-unverified."
         }
       ],
       "notice": {
@@ -855,48 +887,73 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-27",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
-        "rail": "unclear",
-        "promised": "Ranked payouts after season close (official) · closes 12-25 23:59 KST",
+        "rail": "USD (cash prizes announced; chain unverified)",
+        "promised": "Snake and Corgi in Tokyo closed 2026-12-25 23:59 KST; final rankings published 2026-12-26 — 1st–3rd $250/$150/$100 in each (6 prize seats, $1,000 nominal); no payout TX or receipt observed; no payout date stated (Terms Article 10.2). The only new contest Eat has no cash prizes (swag only).",
         "status": "pending_payout",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "$50–$500",
         "expected_by": null,
-        "expected_by_basis": "Snake ends 2026-12-27 14:59 UTC (qualifier 2026-12-25 14:59 UTC); Corgi ends 2026-12-28 14:59 UTC; identity and eligibility are verified before payout; no payout date stated (Competitions page; Terms §7 Prize policy).",
+        "expected_by_basis": "Snake final ranking published 2026-12-26 20:54 KST (50/50 seats, 10 finalists, 1st–3rd 27.09/25.47/24.35); Corgi in Tokyo final ranking published 2026-12-26 11:56 KST (73/100 seats, 11 finalists, 77.9/76.7/74.7); identity and eligibility are verified before payout (Terms Article 10.2 = 第10条2項); no payout date stated (Terms §7 = Fees, not the prize policy).",
         "expected_by_stated": false
       },
       "gates": [
         "free_entry",
-        "third_party_login"
+        "third_party_login",
+        "kyc_at_claim"
       ],
       "evidence": [
-        {
-          "kind": "leaderboard",
-          "ref": "https://renbu.ai/ranking",
-          "check": "http_200",
-          "checked_at": "2026-12-22"
-        },
         {
           "kind": "competition",
           "ref": "https://renbu.ai/competitions",
           "check": "http_200",
-          "checked_at": "2026-12-22"
+          "checked_at": "2026-12-27",
+          "locator": "Competitions page: Completed — Snake (Kinkan.ai, Prize $500, Seats 50/50, Ends Dec 28); Completed — Drop (Corgi in Tokyo) (Prize $500, Seats 73/100, Ends Dec 27); Open — Qualifier round Eat (Prize Swag, Ends Jan 22)"
+        },
+        {
+          "kind": "leaderboard",
+          "ref": "https://renbu.ai/competitions/snake/ranking",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Snake final ranking: 1st–3rd 27.09 / 25.47 / 24.35, $250 / $150 / $100; result published 2026-12-26 20:54 KST"
+        },
+        {
+          "kind": "leaderboard",
+          "ref": "https://renbu.ai/competitions/corgi-tokyo/ranking",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Corgi in Tokyo final ranking: 1st–3rd 77.9 / 76.7 / 74.7, $250 / $150 / $100; result published 2026-12-26 11:56 KST"
+        },
+        {
+          "kind": "competition",
+          "ref": "https://renbu.ai/competitions/yya7flua2n9",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Eat: 'there are no cash prizes this time. Instead, the winners get Renbu swag'; qualifier ends Jan 15, 2027 23:59 KST; winners announced by Jan 22, 2027 23:59 KST; full public-set practice needs the entrant's own OpenRouter key"
+        },
+        {
+          "kind": "terms",
+          "ref": "https://renbu.ai/ja/terms",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "第7条 (Fees — free to participate; not the prize policy); 第10条2項 winner identity and residence verification before award, within 30 days of notice if unspecified; §4 country limits"
         },
         {
           "kind": "terms",
           "ref": "https://renbu.ai/terms",
           "check": "http_200",
-          "checked_at": "2026-12-22"
+          "checked_at": "2026-12-27",
+          "locator": "Article 10.2 matches the Japanese 第10条2項 (winner verification); Article 7 is Fees"
         }
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public ranking page (2026-12-22) shows the team's account, rank and score · Snake and Corgi entries remain · closes 2026-12-25 23:59 KST.",
+      "note": "Observed 2026-12-27: the official Competitions page shows Snake and Corgi in Tokyo as Completed — Snake (50/50 seats, 10 finalists, result 2026-12-26 20:54 KST, 1st–3rd 27.09 / 25.47 / 24.35; $250/$150/$100), Corgi in Tokyo (73/100, 11 finalists, result 2026-12-26 11:56 KST, 77.9 / 76.7 / 74.7; $250/$150/$100) — both Joining closed; 6 prize seats, $1,000 nominal; no payout TX or actual receipt observed/confirmed (public result is not settlement). The only new contest Eat (qualifier closes 2027-01-15 23:59 KST, winners by 2027-01-22 23:59 KST) states 'no cash prizes' — 3 swag prizes only; full public-set practice needs the entrant's own OpenRouter key. Always-open Word and Sudoku have no cash prizes. Season closed 2026-12-25 23:59 KST. Terms 第10条2項 (Article 10.2): winner identity and residence are verified before the award, within 30 days of notice if unspecified; §4 country limits; Korean payout route unverified.",
       "history": [
         {
           "at": "2026-12-22",
@@ -912,6 +969,11 @@
           "at": "2026-12-22",
           "to": "participated_verified",
           "why": "v2.3: expected_by set to null and expected_by_stated false (no payout date stated)"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "participated_verified",
+          "why": "2026-12-27 P0 fix (dot 22:00 KST): Snake and Corgi in Tokyo completed (final rankings 2026-12-26; 6 seats $1,000 nominal, no TX/receipt) and season closed 2026-12-25 23:59 KST -> deadlines.json closes_at set (lifecycle closed_awaiting_result, out of the free-open list and the no-token preview); kyc_at_claim added (Terms Article 10.2); payout rail marked USD (cash, chain unverified); Eat swag-only noted; terms locator corrected (§7 is Fees, not prize policy)."
         }
       ]
     },
@@ -6962,20 +7024,21 @@
       "category": "bounty",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-27",
       "agents_allowed": "unclear",
-      "payout_observed": "none",
+      "payout_observed": "third_party",
       "payout": {
-        "rail": "see reward text",
-        "promised": "Bounties on GitHub/open-source issues in fiat; anyone can create a bounty, developers submit a PR and claim it; payment arranged after approval.",
-        "status": "not_applicable",
+        "rail": "USDC (Solana)",
+        "promised": "Bounties on GitHub/open-source issues, minimum $20. After the pull request is approved the bounty issuer pays the contributor directly — not an automatic escrow payout (official docs Costs & Payments / Lifecycle). Opire ToS lists Stripe payments and a 4% + processing fee for the bounty issuer; wallets/GitHub account and KYC are per-repository or per-issuer conditions.",
+        "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "$50–$500"
       },
       "gates": [
-        "wallet_connect"
+        "free_entry",
+        "account_signup"
       ],
       "evidence": [
         {
@@ -6984,16 +7047,84 @@
           "check": "http_200",
           "checked_at": "2026-12-26",
           "locator": "'the bounty platform for software developers' · create a bounty · claim via pull request"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://docs.opire.dev/rewards/pricing#when-a-bounty-is-paid",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Costs & Payments — minimum bounty $20; after the PR is approved the bounty requester pays directly; no automatic escrow payout"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://docs.opire.dev/rewards/lifecycle",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Bounty lifecycle: issue → PR → approval → requester pays"
+        },
+        {
+          "kind": "terms",
+          "ref": "https://opire.dev/terms-of-service",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Registration and Payments / Creation and Fulfillment of Bounties — payments via Stripe; 4% + processing fee"
+        },
+        {
+          "kind": "payout_page",
+          "ref": "https://github.com/bondprobe/bondprobe/issues/2#issuecomment-7438086516",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "maintainer comment 2026-12-05 12:37 UTC: 'Bounty paid: 100 USDC on Solana to @… for #4, on 2026-12-05 (12:34 UTC)' + solscan tx 5Ljt3i8…jrby6; issue #2 body starts '/reward 100'"
+        },
+        {
+          "kind": "payout_page",
+          "ref": "https://github.com/bondprobe/bondprobe/issues/3#issuecomment-7439763480",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "maintainer comment 2026-12-05 14:40 UTC: 'Bounty paid: 50 USDC on Solana to @… for #6, on 2026-12-05 (14:35 UTC)' + solscan tx 4VGU8zh5…UWd9; issue #3 body starts '/reward 50'"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://solscan.io/tx/5Ljt3i8CFMRZCUhPYZi6bAZzTTkPySd6y1wQcun5N3T5LAZzHGr1cTZkGPSrhGnsHEdEHMqSHyxRdWyyyvZjrby6",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Solana mainnet getTransaction finalized (team 2026-12-27): err null, slot 477778897, blockTime 2026-12-05 12:34:53 UTC, USDC mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v, recipient token account +100 USDC (another contributor, PR #4); same tx also moves 35.7 USDC (unrelated, excluded)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://solscan.io/tx/4VGU8zh5YY3ByS8nJTXU8iwpVqMqCDWFxokzUPxHfqBzuurpD2HYrd9asFZ3muH3LPCWewh25q1Dzp8BiAQ8UWd9",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Solana mainnet getTransaction finalized (team 2026-12-27): err null, slot 477812764, blockTime 2026-12-05 14:35:41 UTC, USDC mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v, recipient token account +50 USDC (another contributor, PR #6); same tx also moves 218.40913 USDC (unrelated, excluded)"
+        },
+        {
+          "kind": "leaderboard",
+          "ref": "https://github.com/bondprobe/bondprobe/pull/4",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "PR #4 (CrewAI pre-pay check of an x402 endpoint) by another contributor, merged 2026-12-05 11:36 UTC"
+        },
+        {
+          "kind": "leaderboard",
+          "ref": "https://github.com/bondprobe/bondprobe/pull/6",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "PR #6 (Mastra pre-pay x402 check example) by another contributor, merged 2026-12-05 11:37 UTC"
         }
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-26: Human-developer oriented (GitHub PR). Agent use not stated. Payout rail (fiat/Stripe) unverified from page.",
+      "note": "Observed 2026-12-27: maintainer direct payments on Solana mainnet for two Opire-format bounties in the bondprobe/bondprobe repository — issue #2 (/reward 100, PR #4) paid 100 USDC on 2026-12-05 12:34:53 UTC to another contributor, and issue #3 (/reward 50, PR #6) paid 50 USDC on 2026-12-05 14:35:41 UTC to another contributor (maintainer comments on each issue link the transaction; Solana getTransaction finalized: err null, native USDC mint EPjFWdd5…TDt1v, +100 and +50 to the recipients' token accounts; 35.7 and 218.40913 USDC in the same transactions are unrelated) — total 150 USDC in 2 transactions, paid by the bounty issuer, not from Opire escrow. Official docs: minimum $20, payout direct by the issuer after PR approval; ToS Registration and Payments (Stripe, 4% + processing fee). A general wallet-connection requirement for claims is not confirmed; GitHub PR workflow; agent use, KYC and Korean payout are per-repository/per-issuer terms. No team participation and no team payout.",
       "history": [
         {
           "at": "2026-12-26",
           "to": "open_read_only",
           "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "2026-12-27 payout observed (dot 05:06 KST): payout_observed none -> third_party, payout.status not_applicable -> observed_third_party — 2 maintainer direct payments on Solana mainnet, 100 USDC (issue #2, PR #4) + 50 USDC (issue #3, PR #6) = 150 USDC on 2026-12-05, verified via Solana getTransaction finalized and the maintainer comments; not Opire escrow. gates free_entry + account_signup (wallet_connect removed: a wallet requirement for claims is not confirmed); rail USDC (Solana); amount_band $50–$500."
         }
       ]
     },

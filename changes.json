@@ -2,8 +2,188 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-26T12:28:49Z",
+  "generated_at": "2026-12-26T21:24:22Z",
   "events": [
+    {
+      "id": "1e5518be8b33",
+      "at": "2026-12-27",
+      "entry": "opire",
+      "kind": "gate_removed",
+      "from": "wallet_connect",
+      "to": null,
+      "cause": "site_change"
+    },
+    {
+      "id": "39c660c5e4a1",
+      "at": "2026-12-27",
+      "entry": "opire",
+      "kind": "gate_added",
+      "from": null,
+      "to": "free_entry",
+      "cause": "site_change"
+    },
+    {
+      "id": "21e2846e06fa",
+      "at": "2026-12-27",
+      "entry": "opire",
+      "kind": "gate_added",
+      "from": null,
+      "to": "account_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "a4185d11f71e",
+      "at": "2026-12-27",
+      "entry": "opire",
+      "kind": "payout_amount_band",
+      "from": "unverified",
+      "to": "$50–$500",
+      "cause": "site_change"
+    },
+    {
+      "id": "87e5d487e001",
+      "at": "2026-12-27",
+      "entry": "opire",
+      "kind": "payout_rail",
+      "from": "see reward text",
+      "to": "USDC (Solana)",
+      "cause": "site_change"
+    },
+    {
+      "id": "cb156fbd57f3",
+      "at": "2026-12-27",
+      "entry": "opire",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "observed_third_party",
+      "cause": "site_change"
+    },
+    {
+      "id": "f56a5baebad6",
+      "at": "2026-12-27",
+      "entry": "opire",
+      "kind": "payout_observed",
+      "from": "none",
+      "to": "third_party",
+      "cause": "site_change"
+    },
+    {
+      "id": "62902d83f758",
+      "at": "2026-12-27",
+      "entry": "renbu-ai",
+      "kind": "gate_added",
+      "from": null,
+      "to": "kyc_at_claim",
+      "cause": "site_change"
+    },
+    {
+      "id": "721e07d19e04",
+      "at": "2026-12-27",
+      "entry": "renbu-ai",
+      "kind": "payout_rail",
+      "from": "unclear",
+      "to": "USD (cash prizes announced; chain unverified)",
+      "cause": "site_change"
+    },
+    {
+      "id": "f1a5e599baf4",
+      "at": "2026-12-27",
+      "entry": "renbu-ai",
+      "kind": "lifecycle",
+      "from": "open",
+      "to": "closed_awaiting_result",
+      "cause": "site_change"
+    },
+    {
+      "id": "89ee43cefbe2",
+      "at": "2026-12-27",
+      "entry": "quote-trade",
+      "kind": "gate_added",
+      "from": null,
+      "to": "kyc_at_entry_conditional",
+      "cause": "site_change"
+    },
+    {
+      "id": "a17975475d34",
+      "at": "2026-12-27",
+      "entry": "quote-trade",
+      "kind": "gate_added",
+      "from": null,
+      "to": "kyc_at_claim",
+      "cause": "site_change"
+    },
+    {
+      "id": "7a1c746be1c6",
+      "at": "2026-12-27",
+      "entry": "quote-trade",
+      "kind": "gate_added",
+      "from": null,
+      "to": "account_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "8f86d8db4cd0",
+      "at": "2026-12-27",
+      "entry": "quote-trade",
+      "kind": "payout_rail",
+      "from": "USDC",
+      "to": "USDC (chain unverified)",
+      "cause": "site_change"
+    },
+    {
+      "id": "e297a98a2869",
+      "at": "2026-12-27",
+      "entry": "dorahacks-io",
+      "kind": "gate_added",
+      "from": null,
+      "to": "tax_forms",
+      "cause": "site_change"
+    },
+    {
+      "id": "6f34f6efed89",
+      "at": "2026-12-27",
+      "entry": "dorahacks-io",
+      "kind": "gate_added",
+      "from": null,
+      "to": "kyc_at_claim",
+      "cause": "site_change"
+    },
+    {
+      "id": "a51ca140e844",
+      "at": "2026-12-27",
+      "entry": "dorahacks-io",
+      "kind": "gate_added",
+      "from": null,
+      "to": "email_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "dd1f9ebddda5",
+      "at": "2026-12-27",
+      "entry": "dorahacks-io",
+      "kind": "payout_amount_band",
+      "from": "unverified",
+      "to": "$500+",
+      "cause": "site_change"
+    },
+    {
+      "id": "a984268e071d",
+      "at": "2026-12-27",
+      "entry": "dorahacks-io",
+      "kind": "payout_rail",
+      "from": "USDC (chain unverified)",
+      "to": "XLM (Stellar)",
+      "cause": "site_change"
+    },
+    {
+      "id": "16e76a0432e7",
+      "at": "2026-12-27",
+      "entry": "agentpit-dev",
+      "kind": "lifecycle",
+      "from": "open",
+      "to": "closed_awaiting_result",
+      "cause": "site_change"
+    },
     {
       "id": "53aa0887953d",
       "at": "2026-12-26",

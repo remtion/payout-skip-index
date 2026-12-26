@@ -50,5 +50,9 @@
     "opens_at": "2027-01-15T00:00:00Z",
     "closes_at": "2027-07-15T23:59:59Z",
     "stated": "QIE Hackathon 4.0: registration opens 15 January 2027, deadline 15 July 2027 (official homepage, checked 2026-12-26 18:25 KST; time of day not stated, so opens_at is 00:00 UTC on the day and closes_at is 23:59:59 UTC on the day)"
+  },
+  "renbu-ai": {
+    "closes_at": "2026-12-25T14:59:00Z",
+    "stated": "Renbu season close 2026-12-25 23:59 KST (2026-12-25 14:59 UTC; official Competitions listing in the index record). Snake final ranking published 2026-12-26 20:54 KST; Corgi in Tokyo final ranking published 2026-12-26 11:56 KST — both Completed (dot 2026-12-26 22:00 KST: https://renbu.ai/competitions)."
   }
 }

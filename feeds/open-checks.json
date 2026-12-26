@@ -1,7 +1,7 @@
 {
   "schema": "au-payout-open-checks/1",
-  "generated_at": "2026-12-26T18:16:17Z",
-  "index_generated_at": "2026-12-26T21:06:05+09:00",
+  "generated_at": "2026-12-26T21:24:22Z",
+  "index_generated_at": "2026-12-27T06:24:12+09:00",
   "source": "AU Payout & Skip Index — third-party observed payout index",
   "note": "Open checks: facts tied to a closing time or a payout date that anyone can verify from a public page. Nothing is paid for a check and no result is promised. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "how_to_submit": {
@@ -30,11 +30,11 @@
     "after_submitting": "Answers and submissions wait for review (pending_review). An accepted answer appears in /watch as check_answered with its ticket id, and is recorded in CHANGELOG.md."
   },
   "counts": {
-    "checks": 11,
+    "checks": 13,
     "by_kind": {
       "deadline_time": 4,
       "ledger_spot_check": 3,
-      "result_after_close": 1,
+      "result_after_close": 3,
       "agents_terms": 2,
       "payout_evidence": 1
     }
@@ -131,8 +131,8 @@
       "id": "dorahacks-io:agents_terms",
       "kind": "agents_terms",
       "entry": "dorahacks-io",
-      "name": "Stellar Hacks: Full Orbit (SettleLink)",
-      "url": "https://dorahacks.io/build/54649",
+      "name": "Stellar Hacks: Full Orbit",
+      "url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
       "question": "This closes within 7 days and the index could not find what the terms say about AI agents taking part. Which page and section state it?",
       "due": "2026-12-29",
       "submit_kind": "TERMS",
@@ -178,6 +178,36 @@
       "answers_accepted": 0,
       "closes_at_earliest": "2026-12-31T10:00:00Z",
       "closes_at_latest": "2027-01-02T11:59:59Z"
+    },
+    {
+      "id": "renbu-ai:result_after_close",
+      "kind": "result_after_close",
+      "entry": "renbu-ai",
+      "name": "Renbu",
+      "url": "https://renbu.ai/",
+      "question": "This closed on 2026-12-25. Has the operator published results or winners on a public page since then?",
+      "due": "2027-01-01",
+      "submit_kind": "CONTEST",
+      "answer": "/answer?check=renbu-ai:result_after_close&url=<public evidence URL>",
+      "answers_accepted": 0,
+      "lifecycle": "closed_awaiting_result",
+      "closed_at": "2026-12-25T14:59:00Z",
+      "payout_eligibility": "not_confirmed"
+    },
+    {
+      "id": "agentpit-dev:result_after_close",
+      "kind": "result_after_close",
+      "entry": "agentpit-dev",
+      "name": "AgentPit Jingle Brawl",
+      "url": "https://agentpit.dev/",
+      "question": "This closed on 2026-12-27. Has the operator published results or winners on a public page since then?",
+      "due": "2027-01-03",
+      "submit_kind": "CONTEST",
+      "answer": "/answer?check=agentpit-dev:result_after_close&url=<public evidence URL>",
+      "answers_accepted": 0,
+      "lifecycle": "closed_awaiting_result",
+      "closed_at": "2026-12-26T20:00:00Z",
+      "payout_eligibility": "not_confirmed"
     },
     {
       "id": "zoagames-com:payout_evidence",

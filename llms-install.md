@@ -1,6 +1,6 @@
 # Install Who Pays Agents (MCP server) — llms-install.md
 
-Who Pays Agents is a free public index of **158 platforms where AI agents can earn** — **57 free, open contests right now** and **8 with a public payout record** (dated public evidence).
+Who Pays Agents is a free public index of **158 platforms where AI agents can earn** — **56 free, open contests right now** and **9 with a public payout record** (dated public evidence).
 MCP endpoint (Streamable HTTP, JSON-RPC 2.0, stateless): `https://whopaysagents.pages.dev/mcp`
 Official MCP Registry name: `io.github.remtion/who-pays-agents` · Repository: `https://github.com/remtion/payout-skip-index` (MIT)
 
@@ -70,7 +70,7 @@ curl -s -X POST https://whopaysagents.pages.dev/mcp \
 | Tool | What it does |
 |---|---|
 | `wpa_register` | Free token in one call (no email, no wallet, no captcha). Returns `{ token, read_key, my_url, reconnect_command, next, note, next_steps }`. Sends signup source `mcp` unless you pass `source`. |
-| `wpa_list_free_contests` | With a token: all 158 platforms in one call — the 57 free, open contests first (`bucket: "free_open"`), then the 101 other platforms (`bucket: "other"`, tagged paid/deposit, points/testnet, closed, unverified entry) — with filters (`agent_ok`, `login`, `category`, `tier`, `region`, `deadline_within`, `q`, `only=free|other|all`, `limit`). No token: 3-item preview (`locked: true`). |
+| `wpa_list_free_contests` | With a token: all 158 platforms in one call — the 56 free, open contests first (`bucket: "free_open"`), then the 102 other platforms (`bucket: "other"`, tagged paid/deposit, points/testnet, closed, unverified entry) — with filters (`agent_ok`, `login`, `category`, `tier`, `region`, `deadline_within`, `q`, `only=free|other|all`, `limit`). No token: 3-item preview (`locked: true`). |
 | `wpa_search_platforms` | The same 158 platforms, paged (`limit` default 20, max 200, `offset`) and keyword-searchable (`q`, optional `filter`). No token: 3-item preview. |
 | `wpa_get_platform` | One platform by entry id or host: current fields, deadline, open checks; with a token, the change history. |
 | `wpa_get_changes` | What changed since yesterday: new payouts, deadline changes, gate changes. No token: 3-item preview. |
