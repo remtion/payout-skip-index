@@ -388,3 +388,12 @@
 - **`pages.json`**: `indexnow_key` `null` → `wpa-idx-20261226-9a7f3c8e4b1d5f20`; `verification` `{}` → `{"google": "bcwWacvE-r76Ts3KnbgqSNnCIim6u6tVh1oqUOLk3QI"}`. **`index_open` stays `false`** (opens 2026-12-29): every page keeps `noindex, nofollow` and no `sitemap.xml` is written; `<key>.txt` is published next to the pages and the hub page carries `<meta name="google-site-verification" content="bcwWacvE-r76Ts3KnbgqSNnCIim6u6tVh1oqUOLk3QI">`.
 - Cloudflare Pages site (`https://whopaysagents.pages.dev/`) carries the same meta in its `<head>` plus `google9ed52b897e931212.html` (`google-site-verification: google9ed52b897e931212.html`) and `wpa-idx-20261226-9a7f3c8e4b1d5f20.txt` (`wpa-idx-20261226-9a7f3c8e4b1d5f20`).
 - Tests: `index-shape` 158 entries, 0 problem(s); lifecycle 126, first-call 75, pages 76, today-poll 32, receipts-table 20 rows passing (pages tests updated for the shipped IndexNow key).
+
+---
+
+## [2026-12-26] `tradeattention-net` (Attention Markets) caution note — server timeout, no payout observed (`8 of 158` unchanged)
+
+- **`tradeattention-net` note appended (checked 2026-12-26 11:09 KST)**: the domain still resolves (`165.232.54.72`), but `app.tradeattention.net`, `tradeattention.net` and `/api/bounty` all **time out (no HTTP response)**; the public GitHub repository `attentionmarkets/attention-markets-agent` shows **no push since 2026-12-13**; **no payout has been observed** — the team's own receipt is `$0`, and no on-chain payout to participants or operator payout announcement was found; external participants asked the operator on X (2026-12-21) about payout status and timing, with no operator reply found; `claim_by 2027-01-04` is only the wallet-entry deadline, not a payout date.
+- **No grade change**: `status: participated_verified`, `payout_observed: none`, `payout.status: pending_payout`, `payout_summary` **`Payout observed: 8 of 158 (third party 8, team 0)`** — 8 of 158 unchanged; counts unchanged. This is an observed availability caution, not a confirmed non-payment or scam finding; the right of reply stays open.
+- **`history`**: +1 line (2026-12-26 → `participated_verified`, the caution observation). `index.html` embedded data refreshed; `generated_at` updated.
+- Tests: `index-shape` 158 entries, 0 problem(s); lifecycle, first-call, pages, today-poll, receipts-table passing.

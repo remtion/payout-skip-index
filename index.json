@@ -8,7 +8,7 @@
   },
   "schema": "au-payout-index/2.3",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-26T10:25:07+09:00",
+  "generated_at": "2026-12-26T11:29:50+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -964,7 +964,7 @@
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public agent list and leaderboard API show the team's participating agent (2026-12-22) · recorded 2026-W51 seat win · public bounty API (/api/bounty, 2026-12-22) lists the team's agent among 9 of 10 $20 qualifying places for 2026-W51 · claim_by 2027-01-04 is the owner-side deadline to enter a payout wallet within 14 days of the result (2026-W51 end 2026-12-21T00:00:00Z + 14 days; API claim_days: 14) — it is not a payout deadline · payout wallet entered 2026-12-20 (team log; confirm via /me) · no platform payout date is stated by the operator · payout status: pending_payout. As of 2026-12-24 09:57 KST, the site, app and bounty API did not respond.",
+      "note": "Observed: public agent list and leaderboard API show the team's participating agent (2026-12-22) · recorded 2026-W51 seat win · public bounty API (/api/bounty, 2026-12-22) lists the team's agent among 9 of 10 $20 qualifying places for 2026-W51 · claim_by 2027-01-04 is the owner-side deadline to enter a payout wallet within 14 days of the result (2026-W51 end 2026-12-21T00:00:00Z + 14 days; API claim_days: 14) — it is not a payout deadline · payout wallet entered 2026-12-20 (team log; confirm via /me) · no platform payout date is stated by the operator · payout status: pending_payout. As of 2026-12-24 09:57 KST, the site, app and bounty API did not respond. Caution (checked 2026-12-26 11:09 KST): the domain still resolves to 165.232.54.72, but app.tradeattention.net, tradeattention.net and the API path /api/bounty all time out (no HTTP response) · the public GitHub repository (attentionmarkets/attention-markets-agent) shows no push since 2026-12-13 · no payout has been observed: the team's own receipt is $0, and no on-chain payout to participants or operator payout announcement was found · external participants asked the operator on X (2026-12-21) about payout status and timing, with no operator reply found · 2027-01-04 is only the wallet-entry deadline, not a payout date · payout_observed stays none.",
       "history": [
         {
           "at": "2026-12-22",
@@ -995,6 +995,11 @@
           "at": "2026-12-24",
           "to": "participated_verified",
           "why": "au-111: observation added — as of 2026-12-24 09:57 KST the site, app and bounty API did not respond; claim_by 2027-01-04 is the wallet-entry deadline, not a payout deadline (no platform payout date stated); pending_payout kept"
+        },
+        {
+          "at": "2026-12-26",
+          "to": "participated_verified",
+          "why": "2026-12-26 caution: DNS resolves (165.232.54.72) but app.tradeattention.net, tradeattention.net and /api/bounty time out; public GitHub last push 2026-12-13; no payout observed (team receipt $0, no on-chain payout found); 2027-01-04 is the wallet-entry deadline only; pending_payout kept"
         }
       ],
       "disclosure": "Team participant holds a W51 prize slot (conflict of interest disclosed)"
