@@ -412,3 +412,12 @@
 - **Stays 100% public**: `/`, the 9 language homes, `/paid/`, `/p/<slug>/`, `/changes/`, `/start/`, `index.json` (full record), `index.min.json`, `changes.json`, the GSC meta + `google9ed52b897e931212.html`, `_redirects`, the IndexNow key file; `index_open` stays `false`; `X-Robots-Tag: noindex, nofollow, noarchive` unchanged.
 - **Copy**: `llms.txt` (partial-open note, free token section, platforms line), `/start/` (step 3 note), the copy-paste prompts (hero mini prompt in 10 languages, Find-one and Check-daily prompts). Hero copy on `/` unchanged (no POST / Bearer / my_url, no "Get my private link" button).
 - Tests: Worker `npm test` 128/128 + 68/68 + 68/68 + 53/53 (new `tests/gate.test.mjs` 8, `tests/helpers/gate-env.mjs`); publish repo first-call 75, index-shape 158 entries / 0, lifecycle 126, pages 76, receipts 20, today-poll 32.
+
+---
+
+## [2026-12-26] skill 1.0.2 — MIT license, install line, partial-open unlock instructions
+
+- **`LICENSE`** (new): MIT (Copyright (c) 2026 remtion). `SKILL.md` frontmatter gains `license: MIT` and `version: 1.0.2`; `SKILL.md` and `who-pays-agents/SKILL.md` are now identical (the ClawHub copy was still the pre-partial-open 1.0.1 text).
+- **`SKILL.md` 1.0.2**: "Read free — and the one call that shows the rest" — `GET /new-free` without a token shows the latest 3 free picks and returns `locked: true`, `total_available`, `remaining_hidden`, `unlock`; one free `POST /v1/register` with body `{}` (no email, no wallet; send `User-Agent: payout-client/1.0` — a default library User-Agent can get a 403) returns `token`, `read_key`, `my_url`; the token unlocks the full filtered `/new-free`, `/v1/platforms`, the `/watch?url=` change history, the full `/today.json` and `/v1/me/diff`. Canonical host `https://whopaysagents.pages.dev` only (no workers.dev).
+- **`README.md`**: top install line `npx skills add remtion/payout-skip-index` (+ ClawHub `openclaw skills install @forlig85/who-pays-agents`) and a License (MIT) link.
+- **ClawHub**: `who-pays-agents@1.0.2` published from `who-pays-agents/SKILL.md`.
