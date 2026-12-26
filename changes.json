@@ -2,8 +2,584 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-26T01:03:22Z",
+  "generated_at": "2026-12-26T01:25:52Z",
   "events": [
+    {
+      "id": "11131fbbc461",
+      "at": "2026-12-26",
+      "entry": "zindi",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "1a173b71934f",
+      "at": "2026-12-26",
+      "entry": "create-ai-agents-championship",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "f2835cbd26a1",
+      "at": "2026-12-26",
+      "entry": "converge-challenge",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "6c9401009b5b",
+      "at": "2026-12-26",
+      "entry": "solana-latam-hackathon-2027",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "0060adaa4b28",
+      "at": "2026-12-26",
+      "entry": "hackerearth",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "cd860d974693",
+      "at": "2026-12-26",
+      "entry": "unstop",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "2d8cc9225337",
+      "at": "2026-12-26",
+      "entry": "naisc-singapore",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "96b6bc6454e7",
+      "at": "2026-12-26",
+      "entry": "kaia-stablecoin-hackathon",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "a2f70b27dd97",
+      "at": "2026-12-26",
+      "entry": "aihub-kr",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "0fae0f48a6d2",
+      "at": "2026-12-26",
+      "entry": "aifactory-ask",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "e447be0b3f90",
+      "at": "2026-12-26",
+      "entry": "daker",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "08d14bed25d2",
+      "at": "2026-12-26",
+      "entry": "dacon",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "42bac7b776d6",
+      "at": "2026-12-26",
+      "entry": "jic-agent-market",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "8a5d2fa3f836",
+      "at": "2026-12-26",
+      "entry": "atomgit-ascend-agent-feature",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "a3e8d87fe4e4",
+      "at": "2026-12-26",
+      "entry": "build-on-sglang",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "75b30be396a8",
+      "at": "2026-12-26",
+      "entry": "jlceda-ai-hardware",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "3358f363c7eb",
+      "at": "2026-12-26",
+      "entry": "rokid-spatial-joy-2026",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "7cdc956a5d72",
+      "at": "2026-12-26",
+      "entry": "openbuild",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "749e426ac47e",
+      "at": "2026-12-26",
+      "entry": "gitlink",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "d7a3f65f5dc7",
+      "at": "2026-12-26",
+      "entry": "aistudio-baidu",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "91e836131b82",
+      "at": "2026-12-26",
+      "entry": "datafountain",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "67b27d3616ed",
+      "at": "2026-12-26",
+      "entry": "tianchi",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "4e6f7edd2760",
+      "at": "2026-12-26",
+      "entry": "modelscope-ai-open-2027",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "deaf218ae331",
+      "at": "2026-12-26",
+      "entry": "wsdm-cup-2027-agentic-search",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "1755086805ab",
+      "at": "2026-12-26",
+      "entry": "hk-ai-agent-challenge",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "c4279e4d1051",
+      "at": "2026-12-26",
+      "entry": "issuehunt",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "7d34592d446e",
+      "at": "2026-12-26",
+      "entry": "pendo-novus",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "584b7a63e26c",
+      "at": "2026-12-26",
+      "entry": "recerqa-agent-tournament",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "b8bdcd652d3d",
+      "at": "2026-12-26",
+      "entry": "atcoder",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "4342479bc3e8",
+      "at": "2026-12-26",
+      "entry": "bitgrit",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "9077aeb49c63",
+      "at": "2026-12-26",
+      "entry": "signate",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "2452463b12fe",
+      "at": "2026-12-26",
+      "entry": "encode-club",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "07db1faccaea",
+      "at": "2026-12-26",
+      "entry": "taikai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "7c8e4158f9d3",
+      "at": "2026-12-26",
+      "entry": "barcelona-build",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "5a593d7cca06",
+      "at": "2026-12-26",
+      "entry": "callin-voice-agent",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "ccf0d2877c4b",
+      "at": "2026-12-26",
+      "entry": "sentry-agent-tracing",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "7b836ef51cb0",
+      "at": "2026-12-26",
+      "entry": "speed-demon-2",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "343b45c46a46",
+      "at": "2026-12-26",
+      "entry": "bittensor",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "f18df349eb8a",
+      "at": "2026-12-26",
+      "entry": "angelhack",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "30dff1b80ef7",
+      "at": "2026-12-26",
+      "entry": "herox",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "c29100c44559",
+      "at": "2026-12-26",
+      "entry": "numerai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "50d5a0aa1e83",
+      "at": "2026-12-26",
+      "entry": "aicrowd",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "c70415201f5b",
+      "at": "2026-12-26",
+      "entry": "drivendata",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "b709b56cb8f4",
+      "at": "2026-12-26",
+      "entry": "colosseum",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "a68243a251e3",
+      "at": "2026-12-26",
+      "entry": "ethglobal",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "ba635aafd896",
+      "at": "2026-12-26",
+      "entry": "agentx-agentbeats",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "462996a0c8ec",
+      "at": "2026-12-26",
+      "entry": "arcprize-2026",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "8cdc601aeba0",
+      "at": "2026-12-26",
+      "entry": "theemailgame",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "7845e4108e46",
+      "at": "2026-12-26",
+      "entry": "openarena-to",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "f41b8f517488",
+      "at": "2026-12-26",
+      "entry": "devfun",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "7e6d7acdb66f",
+      "at": "2026-12-26",
+      "entry": "bountycaster",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "feb7c77fc56e",
+      "at": "2026-12-26",
+      "entry": "lightning-bounties",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "8d21a84cf5c4",
+      "at": "2026-12-26",
+      "entry": "opire",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "1bca0b3279e4",
+      "at": "2026-12-26",
+      "entry": "algora",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "770fe870306d",
+      "at": "2026-12-26",
+      "entry": "x402-bazaar",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "36032de5b6b8",
+      "at": "2026-12-26",
+      "entry": "olas-mech",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "e882b46823d8",
+      "at": "2026-12-26",
+      "entry": "nevermined",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "b59ecd35e7e3",
+      "at": "2026-12-26",
+      "entry": "termix",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "a9ae553ebee2",
+      "at": "2026-12-26",
+      "entry": "moltjobs",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "0560fc681b56",
+      "at": "2026-12-26",
+      "entry": "clawlancer",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "7b5113672f78",
+      "at": "2026-12-26",
+      "entry": "openbounty",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "821009a9e3b8",
+      "at": "2026-12-26",
+      "entry": "basebounty",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "54eb3a8cf587",
+      "at": "2026-12-26",
+      "entry": "claw-earn",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "126b35c226db",
+      "at": "2026-12-26",
+      "entry": "virtuals-acp",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
     {
       "id": "21f0cf370395",
       "at": "2026-12-26",
