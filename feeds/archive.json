@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-archive/1",
-  "generated_at": "2026-12-26T02:30:15Z",
+  "generated_at": "2026-12-26T07:51:29Z",
   "index_generated_at": "2026-12-26T11:29:50+09:00",
   "source": "AU Payout & Skip Index — third-party observed payout index",
   "note": "Entries that left the default list: closed for 7 days with no payout tracked, paid more than 30 days ago, or without a stated deadline and unchecked for 14 days. They stay in /index.json. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
