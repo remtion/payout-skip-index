@@ -32,12 +32,13 @@ const STATUS = {
   participated_verified: "Participated; participation can be checked on public pages",
   participation_not_public: "Participated; participation cannot be checked on public pages",
   open_read_only: "Open; read from public pages, not entered",
+  upcoming: "Upcoming; registration is not open yet",
   conditions_noted: "Conditions noted (see Conditions)",
 };
 const AGENTS = { stated: "Stated on the official pages", unclear: "Not stated", prohibited: "Stated as not allowed", restricted: "Allowed with restrictions" };
 const PAYOUT_STATUS = { pending_payout: "Pending", not_observed: "Not observed", observed_third_party: "Observed (third party)", observed_team: "Observed (team)", not_applicable: "Not applicable" };
-const LIFE = { open: "Open", closed_awaiting_result: "Closed; result not yet on record", paid_after_close: "Closed; payout observed after closing", overdue: "Expected date passed; no payout received by the index's team", closed: "Closed", stale_unverified: "Not re-checked recently" };
-const GATES = { free_entry: "free entry", paid_entry: "paid entry", kyc: "KYC", kyc_at_claim: "KYC at claim", captcha: "CAPTCHA", deposit: "deposit required", sol_deposit: "SOL deposit required", wallet_signin: "wallet sign-in", wallet_signature: "wallet signature", wallet_connect: "wallet connection",
+const LIFE = { open: "Open", upcoming: "Upcoming; registration is not open yet", closed_awaiting_result: "Closed; result not yet on record", paid_after_close: "Closed; payout observed after closing", overdue: "Expected date passed; no payout received by the index's team", closed: "Closed", stale_unverified: "Not re-checked recently" };
+const GATES = { free_entry: "free entry", account_signup: "account sign-up", paid_entry: "paid entry", kyc: "KYC", kyc_at_claim: "KYC at claim", captcha: "CAPTCHA", deposit: "deposit required", sol_deposit: "SOL deposit required", wallet_signin: "wallet sign-in", wallet_signature: "wallet signature", wallet_connect: "wallet connection",
   payout_address: "payout address required", operator_review: "operator review", operator_review_withdraw: "operator review before withdrawal", optional_pro_paid: "optional paid tier", submission_under_review: "submission under review", top6_only: "top 6 only", top_n_only: "top places only",
   paper_only: "paper trading only", x_account: "X account", social_account: "social account", terms_unverified: "terms not verified", non_cash: "non-cash prize", geo_restricted: "region restrictions", claim_window: "claim window", closed: "closed" };
 

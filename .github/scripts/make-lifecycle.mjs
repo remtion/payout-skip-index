@@ -59,6 +59,17 @@ export function deadlineOf(e, deadlines = {}) {
   return { kind: "none", precision: null, basis: null };
 }
 
+/** When an entry opens (2026-12-26): e.opens_at or deadlines.json opens_at (YYYY-MM-DD or ISO with zone). */
+export function opensAtOf(e, deadlines = {}) {
+  const d = deadlines?.[e.id] ?? {};
+  for (const v of [e?.opens_at, d.opens_at]) {
+    if (typeof v !== "string" || !v.trim()) continue;
+    const s = v.trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) { const ms = Date.parse(`${s}T00:00:00Z`); if (Number.isFinite(ms)) return ms; continue; }
+    const ms = stamp(s); if (ms !== undefined) return ms;
+  }
+  return undefined;
+}
 /** Whether the index's team is recorded as owed a payout by this entry: true, false, or null when that is not confirmed. */
 export function eligibleOf(e, deadlines = {}) {
   const own = e?.payout?.team_eligible, side = deadlines?.[e.id]?.team_eligible;
@@ -66,6 +77,9 @@ export function eligibleOf(e, deadlines = {}) {
 }
 export function lifecycleOf(e, { nowMs, deadlines = {} }) {
   const p = e.payout ?? {}, dl = deadlineOf(e, deadlines), today = kstDay(nowMs), out = { state: "open", deadline: dl.precision };
+  // 2026-12-26: a future opening day (opens_at) keeps the entry out of "open" until that moment.
+  const opens = opensAtOf(e, deadlines);
+  if (opens !== undefined) out.opens_at = iso(opens);
   const last = dl.kind === "exact" ? dl.stamps.at(-1) : dl.kind === "range" ? dl.latest : undefined;
   const next = dl.kind === "exact" ? dl.stamps.find((s) => s > nowMs) : dl.kind === "range" && dl.latest > nowMs ? dl.earliest : undefined;
   const closed = last !== undefined && last <= nowMs;
@@ -78,6 +92,7 @@ export function lifecycleOf(e, { nowMs, deadlines = {} }) {
   if (promised && eligible !== true && !paid) out.payout_eligibility = eligible === false ? "not_eligible" : "not_confirmed";
   if (received) out.received_at = received;
   if (e.status === "excluded_safe" || e.status === "risk_warning") { out.state = "excluded"; return out; }
+  if (opens !== undefined && nowMs < opens) { out.state = "upcoming"; return out; }
   if ((e.gates ?? []).includes("closed") && !closed) { out.state = "closed"; return out; }
   if (paid && closed) { out.state = "paid_after_close"; if (received) { out.archive_on = addDays(received, ARCHIVE_AFTER_PAID_DAYS); if (today >= out.archive_on) out.state = "archived"; } return out; }
   if (!paid && eligible === true && isDay(p.expected_by) && today > p.expected_by) { out.state = "overdue"; return out; }

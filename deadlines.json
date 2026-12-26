@@ -1,5 +1,5 @@
 {
-  "_how": "Key = entry id in index.json. Closing times: use closes_at when the official page states date, time and zone; closes_at_earliest / closes_at_latest when the zone or the time is not stated (listed as closing from the earliest bound, closed only after the latest bound); deadline: \"unknown\" when no date is stated (rechecked every 7 days, off the default list after 14 unchecked days). Payout eligibility: team_eligible true when the index's team is owed a payout by this entry, false when it is not; leave it out while that is not confirmed. Only team_eligible: true lets expected_by, results due, payout checks and the overdue state apply. Checks: ask_payout_evidence true opens a payout_evidence check for the entry while the index has no observed payout for it.",
+  "_how": "Key = entry id in index.json. Closing times: use closes_at when the official page states date, time and zone; closes_at_earliest / closes_at_latest when the zone or the time is not stated (listed as closing from the earliest bound, closed only after the latest bound); deadline: \"unknown\" when no date is stated (rechecked every 7 days, off the default list after 14 unchecked days). Payout eligibility: team_eligible true when the index's team is owed a payout by this entry, false when it is not; leave it out while that is not confirmed. Only team_eligible: true lets expected_by, results due, payout checks and the overdue state apply. Checks: ask_payout_evidence true opens a payout_evidence check for the entry while the index has no observed payout for it. opens_at: when the official page states a future opening day (YYYY-MM-DD or ISO with zone), the lifecycle state is \"upcoming\" until that moment instead of \"open\".",
   "blockchainiq-co": {
     "closes_at_earliest": "2026-12-26T00:59:00Z",
     "closes_at_latest": "2026-12-27T02:59:00Z",
@@ -45,5 +45,10 @@
   "okona-couch-jam-1": {
     "closes_at": "2027-01-22T19:00:00Z",
     "stated": "Submissions close 2027-01-22 12:00 MT = 19:00 UTC (official rules Section 1)"
+  },
+  "qie-hackathon": {
+    "opens_at": "2027-01-15T00:00:00Z",
+    "closes_at": "2027-07-15T23:59:59Z",
+    "stated": "QIE Hackathon 4.0: registration opens 15 January 2027, deadline 15 July 2027 (official homepage, checked 2026-12-26 18:25 KST; time of day not stated, so opens_at is 00:00 UTC on the day and closes_at is 23:59:59 UTC on the day)"
   }
 }

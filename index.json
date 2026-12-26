@@ -8,7 +8,7 @@
   },
   "schema": "au-payout-index/2.3",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-26T11:29:50+09:00",
+  "generated_at": "2026-12-26T21:06:05+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -24,7 +24,8 @@
     "open_read_only": "Open · read only (not participated)",
     "conditions_noted": "Conditions noted (KYC, paid entry, deposit, terms)",
     "risk_warning": "Observed risk fact — only for evidenced events such as missed payout deadlines or service shutdowns (right of reply open)",
-    "excluded_safe": "Excluded (closed, non-cash, etc.)"
+    "excluded_safe": "Excluded (closed, non-cash, etc.)",
+    "upcoming": "Upcoming — registration is not open yet"
   },
   "agents_allowed_legend": {
     "stated": "Official page, rules or docs explicitly address AI-agent participation (may carry conditions)",
@@ -98,17 +99,19 @@
     "paper_only": "Paper trading only",
     "optional_pro_paid": "Optional paid plan",
     "discord": "Discord required",
-    "email_signup": "Email account sign-up (free)"
+    "email_signup": "Email account sign-up (free)",
+    "account_signup": "Account sign-up required (free)"
   },
   "counts": {
     "total": 158,
     "by_status": {
       "participated_verified": 11,
       "participation_not_public": 17,
-      "open_read_only": 98,
+      "open_read_only": 97,
       "conditions_noted": 20,
       "risk_warning": 0,
-      "excluded_safe": 12
+      "excluded_safe": 12,
+      "upcoming": 1
     },
     "by_payout_observed": {
       "none": 150,
@@ -159,7 +162,8 @@
       },
       "gates": [
         "free_entry",
-        "kyc_at_claim"
+        "kyc_at_claim",
+        "account_signup"
       ],
       "evidence": [
         {
@@ -210,6 +214,11 @@
           "at": "2026-12-22",
           "to": "participated_verified",
           "why": "v2.3: expected_by_stated true, expected_by_source derived_latest (2027-02-16)"
+        },
+        {
+          "at": "2026-12-26",
+          "to": "participated_verified",
+          "why": "2026-12-26 QA: official rules §2/4 require an account and §11 winner identity verification at prize claim — gate account_signup added (login_required true); kyc_at_claim was already listed."
         }
       ],
       "notice": {
@@ -5872,10 +5881,10 @@
     },
     {
       "id": "qie-hackathon",
-      "name": "QIE Hackathon 3.0 / 4.0",
+      "name": "QIE Hackathon 4.0 (3.0 paid 7,000 USDT)",
       "url": "https://hackathon.qie.digital/",
       "category": "hackathon",
-      "status": "open_read_only",
+      "status": "upcoming",
       "access": "Read only (not participated)",
       "checked_at": "2026-12-26",
       "agents_allowed": "unclear",
@@ -5947,14 +5956,21 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-26: the QIE Hackathon 3.0 Tranche 1 payout ledger lists 9 winners and 7,000 USDT paid on Ethereum mainnet on 2026-12-18 — 9 unique transactions: 2,500+1,500+500+250+250 = 5,000 USDT via block receipts and 1,000+500+250+250 = 2,000 USDT via Transfer logs, all in blocks dated 2026-12-18 06:40:35–06:42:59 UTC (total 7,000 USDT) · single-transaction receipt lookups returned null, which was an RPC method difference, not missing payment · the QIE chain1990 returned null for all 9 — the payouts are on Ethereum mainnet, not QIE chain1990 · Tranche 2 (7,000 USDT) is pending real traction and not paid · Hackathon 4.0 ($25,000 in QUSDC, five categories, registration opens 2027-01-15): registration needs name, email, country, a .qie ID and GitHub; prizes go to a KYC-verified .qie ID; 50% on announcement, 50% after 90 days on milestones · no team participation, account or submission · testnet amounts not counted.",
+      "note": "Two separate editions. Hackathon 3.0 is historical: 9 winners were paid 7,000 USDT on Ethereum mainnet in 9 transfers (Tranche 1, 2026-12-18; Tranche 2 of 7,000 USDT is pending real traction and not paid). Hackathon 4.0 is upcoming and NOT currently submittable: the official homepage says Registration Closed (checked 2026-12-26 18:25 KST), registration opens 2027-01-15, deadline 2027-07-15; a mainnet service with 100+ real users is required (official terms count distinct humans or legitimate businesses, not AI agents or automated wallet addresses) and prizes are paid in QUSDC to a KYC-verified .qie ID. Observed 2026-12-26: the QIE Hackathon 3.0 Tranche 1 payout ledger lists 9 winners and 7,000 USDT paid on Ethereum mainnet on 2026-12-18 — 9 unique transactions: 2,500+1,500+500+250+250 = 5,000 USDT via block receipts and 1,000+500+250+250 = 2,000 USDT via Transfer logs, all in blocks dated 2026-12-18 06:40:35–06:42:59 UTC (total 7,000 USDT) · single-transaction receipt lookups returned null, which was an RPC method difference, not missing payment · the QIE chain1990 returned null for all 9 — the payouts are on Ethereum mainnet, not QIE chain1990 · Tranche 2 (7,000 USDT) is pending real traction and not paid · Hackathon 4.0 ($25,000 in QUSDC, five categories, registration opens 2027-01-15): registration needs name, email, country, a .qie ID and GitHub; prizes go to a KYC-verified .qie ID; 50% on announcement, 50% after 90 days on milestones · no team participation, account or submission · testnet amounts not counted.",
       "history": [
         {
           "at": "2026-12-26",
           "to": "open_read_only",
           "why": "Added from the official payout page and terms (2026-12-26); payout_observed third_party after verifying the 9 Ethereum mainnet USDT transfers (7,000 USDT total) listed in the QIE Hackathon 3.0 Tranche 1 ledger"
+        },
+        {
+          "at": "2026-12-26",
+          "to": "upcoming",
+          "why": "2026-12-26 QA (18:25 KST): official homepage says Registration Closed for QIE Hackathon 4.0 — opens 2027-01-15, deadline 2027-07-15, KYC .qie ID and a mainnet service with 100+ real users required. status open_read_only -> upcoming; opens_at 2027-01-15 added; the observed 7,000 USDT payout (Hackathon 3.0, historical) is separated from the upcoming 4.0."
         }
-      ]
+      ],
+      "opens_at": "2027-01-15",
+      "deadline": "2027-07-15"
     },
     {
       "id": "beesi-ai",
