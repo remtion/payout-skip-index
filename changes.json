@@ -2,8 +2,44 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-26T01:25:52Z",
+  "generated_at": "2026-12-26T12:28:49Z",
   "events": [
+    {
+      "id": "53aa0887953d",
+      "at": "2026-12-26",
+      "entry": "qie-hackathon",
+      "kind": "closes_at",
+      "from": null,
+      "to": "2027-07-15T23:59:59Z",
+      "cause": "site_change"
+    },
+    {
+      "id": "743b0706ffb9",
+      "at": "2026-12-26",
+      "entry": "qie-hackathon",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "upcoming",
+      "cause": "site_change"
+    },
+    {
+      "id": "4f3842639472",
+      "at": "2026-12-26",
+      "entry": "qie-hackathon",
+      "kind": "lifecycle",
+      "from": "open",
+      "to": "upcoming",
+      "cause": "site_change"
+    },
+    {
+      "id": "cfafa16872cf",
+      "at": "2026-12-26",
+      "entry": "agentpit-dev",
+      "kind": "gate_added",
+      "from": null,
+      "to": "account_signup",
+      "cause": "site_change"
+    },
     {
       "id": "11131fbbc461",
       "at": "2026-12-26",

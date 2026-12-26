@@ -17,6 +17,7 @@
       "closes_at": "2026-12-26T20:00:00Z",
       "terms_unverified": false,
       "gates": [
+        "account_signup",
         "free_entry",
         "kyc_at_claim"
       ]
@@ -1615,8 +1616,8 @@
       ]
     },
     "qie-hackathon": {
-      "lifecycle": "open",
-      "status": "open_read_only",
+      "lifecycle": "upcoming",
+      "status": "upcoming",
       "agents_allowed": "unclear",
       "payout_observed": "third_party",
       "payout_status": "observed_third_party",
@@ -1626,7 +1627,7 @@
       "payout_amount_band": "$500+",
       "claim_deadline": null,
       "claim_by": null,
-      "closes_at": null,
+      "closes_at": "2027-07-15T23:59:59Z",
       "terms_unverified": false,
       "gates": [
         "email_signup",
