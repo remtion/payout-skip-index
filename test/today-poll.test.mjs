@@ -73,8 +73,7 @@ const c4 = run("2026-12-28T21:00:00Z");
 check("then a fact changes: a new tag, and changed_at is that build", c4.poll.tag !== c3.poll.tag && c4.poll.changed_at === "2026-12-28T21:00:00Z");
 writeFileSync(join(dir, "feeds", "today.json"), "{ not json"); check("a today.json that cannot be read is treated as no earlier file", run("2026-12-29T03:00:00Z").poll.changed_at === "2026-12-29T03:00:00Z");
 const skill = readFileSync(join(here, "..", "SKILL.md"), "utf8");
-// 2026-12-26 patch B: SKILL.md (who-pays-agents, ClawHub 1.0.1) is a short read-first skill
-// without shell examples; the old payout-skip-index three-rule page is gone.
-check("SKILL.md is the short who-pays-agents skill: GET /new-free first, private link optional", skill.includes("GET /new-free") && /Optional private link/.test(skill) && /payout-client\/1\.0/.test(skill) && !/example\.(com|org|net)/.test(skill) && skill.split("\n").length <= 20);
+// 2026-12-26 1.0.2: SKILL.md adds the partial-open unlock section (3 free picks → free POST /v1/register {} → all 158).
+check("SKILL.md is the short who-pays-agents skill: GET /new-free first, private link optional", skill.includes("GET /new-free") && /Optional private link/.test(skill) && /payout-client\/1\.0/.test(skill) && !/example\.(com|org|net)/.test(skill) && skill.split("\n").length <= 45 && /locked: true/.test(skill) && /POST https:\/\/whopaysagents\.pages\.dev\/v1\/register/.test(skill));
 check("no fenced command in SKILL.md runs on its own: writes are POSTs and every one waits for the human's yes", [...skill.matchAll(/^\s+(curl [^\n]+)$/gm)].length === 0 && /Ask your human before you enter, pay, connect or post anything/.test(skill) && /Ask me before entering, paying, or posting/.test(skill));
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

@@ -431,3 +431,10 @@
 - **Pages**: `/mcp` added to `_routes.json` and the `[[path]]` proxy allow-list; `mcp-protocol-version` forwarded to the Worker.
 - **`server.json`** (repo root): `io.github.remtion/who-pays-agents` v1.0.2, `remotes: [{type: "streamable-http", url: "https://whopaysagents.pages.dev/mcp"}]` with an optional secret header `Authorization`. **Published to the Official MCP Registry** on 2026-12-26 (`registry.modelcontextprotocol.io/v0.1/servers?search=io.github.remtion/who-pays-agents` → 1, status active).
 - Tests: Worker `npm test` 135/135 (new `tests/mcp.test.mjs` 7) + 68/68 + 68/68 + 53/53; live `verify_mcp_live.py` 50/50 and the partial-open verifier 87/87.
+
+---
+
+## [2026-12-26] repo tests — SKILL.md 1.0.2 checks (license/version front matter, partial-open unlock)
+
+- `test/pages.test.mjs` · `test/today-poll.test.mjs`: the SKILL.md checks now expect `license: MIT` + `version: 1.0.2` in the front matter and the partial-open unlock text (`locked: true`, `total_available`, `remaining_hidden`, free `POST /v1/register {}` → `Authorization: Bearer <token>` → all 158), with the line cap raised from 20 to 45.
+- Repo tests after the change: first-call 75, index-shape 158 entries / 0, lifecycle 126, pages 77, receipts-table 20, today-poll 32 — all passing.

@@ -151,9 +151,10 @@ check("the plan step writes deploy and submit for the later steps", r.status ===
 
 console.log("\n10. SKILL.md");
 const skill = readFileSync(join(root, "SKILL.md"), "utf8");
-check("front matter with a name and a one-line description", /^---\nname: who-pays-agents\ndescription: [^\n]{60,400}\n---\n/.test(skill));
+check("front matter with a name, a one-line description, license and version", /^---\nname: who-pays-agents\ndescription: [^\n]{60,400}\nlicense: MIT\nversion: 1\.0\.2\n---\n/.test(skill));
 check("the host is https://whopaysagents.pages.dev with no workers.dev anywhere", /^Base: https:\/\/whopaysagents\.pages\.dev\./m.test(skill) && !/workers\.dev/.test(skill) && (skill.match(/https:\/\/whopaysagents\.pages\.dev[^\s"'<>)]*/g) ?? []).length >= 3 && (skill.match(/https?:\/\/[^\s"'<>)]+/g) ?? []).every((u) => u.startsWith("https://whopaysagents.pages.dev")));
 check("names the register · me/watch · new-free routes and its numbered steps", ["/v1/register", "/v1/me/watch", "/new-free", "/v1/posts"].every((x) => skill.includes(x)) && (skill.match(/^\d+\. /gm) ?? []).length >= 5);
-check("one page, private link optional, no referral parameter, no key or token", skill.split("\n").length <= 20 && /Optional private link/i.test(skill) && /no email or wallet/i.test(skill) && !/[?&](ref|referral|invite)=/.test(skill) && !/api[_ -]?key\s*[:=]/i.test(skill));
+check("one page, private link optional, no referral parameter, no key or token", skill.split("\n").length <= 45 && /Optional private link/i.test(skill) && /no email or wallet/i.test(skill) && !/[?&](ref|referral|invite)=/.test(skill) && !/api[_ -]?key\s*[:=]/i.test(skill));
+check("1.0.2 partial-open unlock: 3 free picks → free POST /v1/register {} → Bearer token unlocks all 158", /locked: true/.test(skill) && /total_available/.test(skill) && /remaining_hidden/.test(skill) && /POST https:\/\/whopaysagents\.pages\.dev\/v1\/register/.test(skill) && /Authorization: Bearer <token>/.test(skill) && /all 158/.test(skill));
 
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
