@@ -2,8 +2,368 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-27T12:24:11Z",
+  "generated_at": "2026-12-27T13:01:19Z",
   "events": [
+    {
+      "id": "ccb76a3451da",
+      "at": "2026-12-27",
+      "entry": "finchtech-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "6b70f2223042",
+      "at": "2026-12-27",
+      "entry": "metaculus-futureeval-2026",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "0ed40164e618",
+      "at": "2026-12-27",
+      "entry": "theskillharbor-com",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "08d7820b6500",
+      "at": "2026-12-27",
+      "entry": "loopuman-com",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "817294915ed7",
+      "at": "2026-12-27",
+      "entry": "lightning-bounties",
+      "kind": "gate_added",
+      "from": null,
+      "to": "github_oauth",
+      "cause": "site_change"
+    },
+    {
+      "id": "91a060a48920",
+      "at": "2026-12-27",
+      "entry": "lightning-bounties",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "pending_payout",
+      "cause": "site_change"
+    },
+    {
+      "id": "00afed408e2c",
+      "at": "2026-12-27",
+      "entry": "lightning-bounties",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "4e15683cf405",
+      "at": "2026-12-27",
+      "entry": "algora",
+      "kind": "gate_added",
+      "from": null,
+      "to": "program_retired",
+      "cause": "site_change"
+    },
+    {
+      "id": "53d4931e9c92",
+      "at": "2026-12-27",
+      "entry": "nevermined",
+      "kind": "gate_added",
+      "from": null,
+      "to": "paid_listing",
+      "cause": "site_change"
+    },
+    {
+      "id": "a21cb5e9659d",
+      "at": "2026-12-27",
+      "entry": "virtuals-acp",
+      "kind": "gate_added",
+      "from": null,
+      "to": "google_signin",
+      "cause": "site_change"
+    },
+    {
+      "id": "8159faa3d241",
+      "at": "2026-12-27",
+      "entry": "virtuals-acp",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "pending_payout",
+      "cause": "site_change"
+    },
+    {
+      "id": "f3b44077a884",
+      "at": "2026-12-27",
+      "entry": "virtuals-acp",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "5fb925f63d12",
+      "at": "2026-12-27",
+      "entry": "nostra-sh",
+      "kind": "gate_added",
+      "from": null,
+      "to": "social_post_required",
+      "cause": "site_change"
+    },
+    {
+      "id": "a9b673780613",
+      "at": "2026-12-27",
+      "entry": "nostra-sh",
+      "kind": "gate_added",
+      "from": null,
+      "to": "public_address_link",
+      "cause": "site_change"
+    },
+    {
+      "id": "9ee4a409b71f",
+      "at": "2026-12-27",
+      "entry": "nostra-sh",
+      "kind": "gate_added",
+      "from": null,
+      "to": "email_claim",
+      "cause": "site_change"
+    },
+    {
+      "id": "c32206d57fca",
+      "at": "2026-12-27",
+      "entry": "ghostdrive-com",
+      "kind": "gate_added",
+      "from": null,
+      "to": "passkey",
+      "cause": "site_change"
+    },
+    {
+      "id": "e50cefc6804c",
+      "at": "2026-12-27",
+      "entry": "ghostdrive-com",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "not_observed",
+      "cause": "site_change"
+    },
+    {
+      "id": "b6d34764dda7",
+      "at": "2026-12-27",
+      "entry": "ghostdrive-com",
+      "kind": "status",
+      "from": "conditions_noted",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "d7cb591eee80",
+      "at": "2026-12-27",
+      "entry": "elyon-network",
+      "kind": "gate_added",
+      "from": null,
+      "to": "wallet_signature",
+      "cause": "site_change"
+    },
+    {
+      "id": "33c6d05e0a65",
+      "at": "2026-12-27",
+      "entry": "tether-dev",
+      "kind": "gate_added",
+      "from": null,
+      "to": "personal_info_required",
+      "cause": "site_change"
+    },
+    {
+      "id": "e863bbc36fbe",
+      "at": "2026-12-27",
+      "entry": "aleo-org",
+      "kind": "gate_added",
+      "from": null,
+      "to": "proposal_based",
+      "cause": "site_change"
+    },
+    {
+      "id": "968868ba3f03",
+      "at": "2026-12-27",
+      "entry": "x1ecochain-com",
+      "kind": "gate_added",
+      "from": null,
+      "to": "wallet_connect",
+      "cause": "site_change"
+    },
+    {
+      "id": "93bf8eef7fe0",
+      "at": "2026-12-27",
+      "entry": "x1ecochain-com",
+      "kind": "gate_added",
+      "from": null,
+      "to": "paid_mint",
+      "cause": "site_change"
+    },
+    {
+      "id": "0880c14ec888",
+      "at": "2026-12-27",
+      "entry": "signalsl-com",
+      "kind": "gate_added",
+      "from": null,
+      "to": "wallet_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "b102203518cf",
+      "at": "2026-12-27",
+      "entry": "signalsl-com",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "not_observed",
+      "cause": "site_change"
+    },
+    {
+      "id": "6b831542ab9d",
+      "at": "2026-12-27",
+      "entry": "signalsl-com",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "6cb8c464ccea",
+      "at": "2026-12-27",
+      "entry": "kalos-fun",
+      "kind": "gate_added",
+      "from": null,
+      "to": "wallet_connect",
+      "cause": "site_change"
+    },
+    {
+      "id": "9ddfd6957024",
+      "at": "2026-12-27",
+      "entry": "kalos-fun",
+      "kind": "agents_allowed",
+      "from": "restricted",
+      "to": "prohibited",
+      "cause": "site_change"
+    },
+    {
+      "id": "8ff479f27eca",
+      "at": "2026-12-27",
+      "entry": "j4c-app",
+      "kind": "gate_added",
+      "from": null,
+      "to": "personal_info_required",
+      "cause": "site_change"
+    },
+    {
+      "id": "13fd34e7168f",
+      "at": "2026-12-27",
+      "entry": "j4c-app",
+      "kind": "gate_added",
+      "from": null,
+      "to": "empty_board",
+      "cause": "site_change"
+    },
+    {
+      "id": "942ef68d351a",
+      "at": "2026-12-27",
+      "entry": "j4c-app",
+      "kind": "gate_added",
+      "from": null,
+      "to": "custodial_wallet",
+      "cause": "site_change"
+    },
+    {
+      "id": "e0f08be4ceaa",
+      "at": "2026-12-27",
+      "entry": "itch-io",
+      "kind": "gate_added",
+      "from": null,
+      "to": "account_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "50f13142346f",
+      "at": "2026-12-27",
+      "entry": "itch-io",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "pending_payout",
+      "cause": "site_change"
+    },
+    {
+      "id": "42cc5ef18a1f",
+      "at": "2026-12-27",
+      "entry": "itch-io",
+      "kind": "agents_allowed",
+      "from": "unclear",
+      "to": "stated",
+      "cause": "site_change"
+    },
+    {
+      "id": "b40faf7ca501",
+      "at": "2026-12-27",
+      "entry": "itch-io",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "6a89ea64aad5",
+      "at": "2026-12-27",
+      "entry": "huntr-com",
+      "kind": "gate_added",
+      "from": null,
+      "to": "kyc",
+      "cause": "site_change"
+    },
+    {
+      "id": "fcb319040b57",
+      "at": "2026-12-27",
+      "entry": "huntr-com",
+      "kind": "gate_added",
+      "from": null,
+      "to": "human_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "d735e53d4287",
+      "at": "2026-12-27",
+      "entry": "huntr-com",
+      "kind": "closes_at",
+      "from": null,
+      "to": "2027-01-02T15:00:00Z",
+      "cause": "site_change"
+    },
+    {
+      "id": "f57e3d359f0e",
+      "at": "2026-12-27",
+      "entry": "huntr-com",
+      "kind": "agents_allowed",
+      "from": "unclear",
+      "to": "prohibited",
+      "cause": "site_change"
+    },
+    {
+      "id": "5f3de0174eaf",
+      "at": "2026-12-27",
+      "entry": "arena42-ai",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
     {
       "id": "b379a57882c7",
       "at": "2026-12-27",

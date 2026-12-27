@@ -81,6 +81,13 @@ function kstMonthDayTime(ms) {
 
 /* ---------- date extraction ---------- */
 
+function lastMatch(re, text) {
+  const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g');
+  let m, last = null;
+  while ((m = g.exec(text))) last = m;
+  return last;
+}
+
 function findDateMatches(token) {
   const out = [];
   ISO_RE.lastIndex = 0;
@@ -175,9 +182,24 @@ function extractDates(entry, asOfMs) {
         const lp = pre.lastIndexOf('(');
         const rp = pre.lastIndexOf(')');
         if (lp > rp) pre = pre.slice(lp + 1);
+        // 2026-12-27 15차 QA: a keyword in an earlier sentence does not belong to this date
+        // ("theme revealed at start. Team account joined 2026-12-26." is not an opening date).
+        const sent = pre.lastIndexOf('. ');
+        if (sent >= 0) pre = pre.slice(sent + 2);
 
-        const closeKw = CLOSE_RE.exec(pre);
-        const openKw = OPEN_RE.exec(pre);
+        // 2026-12-27 15차 QA (closing.json regression): a date written right after an observation marker is the
+        // day of the check, not a deadline — e.g. "… 2026 edition closed Nov 2, 2026 … Observed 2026-12-27 (team): …"
+        // used to put a finished edition into closing_72h. Skip the date for both deadline and opening.
+        const observedDay = /(?:observed|checked|team check|as of|published|updated)[\s:()]*$/i.test(pre);
+        const closeKw = lastMatch(CLOSE_RE, pre);
+        let openKw = lastMatch(OPEN_RE, pre);
+        if (openKw) {
+          const after = pre.slice(openKw.index + openKw[0].length);
+          // "open to <date>", "open until <date>" is a deadline phrase, never an opening date;
+          // and a close word nearer to the date (or an "expires"/"closed" right after "open") wins over "open".
+          if (/^\s*(?:to|until|till|through)\b/i.test(after) || /\b(?:expires?|closes?|closing|ends?|deadline|closed)\b/i.test(after)
+            || (closeKw && closeKw.index > openKw.index)) openKw = null;
+        }
         const hasRange = RANGE_RE.test(token);
         const rangeDeadline = hasRange && matches.length >= 2 && i === matches.length - 1 && RANGE_CLOSE_RE.test(token);
         // Range start must follow the range keyword itself (so a preceding "published <date>" is not taken).
@@ -193,6 +215,10 @@ function extractDates(entry, asOfMs) {
           _order: fieldOrder[field] ?? 9,
         };
 
+        if (observedDay) {
+          prevEnd = m.end;
+          continue;
+        }
         if (closeKw || rangeDeadline) {
           deadlines.push({ ...base, matched_keyword: closeKw ? closeKw[0] : 'range_end' });
         }

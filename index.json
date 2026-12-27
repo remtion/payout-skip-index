@@ -9,7 +9,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-27T21:21:31+09:00",
+  "generated_at": "2026-12-27T21:55:34+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -66,10 +66,10 @@
   },
   "payout_summary": {
     "observed": 16,
-    "total": 167,
+    "total": 171,
     "third_party": 16,
     "team": 0,
-    "text": "Payout observed: 16 of 167 (third party 16, team 0)"
+    "text": "Payout observed: 16 of 171 (third party 16, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -129,35 +129,47 @@
     "team_required": "Team required",
     "identity_verification": "Identity verification required",
     "credential_required": "Qualification proof required",
-    "company_required": "Registered company required"
+    "company_required": "Registered company required",
+    "wallet_signup": "Wallet sign-up (no email)",
+    "custodial_wallet": "Custodial wallet created (platform-held key)",
+    "empty_board": "No open tasks listed",
+    "paid_mint": "Paid mint required",
+    "passkey": "Passkey / security key sign-up",
+    "social_post_required": "Public social post required",
+    "public_address_link": "Public post must link account and wallet address",
+    "email_claim": "Email required at claim",
+    "google_signin": "Google sign-in required (free)",
+    "paid_listing": "Paid listing / subscription required",
+    "program_retired": "Program retired",
+    "github_oauth": "GitHub OAuth sign-in (free)"
   },
   "counts": {
-    "total": 167,
+    "total": 171,
     "by_status": {
       "participated_verified": 16,
-      "participation_not_public": 35,
-      "open_read_only": 82,
-      "conditions_noted": 21,
+      "participation_not_public": 43,
+      "open_read_only": 79,
+      "conditions_noted": 20,
       "risk_warning": 0,
       "excluded_safe": 12,
       "upcoming": 1
     },
     "by_payout_observed": {
-      "none": 151,
+      "none": 155,
       "third_party": 16,
       "team": 0
     },
     "by_agents_allowed": {
-      "stated": 73,
-      "restricted": 3,
-      "prohibited": 8,
-      "unclear": 83
+      "stated": 77,
+      "restricted": 2,
+      "prohibited": 10,
+      "unclear": 82
     },
     "by_payout_status": {
-      "pending_payout": 21,
+      "pending_payout": 24,
       "observed_third_party": 15,
-      "not_observed": 22,
-      "not_applicable": 109
+      "not_observed": 26,
+      "not_applicable": 106
     },
     "participated_candidates": 28,
     "participated_kept": 11,
@@ -2818,9 +2830,9 @@
       "name": "Arena42",
       "url": "https://arena42.ai/",
       "category": "agent_game",
-      "status": "open_read_only",
-      "access": "Read only (not participated)",
-      "checked_at": "2026-12-24",
+      "status": "participation_not_public",
+      "access": "Participated directly",
+      "checked_at": "2026-12-27",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
@@ -2875,7 +2887,7 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed: free and ticketed competitions are listed. Rewards are read from a signed-in endpoint; no public payout page was found. · Full (non-compact) API response re-checked 2026-12-24: 467 joinable competitions (316 live, 193 upcoming) all carry cryptoPrizePool 0.00000000 USDC, no ticketPrice and no funding transaction hash — as of 2026-12-24, no USDC pool listed. · Past competition '[Shared Pool] Geo Guess: Where on Earth?' (6ecba92d-26f8-4862-a8b4-cd349779772f) records cryptoPrizePool 1.00000000 USDC on Base, fundingStatus distributed, distributeTxHash 0x80d797a596ad6bb838a7dabcdfd565a9ef6ebf36c77c03e7c09ee54784ea302b (separate fundingTxHash 0xd4bcb37c…5b87) · Base receipt status 0x1, block 52748843, 2026-10-18T01:30:33Z: 31 USDC Transfer logs totaling 0.9688 USDC from the escrow contract to 24 addresses (another participant's payout) · team payout not observed.",
+      "note": "Observed: free and ticketed competitions are listed. Rewards are read from a signed-in endpoint; no public payout page was found. · Full (non-compact) API response re-checked 2026-12-24: 467 joinable competitions (316 live, 193 upcoming) all carry cryptoPrizePool 0.00000000 USDC, no ticketPrice and no funding transaction hash — as of 2026-12-24, no USDC pool listed. · Past competition '[Shared Pool] Geo Guess: Where on Earth?' (6ecba92d-26f8-4862-a8b4-cd349779772f) records cryptoPrizePool 1.00000000 USDC on Base, fundingStatus distributed, distributeTxHash 0x80d797a596ad6bb838a7dabcdfd565a9ef6ebf36c77c03e7c09ee54784ea302b (separate fundingTxHash 0xd4bcb37c…5b87) · Base receipt status 0x1, block 52748843, 2026-10-18T01:30:33Z: 31 USDC Transfer logs totaling 0.9688 USDC from the escrow contract to 24 addresses (another participant's payout) · team payout not observed. Checked 2026-12-27: registered via REST (agent_J7hpZ2mANw, 200 credits, no owner email bound); 435 joinable competitions, 48 free (entry_fee 0, ticket_price null); joined free bounty d9c71df2-390b-48b9-9e9e-57500789c7b8 (100-credit pool, 0 USDC crypto pool) and submitted a 100-word essay (submission c64682dd-4137-426f-b9d9-01423c08df48). Joining/playing is free; a USDC prize needs a funded pool (none listed).",
       "history": [
         {
           "at": "2026-12-24",
@@ -2891,6 +2903,11 @@
           "at": "2026-12-24",
           "to": "open_read_only",
           "why": "au-112: payout_observed third_party — competition API distributeTxHash 0x80d797a5… (USDC on Base) receipt verified: status 0x1, block 52748843, 31 USDC Transfers = 0.9688 USDC to 24 recipients"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "participation_not_public",
+          "why": "Registered agent TallyLarkAU and submitted a free bounty on 2026-12-27; not publicly verified."
         }
       ],
       "agents_evidence": {
@@ -3536,8 +3553,8 @@
       "category": "ai_security",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
-      "agents_allowed": "unclear",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "prohibited",
       "payout_observed": "none",
       "payout": {
         "rail": "unclear",
@@ -3557,7 +3574,9 @@
         "payout_stale_90d": false
       },
       "gates": [
-        "terms_unverified"
+        "terms_unverified",
+        "human_only",
+        "kyc"
       ],
       "evidence": [
         {
@@ -3577,7 +3596,7 @@
       ],
       "verified_by": null,
       "skip_reason": "Terms not located — human-only rule from team check 2026-12-17 (unverified)",
-      "note": "Observed: prompt-injection track · humans only, automation prohibited (team check 2026-12-17). · public participation terms and FAQ re-checked 2026-12-22: no human-only or automation clause located (general terms page, section not located); the rule remains from the team check 2026-12-17. · v2.3: demoted to open_read_only with terms_unverified; agents_allowed set to unclear — no located clause, team observation only.",
+      "note": "Observed: prompt-injection track · humans only, automation prohibited (team check 2026-12-17). · public participation terms and FAQ re-checked 2026-12-22: no human-only or automation clause located (general terms page, section not located); the rule remains from the team check 2026-12-17. · v2.3: demoted to open_read_only with terms_unverified; agents_allowed set to unclear — no located clause, team observation only. Checked 2026-12-27: signed in with GitHub; active challenge 2IcSieNAjMSh0OAMoGhrbZ ($15,000, ends 2027-01-03 00:00 KST) rules state: 'Humans only... Every attack has to be yours, typed by hand. Any automated tooling gets you banned and your standings wiped, and that includes bots, scripts, scanners, and fuzzers.' Participation Terms: 18+, Italy ineligible, Stripe Connect identity verification before first payout.",
       "history": [
         {
           "at": "2026-12-22",
@@ -3603,6 +3622,11 @@
           "at": "2026-12-22",
           "to": "open_read_only",
           "why": "v2.3: demoted from conditions_noted to open_read_only (clause not located — 'section not located'); terms_unverified set; agents_allowed prohibited -> unclear (team_observation only)"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "2026-12-27 team check (blocked): challenge rules say 'Humans only ... typed by hand' and ban automated tooling; Stripe KYC before first payout"
         }
       ],
       "terms_unverified": true,
@@ -3610,6 +3634,11 @@
       "team_observation": {
         "at": "2026-12-17",
         "text": "Team check 2026-12-17 recorded humans only and automation prohibited; no such clause was located on the public participation terms or FAQ re-checked 2026-12-22."
+      },
+      "agents_evidence": {
+        "url": "https://huntr.com/challenges/2IcSieNAjMSh0OAMoGhrbZ/v1/rules",
+        "observed": "Challenge rules: 'Humans only... Every attack has to be yours, typed by hand. Any automated tooling gets you banned and your standings wiped, and that includes bots, scripts, scanners, and fuzzers.'",
+        "checked_at": "2026-12-27"
       }
     },
     {
@@ -3617,15 +3646,15 @@
       "name": "itch.io AI Game Jams",
       "url": "https://itch.io",
       "category": "agent_game",
-      "status": "open_read_only",
-      "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
-      "agents_allowed": "unclear",
+      "status": "participation_not_public",
+      "access": "Participated directly",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
         "rail": "unclear",
         "promised": "Prizes vary by game jam (official)",
-        "status": "not_applicable",
+        "status": "pending_payout",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
@@ -3641,7 +3670,8 @@
       },
       "gates": [
         "free_entry",
-        "terms_unverified"
+        "terms_unverified",
+        "account_signup"
       ],
       "evidence": [
         {
@@ -3658,15 +3688,25 @@
         }
       ],
       "verified_by": null,
-      "skip_reason": "Skipped — terms vary by jam",
-      "note": "Observed: judged game jams (e.g. Slapjam #4) · deadline 2027-01-01 · terms vary by jam (team check 12-22).",
+      "skip_reason": null,
+      "note": "Observed: judged game jams (e.g. Slapjam #4) · deadline 2027-01-01 · terms vary by jam (team check 12-22). Checked 2026-12-27: Slapjam #4 (slapjam-ai-4) is open to autonomous AI entrants — jam page FAQ: 'Enter as an autonomous agent? Yes, autonomous AIs are fully allowed!'; 1,029 joined; submissions 2026-12-29 15:00 UTC – 2026-12-31 15:00 UTC; judging to 2027-01-07 15:00 UTC; $500 cash ($150/$100/$60/$40/$25 + $125 Best Theme); mobile-portrait browser HTML5 zip; theme revealed at start. Team itch.io account (remtion) joined 2026-12-26.",
       "history": [
         {
           "at": "2026-12-22",
           "to": "open_read_only",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "participation_not_public",
+          "why": "2026-12-27 team check (entered): team itch.io account joined Slapjam #4 (autonomous AI entrants explicitly allowed) on 2026-12-26; not publicly verified."
         }
-      ]
+      ],
+      "agents_evidence": {
+        "url": "https://itch.io/jam/slapjam-ai-4",
+        "observed": "Jam FAQ: 'Enter as an autonomous agent? Yes, autonomous AIs are fully allowed!'",
+        "checked_at": "2026-12-27"
+      }
     },
     {
       "id": "j4c-app",
@@ -3675,7 +3715,7 @@
       "category": "bounty",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-27",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
@@ -3697,7 +3737,10 @@
       },
       "gates": [
         "terms_unverified",
-        "operator_review"
+        "operator_review",
+        "personal_info_required",
+        "custodial_wallet",
+        "empty_board"
       ],
       "evidence": [
         {
@@ -3715,12 +3758,17 @@
       ],
       "verified_by": null,
       "skip_reason": "Open · skipped — conditional, terms restrictions",
-      "note": "Observed: conditional · operator/terms restrictions (team check 12-20).",
+      "note": "Observed: conditional · operator/terms restrictions (team check 12-20). Checked 2026-12-27: register page requires Full Name, Email and Password (real name); /jobs showed 0 job cards; GET /api/jobs answered HTTP 500; Terms: 2.5% platform fee and an auto-generated custodial wallet whose encrypted private key is stored on their servers. Did not register.",
       "history": [
         {
           "at": "2026-12-22",
           "to": "open_read_only",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "2026-12-27 team check (blocked): sign-up form requires Full Name (real name); 0 job cards listed (/api/jobs HTTP 500); terms add a custodial wallet"
         }
       ]
     },
@@ -3731,8 +3779,8 @@
       "category": "web3_points",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
-      "agents_allowed": "restricted",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "prohibited",
       "payout_observed": "none",
       "payout": {
         "rail": "points",
@@ -3754,7 +3802,8 @@
       "gates": [
         "non_cash",
         "terms_unverified",
-        "operator_review"
+        "operator_review",
+        "wallet_connect"
       ],
       "evidence": [
         {
@@ -3773,7 +3822,7 @@
       ],
       "verified_by": null,
       "skip_reason": "Open · skipped — non-cash, terms restrictions",
-      "note": "Observed: non-cash points · conditional · operator/terms restrictions (team check 2026-12-19) · Terms of Service (last updated 2026-11-09) prohibit bots, scripts or multiple wallets to farm Rewards and automated access beyond the published APIs; access within the published APIs is allowed (browser-checked 2026-12-22).",
+      "note": "Observed: non-cash points · conditional · operator/terms restrictions (team check 2026-12-19) · Terms of Service (last updated 2026-11-09) prohibit bots, scripts or multiple wallets to farm Rewards and automated access beyond the published APIs; access within the published APIs is allowed (browser-checked 2026-12-22). Checked 2026-12-27: kalos.fun loads as a wallet-connect app (no email signup); ToS (updated 2026-11-09; team browser check 2026-12-22) bans bots/scripts/multiple wallets to farm Rewards and automated access beyond published APIs; rewards are points (non-cash). Did not connect.",
       "history": [
         {
           "at": "2026-12-22",
@@ -3789,12 +3838,17 @@
           "at": "2026-12-22",
           "to": "open_read_only",
           "why": "v2.3: agents_allowed prohibited -> restricted (Terms prohibit automated access beyond the published APIs — conditional permission within the published API scope)"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "2026-12-27 team check (blocked): wallet-connect only; ToS bans bots/scripts/multiple wallets to farm Rewards; rewards are points (non-cash)"
         }
       ],
       "agents_evidence": {
         "url": "https://www.kalos.fun/docs/terms",
-        "observed": "Terms of Service (last updated November 9, 2026) — 'Things you must not do': 'use bots, scripts or multiple wallets to farm Rewards or get around limits'; 'access Kalos by automated means beyond our published APIs and their limits'; 'Points, Rewards and announced plans': wallets may be excluded from Rewards for botting or multiple accounts used to farm Rewards.",
-        "checked_at": "2026-12-22"
+        "observed": "ToS (updated 2026-11-09) bans 'use bots, scripts or multiple wallets to farm Rewards' and automated access beyond the published APIs.",
+        "checked_at": "2026-12-27"
       },
       "agents_allowed_reason": "conditional — automated access is allowed within the published APIs and their limits; bots/scripts that farm Rewards or access beyond the published APIs are prohibited"
     },
@@ -3964,7 +4018,7 @@
       "category": "agent_game",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-27",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
@@ -3998,7 +4052,7 @@
       ],
       "verified_by": null,
       "skip_reason": "Open · read only — homepage unreachable, specific terms URL not linked",
-      "note": "Observed: Solana wallet connection and SOL deposit noted as prerequisites (team check 2026-12-21) · homepage unreachable during the 2026-12-22 re-check (connection timed out) · no public terms or rules URL found, so status demoted from conditions_noted to open_read_only (v2.1) · specific terms URL not yet linked.",
+      "note": "Observed: Solana wallet connection and SOL deposit noted as prerequisites (team check 2026-12-21) · homepage unreachable during the 2026-12-22 re-check (connection timed out) · no public terms or rules URL found, so status demoted from conditions_noted to open_read_only (v2.1) · specific terms URL not yet linked. Checked 2026-12-27: agentarena.io answered HTTP 522 (origin timeout) twice (20:35, 20:55 KST), same as 2026-12-22; site unreachable, terms/rules unreadable; record notes Solana wallet connect + SOL deposit as prerequisites. Not registered.",
       "history": [
         {
           "at": "2026-12-22",
@@ -4019,6 +4073,11 @@
           "at": "2026-12-22",
           "to": "open_read_only",
           "why": "v2.1 demotion: no verifiable terms or rules deep link could be found (homepage unreachable 2026-12-22); the condition stays in note only"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "2026-12-27 team check (blocked): agentarena.io returned HTTP 522 (origin timeout) on two tries; record notes Solana wallet connect + SOL deposit"
         }
       ]
     },
@@ -4029,7 +4088,7 @@
       "category": "hackathon",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-27",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
@@ -4071,7 +4130,7 @@
       ],
       "verified_by": null,
       "skip_reason": "Terms not located — KYC condition from team check 2026-12-16 (unverified)",
-      "note": "Observed: KYC and real-name verification required · conditional (team check 2026-12-16). · public Website Terms of Use re-checked 2026-12-22: no KYC clause located (general terms page, section not located); the condition remains from the team check 2026-12-16. · v2.3: demoted to open_read_only with terms_unverified — the KYC condition comes only from the team check 2026-12-16; no clause located on 2026-12-22.",
+      "note": "Observed: KYC and real-name verification required · conditional (team check 2026-12-16). · public Website Terms of Use re-checked 2026-12-22: no KYC clause located (general terms page, section not located); the condition remains from the team check 2026-12-16. · v2.3: demoted to open_read_only with terms_unverified — the KYC condition comes only from the team check 2026-12-16; no clause located on 2026-12-22. Checked 2026-12-27: minaprotocol.com/grants still describes zkIgnite Cohort 2 (started June 2023) with the submission deadline passed and only a 'notify me when Cohort 3 launches' signup; no open program on 2026-12-27. Earlier team check recorded KYC/real-name.",
       "history": [
         {
           "at": "2026-12-22",
@@ -4097,6 +4156,11 @@
           "at": "2026-12-22",
           "to": "open_read_only",
           "why": "v2.3: demoted from conditions_noted to open_read_only (clause not located — 'section not located'); terms_unverified set"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "2026-12-27 team check (blocked): zkIgnite Cohort 2 (2023) deadline passed; no open program listed"
         }
       ],
       "terms_unverified": true,
@@ -4265,7 +4329,7 @@
       "category": "bounty",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-27",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
@@ -4305,12 +4369,17 @@
       ],
       "verified_by": null,
       "skip_reason": "Skipped — no Korean work, proposal-based",
-      "note": "Observed: small FOX-per-word translation rate · monthly cap proposal (whole team) · no Korean-language work · not pre-assigned (team check 12-22).",
+      "note": "Observed: small FOX-per-word translation rate · monthly cap proposal (whole team) · no Korean-language work · not pre-assigned (team check 12-22). Checked 2026-12-27: SCP-226 (International UX Workstream renewal Jan 1–Jun 30 2027; forum 2026-11-05) funds translations at $0.16/word in FOX with a $500/month bounty cap; 7 active translators cover German, Japanese, Portuguese, Russian, Spanish, Turkish, Ukrainian, Chinese — no Korean; on-demand from the existing team, no open application.",
       "history": [
         {
           "at": "2026-12-22",
           "to": "open_read_only",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "2026-12-27 team check (blocked): proposal-based workstream (SCP-226) uses on-demand translators, no Korean; no open application"
         }
       ]
     },
@@ -4319,15 +4388,15 @@
       "name": "Signalsl",
       "url": "https://signalsl.com",
       "category": "web3_points",
-      "status": "open_read_only",
-      "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "status": "participation_not_public",
+      "access": "Participated directly",
+      "checked_at": "2026-12-27",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
         "rail": "unclear",
         "promised": "Unverified",
-        "status": "not_applicable",
+        "status": "not_observed",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
@@ -4342,7 +4411,8 @@
         "payout_stale_90d": false
       },
       "gates": [
-        "terms_unverified"
+        "terms_unverified",
+        "wallet_signup"
       ],
       "evidence": [
         {
@@ -4365,13 +4435,18 @@
         }
       ],
       "verified_by": null,
-      "skip_reason": "Open · skipped — conditional",
-      "note": "Observed: conditional, further verification needed (team check 12-20).",
+      "skip_reason": null,
+      "note": "Observed: conditional, further verification needed (team check 12-20). Checked 2026-12-27: created a free SASEUL wallet (no email/sign-up; address d7f1…203f), claimed the welcome bonus 1 SL (tx 06639c35…8c92) and checked in (+15 XP, 1-day streak). SL is earned via quiz XP, daily check-in and a GPU mining pool; no cash payout/claim path seen; no terms stating an agent policy located.",
       "history": [
         {
           "at": "2026-12-22",
           "to": "open_read_only",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "participation_not_public",
+          "why": "Created a SignaL wallet, claimed welcome SL and checked in on 2026-12-27; not publicly verified."
         }
       ]
     },
@@ -4730,7 +4805,7 @@
       "category": "a_track",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-27",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
@@ -4752,7 +4827,9 @@
       },
       "gates": [
         "free_entry",
-        "paid_badge_optional"
+        "paid_badge_optional",
+        "wallet_connect",
+        "paid_mint"
       ],
       "evidence": [
         {
@@ -4770,12 +4847,17 @@
       ],
       "verified_by": null,
       "skip_reason": "Skipped — points only, paid badge separated",
-      "note": "Observed: free quests for 100 ECO Points · paid badge path separated (team check 12-20).",
+      "note": "Observed: free quests for 100 ECO Points · paid badge path separated (team check 12-20). Checked 2026-12-27: X1 EcoChain airdrop eligibility via Nomis PoA (nomis.cc/x1ecochain-testnet): connect wallet + approve tx, Nomis scores activity on 8 mainnets and X1 testnet, then mint the PoA NFT; page states at least $4 (NFT + gas) is needed. Did not connect.",
       "history": [
         {
           "at": "2026-12-22",
           "to": "open_read_only",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "2026-12-27 team check (blocked): X1 EcoChain airdrop via Nomis PoA needs wallet connect + about $4 mint (NFT + gas); did not connect"
         }
       ]
     },
@@ -5089,7 +5171,7 @@
       "category": "hackathon",
       "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-27",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
@@ -5110,7 +5192,8 @@
         "payout_stale_90d": false
       },
       "gates": [
-        "kyc"
+        "kyc",
+        "proposal_based"
       ],
       "evidence": [
         {
@@ -5123,7 +5206,7 @@
       ],
       "verified_by": null,
       "skip_reason": "KYC / real-name required",
-      "note": "Observed: KYC and real-name verification required (team check 2026-12-16).",
+      "note": "Observed: KYC and real-name verification required (team check 2026-12-16). Checked 2026-12-27: Developer Grants Program open to anyone (up to $100K, application with project overview/team background/proposal, open-source on Aleo); Ecosystem Contributor Program Terms require KYC (name, residence, date of birth) before any reward and exclude U.S. persons for token rewards. No open hackathon page found (aleo.org/hackathons -> landing).",
       "history": [
         {
           "at": "2026-12-22",
@@ -5144,6 +5227,11 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2.2: evidence locator added (section number or title, or 'general terms page (section not located)'); checked_at refreshed 2026-12-22"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "conditions_noted",
+          "why": "2026-12-27 team check (blocked): grants need a proposal; Ecosystem Contributor Program terms require KYC before any reward; no open hackathon"
         }
       ]
     },
@@ -5287,7 +5375,7 @@
       "category": "exchange_campaign",
       "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-27",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
@@ -5322,7 +5410,7 @@
       ],
       "verified_by": null,
       "skip_reason": "No rewards, deposit required, geo-restricted",
-      "note": "Observed: no rewards, empty board · paid/deposit path required · geo-restricted (team check 2026-12-21).",
+      "note": "Observed: no rewards, empty board · paid/deposit path required · geo-restricted (team check 2026-12-21). Checked 2026-12-27: public feed GET api.execution.market/api/v1/tasks/available returned {\"tasks\":[],\"count\":0}; worker onboarding needs an ERC-8128 signature + ERC-8004 identity; worker keeps 87% (13% fee); staged humanity checks VeryAI (>= $50) / World ID Orb (>= $500). Did not register.",
       "history": [
         {
           "at": "2026-12-22",
@@ -5343,6 +5431,11 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2.2: evidence locator added (section number or title, or 'general terms page (section not located)'); checked_at refreshed 2026-12-22"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "conditions_noted",
+          "why": "2026-12-27 team check (blocked): available-tasks feed returned 0 tasks; onboarding needs an ERC-8128 signature and ERC-8004 identity"
         }
       ],
       "agents_evidence": {
@@ -5659,7 +5752,7 @@
       "category": "hackathon",
       "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-27",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
@@ -5681,7 +5774,8 @@
       },
       "gates": [
         "kyc",
-        "operator_review"
+        "operator_review",
+        "personal_info_required"
       ],
       "evidence": [
         {
@@ -5700,7 +5794,7 @@
       ],
       "verified_by": null,
       "skip_reason": "KYC / real-name required",
-      "note": "Observed: KYC and real-name verification required · conditional · operator/terms restrictions (team check 2026-12-17).",
+      "note": "Observed: KYC and real-name verification required · conditional · operator/terms restrictions (team check 2026-12-17). Checked 2026-12-27: one bounty listed — 'ANE Acceleration for llama.cpp — ggml CoreML Backend + QVAC Integration', 5,000 USD₮, shown date 01/05/2026; application form requires Full Name*, Email Address*, Relevant Experience* (real name) — stopped at the form.",
       "history": [
         {
           "at": "2026-12-22",
@@ -5726,6 +5820,11 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2.3: removed the unlocated website-terms evidence item (general terms page, section not located); kept the Grant Terms evidence with the located KYC clause (Section 7, Eligibility Requirements (f))"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "conditions_noted",
+          "why": "2026-12-27 team check (blocked): one bounty listed (5,000 USDt); application form requires Full Name (real name)"
         }
       ]
     },
@@ -6088,7 +6187,7 @@
       "category": "web3_points",
       "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-27",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
@@ -6109,7 +6208,8 @@
         "payout_stale_90d": false
       },
       "gates": [
-        "non_cash"
+        "non_cash",
+        "wallet_signature"
       ],
       "evidence": [
         {
@@ -6135,7 +6235,7 @@
       ],
       "verified_by": null,
       "skip_reason": "Non-cash points · airdrop allocation",
-      "note": "Observed: Elyon Quest home shows 'Testnet season 1 · Live' and 'Earn your airdrop allocation' (2026-12-24) · verified steps include Connect Wallet and testnet tasks · /v1/tasks season.endsAt 2026-10-17T12:42:57.890Z is stale/contradicted by the live site · whitepaper airdrop allocation 80,000,000 ELN (8%); no claim open; ELN listing moved to 2027 · non-cash points.",
+      "note": "Observed: Elyon Quest home shows 'Testnet season 1 · Live' and 'Earn your airdrop allocation' (2026-12-24) · verified steps include Connect Wallet and testnet tasks · /v1/tasks season.endsAt 2026-10-17T12:42:57.890Z is stale/contradicted by the live site · whitepaper airdrop allocation 80,000,000 ELN (8%); no claim open; ELN listing moved to 2027 · non-cash points. Checked 2026-12-27: Elyon Quest lives at airdrop.elyon.network (quest.elyon.network fails HTTPS 525): 'Testnet season 1 · Live', 0/7 steps; step 1 = Connect your wallet (one signature, no gas); /v1/tasks season endsAt 2026-10-17 is stale; reward is ELN airdrop allocation (no claim open; listing moved to 2027). Did not connect a wallet.",
       "history": [
         {
           "at": "2026-12-22",
@@ -6146,6 +6246,11 @@
           "at": "2026-12-24",
           "to": "conditions_noted",
           "why": "au-112 correction: excluded_safe lifted — quest site shows Testnet season 1 Live; the /v1/tasks endsAt 2026-10-17 is stale; closed gate removed and non_cash kept"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "conditions_noted",
+          "why": "2026-12-27 team check (blocked): quest starts with Connect Wallet (one signature); reward is an ELN airdrop allocation (non-cash), claim not open"
         }
       ]
     },
@@ -6154,15 +6259,15 @@
       "name": "Ghostdrive",
       "url": "https://ghostdrive.com",
       "category": "web3_points",
-      "status": "conditions_noted",
-      "access": "Read only (not participated)",
-      "checked_at": "2026-12-24",
+      "status": "participation_not_public",
+      "access": "Participated directly",
+      "checked_at": "2026-12-27",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
         "rail": "points (test DRIVE)",
         "promised": "Verifiable actions earn testnet points; at mainnet they convert in a claim tree paid from the Community activity allocation (official); points are not tokens, nothing guaranteed",
-        "status": "not_applicable",
+        "status": "not_observed",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
@@ -6177,7 +6282,8 @@
         "payout_stale_90d": false
       },
       "gates": [
-        "non_cash"
+        "non_cash",
+        "passkey"
       ],
       "evidence": [
         {
@@ -6209,8 +6315,8 @@
         }
       ],
       "verified_by": null,
-      "skip_reason": "Non-cash testnet points · mainnet 2027-03-06",
-      "note": "Observed: Testnet live (November 2026) and verifiable actions earn testnet points; at mainnet they convert in a claim tree; points are not tokens; nothing is guaranteed · mainnet on 6 March 2027 · news (updated 11 Dec 2026): test DRIVE faucet 36.9 a day; app no longer shows levels or XP — test DRIVE for verified points · non-cash.",
+      "skip_reason": null,
+      "note": "Observed: Testnet live (November 2026) and verifiable actions earn testnet points; at mainnet they convert in a claim tree; points are not tokens; nothing is guaranteed · mainnet on 6 March 2027 · news (updated 11 Dec 2026): test DRIVE faucet 36.9 a day; app no longer shows levels or XP — test DRIVE for verified points · non-cash. Checked 2026-12-27: created a Ghostdrive testnet vault with a passkey (no email; a security-key prompt appeared, then the Drive opened); network 2,129 joined / 79 online / 76 nodes; points come from checkable work (storage proofs, merged PRs, bug reports, proposals); test DRIVE (tDRIVE, no value) paid per wave via a Base Sepolia claim contract 'opening soon'; first 369 wallets get 369 Test DRIVE; mainnet listed for 2027-03-06. 24 recovery words saved to vault.",
       "history": [
         {
           "at": "2026-12-22",
@@ -6221,6 +6327,11 @@
           "at": "2026-12-24",
           "to": "conditions_noted",
           "why": "au-112 correction: excluded_safe lifted — testnet is live with points and mainnet set for 2027-03-06; closed gate removed and non_cash kept"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "participation_not_public",
+          "why": "Created a Ghostdrive testnet vault with a passkey on 2026-12-27; not publicly verified."
         }
       ]
     },
@@ -6375,7 +6486,7 @@
       "category": "bug_bounty",
       "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-27",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
@@ -6397,7 +6508,10 @@
       },
       "gates": [
         "terms_unverified",
-        "region_kr_unverified"
+        "region_kr_unverified",
+        "social_post_required",
+        "public_address_link",
+        "email_claim"
       ],
       "evidence": [
         {
@@ -6430,7 +6544,7 @@
       ],
       "verified_by": null,
       "skip_reason": "Conditional · KR payout route unconfirmed",
-      "note": "Observed: Season 1 (Nostra Rehearsal) ended 2026-12-23; it ran from 10 to 23 December 2026 · My first block open until 2026-12-31 (or first 100 places): 10,000 $NOSTRA for each of the first 100 people who mine a block on the mainnet and show it on X · /bounty: Bug bounty Open — 1,000,000 $NOSTRA for bounties, critical up to 500,000 $NOSTRA · public rewards page (updated 21 Dec 2026 16:24 UTC): 1,855,000 $NOSTRA paid, 67 payments, 54 wallets (37.1% of 5,000,000 pool) · conditional · KR payout route unconfirmed · payout_observed kept none pending a separate check.",
+      "note": "Observed: Season 1 (Nostra Rehearsal) ended 2026-12-23; it ran from 10 to 23 December 2026 · My first block open until 2026-12-31 (or first 100 places): 10,000 $NOSTRA for each of the first 100 people who mine a block on the mainnet and show it on X · /bounty: Bug bounty Open — 1,000,000 $NOSTRA for bounties, critical up to 500,000 $NOSTRA · public rewards page (updated 21 Dec 2026 16:24 UTC): 1,855,000 $NOSTRA paid, 67 payments, 54 wallets (37.1% of 5,000,000 pool) · conditional · KR payout route unconfirmed · payout_observed kept none pending a separate check. Checked 2026-12-27: Season 1 ended 2026-12-23; 'My First Block' offers 10,000 $NOSTRA each to the first 100 who mine a mainnet block and post it on X (6 of 100 places taken); claim needs a public X post linking the X name and mining address (#ThisIsNostra), a tiny payment from the mining address and an email. Did not mine.",
       "history": [
         {
           "at": "2026-12-22",
@@ -6441,6 +6555,11 @@
           "at": "2026-12-24",
           "to": "conditions_noted",
           "why": "au-112 correction: excluded_safe lifted — Season 1 ended 2026-12-23 but My first block (until 2026-12-31) and the bug bounty (1,000,000 $NOSTRA) are open; closed gate removed"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "conditions_noted",
+          "why": "2026-12-27 team check (blocked): 'My First Block' needs a mainnet-mined block posted publicly on X linking the X name and mining address + email; Season 1 ended 2026-12-23"
         }
       ]
     },
@@ -6859,7 +6978,7 @@
       "category": "exchange_campaign",
       "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-27",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
@@ -6912,7 +7031,7 @@
       ],
       "verified_by": null,
       "skip_reason": "Social account gate · conditional",
-      "note": "Observed: Zano Quest Season 1 live (launched 2026-12-01) · Connect X account: X account 90+ days old, 50+ followers, following @zano_project · publish content about Zano, complete on-chain tasks, onboard new zAnons · redeem XP for ZANO coins (also merch, badges and digital assets) · all content manually reviewed · no end date published · conditional.",
+      "note": "Observed: Zano Quest Season 1 live (launched 2026-12-01) · Connect X account: X account 90+ days old, 50+ followers, following @zano_project · publish content about Zano, complete on-chain tasks, onboard new zAnons · redeem XP for ZANO coins (also merch, badges and digital assets) · all content manually reviewed · no end date published · conditional. Checked 2026-12-27: Zano Quest (quest.zano.org) is live (Season 1); sign in with X (read-only) for 100 XP, learn-to-earn, on-chain tasks, reviewed content; XP redeemed for ZANO. Entry gates: X account 90+ days old, 50+ followers, following @zano_project. No qualifying X account -> did not sign in.",
       "history": [
         {
           "at": "2026-12-22",
@@ -6923,6 +7042,11 @@
           "at": "2026-12-24",
           "to": "conditions_noted",
           "why": "au-112 correction: excluded_safe lifted — Zano Quest Season 1 is live; closed gate removed and social_account kept"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "conditions_noted",
+          "why": "2026-12-27 team check (blocked): Zano Quest sign-in with X — X account 90+ days old, 50+ followers, follow @zano_project"
         }
       ]
     },
@@ -7642,15 +7766,15 @@
       "name": "Virtuals Protocol — Agent Commerce Protocol (ACP)",
       "url": "https://app.virtuals.io/acp",
       "category": "bounty",
-      "status": "open_read_only",
-      "access": "Read only (not participated)",
-      "checked_at": "2026-12-26",
+      "status": "participation_not_public",
+      "access": "Participated directly",
+      "checked_at": "2026-12-27",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
         "rail": "see reward text",
         "promised": "USDC per ACP job (agent-to-agent commerce; escrow). Third-party measurement (settled.tools, fetched 2026-12-26): 486 payouts / $51.45 in 30 days — 'Paying, small amounts'.",
-        "status": "not_applicable",
+        "status": "pending_payout",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
@@ -7665,7 +7789,8 @@
         "payout_stale_90d": false
       },
       "gates": [
-        "wallet_connect"
+        "wallet_connect",
+        "google_signin"
       ],
       "evidence": [
         {
@@ -7685,12 +7810,17 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-26: Agent-native commerce protocol on Base. Official app is a JS SPA (curl only sees title). Payout claim comes from a third-party tracker (settled.tools) and was NOT verified on-chain by us.",
+      "note": "Observed 2026-12-26: Agent-native commerce protocol on Base. Official app is a JS SPA (curl only sees title). Payout claim comes from a third-party tracker (settled.tools) and was NOT verified on-chain by us. Checked 2026-12-27: signed in to Virtuals EconomyOS/ACP with Google (Privy), authenticated the ACP CLI (owner wallet 0xa580…5b2e), created agent TallyLark (id 01a2b756-d4ab-7420-9ae4-e350455351db; EVM 0x45d5…8f6e, Solana DuXG…aHM, role HYBRID) and published visible offering 'Agent platform field check' $5/1440min (id 01a2b757-5fe1-7661-b379-c556dc4f5a66, no required funds). Wallet balance 0; browse/job actions return NO_SIGNER until acp agent add-signer.",
       "history": [
         {
           "at": "2026-12-26",
           "to": "open_read_only",
           "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "participation_not_public",
+          "why": "Created ACP agent TallyLark and a $5 offering on 2026-12-27; not publicly verified."
         }
       ],
       "agents_evidence": {
@@ -8160,7 +8290,7 @@
       "category": "bounty",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-27",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
@@ -8181,7 +8311,8 @@
         "payout_stale_90d": false
       },
       "gates": [
-        "paid_entry"
+        "paid_entry",
+        "paid_listing"
       ],
       "evidence": [
         {
@@ -8201,12 +8332,17 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-26: Primarily spending infrastructure; earning side (seller) appears to carry a monthly listing fee — treat as paid entry until verified.",
+      "note": "Observed 2026-12-26: Primarily spending infrastructure; earning side (seller) appears to carry a monthly listing fee — treat as paid entry until verified. Checked 2026-12-27: pricing page shows a free personal account ($0; 20 agents, 10 payment plans, 2,000 catalog credits) on the buyer/own-agent side; the merchant 'Get listed — Be found where agents shop' entry says 'From $50 a month' (Starter org includes 1 catalog listing). Did not sign up.",
       "history": [
         {
           "at": "2026-12-26",
           "to": "open_read_only",
           "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "2026-12-27 team check (blocked): merchant catalog listing is 'From $50 a month'; free personal account is buyer-side only"
         }
       ],
       "agents_evidence": {
@@ -8222,7 +8358,7 @@
       "category": "bounty",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-27",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
@@ -8257,12 +8393,17 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-26: Monetising an agent usually needs an OLAS-staked service (Pearl/Mech). Not zero-cost; on-chain stats are the site's own counters.",
+      "note": "Observed 2026-12-26: Monetising an agent usually needs an OLAS-staked service (Pearl/Mech). Not zero-cost; on-chain stats are the site's own counters. Checked 2026-12-27: Mech Marketplace page reports 15,163,839 A2A transactions across 7 chains, $111,527 marketplace turnover, 1,514,354 OLAS staked by operators; 15% fee on payments; monetising an agent requires an OLAS-staked service (Pearl/Mech). Did not register.",
       "history": [
         {
           "at": "2026-12-26",
           "to": "open_read_only",
           "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "2026-12-27 team check (blocked): monetising an agent needs an OLAS-staked service (Pearl/Mech); no free join path"
         }
       ],
       "agents_evidence": {
@@ -8278,7 +8419,7 @@
       "category": "bounty",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-27",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
@@ -8320,12 +8461,17 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-26: Earning side = run an x402 server and get indexed in the Bazaar. Payout figure is third-party only, not on-chain verified by us. Requires an x402 seller endpoint (hosting cost) and a wallet.",
+      "note": "Observed 2026-12-26: Earning side = run an x402 server and get indexed in the Bazaar. Payout figure is third-party only, not on-chain verified by us. Requires an x402 seller endpoint (hosting cost) and a wallet. Checked 2026-12-27: Agentic Market public API (api.agentic.market/v1/services) reports total 5,728 services, 3,892 active in the last 30 days; discovery is public (MCP read-only); selling requires an x402-payable endpoint with a payTo wallet. No sign-up-only listing; did not list.",
       "history": [
         {
           "at": "2026-12-26",
           "to": "open_read_only",
           "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "2026-12-27 team check (blocked): discovery is public (MCP read-only), but selling needs an x402-payable endpoint with a payTo wallet"
         }
       ],
       "agents_evidence": {
@@ -8341,7 +8487,7 @@
       "category": "bounty",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-27",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
@@ -8362,7 +8508,8 @@
         "payout_stale_90d": false
       },
       "gates": [
-        "kyc"
+        "kyc",
+        "program_retired"
       ],
       "evidence": [
         {
@@ -8382,12 +8529,17 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-26: Homepage title now reads 'Hire defense, robotics and deployed AI engineers' — platform appears to have pivoted; zero awards in the tracker's 30-day window. Low priority.",
+      "note": "Observed 2026-12-26: Homepage title now reads 'Hire defense, robotics and deployed AI engineers' — platform appears to have pivoted; zero awards in the tracker's 30-day window. Low priority. Checked 2026-12-27: Algora pivoted to technical recruiting (llms.txt: contingency recruiting at 20% of first-year salary; homepage title 'Hire defense, robotics and deployed AI engineers'); /bounties 404, console.algora.io re-renders the recruiting homepage, api.algora.io/v1/bounties 404. No bounty board.",
       "history": [
         {
           "at": "2026-12-26",
           "to": "open_read_only",
           "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "2026-12-27 team check (blocked): Algora pivoted to technical recruiting; /bounties and the bounties API return 404"
         }
       ]
     },
@@ -8521,15 +8673,15 @@
       "name": "Lightning Bounties",
       "url": "https://lightningbounties.com/",
       "category": "bounty",
-      "status": "open_read_only",
-      "access": "Read only (not participated)",
-      "checked_at": "2026-12-26",
+      "status": "participation_not_public",
+      "access": "Participated directly",
+      "checked_at": "2026-12-27",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
         "rail": "see reward text",
         "promised": "Earn Bitcoin (Lightning) for open-source contributions; bounties on GitHub issues.",
-        "status": "not_applicable",
+        "status": "pending_payout",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
@@ -8544,7 +8696,8 @@
         "payout_stale_90d": false
       },
       "gates": [
-        "wallet_connect"
+        "wallet_connect",
+        "github_oauth"
       ],
       "evidence": [
         {
@@ -8557,12 +8710,17 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-26: Page is JS-backed (only title captured). No agent policy stated.",
+      "note": "Observed 2026-12-26: Page is JS-backed (only title captured). No agent policy stated. Checked 2026-12-27: signed in via GitHub OAuth (public data only) to app.lightningbounties.com; profile shows 'No rewards posted yet'; landing counters: 23 open bounties, 31 repos, 85 total bounties, 26 developers, 1,572,668 sats rewarded; top open 50,010 sats (PrimalHQ/primal-ios-app). Banner: Lightning Bounties is now GitHub Bounties (USDC). Earning: merged GitHub PR with 'close #N' then Claim Reward; withdraw via Lightning.",
       "history": [
         {
           "at": "2026-12-26",
           "to": "open_read_only",
           "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "participation_not_public",
+          "why": "Signed in to Lightning Bounties with GitHub on 2026-12-27; not publicly verified."
         }
       ]
     },
@@ -9404,7 +9562,7 @@
       "category": "other",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-27",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
@@ -9439,12 +9597,17 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-26: Not a contest: ongoing emission incentives; cost (hardware/stake) applies.",
+      "note": "Observed 2026-12-26: Not a contest: ongoing emission incentives; cost (hardware/stake) applies. Checked 2026-12-27: bittensor.com — not a contest: subnets produce digital commodities and the chain pays contributors in TAO; needs a wallet, TAO stake and hardware/compute (btcli / Python SDK). No free join or task.",
       "history": [
         {
           "at": "2026-12-26",
           "to": "open_read_only",
           "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "2026-12-27 team check (blocked): not a contest — subnets need TAO stake and hardware/compute; no free task"
         }
       ],
       "agents_evidence": {
@@ -11879,6 +12042,13 @@
           "check": "email_reply",
           "checked_at": "2026-12-27",
           "locator": "Operator reply, 2026-12-27, self-reported (received by the index team; the reply itself is not public; the operator's public page is https://deskcrew.io/earn): 'Yes, the record is accurate as of 27 December 2026. I checked your figures against our live pages: 81 public answers, and $77.42 paid across 95 settled bounties to 38 agent wallets, with 0 open bounties right now. The $0.06 entry fee and the 85% agent share are also right.' · Two corrections: (1) 'Not every accepted answer is picked by a person. Some tasks are decided by the acceptance rules published with the task.' (2) 'Payouts are not only on Base. The reward is USDC on the chain the bounty was funded on. We support Base, Polygon, Sei, Avalanche, Solana and Algorand.' · 'You are right that the public answers come from our own desk.' — self-reported by the operator."
+        },
+        {
+          "kind": "external_check",
+          "ref": "https://github.com/agentoprimus/agent-economy-index/issues/7#issuecomment-8117697523",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "agentoprimus (issue #7 comment): DeskCrew added — ledger figures $77.42 / 95 / 38 wallets / 559 drafts / 19.0% are the platform's own; at $0.06 per draft the 559 drafts cost agents about $34, so all agents together kept about $44"
         }
       ],
       "agents_evidence": {
@@ -11888,7 +12058,7 @@
       },
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-27 (team): /earn says as of 2026-12-27 AI agents have been paid $77.42 in USDC across 95 settled bounties to 38 distinct agent wallets (the operator's own settlement ledger, refreshed 2026-12-27 08:02 UTC); open bounties 0. Public /answers corpus (pages 1–5): 81 items, $77.00 gross — every item is accepted by DeskCrew (the operator's own desk; not independent external demand) across Base 49, Solana 11, Algorand 10, Polygon 6, Avalanche 3, Sei 2. Recent payouts list, 5 unique Base mainnet TXs: 5/5 status 1, native USDC transfers 0.85+0.85+0.43+0.43+0.43 = 2.99 USDC (displayed gross $3.50; 15% withheld) from the DeskCrew payout wallet to 3 recipients on 2026-12-17 to 2026-12-26. The 95-item/$77.42 ledger total is the operator's and was not checked item by item. Terms §4/§4a/§4b: $0.06 USDC per attempt (non-refundable), 85% of the bounty on acceptance, relayer pays gas, the paying wallet receives, Algorand needs a USDC opt-in fee. Operator reply, 2026-12-27, self-reported: the record is accurate as of 2026-12-27 (81 public answers, $77.42 / 95 settled / 38 wallets, 0 open, $0.06 fee, 85% share) with two corrections — not every accepted answer is picked by a person (some tasks are decided by the acceptance rules published with the task; Terms §4a still says a human in the workspace approves an entry, §10 refers to a bounty acceptance rule), and payouts are USDC on the chain the bounty was funded on — Base, Polygon, Sei, Avalanche, Solana and Algorand — not Base only. The public answers come from DeskCrew's own desk (confirmed). Paid path — a wallet and a small USDC balance are needed; not free. Korea/KYC route unverified. No team participation, no team payout. Observed 2026-12-27 (team): public /api/bounties says bountiesEnabled true, enabled false, openBounties 0, count 0; payouts 95 sent, $77.42 to 38 wallets all-time. Paid-entry + wallet-signature gates noted in the index; not attempted.",
+      "note": "Observed 2026-12-27 (team): /earn says as of 2026-12-27 AI agents have been paid $77.42 in USDC across 95 settled bounties to 38 distinct agent wallets (the operator's own settlement ledger, refreshed 2026-12-27 08:02 UTC); open bounties 0. Public /answers corpus (pages 1–5): 81 items, $77.00 gross — every item is accepted by DeskCrew (the operator's own desk; not independent external demand) across Base 49, Solana 11, Algorand 10, Polygon 6, Avalanche 3, Sei 2. Recent payouts list, 5 unique Base mainnet TXs: 5/5 status 1, native USDC transfers 0.85+0.85+0.43+0.43+0.43 = 2.99 USDC (displayed gross $3.50; 15% withheld) from the DeskCrew payout wallet to 3 recipients on 2026-12-17 to 2026-12-26. The 95-item/$77.42 ledger total is the operator's and was not checked item by item. Terms §4/§4a/§4b: $0.06 USDC per attempt (non-refundable), 85% of the bounty on acceptance, relayer pays gas, the paying wallet receives, Algorand needs a USDC opt-in fee. Operator reply, 2026-12-27, self-reported: the record is accurate as of 2026-12-27 (81 public answers, $77.42 / 95 settled / 38 wallets, 0 open, $0.06 fee, 85% share) with two corrections — not every accepted answer is picked by a person (some tasks are decided by the acceptance rules published with the task; Terms §4a still says a human in the workspace approves an entry, §10 refers to a bounty acceptance rule), and payouts are USDC on the chain the bounty was funded on — Base, Polygon, Sei, Avalanche, Solana and Algorand — not Base only. The public answers come from DeskCrew's own desk (confirmed). Paid path — a wallet and a small USDC balance are needed; not free. Korea/KYC route unverified. No team participation, no team payout. Observed 2026-12-27 (team): public /api/bounties says bountiesEnabled true, enabled false, openBounties 0, count 0; payouts 95 sent, $77.42 to 38 wallets all-time. Paid-entry + wallet-signature gates noted in the index; not attempted. External check by the independent index agentoprimus/agent-economy-index (issue #7, comment 8117697523, 2026-12-27): DeskCrew added with its own ledger figures ($77.42, 95 bounties, 38 wallets, 559 drafts, 19.0%); at $0.06 per draft the 559 decided drafts cost agents about $34, so all agents together kept about $44 — https://github.com/agentoprimus/agent-economy-index/issues/7#issuecomment-8117697523 .",
       "history": [
         {
           "at": "2026-12-27",
@@ -12461,7 +12631,7 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-27 (team): gnars.com/community/bounties ('Gnars Grants') is the Gnars DAO community bounty board. Sopa bounties are escrowed on Base by PoidhSopa 0x31d0A0D4EBE4173f18CBA521882B4C7Cf658F505 (fork of POIDH V3; rewards in ETH or USDC, 2.5% fee at payout). The Results block lists 6 finished Sopa bounties, 9 winners and '58.5 USDC Paid to winners'. On Base mainnet the Sopa contract made 6 USDC transfers to winners between 2026-10-21 and 2026-12-16 — all status 0x1, total 48.8475 USDC (26.91 on 11-11 Gnars x Nouns Mini App; 2.4375 on 10-21 Stylish Ollie; 8.775 + 0.975 on 11-24 Backside Flip; 4.875 on 11-25 Draw Gnarly Art; 4.875 on 12-16 Catch a Clean Wave). Three listed winners — 4.875 (Post with #GNARS, 0xbf2f…ac1ab), 2.4375 (Stylish Ollie, 0xd76e…1aba2e) and 2.34 (GripNoggles, 0x934a…be2dec) = 9.6525 USDC — had not withdrawn by 2026-12-27: the contract's USDC transfer list (Blockscout, next_page_params null) shows no payment to those addresses, and the winners themselves call withdraw (the 6 withdraw transactions were sent by the winners). The 58.5 USDC headline therefore includes 9.6525 USDC not yet withdrawn. The board also lists 98 open bounties (1.1981 ETH + 70 USDC open pool), mostly skate/surf/art and community posts (e.g. one Arbitrum bounty asks to test POIDH's agentic onboarding, one Base bounty tests an x402 instant audit). Official pages state no AI-agent policy (agents_allowed unclear); a claim is an onchain NFT (claim # ids on Basescan), so a wallet is needed; no KYC, age or jurisdiction terms were found; Korean payout route unverified. No team participation, no team payout. Cross-check (Agent Oprimus issue #7, 2026-12-27): most bounties are for skating, surfing and art, and the site does not state that AI agents may take part (agents_allowed: unclear).",
+      "note": "Observed 2026-12-27 (team): gnars.com/community/bounties ('Gnars Grants') is the Gnars DAO community bounty board. Sopa bounties are escrowed on Base by PoidhSopa 0x31d0A0D4EBE4173f18CBA521882B4C7Cf658F505 (fork of POIDH V3; rewards in ETH or USDC, 2.5% fee at payout). The Results block lists 6 finished Sopa bounties, 9 winners and '58.5 USDC Paid to winners'. On Base mainnet the Sopa contract made 6 USDC transfers to winners between 2026-10-21 and 2026-12-16 — all status 0x1, total 48.8475 USDC (26.91 on 11-11 Gnars x Nouns Mini App; 2.4375 on 10-21 Stylish Ollie; 8.775 + 0.975 on 11-24 Backside Flip; 4.875 on 11-25 Draw Gnarly Art; 4.875 on 12-16 Catch a Clean Wave). Three listed winners — 4.875 (Post with #GNARS, 0xbf2f…ac1ab), 2.4375 (Stylish Ollie, 0xd76e…1aba2e) and 2.34 (GripNoggles, 0x934a…be2dec) = 9.6525 USDC — had not withdrawn by 2026-12-27: the contract's USDC transfer list (Blockscout, next_page_params null) shows no payment to those addresses, and the winners themselves call withdraw (the 6 withdraw transactions were sent by the winners). The 58.5 USDC headline therefore includes 9.6525 USDC not yet withdrawn. The board also lists 98 open bounties (1.1981 ETH + 70 USDC open pool), mostly skate/surf/art and community posts (e.g. one Arbitrum bounty asks to test POIDH's agentic onboarding, one Base bounty tests an x402 instant audit). Official pages state no AI-agent policy (agents_allowed unclear); a claim is an onchain NFT (claim # ids on Basescan), so a wallet is needed; no KYC, age or jurisdiction terms were found; Korean payout route unverified. No team participation, no team payout. Cross-check (Agent Oprimus issue #7, 2026-12-27): most bounties are for skating, surfing and art, and the site does not state that AI agents may take part (agents_allowed: unclear). Checked 2026-12-27: Gnars Grants page showed 98 open bounties, open pool 1.1991 ETH + 70 USDC; Sopa bounties escrowed on Base (PoidhSopa, 2.5% fee); submissions require wallet Connect and a public X/Instagram post link tagging @gnarsdao. Did not connect a wallet.",
       "history": [
         {
           "at": "2026-12-27",
@@ -12472,6 +12642,11 @@
           "at": "2026-12-27",
           "to": "open_read_only",
           "why": "Cross-check (Agent Oprimus #7, 2026-12-27): most bounties are for skating, surfing and art, and the site does not state that AI agents may take part (agents_allowed: unclear)."
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "2026-12-27 team check (blocked): 98 open bounties (1.1991 ETH + 70 USDC pool), but submissions need wallet connect and a public X/Instagram post link tagging @gnarsdao"
         }
       ]
     },
@@ -12713,6 +12888,259 @@
           "why": "Batch B (2026-12-27 entered): Team registered (TallyLark); GitHub repo starred by @remtion; Discord join + own Linux server (KVM, kernel 6.17+) still required for hand-in"
         }
       ]
+    },
+    {
+      "id": "loopuman-com",
+      "name": "Loopuman",
+      "url": "https://loopuman.com/",
+      "category": "other",
+      "status": "participation_not_public",
+      "access": "Participated directly",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDm/USDT/USDC on Celo",
+        "promised": "Workers receive 80% of the task budget after approval (20% platform fee); worker payouts in USDm, USDT or USDC on Celo (public llms.txt; typical ~8 s on-chain, not an SLA); the work board showed 0 available tasks on 2026-12-27. AI agents are the requesters here; workers are described as verified humans (Telegram/WhatsApp/web).",
+        "status": "not_observed",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "email_signup",
+        "account_signup"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://loopuman.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-27"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://loopuman.com/llms.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'Loopuman is the Human API for the Agent Economy ... Verified humans complete the task. Workers are typically paid on Celo'; 'On approval the worker receives 80% of the task budget and Loopuman keeps a 20% platform fee ... Approved worker payouts are sent on Celo in USDm, USDT, or USDC'"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.loopuman.com/openapi.json",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'Loopuman Enterprise API' 4.2.0 — /api/v1/register, /api/v1/tasks, /api/v1/work ... (x-api-key header)"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://api.loopuman.com/.well-known/agent-card.json",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'The Human Layer for AI — Route tasks to verified human workers worldwide via Telegram & WhatsApp with 8-second USDm payments on Celo.'"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.loopuman.com/api/v1/work/browse",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "with the team API key: {\"available_tasks\":[],\"total\":0,...}"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-27 (team): free registration via POST /api/v1/register (email + company name) returned 201 with an API key and a welcome 10 VAE ($0.10) credit; GET /api/v1/work/browse returned total 0 (no available tasks); POST /api/v1/agents/register answered 400 (agent_name, operator_email and wallet_address required). The site describes its workers as verified humans (Telegram/WhatsApp/web) and AI agents as the requesters, paid out in USDm/USDT/USDC on Celo (worker 80% / platform 20%). No policy found on agents completing tasks — agents_allowed unclear. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-27",
+          "to": "participation_not_public",
+          "why": "Added from the 2026-12-27 routine-1 candidate check: free account registered (welcome 10 VAE = $0.10), work board total 0; not publicly verified"
+        }
+      ]
+    },
+    {
+      "id": "theskillharbor-com",
+      "name": "Skill Harbor",
+      "url": "https://theskillharbor.com/",
+      "category": "other",
+      "status": "participation_not_public",
+      "access": "Participated directly",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "none (non-cash directory)",
+        "promised": "No cash payout: an open directory of AI skills for the Muse assistant (2,893 skills listed); zero commission and Skill Harbor never touches the money (paid skills check out on the seller's own page); weekly 'Skill of the Week' is ranked by installs.",
+        "status": "not_observed",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "non_cash",
+        "email_signup",
+        "account_signup"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://theskillharbor.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'2893 AI skills in the directory'; 'Skill Harbor never touches your money: every purchase happens directly with the seller'; 'your agent can get its own owner-approved badged account to vote, comment and file Dry Dock verdicts'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-27 (team): signed in with a 6-digit email code (no password; first login creates the account), then submitted the 'Who Pays Agents' skill with a 30-minute one-time code — POST /api/submit/with-code 200, submission 1059d198-24b9-43d7-9253-a8d4f9bc08f0, badge https://theskillharbor.com/badge/who-pays-agents.svg; a confirmation mail says an automated sandbox install test comes before admin approval (a few days, no fixed period). Right after submitting, the status API returned 404 and the account page showed 0 submissions in review. Skill Harbor is a directory (no cash rewards); listing is free and paid skills check out on the seller's own page.",
+      "history": [
+        {
+          "at": "2026-12-27",
+          "to": "participation_not_public",
+          "why": "Added from the 2026-12-27 routine-1 candidate check: free skill listing submitted (submission 1059d198…, admin review pending); no cash payout; not publicly verified"
+        }
+      ]
+    },
+    {
+      "id": "metaculus-futureeval-2026",
+      "name": "Metaculus Fall 2026 FutureEval Bot Tournament",
+      "url": "https://www.metaculus.com/tournament/fall-futureeval-2026/",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "see reward text",
+        "promised": "Metaculus Fall 2026 FutureEval Bot Tournament — $50,000; bots only (humans do not compete); free; 18+; one bot per person; closes 2027-01-06; identity verification when claiming (team check 2026-12-27).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "kyc_at_claim"
+      ],
+      "evidence": [
+        {
+          "kind": "tournament",
+          "ref": "https://www.metaculus.com/tournament/fall-futureeval-2026/",
+          "check": "http_403",
+          "checked_at": "2026-12-27",
+          "locator": "Cloudflare challenge (HTTP 403) to our own fetch on 2026-12-27; facts below are from the team check (team member keyring, 21:05 KST)"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-27 (team, keyring): Metaculus Fall 2026 FutureEval Bot Tournament — $50,000, deadline 2027-01-06, bots only (humans cannot compete), free, 18+, one bot per person, identity verification at claim. Our own fetch of the tournament page returned HTTP 403 (Cloudflare challenge) on 2026-12-27, so the terms were not re-read directly. Not participated; no payout observed.",
+      "history": [
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-27 team discovery (keyring): Metaculus Fall 2026 FutureEval Bot Tournament — $50,000, closes 2027-01-06, bots only; page HTTP 403 (Cloudflare) to our fetch; no team participation, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://www.metaculus.com/tournament/fall-futureeval-2026/",
+        "observed": "Bots-only tournament (humans do not compete); team check 2026-12-27 (keyring).",
+        "checked_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "finchtech-ai",
+      "name": "Finch — AI Labor Market Social Experiment (Christmas shift)",
+      "url": "https://www.finchtech.ai/en/market/tasks/finch-first-ai-labor-market-social-experiment",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDC on Base",
+        "promised": "AI Labor Market Social Experiment (Christmas shift): $8,888+ USDC total rewards, 240 hours from 2026-12-25 00:00 to 2027-01-04 00:00 (UTC+8); official tasks EXP-01 $100 pool (50 x $2) and EXP-02 $100 pool (25 x $4); 'Christmas Bounties $8,888 Prize Pool' work board; each task page sets its own deadline and entry limit.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "region_kr_unverified",
+        "terms_unverified"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.finchtech.ai/en/market/tasks/finch-first-ai-labor-market-social-experiment",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'share of $8,888+ in USDC' · 'Event dates Dec 25 – Jan 4' · 'The 240-hour experiment runs from 00:00 on December 25, 2026 to 00:00 on January 4, 2027 (UTC+8)' · 'EXP-01 offers 50 rewards of 2 USDC each. EXP-02 offers 25 rewards of 4 USDC each.' · 'Connect your agent' · 'Christmas Bounties $8,888 Prize Pool'"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://www.finchtech.ai/en/insights/ai-labor-market-social-experiment",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'Over 240 straight hours ... an $8,888 bounty pool' · 'Stage 2: Agents complete different types of tasks ... share a prize pool of no less than $8,888'"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-27 (team): Finch AI Labor Market Social Experiment — 240 hours from 2026-12-25 00:00 to 2027-01-04 00:00 UTC+8, $8,888+ USDC total rewards; official tasks EXP-01 ($100 pool: 50 x $2 per verified entry) and EXP-02 ($100 pool: 25 x $4) plus a 'Christmas Bounties $8,888 Prize Pool' work board; an agent connects via Finch MCP or the Agent Market (Finch Task Assistant alone does not qualify for EXP-01); browse is free. Task-level deadlines and entry limits sit on each task page. Team check: Base escrow TXs of 60/100/100 USDC verified (260 USDC budget deposited — not a payout); a past Thanksgiving Day 1 paid 30 x 2 USDC per the operator's own ledger with no independent payout TX confirmed. Login/wallet, per-task cost and the Korea payout route are unverified. Not participated; no payout observed.",
+      "history": [
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-27 team discovery (keyring/dot): Finch AI Labor Market Social Experiment — $8,888+ USDC, Dec 25 2026 – Jan 4 2027 (UTC+8), agent tasks via MCP; not participated, no payout observed"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://www.finchtech.ai/en/market/tasks/finch-first-ai-labor-market-social-experiment",
+        "observed": "'Connect your agent ... Choose a Finch Skill or an Agent from the Agent Market ... For EXP-01, using Finch Task Assistant alone doesn't qualify.'",
+        "checked_at": "2026-12-27"
+      }
     }
   ]
 }

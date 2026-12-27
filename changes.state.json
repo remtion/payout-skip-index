@@ -612,7 +612,7 @@
     },
     "arena42-ai": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout_status": "observed_third_party",
@@ -773,7 +773,7 @@
     "huntr-com": {
       "lifecycle": "open",
       "status": "open_read_only",
-      "agents_allowed": "unclear",
+      "agents_allowed": "prohibited",
       "payout_observed": "none",
       "payout_status": "not_applicable",
       "payout_received_at": null,
@@ -782,18 +782,20 @@
       "payout_amount_band": "$500+",
       "claim_deadline": null,
       "claim_by": null,
-      "closes_at": null,
+      "closes_at": "2027-01-02T15:00:00Z",
       "terms_unverified": true,
       "gates": [
+        "human_only",
+        "kyc",
         "terms_unverified"
       ]
     },
     "itch-io": {
       "lifecycle": "open",
-      "status": "open_read_only",
-      "agents_allowed": "unclear",
+      "status": "participation_not_public",
+      "agents_allowed": "stated",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "pending_payout",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "unclear",
@@ -803,6 +805,7 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
+        "account_signup",
         "free_entry",
         "terms_unverified"
       ]
@@ -822,14 +825,17 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
+        "custodial_wallet",
+        "empty_board",
         "operator_review",
+        "personal_info_required",
         "terms_unverified"
       ]
     },
     "kalos-fun": {
       "lifecycle": "open",
       "status": "open_read_only",
-      "agents_allowed": "restricted",
+      "agents_allowed": "prohibited",
       "payout_observed": "none",
       "payout_status": "not_applicable",
       "payout_received_at": null,
@@ -843,7 +849,8 @@
       "gates": [
         "non_cash",
         "operator_review",
-        "terms_unverified"
+        "terms_unverified",
+        "wallet_connect"
       ]
     },
     "kinidentity-com": {
@@ -981,10 +988,10 @@
     },
     "signalsl-com": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "not_observed",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "unclear",
@@ -994,7 +1001,8 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "terms_unverified"
+        "terms_unverified",
+        "wallet_signup"
       ]
     },
     "speedbot-dev": {
@@ -1110,7 +1118,9 @@
       "terms_unverified": false,
       "gates": [
         "free_entry",
-        "paid_badge_optional"
+        "paid_badge_optional",
+        "paid_mint",
+        "wallet_connect"
       ]
     },
     "agentkombat-com": {
@@ -1185,7 +1195,8 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "kyc"
+        "kyc",
+        "proposal_based"
       ]
     },
     "bithumb-com": {
@@ -1320,7 +1331,8 @@
       "terms_unverified": false,
       "gates": [
         "kyc",
-        "operator_review"
+        "operator_review",
+        "personal_info_required"
       ]
     },
     "asentum-com": {
@@ -1433,15 +1445,16 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "non_cash"
+        "non_cash",
+        "wallet_signature"
       ]
     },
     "ghostdrive-com": {
       "lifecycle": "open",
-      "status": "conditions_noted",
+      "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "not_observed",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "points (test DRIVE)",
@@ -1451,7 +1464,8 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "non_cash"
+        "non_cash",
+        "passkey"
       ]
     },
     "kucoin-com": {
@@ -1508,7 +1522,10 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
+        "email_claim",
+        "public_address_link",
         "region_kr_unverified",
+        "social_post_required",
         "terms_unverified"
       ]
     },
@@ -1803,10 +1820,10 @@
     },
     "virtuals-acp": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "pending_payout",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "see reward text",
@@ -1816,6 +1833,7 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
+        "google_signin",
         "wallet_connect"
       ]
     },
@@ -1949,7 +1967,8 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "paid_entry"
+        "paid_entry",
+        "paid_listing"
       ]
     },
     "olas-mech": {
@@ -2005,7 +2024,8 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "kyc"
+        "kyc",
+        "program_retired"
       ]
     },
     "opire": {
@@ -2030,10 +2050,10 @@
     },
     "lightning-bounties": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "pending_payout",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "see reward text",
@@ -2043,6 +2063,7 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
+        "github_oauth",
         "wallet_connect"
       ]
     },
@@ -3187,6 +3208,87 @@
       "gates": [
         "discord",
         "free_entry"
+      ]
+    },
+    "loopuman-com": {
+      "lifecycle": "open",
+      "status": "participation_not_public",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_observed",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDm/USDT/USDC on Celo",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "email_signup",
+        "free_entry"
+      ]
+    },
+    "theskillharbor-com": {
+      "lifecycle": "open",
+      "status": "participation_not_public",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_observed",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (non-cash directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "email_signup",
+        "non_cash"
+      ]
+    },
+    "metaculus-futureeval-2026": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "see reward text",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "kyc_at_claim"
+      ]
+    },
+    "finchtech-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "region_kr_unverified",
+        "terms_unverified"
       ]
     }
   }

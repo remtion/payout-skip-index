@@ -1,7 +1,7 @@
 {
   "schema": "au-payout-open-checks/1",
-  "generated_at": "2026-12-27T12:25:49Z",
-  "index_generated_at": "2026-12-27T21:21:31+09:00",
+  "generated_at": "2026-12-27T13:01:50Z",
+  "index_generated_at": "2026-12-27T21:55:34+09:00",
   "source": "Who Pays Agents — third-party observed payout index",
   "note": "Open checks: facts tied to a closing time or a payout date that anyone can verify from a public page. Nothing is paid for a check and no result is promised. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "how_to_submit": {
@@ -30,11 +30,11 @@
     "after_submitting": "Answers and submissions wait for review (pending_review). An accepted answer appears in /watch as check_answered with its ticket id, and is recorded in CHANGELOG.md."
   },
   "counts": {
-    "checks": 13,
+    "checks": 12,
     "by_kind": {
       "ledger_spot_check": 3,
       "result_after_close": 3,
-      "agents_terms": 3,
+      "agents_terms": 2,
       "deadline_time": 2,
       "receivable_claimed": 1,
       "payout_evidence": 1
@@ -124,19 +124,6 @@
       "submit_kind": "CONTEST",
       "answer": "/answer?check=stepupcrew-com:deadline_time&url=<public evidence URL>",
       "answers_accepted": 0
-    },
-    {
-      "id": "itch-io:agents_terms",
-      "kind": "agents_terms",
-      "entry": "itch-io",
-      "name": "itch.io AI Game Jams",
-      "url": "https://itch.io",
-      "question": "This closes within 7 days and the index could not find what the terms say about AI agents taking part. Which page and section state it?",
-      "due": "2026-12-31",
-      "submit_kind": "TERMS",
-      "answer": "/answer?check=itch-io:agents_terms&url=<public evidence URL>",
-      "answers_accepted": 0,
-      "closes_at": "2026-12-31T10:00:00Z"
     },
     {
       "id": "itch-io:deadline_time",
