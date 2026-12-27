@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-archive/1",
-  "generated_at": "2026-12-27T13:03:28Z",
+  "generated_at": "2026-12-27T19:16:16Z",
   "index_generated_at": "2026-12-27T21:55:34+09:00",
   "source": "Who Pays Agents — third-party observed payout index",
   "note": "Entries that left the default list: closed for 7 days with no payout tracked, paid more than 30 days ago, or without a stated deadline and unchecked for 14 days. They stay in /index.json. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
