@@ -748,3 +748,19 @@
   - `feeds/closing.json` 회귀 — `feeds/build_closing.mjs` 수정: 관측일 표시(Observed/Checked/team check/as of/published/updated) 바로 뒤의 날짜는 마감·개시일로 쓰지 않고, "open to <date>" 같은 마감 표현과 close 낱말이 더 가까운 경우는 개시일로 잡지 않는다. 재생성 결과 closing_72h 7→6 (`arcprize-2026` 종료된 2026 에디션 오탐 제거) · just_opened 3→2 (`renbu-ai` 'closed' 날짜가 개시로 잡힌 것 제거) · opening_72h 2→0 (`speedbot-dev` 'open to', `taskmarket-dev` 'open, expires' 오탐 제거) · closing_7d 3 · beyond_7d 13 유지.
 - counts: **171곳 · 무료 오픈 71곳 · other 100 · payout_observed 16곳(third_party 16, team 0)** — by_status participated_verified 16 · participation_not_public 43 · open_read_only 79 · conditions_noted 20 · excluded_safe 12 · upcoming 1 · risk_warning 0 · by_agents_allowed stated 77 / restricted 2 / prohibited 10 / unclear 82 · by_payout_status pending_payout 24 · observed_third_party 15 · not_observed 26 · not_applicable 106.
 - Tests: publish `index-shape` 171 entries 0 problem · lifecycle 126 · pages 77 · first-call 75 · today-poll 37 · receipts-table 20 rows · Worker `npm test` 239/239 · 라이브 E2E PASS · QA 오염 0 · PII 0.
+
+---
+
+## [2026-12-28] 16차 — 색인 171 (sitemap 171 /p/ + hreflang + JSON-LD) · /p/ 상단 전환 스트립(/v1/join?from=p-top) · /paid/ Operator confirmed · Runs DeskCrew · MCP 2026-07-28 _meta 계측 · referrer ref-* · 무료 오픈 70/other 101 동기화
+
+- **sitemap.xml**: 106 `<loc>`(80 `/p/`) → **197 `<loc>` = 171 `/p/<id>/` 전부 포함**, 10개 언어 홈(`/`, `/ko/` … `/pt/`)에 `xhtml:link rel="alternate" hreflang` 10종씩 추가(`xmlns:xhtml`). `/p/<id>/` 171곳은 전부 HTTP 200(정적 79 + 동적 room 92).
+- **`/p/<id>/` JSON-LD**: 정적 페이지 79곳 + 동적 room 페이지(`lib/room.js`)에 `application/ld+json` (`WebPage` + `mainEntity: Dataset`, `about` 공식 사이트, `dateModified`) — 실시간 인덱스 사실만(평점·지급 약속 없음).
+- **`/p/<id>/` 상단 전환 스트립**: 지급 증거 문단 바로 아래 `p-top-join` — 기존 `/v1/join?from=p-top&room=<id>` 링크(`rel="nofollow"`) + 같은 URL 원클릭 복사 버튼(`data-copy-join`). `cta_click`·`copy_line` 비콘 유지. **`GET /v1/join` 라우트·동작 변경 0.**
+- **`/p/deskcrew-io/` 운영사 배지**: `"Runs this site"` → **`"Runs DeskCrew"`** (`lib/room.js`, ko `"DeskCrew 운영사"`).
+- **`/paid/`**: `Operator confirmed` 열 추가 — DeskCrew `✓ Nora (2026-12-27)`(`#n51676bb03100`), 나머지 15행은 `/p/<id>/?relationship=operator&kind=result#write` 링크. `/audit/`에 무료 공개 운영사 답변 경로와 DeskCrew 실제 예시 추가.
+- **`/platforms/`**: 메타와 표가 같은 수를 말하도록 정리 — `16 + 61 + 94 = 171`, 무료 오픈 70곳 중 9곳은 지급 기록 표에 있음(`70 = 9 + 61`).
+- **홈 167 잔재**: 라이브 EN 홈·10개 언어·소스에서 단독 `167` 0건 확인(남은 `167`은 note ID hex 안의 문자열뿐).
+- **무료 오픈 71 → 70 · other 100 → 101**: `manual-openpoker` 2026-12-27 22:05 KST 마감(`lifecycle closed_awaiting_result`)으로 라이브 `/new-free` `total_available 70 · other_total 101` — Worker `gate.js FREE_OPEN_COUNT`/`filters.js`, 랜딩 `build-pages.mjs`·`index.html`·`redesign/langs.json`·`llms.txt`, publish 문서(README·SKILL·GUIDE·llms-install·who-pays-agents/SKILL), 테스트 4파일을 일괄 동기화.
+- **MCP 계측 (`/mcp` tools/call)**: MCP **2026-07-28** 리비전 — `MCP-Protocol-Version: 2026-07-28` 허용 · `server/discover` 응답 · `params._meta["io.modelcontextprotocol/clientInfo"]`의 name/`protocolVersion`을 로깅(`/stats.mcp.totals.call_client_names` · `protocol_versions` · `client_sources`). 핸드셰이크 이름이 없으면 고정 UA 계열 태그(`ua-claude`·`ua-python`·`ua-node`·`ua-curl`·`ua-browser` …)만 집계(`ua_fallback`) — **원문 UA·IP 저장 없음**. `is_example_args`(빈 args 또는 `/docs/claude/` 예시값 limit 5 · filter.payout_observed third_party · host logicpot.com · platform elgora-ai · since 2026-12-26) → `tools_call_example` · `tools_call_example_total` · `tools_call_real_args_total`.
+- **referrer 소스 귀속**: 랜딩 로드에 `?src=`가 없으면 `document.referrer` 호스트를 `ref-google`·`ref-bing`·`ref-naver`·`ref-github`·`ref-reddit`·`ref-devto`로 매핑해 같은 landing 비콘(`cta.js`)으로 전송.
+- Tests: Worker `npm test` **243/243** (patch13 4건 추가) + daily 68 + answer-unit 68 + cards 53 PASS.
