@@ -627,3 +627,16 @@
 - **MCP `prompts` 2개 (`/mcp`)** — `prompts/list`·`prompts/get` 지원, `initialize.capabilities.prompts`. **`wpa-today`**(오늘의 무료 3곳·실지급 3곳·72h 마감 요약 — `wpa_list_free_contests`·`wpa_search_platforms`·`wpa_get_changes` 호출 안내) · **`wpa-check`**(argument `platform`, `wpa_get_platform`·`wpa_get_changes` 로 지급·조건·마감·변경 점검). 기존 읽기 전용 도구 4개·별칭 유지.
 - **허수 제외 visitors ("허수 빼줘")** — D1 counters 전환(2026-12-27 09:19 KST) 이후 `visitors` 테이블은 클래스 `browser`·`agent_user`·`agent_script` 만 기록한다. `/stats.visitors` 의 **`external_total`·`external_today`·`by_day` 를 clean(D1) 값으로 변경** (712 → 18 · 오늘 168 → 18), `filtered_visitors`·`clean_since`·`clean_classes`·`excluded_classes`·`real`(funnel.real 기준 browser+agent 세션) 필드 추가. 전환 이전 KV `day:YYYY-MM-DD` 기록(16-hex 해시만, crawler/prefetch_dc/unknown 구분 불가)은 추정·삭제 없이 `legacy_unclassified`(total 702 · today 155 · by_day)로 분리 보관.
 - Tests: Worker `npm test` **205/205** (+ 신규 `tests/patch7.test.mjs` 7건) · 랜딩 빌드 OK · 라이브 E2E 통과.
+---
+
+## [2026-12-27] 9차 — 팀 글 오분류 정정(post-web→team-web)·/p/ CTA 결과형·운영사 줄·홈 마감 행·cta_by_path 슬래시·MCP 계측·캘린더 호환
+
+- **웹 폼 팀 글 식별 (P0)** — `POST /v1/posts` 무토큰(웹 폼) 글의 계정은 그동안 `source: post-web` 으로 생겨 `independent`/`operator` 배지로 남았다 — 진짜 외부인 글 0건, `post-web` 7계정 모두 팀이 익명 폼으로 쓴 글/계정이었다. 이제 ① `relationship: "team"` ② 본문이 `WPA team note…`·`Internal team test…`·`Dot, WPA team audit…` 로 시작 ③ 등록된 팀 해시(`team:hashes`) 또는 같은 방문자 해시의 팀웹 표시(D1 counter `tw.<hash16>`, KV 쓰기 0) 중 하나면 `badge: team`, 새 계정은 `source: team-web`(외부 가입 집계에서 제외). `funnel.posts.outside` = 진짜 외부인 글 0건.
+- **`/p/<id>/` CTA 문구** — `Track <name> — get a free token` → `Get notified when <name> posts a new bounty or pays again` (ko `{name} 새 바운티·재지급 알림 받기`). track-lead·track-sub 의 "free token" 문구 제거, `/paid/`·`/changes/` 버튼도 결과형.
+- **첫 화면 운영사 줄** — h1 바로 아래 `Run this platform? → Confirm this record · Copy badge · Reply as operator` (correction-or-dispute 이슈 폼 미리 채운 링크 · `/p/<id>/badge/` · `/p/<id>/?relationship=operator&kind=result#write`; talk.js 가 relationship 을 미리 선택).
+- **홈 마감 지난 행 정리** — 빌드 시 `data-until` 이 지난 행(AgentPit 12/26·Renbu 12/25)과 같은 스냅샷 피드 항목을 제거(행 수 문구 자동), Rolling 플랫폼 카드는 `Get new bounty alerts`(10개 언어 `pickWatchNew`), 마감 있는 곳만 `Get deadline alerts`.
+- **`cta_by_path` 끝 슬래시 정규화** — `/p/elgora-ai` 와 `/p/elgora-ai/`, `/ko` 와 `/ko/` 를 한 행으로 합산.
+- **MCP 계측** — `/stats.mcp.totals` 에 `tools_list`·`prompts_list`·`prompts_get` (총계 + `by_class` scanner·agent·other·unknown, `client_classes` 행에도). 분류는 initialize 의 `clientInfo.name` 을 같은 일일 방문자 id(D1 counter `m.k.<hash>.<class>`)로 이어 받는다. `other` 중 census·index·directory·tracker·radar·observatory·benchmark·collector 이름은 scanner 로.
+- **`wpa_get_platform` 인자 없이 호출** — 에러 대신 실제 예시 1건 + 주요 id 5개(`example`, `main_ids`, `call`) 안내 (inputSchema 의 host 를 선택으로).
+- **캘린더 호환** — `/me/<read_key>/deadlines.ics` 는 Google-Calendar-Importer·FeedFetcher-Google·CalendarAgent·iPhone Safari·Googlebot 등 모든 캘린더 UA 에 200 text/calendar. 이벤트 URL·설명 링크에 `?src=cal`, `/me` 에 **Add to Google Calendar / Google 캘린더에 추가** 버튼(+ `keep_updated.google_calendar_url`).
+- Tests: Worker `npm test` **210/210** (+ `tests/patch8.test.mjs` 5건).
