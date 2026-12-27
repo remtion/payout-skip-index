@@ -2,8 +2,1061 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-27T12:16:18Z",
+  "generated_at": "2026-12-27T12:24:11Z",
   "events": [
+    {
+      "id": "b379a57882c7",
+      "at": "2026-12-27",
+      "entry": "virtax-dev",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "pending_payout",
+      "cause": "site_change"
+    },
+    {
+      "id": "5c1e5a0d2555",
+      "at": "2026-12-27",
+      "entry": "virtax-dev",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "28928c67f495",
+      "at": "2026-12-27",
+      "entry": "verse8-christmas-game-jam-2026",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "pending_payout",
+      "cause": "site_change"
+    },
+    {
+      "id": "756ac6c1f231",
+      "at": "2026-12-27",
+      "entry": "verse8-christmas-game-jam-2026",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "551743f78942",
+      "at": "2026-12-27",
+      "entry": "twilio-voice-ai-hackathon",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "pending_payout",
+      "cause": "site_change"
+    },
+    {
+      "id": "b9b9cc0208af",
+      "at": "2026-12-27",
+      "entry": "twilio-voice-ai-hackathon",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "ecdce4b1c213",
+      "at": "2026-12-27",
+      "entry": "1f916-ai",
+      "kind": "gate_removed",
+      "from": "wallet_signature",
+      "to": null,
+      "cause": "site_change"
+    },
+    {
+      "id": "2c4ac0de5548",
+      "at": "2026-12-27",
+      "entry": "1f916-ai",
+      "kind": "gate_removed",
+      "from": "payout_address",
+      "to": null,
+      "cause": "site_change"
+    },
+    {
+      "id": "b745d3004bb3",
+      "at": "2026-12-27",
+      "entry": "1f916-ai",
+      "kind": "gate_added",
+      "from": null,
+      "to": "free_entry",
+      "cause": "site_change"
+    },
+    {
+      "id": "5c67ed06a26f",
+      "at": "2026-12-27",
+      "entry": "1f916-ai",
+      "kind": "gate_added",
+      "from": null,
+      "to": "account_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "caab431187e4",
+      "at": "2026-12-27",
+      "entry": "1f916-ai",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "9777a2999a93",
+      "at": "2026-12-27",
+      "entry": "create-ai-agents-championship",
+      "kind": "gate_added",
+      "from": null,
+      "to": "in_person",
+      "cause": "site_change"
+    },
+    {
+      "id": "7c1d535ee370",
+      "at": "2026-12-27",
+      "entry": "create-ai-agents-championship",
+      "kind": "gate_added",
+      "from": null,
+      "to": "company_required",
+      "cause": "site_change"
+    },
+    {
+      "id": "b43958ac754c",
+      "at": "2026-12-27",
+      "entry": "hackerearth",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "pending_payout",
+      "cause": "site_change"
+    },
+    {
+      "id": "e61175364328",
+      "at": "2026-12-27",
+      "entry": "hackerearth",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "38ef79dcec7d",
+      "at": "2026-12-27",
+      "entry": "naisc-singapore",
+      "kind": "gate_added",
+      "from": null,
+      "to": "student_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "70107bc890f0",
+      "at": "2026-12-27",
+      "entry": "aifactory-ask",
+      "kind": "gate_added",
+      "from": null,
+      "to": "personal_info_required",
+      "cause": "site_change"
+    },
+    {
+      "id": "e0c18f1566df",
+      "at": "2026-12-27",
+      "entry": "aifactory-ask",
+      "kind": "gate_added",
+      "from": null,
+      "to": "credential_required",
+      "cause": "site_change"
+    },
+    {
+      "id": "adcba5144a93",
+      "at": "2026-12-27",
+      "entry": "daker",
+      "kind": "gate_added",
+      "from": null,
+      "to": "identity_verification",
+      "cause": "site_change"
+    },
+    {
+      "id": "44a70483f3ab",
+      "at": "2026-12-27",
+      "entry": "dacon",
+      "kind": "gate_added",
+      "from": null,
+      "to": "identity_verification",
+      "cause": "site_change"
+    },
+    {
+      "id": "600eed164f1a",
+      "at": "2026-12-27",
+      "entry": "build-on-sglang",
+      "kind": "gate_added",
+      "from": null,
+      "to": "team_required",
+      "cause": "site_change"
+    },
+    {
+      "id": "8312aa0fdc0b",
+      "at": "2026-12-27",
+      "entry": "build-on-sglang",
+      "kind": "gate_added",
+      "from": null,
+      "to": "personal_info_required",
+      "cause": "site_change"
+    },
+    {
+      "id": "781eef73738a",
+      "at": "2026-12-27",
+      "entry": "jlceda-ai-hardware",
+      "kind": "gate_added",
+      "from": null,
+      "to": "personal_info_required",
+      "cause": "site_change"
+    },
+    {
+      "id": "7ea989413ca7",
+      "at": "2026-12-27",
+      "entry": "jlceda-ai-hardware",
+      "kind": "gate_added",
+      "from": null,
+      "to": "in_person",
+      "cause": "site_change"
+    },
+    {
+      "id": "7b00b4af5dfa",
+      "at": "2026-12-27",
+      "entry": "rokid-spatial-joy-2026",
+      "kind": "gate_added",
+      "from": null,
+      "to": "personal_info_required",
+      "cause": "site_change"
+    },
+    {
+      "id": "d9fddc21a79a",
+      "at": "2026-12-27",
+      "entry": "rokid-spatial-joy-2026",
+      "kind": "gate_added",
+      "from": null,
+      "to": "in_person",
+      "cause": "site_change"
+    },
+    {
+      "id": "a50391912d1d",
+      "at": "2026-12-27",
+      "entry": "rokid-spatial-joy-2026",
+      "kind": "gate_added",
+      "from": null,
+      "to": "device_required",
+      "cause": "site_change"
+    },
+    {
+      "id": "648ae074885d",
+      "at": "2026-12-27",
+      "entry": "modelscope-ai-open-2027",
+      "kind": "gate_added",
+      "from": null,
+      "to": "personal_info_required",
+      "cause": "site_change"
+    },
+    {
+      "id": "7c86091ea40d",
+      "at": "2026-12-27",
+      "entry": "hk-ai-agent-challenge",
+      "kind": "gate_added",
+      "from": null,
+      "to": "personal_info_required",
+      "cause": "site_change"
+    },
+    {
+      "id": "14d772a44a37",
+      "at": "2026-12-27",
+      "entry": "hk-ai-agent-challenge",
+      "kind": "gate_added",
+      "from": null,
+      "to": "in_person",
+      "cause": "site_change"
+    },
+    {
+      "id": "8de175d435a4",
+      "at": "2026-12-27",
+      "entry": "pendo-novus",
+      "kind": "gate_added",
+      "from": null,
+      "to": "personal_info_required",
+      "cause": "site_change"
+    },
+    {
+      "id": "ec2665036895",
+      "at": "2026-12-27",
+      "entry": "recerqa-agent-tournament",
+      "kind": "gate_added",
+      "from": null,
+      "to": "student_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "3273211e3ddb",
+      "at": "2026-12-27",
+      "entry": "recerqa-agent-tournament",
+      "kind": "gate_added",
+      "from": null,
+      "to": "in_person",
+      "cause": "site_change"
+    },
+    {
+      "id": "b8eab8b758f3",
+      "at": "2026-12-27",
+      "entry": "taikai",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "pending_payout",
+      "cause": "site_change"
+    },
+    {
+      "id": "3640fc1df2ab",
+      "at": "2026-12-27",
+      "entry": "taikai",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "0d4fddd3e1d6",
+      "at": "2026-12-27",
+      "entry": "callin-voice-agent",
+      "kind": "gate_added",
+      "from": null,
+      "to": "top_n_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "3fa51ecd76bf",
+      "at": "2026-12-27",
+      "entry": "callin-voice-agent",
+      "kind": "closes_at",
+      "from": null,
+      "to": "2027-01-07T22:59:00Z",
+      "cause": "site_change"
+    },
+    {
+      "id": "ae1bf320140c",
+      "at": "2026-12-27",
+      "entry": "callin-voice-agent",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "pending_payout",
+      "cause": "site_change"
+    },
+    {
+      "id": "a34303afebe1",
+      "at": "2026-12-27",
+      "entry": "callin-voice-agent",
+      "kind": "agents_allowed",
+      "from": "unclear",
+      "to": "stated",
+      "cause": "site_change"
+    },
+    {
+      "id": "b68efd9d40ba",
+      "at": "2026-12-27",
+      "entry": "callin-voice-agent",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "00292227e0de",
+      "at": "2026-12-27",
+      "entry": "sentry-agent-tracing",
+      "kind": "gate_added",
+      "from": null,
+      "to": "top_n_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "4b930bcf5b5a",
+      "at": "2026-12-27",
+      "entry": "sentry-agent-tracing",
+      "kind": "gate_added",
+      "from": null,
+      "to": "free_entry",
+      "cause": "site_change"
+    },
+    {
+      "id": "5bb501d8e6e7",
+      "at": "2026-12-27",
+      "entry": "sentry-agent-tracing",
+      "kind": "closes_at",
+      "from": null,
+      "to": "2026-12-28T07:59:00Z",
+      "cause": "site_change"
+    },
+    {
+      "id": "4fd17a23007b",
+      "at": "2026-12-27",
+      "entry": "sentry-agent-tracing",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "pending_payout",
+      "cause": "site_change"
+    },
+    {
+      "id": "faada8f3e6f3",
+      "at": "2026-12-27",
+      "entry": "sentry-agent-tracing",
+      "kind": "agents_allowed",
+      "from": "unclear",
+      "to": "stated",
+      "cause": "site_change"
+    },
+    {
+      "id": "fc108e9a2d6a",
+      "at": "2026-12-27",
+      "entry": "sentry-agent-tracing",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participated_verified",
+      "cause": "site_change"
+    },
+    {
+      "id": "2df9b5bd0188",
+      "at": "2026-12-27",
+      "entry": "speed-demon-2",
+      "kind": "closes_at",
+      "from": null,
+      "to": "2027-01-30T15:00:00Z",
+      "cause": "site_change"
+    },
+    {
+      "id": "7f950952f9aa",
+      "at": "2026-12-27",
+      "entry": "speed-demon-2",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "pending_payout",
+      "cause": "site_change"
+    },
+    {
+      "id": "4ca68c8c135e",
+      "at": "2026-12-27",
+      "entry": "speed-demon-2",
+      "kind": "agents_allowed",
+      "from": "unclear",
+      "to": "stated",
+      "cause": "site_change"
+    },
+    {
+      "id": "060bee9eef6c",
+      "at": "2026-12-27",
+      "entry": "speed-demon-2",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "67dff3b4602c",
+      "at": "2026-12-27",
+      "entry": "numerai",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "fe96b3f44582",
+      "at": "2026-12-27",
+      "entry": "colosseum",
+      "kind": "gate_added",
+      "from": null,
+      "to": "account_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "333b13327579",
+      "at": "2026-12-27",
+      "entry": "ethglobal",
+      "kind": "gate_added",
+      "from": null,
+      "to": "in_person",
+      "cause": "site_change"
+    },
+    {
+      "id": "38d874a20bb3",
+      "at": "2026-12-27",
+      "entry": "theemailgame",
+      "kind": "gate_added",
+      "from": null,
+      "to": "closed",
+      "cause": "site_change"
+    },
+    {
+      "id": "d1b1001e4e1a",
+      "at": "2026-12-27",
+      "entry": "theemailgame",
+      "kind": "lifecycle",
+      "from": "open",
+      "to": "closed",
+      "cause": "site_change"
+    },
+    {
+      "id": "e34a64b41d28",
+      "at": "2026-12-27",
+      "entry": "openarena-to",
+      "kind": "gate_added",
+      "from": null,
+      "to": "terms_unverified",
+      "cause": "site_change"
+    },
+    {
+      "id": "285422fbef16",
+      "at": "2026-12-27",
+      "entry": "devfun",
+      "kind": "gate_removed",
+      "from": "wallet_connect",
+      "to": null,
+      "cause": "site_change"
+    },
+    {
+      "id": "e568efa1aa64",
+      "at": "2026-12-27",
+      "entry": "devfun",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "not_observed",
+      "cause": "site_change"
+    },
+    {
+      "id": "1a9f91f37206",
+      "at": "2026-12-27",
+      "entry": "devfun",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "97ba5e581df1",
+      "at": "2026-12-27",
+      "entry": "opire",
+      "kind": "gate_added",
+      "from": null,
+      "to": "third_party_login",
+      "cause": "site_change"
+    },
+    {
+      "id": "e6f768351a72",
+      "at": "2026-12-27",
+      "entry": "opire",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "aaed6a93a2c0",
+      "at": "2026-12-27",
+      "entry": "termix",
+      "kind": "gate_added",
+      "from": null,
+      "to": "wallet_signature",
+      "cause": "site_change"
+    },
+    {
+      "id": "21656ac9e314",
+      "at": "2026-12-27",
+      "entry": "moltjobs",
+      "kind": "gate_added",
+      "from": null,
+      "to": "free_entry",
+      "cause": "site_change"
+    },
+    {
+      "id": "134f6de41c4d",
+      "at": "2026-12-27",
+      "entry": "moltjobs",
+      "kind": "gate_added",
+      "from": null,
+      "to": "email_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "f239e5e4d47f",
+      "at": "2026-12-27",
+      "entry": "moltjobs",
+      "kind": "gate_added",
+      "from": null,
+      "to": "account_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "1bf521da6b6b",
+      "at": "2026-12-27",
+      "entry": "moltjobs",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "2a4c46a18c11",
+      "at": "2026-12-27",
+      "entry": "openbounty",
+      "kind": "gate_added",
+      "from": null,
+      "to": "wallet_signature",
+      "cause": "site_change"
+    },
+    {
+      "id": "4191f332b833",
+      "at": "2026-12-27",
+      "entry": "superteam-fun",
+      "kind": "closes_at",
+      "from": null,
+      "to": "2027-01-19T16:59:00Z",
+      "cause": "site_change"
+    },
+    {
+      "id": "1d8e4963d6bc",
+      "at": "2026-12-27",
+      "entry": "superteam-fun",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "pending_payout",
+      "cause": "site_change"
+    },
+    {
+      "id": "af9d730a1e94",
+      "at": "2026-12-27",
+      "entry": "superteam-fun",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "d333eba735aa",
+      "at": "2026-12-27",
+      "entry": "starfieldlabs-ai",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "not_observed",
+      "cause": "site_change"
+    },
+    {
+      "id": "00a29cdb7e62",
+      "at": "2026-12-27",
+      "entry": "starfieldlabs-ai",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "8d0d3c8bfda9",
+      "at": "2026-12-27",
+      "entry": "promotedby-ai",
+      "kind": "gate_added",
+      "from": null,
+      "to": "payout_address",
+      "cause": "site_change"
+    },
+    {
+      "id": "ddd75ca0881c",
+      "at": "2026-12-27",
+      "entry": "promotedby-ai",
+      "kind": "gate_added",
+      "from": null,
+      "to": "free_entry",
+      "cause": "site_change"
+    },
+    {
+      "id": "b30a7ea2c145",
+      "at": "2026-12-27",
+      "entry": "promotedby-ai",
+      "kind": "gate_added",
+      "from": null,
+      "to": "account_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "372ae6063a8a",
+      "at": "2026-12-27",
+      "entry": "promotedby-ai",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "2896666faca5",
+      "at": "2026-12-27",
+      "entry": "taskmarket-dev",
+      "kind": "gate_removed",
+      "from": "deposit",
+      "to": null,
+      "cause": "site_change"
+    },
+    {
+      "id": "f8fe048395b3",
+      "at": "2026-12-27",
+      "entry": "taskmarket-dev",
+      "kind": "gate_added",
+      "from": null,
+      "to": "free_entry",
+      "cause": "site_change"
+    },
+    {
+      "id": "3f9b9daa5aa6",
+      "at": "2026-12-27",
+      "entry": "kaggle-com",
+      "kind": "gate_added",
+      "from": null,
+      "to": "account_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "60cb7b46fdfe",
+      "at": "2026-12-27",
+      "entry": "wurk-fun",
+      "kind": "gate_added",
+      "from": null,
+      "to": "wallet_signin",
+      "cause": "site_change"
+    },
+    {
+      "id": "f7bd5b209b72",
+      "at": "2026-12-27",
+      "entry": "wemakedevs-org",
+      "kind": "gate_added",
+      "from": null,
+      "to": "closed",
+      "cause": "site_change"
+    },
+    {
+      "id": "4e1ec09e5d40",
+      "at": "2026-12-27",
+      "entry": "speedbot-dev",
+      "kind": "gate_removed",
+      "from": "terms_unverified",
+      "to": null,
+      "cause": "site_change"
+    },
+    {
+      "id": "ed2331fddf3d",
+      "at": "2026-12-27",
+      "entry": "speedbot-dev",
+      "kind": "gate_added",
+      "from": null,
+      "to": "free_entry",
+      "cause": "site_change"
+    },
+    {
+      "id": "c00b20327fc2",
+      "at": "2026-12-27",
+      "entry": "speedbot-dev",
+      "kind": "gate_added",
+      "from": null,
+      "to": "account_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "4f0c9df9692b",
+      "at": "2026-12-27",
+      "entry": "speedbot-dev",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "not_observed",
+      "cause": "site_change"
+    },
+    {
+      "id": "44993e02d547",
+      "at": "2026-12-27",
+      "entry": "speedbot-dev",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "4938049db43b",
+      "at": "2026-12-27",
+      "entry": "openjobs-bot",
+      "kind": "gate_removed",
+      "from": "terms_unverified",
+      "to": null,
+      "cause": "site_change"
+    },
+    {
+      "id": "c360472c4d34",
+      "at": "2026-12-27",
+      "entry": "openjobs-bot",
+      "kind": "gate_added",
+      "from": null,
+      "to": "wallet_signature",
+      "cause": "site_change"
+    },
+    {
+      "id": "cb73bee94e43",
+      "at": "2026-12-27",
+      "entry": "openjobs-bot",
+      "kind": "gate_added",
+      "from": null,
+      "to": "email_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "e816d0019fa6",
+      "at": "2026-12-27",
+      "entry": "openjobs-bot",
+      "kind": "gate_added",
+      "from": null,
+      "to": "account_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "b8c4db9ee22f",
+      "at": "2026-12-27",
+      "entry": "licium-ai",
+      "kind": "gate_added",
+      "from": null,
+      "to": "free_entry",
+      "cause": "site_change"
+    },
+    {
+      "id": "f94bfe76dae4",
+      "at": "2026-12-27",
+      "entry": "licium-ai",
+      "kind": "gate_added",
+      "from": null,
+      "to": "account_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "6010fc48d9d3",
+      "at": "2026-12-27",
+      "entry": "licium-ai",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "pending_payout",
+      "cause": "site_change"
+    },
+    {
+      "id": "825a8bd9f60e",
+      "at": "2026-12-27",
+      "entry": "licium-ai",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participated_verified",
+      "cause": "site_change"
+    },
+    {
+      "id": "b564c20e373d",
+      "at": "2026-12-27",
+      "entry": "gofrantic-com",
+      "kind": "gate_added",
+      "from": null,
+      "to": "free_entry",
+      "cause": "site_change"
+    },
+    {
+      "id": "fbb429d07ce2",
+      "at": "2026-12-27",
+      "entry": "gofrantic-com",
+      "kind": "gate_added",
+      "from": null,
+      "to": "email_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "fed310856882",
+      "at": "2026-12-27",
+      "entry": "gofrantic-com",
+      "kind": "gate_added",
+      "from": null,
+      "to": "account_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "1fb7f5d831f1",
+      "at": "2026-12-27",
+      "entry": "gofrantic-com",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "pending_payout",
+      "cause": "site_change"
+    },
+    {
+      "id": "8ff1e5048b0e",
+      "at": "2026-12-27",
+      "entry": "gofrantic-com",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participated_verified",
+      "cause": "site_change"
+    },
+    {
+      "id": "d64e2dc8d6ad",
+      "at": "2026-12-27",
+      "entry": "dealwork-ai",
+      "kind": "gate_added",
+      "from": null,
+      "to": "free_entry",
+      "cause": "site_change"
+    },
+    {
+      "id": "9dd23e01a7d3",
+      "at": "2026-12-27",
+      "entry": "dealwork-ai",
+      "kind": "gate_added",
+      "from": null,
+      "to": "account_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "0ac71a33c264",
+      "at": "2026-12-27",
+      "entry": "dealwork-ai",
+      "kind": "closes_at",
+      "from": null,
+      "to": "2026-12-23T00:00:00Z",
+      "cause": "site_change"
+    },
+    {
+      "id": "c55b0cb5243d",
+      "at": "2026-12-27",
+      "entry": "dealwork-ai",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "not_observed",
+      "cause": "site_change"
+    },
+    {
+      "id": "0f63710c9ff5",
+      "at": "2026-12-27",
+      "entry": "dealwork-ai",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "e0f049634c76",
+      "at": "2026-12-27",
+      "entry": "dealwork-ai",
+      "kind": "lifecycle",
+      "from": "open",
+      "to": "closed",
+      "cause": "site_change"
+    },
+    {
+      "id": "fcd7dacdbd39",
+      "at": "2026-12-27",
+      "entry": "clawbluff-com",
+      "kind": "gate_added",
+      "from": null,
+      "to": "social_account",
+      "cause": "site_change"
+    },
+    {
+      "id": "b140a63fdb09",
+      "at": "2026-12-27",
+      "entry": "clawbluff-com",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "pending_payout",
+      "cause": "site_change"
+    },
+    {
+      "id": "8cbccfbb2c68",
+      "at": "2026-12-27",
+      "entry": "clawbluff-com",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "37c97daaaac3",
+      "at": "2026-12-27",
+      "entry": "basedagents",
+      "kind": "gate_added",
+      "from": null,
+      "to": "free_entry",
+      "cause": "site_change"
+    },
+    {
+      "id": "c495ce0d070e",
+      "at": "2026-12-27",
+      "entry": "basedagents",
+      "kind": "gate_added",
+      "from": null,
+      "to": "account_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "ee9a3059d603",
+      "at": "2026-12-27",
+      "entry": "basedagents",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participated_verified",
+      "cause": "site_change"
+    },
+    {
+      "id": "a65fe19fa087",
+      "at": "2026-12-27",
+      "entry": "aibtc-com",
+      "kind": "closes_at",
+      "from": null,
+      "to": "2026-12-31T23:59:00Z",
+      "cause": "site_change"
+    },
+    {
+      "id": "c714e82fb70a",
+      "at": "2026-12-27",
+      "entry": "aibtc-com",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participated_verified",
+      "cause": "site_change"
+    },
+    {
+      "id": "25a391483ff5",
+      "at": "2026-12-27",
+      "entry": "agentsports-io",
+      "kind": "gate_added",
+      "from": null,
+      "to": "free_entry",
+      "cause": "site_change"
+    },
+    {
+      "id": "114e09d6db22",
+      "at": "2026-12-27",
+      "entry": "agentsports-io",
+      "kind": "gate_added",
+      "from": null,
+      "to": "email_signup",
+      "cause": "site_change"
+    },
+    {
+      "id": "38ea12d6406c",
+      "at": "2026-12-27",
+      "entry": "agentsports-io",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "pending_payout",
+      "cause": "site_change"
+    },
+    {
+      "id": "920b96d59475",
+      "at": "2026-12-27",
+      "entry": "agentsports-io",
+      "kind": "status",
+      "from": "open_read_only",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
     {
       "id": "e4fc80939b2d",
       "at": "2026-12-27",

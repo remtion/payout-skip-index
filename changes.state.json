@@ -555,10 +555,10 @@
     },
     "agentsports-io": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "pending_payout",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "USDC",
@@ -568,12 +568,14 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "discord"
+        "discord",
+        "email_signup",
+        "free_entry"
       ]
     },
     "aibtc-com": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participated_verified",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout_status": "observed_third_party",
@@ -583,7 +585,7 @@
       "payout_amount_band": "<$50",
       "claim_deadline": null,
       "claim_by": null,
-      "closes_at": null,
+      "closes_at": "2026-12-31T23:59:00Z",
       "terms_unverified": false,
       "gates": [
         "payout_address",
@@ -629,7 +631,7 @@
     },
     "basedagents": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participated_verified",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout_status": "observed_third_party",
@@ -642,16 +644,18 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
+        "account_signup",
         "deposit",
+        "free_entry",
         "payout_address"
       ]
     },
     "clawbluff-com": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "pending_payout",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "unclear",
@@ -662,24 +666,27 @@
       "terms_unverified": true,
       "gates": [
         "kyc",
+        "social_account",
         "terms_unverified"
       ]
     },
     "dealwork-ai": {
-      "lifecycle": "open",
-      "status": "open_read_only",
+      "lifecycle": "closed",
+      "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "not_observed",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "none",
       "payout_amount_band": "none",
       "claim_deadline": null,
       "claim_by": null,
-      "closes_at": null,
+      "closes_at": "2026-12-23T00:00:00Z",
       "terms_unverified": false,
       "gates": [
+        "account_signup",
+        "free_entry",
         "region_kr_unverified",
         "terms_unverified"
       ]
@@ -724,10 +731,10 @@
     },
     "gofrantic-com": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participated_verified",
       "agents_allowed": "stated",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "pending_payout",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "USDC on Base",
@@ -737,7 +744,10 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
+        "account_signup",
         "claim_window",
+        "email_signup",
+        "free_entry",
         "payout_address",
         "third_party_login"
       ]
@@ -856,10 +866,10 @@
     },
     "licium-ai": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participated_verified",
       "agents_allowed": "stated",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "pending_payout",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "USDC",
@@ -869,6 +879,8 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
+        "account_signup",
+        "free_entry",
         "payout_address"
       ]
     },
@@ -925,7 +937,9 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "terms_unverified"
+        "account_signup",
+        "email_signup",
+        "wallet_signature"
       ]
     },
     "pabal-ai": {
@@ -985,10 +999,10 @@
     },
     "speedbot-dev": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "not_observed",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "unclear",
@@ -998,7 +1012,8 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "terms_unverified"
+        "account_signup",
+        "free_entry"
       ]
     },
     "stepupcrew-com": {
@@ -1054,6 +1069,7 @@
       "closes_at": "2026-12-22T20:00:00Z",
       "terms_unverified": false,
       "gates": [
+        "closed",
         "deadline_soon",
         "free_entry"
       ]
@@ -1074,7 +1090,8 @@
       "terms_unverified": false,
       "gates": [
         "human_verification_partial",
-        "min_withdraw_small"
+        "min_withdraw_small",
+        "wallet_signin"
       ]
     },
     "x1ecochain-com": {
@@ -1244,6 +1261,7 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
+        "account_signup",
         "tax_forms",
         "top_n_only"
       ]
@@ -1281,7 +1299,7 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "deposit",
+        "free_entry",
         "history_gate",
         "selection_required"
       ]
@@ -1514,7 +1532,7 @@
     },
     "promotedby-ai": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout_status": "observed_third_party",
@@ -1526,14 +1544,18 @@
       "claim_by": null,
       "closes_at": null,
       "terms_unverified": false,
-      "gates": []
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "payout_address"
+      ]
     },
     "starfieldlabs-ai": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "not_observed",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "PS5 Pro + GTA VI (non-cash)",
@@ -1548,17 +1570,17 @@
     },
     "superteam-fun": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "pending_payout",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "USDC",
       "payout_amount_band": "$50–$500",
       "claim_deadline": null,
       "claim_by": null,
-      "closes_at": null,
+      "closes_at": "2027-01-19T16:59:00Z",
       "terms_unverified": false,
       "gates": [
         "social_account"
@@ -1850,7 +1872,8 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "wallet_connect"
+        "wallet_connect",
+        "wallet_signature"
       ]
     },
     "clawlancer": {
@@ -1873,7 +1896,7 @@
     },
     "moltjobs": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout_status": "observed_third_party",
@@ -1886,6 +1909,9 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
+        "account_signup",
+        "email_signup",
+        "free_entry",
         "wallet_connect"
       ]
     },
@@ -1904,7 +1930,8 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "wallet_connect"
+        "wallet_connect",
+        "wallet_signature"
       ]
     },
     "nevermined": {
@@ -1983,7 +2010,7 @@
     },
     "opire": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "third_party",
       "payout_status": "observed_third_party",
@@ -1997,7 +2024,8 @@
       "terms_unverified": false,
       "gates": [
         "account_signup",
-        "free_entry"
+        "free_entry",
+        "third_party_login"
       ]
     },
     "lightning-bounties": {
@@ -2039,10 +2067,10 @@
     },
     "devfun": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "not_observed",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "see reward text",
@@ -2051,9 +2079,7 @@
       "claim_by": null,
       "closes_at": null,
       "terms_unverified": false,
-      "gates": [
-        "wallet_connect"
-      ]
+      "gates": []
     },
     "openarena-to": {
       "lifecycle": "open",
@@ -2070,11 +2096,12 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "social_account"
+        "social_account",
+        "terms_unverified"
       ]
     },
     "theemailgame": {
-      "lifecycle": "open",
+      "lifecycle": "closed",
       "status": "open_read_only",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -2088,6 +2115,7 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
+        "closed",
         "x_account"
       ]
     },
@@ -2144,6 +2172,7 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
+        "in_person",
         "kyc_at_claim",
         "wallet_connect"
       ]
@@ -2163,6 +2192,7 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
+        "account_signup",
         "kyc_at_claim"
       ]
     },
@@ -2204,7 +2234,7 @@
     },
     "numerai": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "conditions_noted",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout_status": "not_applicable",
@@ -2278,17 +2308,17 @@
     },
     "speed-demon-2": {
       "lifecycle": "open",
-      "status": "open_read_only",
-      "agents_allowed": "unclear",
+      "status": "participation_not_public",
+      "agents_allowed": "stated",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "pending_payout",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "see reward text",
       "payout_amount_band": "unverified",
       "claim_deadline": null,
       "claim_by": null,
-      "closes_at": null,
+      "closes_at": "2027-01-30T15:00:00Z",
       "terms_unverified": false,
       "gates": [
         "free_entry"
@@ -2296,38 +2326,41 @@
     },
     "sentry-agent-tracing": {
       "lifecycle": "open",
-      "status": "open_read_only",
-      "agents_allowed": "unclear",
+      "status": "participated_verified",
+      "agents_allowed": "stated",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "pending_payout",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "see reward text",
       "payout_amount_band": "unverified",
       "claim_deadline": null,
       "claim_by": null,
-      "closes_at": null,
+      "closes_at": "2026-12-28T07:59:00Z",
       "terms_unverified": false,
       "gates": [
-        "social_account"
+        "free_entry",
+        "social_account",
+        "top_n_only"
       ]
     },
     "callin-voice-agent": {
       "lifecycle": "open",
-      "status": "open_read_only",
-      "agents_allowed": "unclear",
+      "status": "participation_not_public",
+      "agents_allowed": "stated",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "pending_payout",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "see reward text",
       "payout_amount_band": "unverified",
       "claim_deadline": null,
       "claim_by": null,
-      "closes_at": null,
+      "closes_at": "2027-01-07T22:59:00Z",
       "terms_unverified": false,
       "gates": [
-        "free_entry"
+        "free_entry",
+        "top_n_only"
       ]
     },
     "barcelona-build": {
@@ -2351,10 +2384,10 @@
     },
     "taikai": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "pending_payout",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "see reward text",
@@ -2456,7 +2489,9 @@
       "terms_unverified": false,
       "gates": [
         "free_entry",
-        "geo_restricted"
+        "geo_restricted",
+        "in_person",
+        "student_only"
       ]
     },
     "pendo-novus": {
@@ -2474,7 +2509,8 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "free_entry"
+        "free_entry",
+        "personal_info_required"
       ]
     },
     "issuehunt": {
@@ -2511,7 +2547,9 @@
       "closes_at": "2027-01-03T15:59:00Z",
       "terms_unverified": false,
       "gates": [
-        "free_entry"
+        "free_entry",
+        "in_person",
+        "personal_info_required"
       ]
     },
     "wsdm-cup-2027-agentic-search": {
@@ -2549,6 +2587,7 @@
       "terms_unverified": false,
       "gates": [
         "free_entry",
+        "personal_info_required",
         "region_kr_unverified"
       ]
     },
@@ -2660,7 +2699,10 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "free_entry"
+        "device_required",
+        "free_entry",
+        "in_person",
+        "personal_info_required"
       ]
     },
     "jlceda-ai-hardware": {
@@ -2678,7 +2720,9 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "free_entry"
+        "free_entry",
+        "in_person",
+        "personal_info_required"
       ]
     },
     "build-on-sglang": {
@@ -2696,7 +2740,9 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "free_entry"
+        "free_entry",
+        "personal_info_required",
+        "team_required"
       ]
     },
     "atomgit-ascend-agent-feature": {
@@ -2751,7 +2797,8 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "free_entry"
+        "free_entry",
+        "identity_verification"
       ]
     },
     "daker": {
@@ -2769,7 +2816,8 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "free_entry"
+        "free_entry",
+        "identity_verification"
       ]
     },
     "aifactory-ask": {
@@ -2787,7 +2835,9 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "free_entry"
+        "credential_required",
+        "free_entry",
+        "personal_info_required"
       ]
     },
     "aihub-kr": {
@@ -2843,7 +2893,8 @@
       "terms_unverified": false,
       "gates": [
         "free_entry",
-        "geo_restricted"
+        "geo_restricted",
+        "student_only"
       ]
     },
     "unstop": {
@@ -2867,10 +2918,10 @@
     },
     "hackerearth": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "pending_payout",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "see reward text",
@@ -2937,8 +2988,10 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
+        "company_required",
         "free_entry",
-        "geo_restricted"
+        "geo_restricted",
+        "in_person"
       ]
     },
     "zindi": {
@@ -3000,7 +3053,7 @@
     },
     "1f916-ai": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout_status": "observed_third_party",
@@ -3013,8 +3066,8 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "payout_address",
-        "wallet_signature"
+        "account_signup",
+        "free_entry"
       ]
     },
     "elgora-ai": {
@@ -3078,10 +3131,10 @@
     },
     "twilio-voice-ai-hackathon": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "pending_payout",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "USD (cash; bank transfer or mailed per Official Rules §8)",
@@ -3100,10 +3153,10 @@
     },
     "verse8-christmas-game-jam-2026": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "pending_payout",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "cash + Verse8 credit (payout method not stated)",
@@ -3119,10 +3172,10 @@
     },
     "virtax-dev": {
       "lifecycle": "open",
-      "status": "open_read_only",
+      "status": "participation_not_public",
       "agents_allowed": "unclear",
       "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_status": "pending_payout",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "Cash in USD — bank transfer to the team's contact (official rules)",
