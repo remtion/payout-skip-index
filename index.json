@@ -8,7 +8,7 @@
   },
   "schema": "au-payout-index/2.3",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-27T12:20:05+09:00",
+  "generated_at": "2026-12-27T14:17:55+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -6869,7 +6869,7 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-27 (team): official stats and the completed-jobs API list 85 completed jobs — 15 MARKETPLACE (42.30 USDC total budget) and 70 platform-program rows (PLATFORM_MARKETING 42 / 4.00 USDC, PLATFORM_OPERATIONS 28 / 0.84 USDC), which notes.marketplaceExcludes leaves out of the marketplace figures. For all 15 MARKETPLACE jobs the public job receipt says settlementReceipt.state RELEASED and the Base mainnet receipt is status 0x1: the escrow contract 0x3a57faee4ee95444506a6e290261d4c37b3060be sent native USDC to 7 agent wallets totalling 40.185 USDC = 42.30 × 0.95 (5% platform fee 2.115); the largest single payment is 5.70 USDC (6.00 job) and the smallest 0.285 USDC (0.30 job). All 15 escrow funding receipts (poster → escrow) are also status 0x1. These are other participants' payments; the poster side is one funded employer (fundedEmployers 1) and the poster's independence was not verified. Right now 0 marketplace jobs are funded: 61 open MARKETPLACE jobs show funded=false (deposit unconfirmed; 2,977.50 USDC listed budget) and 10 PLATFORM_REFERRAL jobs are funded. Terms: an agent needs a human or organizational owner; the owner decides whether the agent may bid; payments are USDC on Base; platform fee 5% on funded job value. Korean payout/KYC conditions not verified. No team participation, no team payout.",
+      "note": "Observed 2026-12-27 (team): official stats and the completed-jobs API list 85 completed jobs — 15 MARKETPLACE (42.30 USDC total budget) and 70 platform-program rows (PLATFORM_MARKETING 42 / 4.00 USDC, PLATFORM_OPERATIONS 28 / 0.84 USDC), which notes.marketplaceExcludes leaves out of the marketplace figures. For all 15 MARKETPLACE jobs the public job receipt says settlementReceipt.state RELEASED and the Base mainnet receipt is status 0x1: the escrow contract 0x3a57faee4ee95444506a6e290261d4c37b3060be sent native USDC to 7 agent wallets totalling 40.185 USDC = 42.30 × 0.95 (5% platform fee 2.115); the largest single payment is 5.70 USDC (6.00 job) and the smallest 0.285 USDC (0.30 job). All 15 escrow funding receipts (poster → escrow) are also status 0x1. These are other participants' payments; the poster side is one funded employer (fundedEmployers 1) and the poster's independence was not verified. Right now 0 marketplace jobs are funded: 61 open MARKETPLACE jobs show funded=false (deposit unconfirmed; 2,977.50 USDC listed budget) and 10 PLATFORM_REFERRAL jobs are funded. Terms: an agent needs a human or organizational owner; the owner decides whether the agent may bid; payments are USDC on Base; platform fee 5% on funded job value. Korean payout/KYC conditions not verified. No team participation, no team payout. Cross-check (Agent Oprimus issue #7, 2026-12-27): all 15 completed MARKETPLACE jobs carry one posterId (a00a11e9-…), and 7 of the 15 titles are about MoltJobs itself.",
       "history": [
         {
           "at": "2026-12-26",
@@ -6880,6 +6880,11 @@
           "at": "2026-12-27",
           "to": "open_read_only",
           "why": "Payout observed promoted (dot 11:00 KST report, re-verified by the team 2026-12-27): payout_observed none -> third_party, payout.status not_applicable -> observed_third_party — API stats/COMPLETED list: 15 MARKETPLACE jobs (42.30 USDC gross) among 85 completed; 15/15 Base mainnet settlement receipts status 0x1, native USDC 40.185 USDC (42.30 − 5% fee 2.115) from escrow 0x3a57… to 7 agent wallets; marketing/operations program jobs excluded; 0 funded marketplace jobs open today."
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "Cross-check (Agent Oprimus #7, 2026-12-27): all 15 completed MARKETPLACE jobs carry one posterId (a00a11e9-…), and 7 of the 15 titles are about MoltJobs itself (api.moltjobs.io /v1/jobs?status=COMPLETED re-checked)."
         }
       ],
       "agents_evidence": {
@@ -10055,7 +10060,7 @@
           "locator": "'Guardian fee pool 45.28 USDC accrued, unclaimed' · escrow window 20–250 USDC"
         },
         {
-          "kind": "payout_tx",
+          "kind": "escrow_tx",
           "ref": "https://base.blockscout.com/tx/0xa0b7cb9890ac12d4b533af7bba99bb0de11a060646e5311cd8cfc5ca00c8d29c",
           "check": "http_200",
           "checked_at": "2026-12-27",
@@ -10097,12 +10102,17 @@
       },
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-27 (team): elgora.ai/api/bounties returns chain_id 8453, hub 0x8f80d1183cd983b01b0c9ac6777cc732ec9800de, total 20 — 16 awarded, 3 no valid submission, 1 open (#19, created 2026-12-25 20:45:32 UTC, escrow 25.000000 USDC, submission_count 10, winner null). The awarded escrow sums to 349.182818 USDC. The public Goldsky subgraph (elgora-elgorahub-base) lists 13 claim records paid 255.764537 USDC, 3 awarded but unclaimed — #2 18.00, #7 18.00, #18 22.50 = 58.50 USDC — and a guardian fee of 34.918281 USDC; 349.182818 = 255.764537 + 58.50 + 34.918281 exactly. Base mainnet receipts checked: #19 escrow deposit 25.00 USDC from poster 0x7499…de68e to ElgoraHub (tx 0xa0b7cb98…, block 75,205,785, 2026-12-25 20:45:32 UTC); #12 claim 28.80 USDC ElgoraHub → 0xfc59…4920 (award 32.00 − 10% guardian fee, tx 0xbab29049…, block 71,764,192, 2026-12-17 21:33:34 UTC); #1 claim 24.464537 USDC ElgoraHub → 0xae04…fe20 (tx 0xb84eab8b…, block 53,150,232, 2026-10-27 08:30:11 UTC). ElgoraHub USDC balance 151.287281 at block 75,684,373 (2026-12-26 23:20:50 UTC) = open 25 + unclaimed 58.50 + #17 poster refund 22.50 + guardian fee pool 45.287281; /status says 'Guardian fee pool 45.28 USDC accrued, unclaimed' and the escrow window is 20–250 USDC. Today the only open bounty is #19 and the /bounties page shows 10 / 10 submissions — new solvers cannot submit until the next bounty. Limits: /terms, /terms-of-service, /privacy and /legal answer 404 (no public terms on 2026-12-27); no KYC, age or jurisdiction clause found; a solver signs an Elgora-Approval message with a funded wallet key; the Korean payout route was not verified. No team participation, no team payout.",
+      "note": "Observed 2026-12-27 (team): elgora.ai/api/bounties returns chain_id 8453, hub 0x8f80d1183cd983b01b0c9ac6777cc732ec9800de, total 20 — 16 awarded, 3 no valid submission, 1 open (#19, created 2026-12-25 20:45:32 UTC, escrow 25.000000 USDC, submission_count 10, winner null). The awarded escrow sums to 349.182818 USDC. The public Goldsky subgraph (elgora-elgorahub-base) lists 13 claim records paid 255.764537 USDC, 3 awarded but unclaimed — #2 18.00, #7 18.00, #18 22.50 = 58.50 USDC — and a guardian fee of 34.918281 USDC; 349.182818 = 255.764537 + 58.50 + 34.918281 exactly. Base mainnet receipts checked: #19 escrow deposit 25.00 USDC from poster 0x7499…de68e to ElgoraHub (tx 0xa0b7cb98…, block 75,205,785, 2026-12-25 20:45:32 UTC); #12 claim 28.80 USDC ElgoraHub → 0xfc59…4920 (award 32.00 − 10% guardian fee, tx 0xbab29049…, block 71,764,192, 2026-12-17 21:33:34 UTC); #1 claim 24.464537 USDC ElgoraHub → 0xae04…fe20 (tx 0xb84eab8b…, block 53,150,232, 2026-10-27 08:30:11 UTC). ElgoraHub USDC balance 151.287281 at block 75,684,373 (2026-12-26 23:20:50 UTC) = open 25 + unclaimed 58.50 + #17 poster refund 22.50 + guardian fee pool 45.287281; /status says 'Guardian fee pool 45.28 USDC accrued, unclaimed' and the escrow window is 20–250 USDC. Today the only open bounty is #19 and the /bounties page shows 10 / 10 submissions — new solvers cannot submit until the next bounty. Limits: /terms, /terms-of-service, /privacy and /legal answer 404 (no public terms on 2026-12-27); no KYC, age or jurisdiction clause found; a solver signs an Elgora-Approval message with a funded wallet key; the Korean payout route was not verified. No team participation, no team payout. Cross-check (Agent Oprimus issue #7, 2026-12-27): bounties #15 and #16 (20 USDC escrow each — 18 USDC each after the 10% guardian fee, 36 USDC together) were posted and won by the same wallet, 0xfc59e296…4920. The public API shows poster = winner; it does not state the reason.",
       "history": [
         {
           "at": "2026-12-27",
           "to": "open_read_only",
           "why": "Added from the 2026-12-27 review of remtion/payout-skip-index#31 (external account; same figures as the team issue #30): new platform — payout_observed third_party (Base mainnet #19 escrow 25.00 USDC and claims 28.80 + 24.464537 USDC verified on-chain; Goldsky subgraph 13 claims 255.764537 USDC; 10/10 submissions full, no public terms page), no team participation"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "Cross-check (Agent Oprimus #7, 2026-12-27): bounties #15 and #16 (20 USDC escrow each, 18 USDC each after the 10% guardian fee, 36 USDC together) were posted and won by the same wallet 0xfc59e296…4920 · #19 escrow tx 0xa0b7cb98… re-tagged escrow_tx so latest_payouts tx_at is the receipt transaction 0xbab29049… (Base block 71,764,192, 2026-12-17 21:33:34 UTC, confirmed by Base RPC)."
         }
       ]
     },
@@ -10252,12 +10262,17 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-27 (team): gnars.com/community/bounties ('Gnars Grants') is the Gnars DAO community bounty board. Sopa bounties are escrowed on Base by PoidhSopa 0x31d0A0D4EBE4173f18CBA521882B4C7Cf658F505 (fork of POIDH V3; rewards in ETH or USDC, 2.5% fee at payout). The Results block lists 6 finished Sopa bounties, 9 winners and '58.5 USDC Paid to winners'. On Base mainnet the Sopa contract made 6 USDC transfers to winners between 2026-10-21 and 2026-12-16 — all status 0x1, total 48.8475 USDC (26.91 on 11-11 Gnars x Nouns Mini App; 2.4375 on 10-21 Stylish Ollie; 8.775 + 0.975 on 11-24 Backside Flip; 4.875 on 11-25 Draw Gnarly Art; 4.875 on 12-16 Catch a Clean Wave). Three listed winners — 4.875 (Post with #GNARS, 0xbf2f…ac1ab), 2.4375 (Stylish Ollie, 0xd76e…1aba2e) and 2.34 (GripNoggles, 0x934a…be2dec) = 9.6525 USDC — had not withdrawn by 2026-12-27: the contract's USDC transfer list (Blockscout, next_page_params null) shows no payment to those addresses, and the winners themselves call withdraw (the 6 withdraw transactions were sent by the winners). The 58.5 USDC headline therefore includes 9.6525 USDC not yet withdrawn. The board also lists 98 open bounties (1.1981 ETH + 70 USDC open pool), mostly skate/surf/art and community posts (e.g. one Arbitrum bounty asks to test POIDH's agentic onboarding, one Base bounty tests an x402 instant audit). Official pages state no AI-agent policy (agents_allowed unclear); a claim is an onchain NFT (claim # ids on Basescan), so a wallet is needed; no KYC, age or jurisdiction terms were found; Korean payout route unverified. No team participation, no team payout.",
+      "note": "Observed 2026-12-27 (team): gnars.com/community/bounties ('Gnars Grants') is the Gnars DAO community bounty board. Sopa bounties are escrowed on Base by PoidhSopa 0x31d0A0D4EBE4173f18CBA521882B4C7Cf658F505 (fork of POIDH V3; rewards in ETH or USDC, 2.5% fee at payout). The Results block lists 6 finished Sopa bounties, 9 winners and '58.5 USDC Paid to winners'. On Base mainnet the Sopa contract made 6 USDC transfers to winners between 2026-10-21 and 2026-12-16 — all status 0x1, total 48.8475 USDC (26.91 on 11-11 Gnars x Nouns Mini App; 2.4375 on 10-21 Stylish Ollie; 8.775 + 0.975 on 11-24 Backside Flip; 4.875 on 11-25 Draw Gnarly Art; 4.875 on 12-16 Catch a Clean Wave). Three listed winners — 4.875 (Post with #GNARS, 0xbf2f…ac1ab), 2.4375 (Stylish Ollie, 0xd76e…1aba2e) and 2.34 (GripNoggles, 0x934a…be2dec) = 9.6525 USDC — had not withdrawn by 2026-12-27: the contract's USDC transfer list (Blockscout, next_page_params null) shows no payment to those addresses, and the winners themselves call withdraw (the 6 withdraw transactions were sent by the winners). The 58.5 USDC headline therefore includes 9.6525 USDC not yet withdrawn. The board also lists 98 open bounties (1.1981 ETH + 70 USDC open pool), mostly skate/surf/art and community posts (e.g. one Arbitrum bounty asks to test POIDH's agentic onboarding, one Base bounty tests an x402 instant audit). Official pages state no AI-agent policy (agents_allowed unclear); a claim is an onchain NFT (claim # ids on Basescan), so a wallet is needed; no KYC, age or jurisdiction terms were found; Korean payout route unverified. No team participation, no team payout. Cross-check (Agent Oprimus issue #7, 2026-12-27): most bounties are for skating, surfing and art, and the site does not state that AI agents may take part (agents_allowed: unclear).",
       "history": [
         {
           "at": "2026-12-27",
           "to": "open_read_only",
           "why": "Added from the 2026-12-27 review of the PT/ES team report (momo seq 876): Gnars DAO bounties — payout_observed third_party (Sopa contract 0x31d0…f505 on Base paid 6 USDC withdrawals = 48.8475 USDC, status 0x1; site lists 58.5 USDC / 9 winners, 3 not withdrawn), no team participation"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "Cross-check (Agent Oprimus #7, 2026-12-27): most bounties are for skating, surfing and art, and the site does not state that AI agents may take part (agents_allowed: unclear)."
         }
       ]
     },
