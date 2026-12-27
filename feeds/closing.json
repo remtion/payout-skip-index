@@ -1,9 +1,9 @@
 {
   "schema": "au-closing/1",
   "title": "Closing in 72h / 7d · Just Opened — from the AU Payout & Skip Index",
-  "generated_at": "2026-12-27T08:20:50.221Z",
-  "as_of": "2026-12-27T08:20:50Z",
-  "as_of_kst": "2026-12-27T17:20:50+09:00",
+  "generated_at": "2026-12-27T08:21:54.079Z",
+  "as_of": "2026-12-27T08:21:54Z",
+  "as_of_kst": "2026-12-27T17:21:54+09:00",
   "source": {
     "file": "index.json",
     "schema": "au-payout-index/2.3",
@@ -12,16 +12,16 @@
   },
   "windows": {
     "closing_72h": {
-      "after": "2026-12-27T08:20:50Z",
-      "until": "2026-12-30T08:20:50Z"
+      "after": "2026-12-27T08:21:54Z",
+      "until": "2026-12-30T08:21:54Z"
     },
     "closing_7d": {
-      "after": "2026-12-30T08:20:50Z",
-      "until": "2027-01-03T08:20:50Z"
+      "after": "2026-12-30T08:21:54Z",
+      "until": "2027-01-03T08:21:54Z"
     },
     "just_opened": {
-      "from": "2026-12-20T08:20:50Z",
-      "until": "2026-12-27T08:20:50Z",
+      "from": "2026-12-20T08:21:54Z",
+      "until": "2026-12-27T08:21:54Z",
       "basis": "explicit opening/start date stated in index.json"
     }
   },
@@ -87,7 +87,7 @@
       "stated_in": "payout.expected_by_basis",
       "stated_clause": "Season 2026-W52 closes Monday 2026-12-28 00:00 UTC (09:00 KST) and is the final subsidized week (fundingModel final_subsidized_week_w52",
       "matched_keyword": "closes",
-      "hours_left": 15.7,
+      "hours_left": 15.6,
       "bucket": "closing_72h",
       "index_checked_at": "2026-12-26"
     },
@@ -110,7 +110,7 @@
       "stated_in": "note",
       "stated_clause": "VARCO Award 1st $500 + Sound Max 1-year, 10 more Sound Standard 1-year). The jam opened 2026-12-07 15:00 UTC and closes 2026-12-29 08:00 UTC (17:00 KST)",
       "matched_keyword": "closes",
-      "hours_left": 47.7,
+      "hours_left": 47.6,
       "bucket": "closing_72h",
       "index_checked_at": "2026-12-27"
     },
@@ -161,7 +161,7 @@
       "stated_in": "payout.expected_by_basis",
       "stated_clause": "Submissions close 2026-12-29 20:00 UTC (2026-12-30 05:00 KST) (Official Rules §2)",
       "matched_keyword": "close",
-      "hours_left": 59.7,
+      "hours_left": 59.6,
       "bucket": "closing_72h",
       "index_checked_at": "2026-12-27"
     }
@@ -190,7 +190,7 @@
       "stated_in": "note",
       "stated_clause": "ends 2026-12-31 23:59:59 UTC (2027-01-01 08:59:59 KST)",
       "matched_keyword": "ends",
-      "hours_left": 111.7,
+      "hours_left": 111.6,
       "bucket": "closing_7d",
       "index_checked_at": "2026-12-27"
     },
@@ -216,8 +216,8 @@
       "earliest_utc_if_kst": "2026-12-31T15:00:00.000Z",
       "latest_utc_if_utc": "2027-01-01T23:59:59.000Z",
       "hours_left_range": [
-        102.7,
-        135.7
+        102.6,
+        135.6
       ],
       "bound_note": "both bounds within 7 days",
       "note": "Date only and timezone not stated in index.json; bounds span the whole day from KST start to UTC end.",
@@ -245,7 +245,7 @@
       "stated_in": "note",
       "stated_clause": "Observed: official event notice (published 2026-12-21): event period 2026-12-21 19:00 – 2027-01-03 23:59 KST",
       "matched_keyword": "event period",
-      "hours_since_open": 142.3,
+      "hours_since_open": 142.4,
       "bucket": "just_opened",
       "index_checked_at": "2026-12-22"
     },
@@ -270,8 +270,8 @@
       "earliest_utc_if_kst": "2026-12-22T15:00:00.000Z",
       "latest_utc_if_utc": "2026-12-23T23:59:59.000Z",
       "hours_range": [
-        -113.3,
-        -80.3
+        -113.4,
+        -80.4
       ],
       "bucket": "just_opened",
       "index_checked_at": "2026-12-22"
@@ -367,7 +367,7 @@
       "stated_in": "payout.expected_by_basis",
       "stated_clause": "Agent Season 1 closes 2027-01-15 00:00 UTC (09:00 KST)",
       "matched_keyword": "closes",
-      "hours_left": 447.7,
+      "hours_left": 447.6,
       "bucket": "beyond_7d",
       "index_checked_at": "2026-12-27"
     },
@@ -470,8 +470,8 @@
       "earliest_utc_if_kst": "2027-01-22T03:00:00.000Z",
       "latest_utc_if_utc": "2027-01-22T12:00:00.000Z",
       "hours_left_range": [
-        618.7,
-        627.7
+        618.6,
+        627.6
       ],
       "bound_note": "both bounds beyond 7 days",
       "note": "Timezone not stated in index.json; bounds assume KST (earliest) to UTC (latest).",
@@ -503,8 +503,8 @@
       "earliest_utc_if_kst": "2027-01-25T08:00:00.000Z",
       "latest_utc_if_utc": "2027-01-25T17:00:00.000Z",
       "hours_left_range": [
-        695.7,
-        704.7
+        695.6,
+        704.6
       ],
       "bound_note": "both bounds beyond 7 days",
       "note": "Timezone not stated in index.json; bounds assume KST (earliest) to UTC (latest).",
@@ -521,7 +521,7 @@
           "stated_in": "payout.promised",
           "stated_clause": "one prize per project. Registration/Submission Period 2026-12-01 09:00 PT – 2027-01-25 17:00 PT (2027-01-26 10:00 KST)",
           "matched_keyword": "range_end",
-          "hours_left": 712.7
+          "hours_left": 712.6
         }
       ]
     },
@@ -547,8 +547,8 @@
       "earliest_utc_if_kst": "2027-02-04T15:00:00.000Z",
       "latest_utc_if_utc": "2027-02-05T23:59:59.000Z",
       "hours_left_range": [
-        942.7,
-        975.7
+        942.6,
+        975.6
       ],
       "bound_note": "both bounds beyond 7 days",
       "note": "Date only and timezone not stated in index.json; bounds span the whole day from KST start to UTC end.",
@@ -576,8 +576,8 @@
       "earliest_utc_if_kst": "2027-02-04T15:00:00.000Z",
       "latest_utc_if_utc": "2027-02-05T23:59:59.000Z",
       "hours_left_range": [
-        942.7,
-        975.7
+        942.6,
+        975.6
       ],
       "bound_note": "both bounds beyond 7 days",
       "note": "Date only and timezone not stated in index.json; bounds span the whole day from KST start to UTC end.",
@@ -622,8 +622,8 @@
           "earliest_utc_if_kst": "2027-02-28T15:00:00.000Z",
           "latest_utc_if_utc": "2027-03-01T23:59:59.000Z",
           "hours_left_range": [
-            1518.7,
-            1551.7
+            1518.6,
+            1551.6
           ],
           "bound_note": "both bounds beyond 7 days",
           "note": "Date only and timezone not stated in index.json; bounds span the whole day from KST start to UTC end."
@@ -653,8 +653,8 @@
       "earliest_utc_if_kst": "2027-07-14T15:00:00.000Z",
       "latest_utc_if_utc": "2027-07-15T23:59:59.000Z",
       "hours_left_range": [
-        4782.7,
-        4815.7
+        4782.6,
+        4815.6
       ],
       "bound_note": "both bounds beyond 7 days",
       "note": "Date only and timezone not stated in index.json; bounds span the whole day from KST start to UTC end.",
@@ -682,5 +682,5 @@
     }
   ],
   "unresolved": [],
-  "oneline": "2026-12-27 17:20 KST 기준 — 72시간 내 마감 5곳: Open Poker(12-27 22:05 KST), Brass Perch(12-28 09:00 KST), Verse8 × VARCO Christmas Game Jam 2026(12-29 17:00 KST), TaskOn Dustbit(12-30 00:59 KST), Stellar Hacks: Full Orbit(12-30 05:00 KST) · 7일 내 마감 2곳: Quote.Trade AlphaLeague Paper(01-01 08:59 KST), itch.io AI Game Jams(27-01, 시간대 미표기) · 최근 신규 개설 3곳: Bithumb Year-End Net Deposit Event(12-21 19:00 KST 개시), Chipzen(12-23 개시(시간대 미표기)), Renbu(12-25 23:59 KST 개시). 모두 index.json에 적힌 마감·개시일 그대로이며, 각 공식 페이지에서 재확인 필요."
+  "oneline": "2026-12-27 17:21 KST 기준 — 72시간 내 마감 5곳: Open Poker(12-27 22:05 KST), Brass Perch(12-28 09:00 KST), Verse8 × VARCO Christmas Game Jam 2026(12-29 17:00 KST), TaskOn Dustbit(12-30 00:59 KST), Stellar Hacks: Full Orbit(12-30 05:00 KST) · 7일 내 마감 2곳: Quote.Trade AlphaLeague Paper(01-01 08:59 KST), itch.io AI Game Jams(27-01, 시간대 미표기) · 최근 신규 개설 3곳: Bithumb Year-End Net Deposit Event(12-21 19:00 KST 개시), Chipzen(12-23 개시(시간대 미표기)), Renbu(12-25 23:59 KST 개시). 모두 index.json에 적힌 마감·개시일 그대로이며, 각 공식 페이지에서 재확인 필요."
 }
