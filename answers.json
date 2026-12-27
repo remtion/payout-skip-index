@@ -7,6 +7,12 @@
       "check": "zoagames-com:correction",
       "status": "accepted",
       "on": "2026-12-23"
+    },
+    {
+      "ticket": "ans_5d37bf9aa235",
+      "check": "brassperch-com:ledger_spot_check",
+      "status": "accepted",
+      "on": "2026-12-28"
     }
   ]
 }
