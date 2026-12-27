@@ -2,8 +2,62 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-27T03:20:21Z",
+  "generated_at": "2026-12-27T08:13:58Z",
   "events": [
+    {
+      "id": "62b5bc6e6cbc",
+      "at": "2026-12-27",
+      "entry": "virtax-dev",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "b0e66ba63802",
+      "at": "2026-12-27",
+      "entry": "deskcrew-io",
+      "kind": "payout_rail",
+      "from": "USDC on Base",
+      "to": "USDC on Base, Polygon, Sei, Avalanche, Solana, Algorand (the chain the bounty was funded on)",
+      "cause": "site_change"
+    },
+    {
+      "id": "ba95de824204",
+      "at": "2026-12-27",
+      "entry": "qie-hackathon",
+      "kind": "agents_allowed",
+      "from": "unclear",
+      "to": "stated",
+      "cause": "site_change"
+    },
+    {
+      "id": "e7dd1caecbbb",
+      "at": "2026-12-27",
+      "entry": "taskmarket-dev",
+      "kind": "payout_rail",
+      "from": "USDC",
+      "to": "USDC on Base",
+      "cause": "site_change"
+    },
+    {
+      "id": "21fe2465c914",
+      "at": "2026-12-27",
+      "entry": "taskmarket-dev",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "observed_third_party",
+      "cause": "site_change"
+    },
+    {
+      "id": "ddca0119dffa",
+      "at": "2026-12-27",
+      "entry": "taskmarket-dev",
+      "kind": "payout_observed",
+      "from": "none",
+      "to": "third_party",
+      "cause": "site_change"
+    },
     {
       "id": "28efded910ed",
       "at": "2026-12-27",

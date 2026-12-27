@@ -1270,11 +1270,11 @@
       "lifecycle": "open",
       "status": "conditions_noted",
       "agents_allowed": "stated",
-      "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
       "payout_received_at": null,
       "payout_expected_by": null,
-      "payout_rail": "USDC",
+      "payout_rail": "USDC on Base",
       "payout_amount_band": "<$50",
       "claim_deadline": null,
       "claim_by": null,
@@ -1626,7 +1626,7 @@
     "qie-hackathon": {
       "lifecycle": "upcoming",
       "status": "upcoming",
-      "agents_allowed": "unclear",
+      "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout_status": "observed_third_party",
       "payout_received_at": null,
@@ -2967,7 +2967,7 @@
       "payout_status": "observed_third_party",
       "payout_received_at": null,
       "payout_expected_by": null,
-      "payout_rail": "USDC on Base",
+      "payout_rail": "USDC on Base, Polygon, Sei, Avalanche, Solana, Algorand (the chain the bounty was funded on)",
       "payout_amount_band": "<$50",
       "claim_deadline": null,
       "claim_by": null,
@@ -3114,6 +3114,25 @@
       "terms_unverified": false,
       "gates": [
         "account_signup",
+        "free_entry"
+      ]
+    },
+    "virtax-dev": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "Cash in USD — bank transfer to the team's contact (official rules)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-02T22:59:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "discord",
         "free_entry"
       ]
     }

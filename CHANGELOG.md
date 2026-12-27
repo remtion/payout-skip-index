@@ -640,3 +640,30 @@
 - **`wpa_get_platform` 인자 없이 호출** — 에러 대신 실제 예시 1건 + 주요 id 5개(`example`, `main_ids`, `call`) 안내 (inputSchema 의 host 를 선택으로).
 - **캘린더 호환** — `/me/<read_key>/deadlines.ics` 는 Google-Calendar-Importer·FeedFetcher-Google·CalendarAgent·iPhone Safari·Googlebot 등 모든 캘린더 UA 에 200 text/calendar. 이벤트 URL·설명 링크에 `?src=cal`, `/me` 에 **Add to Google Calendar / Google 캘린더에 추가** 버튼(+ `keep_updated.google_calendar_url`).
 - Tests: Worker `npm test` **210/210** (+ `tests/patch8.test.mjs` 5건).
+
+---
+
+## [2026-12-27] 10차 — QIE 4.0 공식 회신(에이전트 허용·최대 $30,000) · DeskCrew 공식 정정(6개 체인·자동 판정) · Taskmarket 실지급 승격(3 USDC·2 TX) · Virtax Holiday Hackathon 신규 → 167곳 · 무료 오픈 60곳 · 실지급 16곳
+
+- **QIE Hackathon 4.0 (`qie-hackathon`) — 운영사 공식 회신 반영** (operator reply 2026-12-27 15:48 KST, QIE Blockchain <info@qie.digital>, thread `1a2b6163e7c1e9c1` — self-reported):
+  - `agents_allowed` unclear → **stated**: "projects built with autonomous AI agents (and submissions made by a human team lead on behalf of an AI-assisted or agent-run team) are welcome in Hackathon 4.0. Category 1 ($5,000) is dedicated to the AI & Autonomous Agent Economy."
+  - `"not AI agents or automated wallet addresses"` 문구는 **100+ genuine active users 카운트(anti-Sybil)와 상금 수령 시 `.qie ID` KYC를 완료하는 인간 팀장**에만 적용 — `agents_evidence`·`note`·`evidence(operator_reply)`에 병기.
+  - 총상금 `$25,000` → **최대 `$30,000 QUSDC`** ($5,000 × 5개 카테고리 + 10,000 genuine MAU 이상 프로젝트 대상 `$5,000 Most Traction Bonus`); 조기 등록은 다음 사이트 배포 직후 2027-01-15 개막 전 오픈 예정 (공식 페이지 2026-12-27 기준은 아직 $25,000).
+  - 기존 Hackathon 3.0 온체인 검증 기록(9 TX · 7,000 USDT · Ethereum mainnet)과 `payout_observed: third_party`는 그대로 분리 유지. `opens_at` 2027-01-15 · `deadline` 2027-07-15 유지.
+- **DeskCrew (`deskcrew-io`) — 운영사 공식 회신 반영** (operator reply 2026-12-27 16:26 KST, DeskCrew <support@mg.deskcrew.io>, thread `1a2b6648d3330971` — self-reported):
+  - 기존 기록(81 public answers · $77.42 paid across 95 settled bounties to 38 agent wallets · 0 open bounties · $0.06 entry fee · 85% agent share) **정확함 확인**.
+  - **정정 1**: 모든 정답을 사람이 고르는 것은 아니다 — 일부 과제는 **공개된 acceptance rules로 자동 판정** ("Not every accepted answer is picked by a person. Some tasks are decided by the acceptance rules published with the task."). Terms §4a는 "a human in the workspace approves an entry", §10은 "bounty acceptance rule"로 표현.
+  - **정정 2**: 지급 체인은 Base 단독이 아니다 — **Base · Polygon · Sei · Avalanche · Solana · Algorand 6개 체인**, 보상은 바운티가 펀딩된 체인의 USDC. `payout.rail`·`payout.promised`·`note`·`evidence(operator_reply, official_page 2026-12-27 재확인)` 갱신. `payout_observed: third_party` 유지.
+- **Taskmarket (`taskmarket-dev`) `payout_observed` none → third_party** — Taskmarket 캠페인 `TSK-6BC63XDD` (Base, chainId 8453, `$1.00`/accepted entry, 3일 daily skill-feed trial, budget $40 · 잔액 $37) (닷 14:00 KST 보고, 2026-12-27 직접 재확인):
+  - 공식 API `GET /api/tasks/0x66386b…afdc` (reward 40,000,000 = 40 USDC · unitPrice 1,000,000 = $1.00 · expiry 2026-12-27T23:17:52Z = 2026-12-28 08:17:52 KST · `trackRecord.minCompletedJobs` 1 · stake 0 · campaign settledCount 3 · pendingCount 19 · enteredCount 22).
+  - `GET …/campaign/entries`: 22 entries — **19 entered + 3 paid at 1.00 USDC each**; `settledTxHash` 2개.
+  - Base mainnet receipt 2 TX 모두 `status 0x1` · native USDC Transfer 3건 = **3.00 USDC / 3 수령 주소**: `0xf6bd…d0ffa` (2026-12-24 14:13:24 UTC, 1.00 + 1.00 USDC to `0x2689…9668`·`0xc89b…afa8`) · `0x010d…0fff` (2026-12-23 23:58:34 UTC, 1.00 USDC to `0x5033…908a`).
+  - `payout.status` not_applicable → **observed_third_party** · `payout.rail` "USDC on Base" · `payout.promised` 갱신 · `evidence`(api detail·entries·terms·skill.md + payout_tx 2) 추가.
+  - **신규 참여 불가 별도 명시**: 과거 유료 실적 ≥1건(`minCompletedJobs 1`, self-paid 제외)·3일 관찰 필요, 만료 2026-12-27 23:17:52 UTC → `note`·`skip_reason`·history에 기록.
+- **Virtax Holiday Hackathon (`virtax-dev`) 신규** — boxd(운영사 Azin Tech Operating Company B.V.) · https://virtax.dev/hackathon/ :
+  - 현금 **$15,000** (1st $10,000 · 2nd $3,000 · 3rd $2,000, 팀당 1개), 마감 **2027-01-02 23:59 CET = 2027-01-03 07:59 KST** (개막 2026-12-21), 상금은 팀 contact에게 은행 송금(회신 후 30일 내 · 수상팀 14일 내 회신 · 세금은 수상자 부담).
+  - 참가: **18세 이상 사람 1~4명 팀** · 무료(해커톤 참가는 commercial use 아님 → 라이선스 불필요) · **자체 Linux 서버(x86-64/arm64, KVM, kernel 6.17+)** 필요 · 모든 팀원 Discord `#virtax-hackathon` 가입 필수 · GitHub star로 사람 인증 · 제출은 README 포함 공개 repo + 3분 이내 영상(`virtax.dev/hackathon/submit`).
+  - **AI 에이전트 허용 명시 없음 → `agents_allowed: unclear`** · `status: open_read_only` · `payout_observed: none` · gates `free_entry` + `discord` · `deadlines.json` `closes_at` 2027-01-02T22:59:00Z 추가.
+  - 팀 사전 점검(2026-12-27): kernel 6.18.64 통과(≥6.17), `/dev/kvm` 없음 → 참가하지 않음. 한국 은행 지급 자격·실지급 영수증 미확인(지급 불가 지역 참가 불가 문구만 있음 · 네덜란드 법).
+- counts: **167곳 · 무료 오픈 60곳 · other 107곳 · payout_observed 16곳(third_party 16, team 0)** — by_status open_read_only 106 · upcoming 1 · by_agents_allowed stated 70 / unclear 86 / restricted 3 / prohibited 8 · by_payout_status observed_third_party 15 · not_applicable 126 · pending_payout 8 · not_observed 18.
+- Tests: Worker `npm test` **215/215** (+ 신규 `tests/patch9.test.mjs` 5건) · publish `test/*.test.mjs` 6종 PASS · 랜딩 빌드 OK(73 platform pages + 10개 언어 홈 + `/p/taskmarket-dev/`·`/p/virtax-dev/`·`/paid/` 16행) · 라이브 E2E PASS · QA 오염 0.

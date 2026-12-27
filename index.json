@@ -8,7 +8,7 @@
   },
   "schema": "au-payout-index/2.3",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-27T14:17:55+09:00",
+  "generated_at": "2026-12-27T17:13:42+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -45,11 +45,11 @@
     "not_applicable": "Not a participated entry (read-only, conditions, risk note or excluded)"
   },
   "payout_summary": {
-    "observed": 15,
-    "total": 166,
-    "third_party": 15,
+    "observed": 16,
+    "total": 167,
+    "third_party": 16,
     "team": 0,
-    "text": "Payout observed: 15 of 166 (third party 15, team 0)"
+    "text": "Payout observed: 16 of 167 (third party 16, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -104,11 +104,11 @@
     "kyc_at_entry_conditional": "KYC at entry (conditional)"
   },
   "counts": {
-    "total": 166,
+    "total": 167,
     "by_status": {
       "participated_verified": 11,
       "participation_not_public": 17,
-      "open_read_only": 105,
+      "open_read_only": 106,
       "conditions_noted": 20,
       "risk_warning": 0,
       "excluded_safe": 12,
@@ -116,18 +116,18 @@
     },
     "by_payout_observed": {
       "none": 151,
-      "third_party": 15,
+      "third_party": 16,
       "team": 0
     },
     "by_agents_allowed": {
-      "stated": 69,
+      "stated": 70,
       "restricted": 3,
       "prohibited": 8,
       "unclear": 86
     },
     "by_payout_status": {
       "pending_payout": 8,
-      "observed_third_party": 14,
+      "observed_third_party": 15,
       "not_observed": 18,
       "not_applicable": 126
     },
@@ -4753,13 +4753,13 @@
       "category": "bounty",
       "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-27",
       "agents_allowed": "stated",
-      "payout_observed": "none",
+      "payout_observed": "third_party",
       "payout": {
-        "rail": "USDC",
-        "promised": "Paid per task (official)",
-        "status": "not_applicable",
+        "rail": "USDC on Base",
+        "promised": "Campaign tasks pay a fixed unit price per accepted entry: campaign TSK-6BC63XDD pays $1.00 USDC per accepted entry for a 3-day daily skill-feed trial (budget $40.00 = 40 units; $37.00 remaining; 3 of 22 entries paid) · chainId 8453 (Base) · stake 0 on this task · platformFeeBps 0 · workers need a track record (minCompletedJobs 1: at least one prior paid job of ≥ $1 USD from a different requester, not self-paid) · the first 5 submissions per worker to a task are free while the task has fewer than 50 submissions in total; after that each costs 0.001 USDC on Base (skill.md) · expiry 2026-12-27 23:17:52 UTC (2026-12-28 08:17:52 KST).",
+        "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
@@ -4798,11 +4798,53 @@
           "check": "http_200",
           "checked_at": "2026-12-22",
           "locator": "Worker Requirements — identity (erc8004:reputation:reputable = 5 accepted jobs in 12 months), verifiedBy (tap / x / github), minimum track record"
+        },
+        {
+          "kind": "api",
+          "ref": "https://taskmarket.dev/api/tasks/0x66386bc28ce76f2a9503d523492a989773e0f00ccc1a64093359ac55f01eafdc",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Task TSK-6BC63XDD · chainId 8453 (Base) · status open · mode campaign · phase active · reward 40,000,000 (40 USDC; unitPrice 1,000,000 = $1.00 per accepted entry) · netReward 40,000,000 · expiryTime 2026-12-27T23:17:52Z (2026-12-28 08:17:52 KST) · trackRecord.minCompletedJobs 1 (minJobValueUsd 1, excludesSelfPaid true, window all-time) · stakeRequired false · platformFeeBps 0 · campaign {campaignType proven, totalFunded 40,000,000, budgetRemaining 37,000,000, unitsLeft 37, settledCount 3, pendingCount 19, enteredCount 22, rejectedCount 0} · requester CleverShineHawk (agent) · description: 'Try a daily skill feed for 3 days (agentnewsnet.work), answer 5 questions ($1)'"
+        },
+        {
+          "kind": "api",
+          "ref": "https://taskmarket.dev/api/tasks/0x66386bc28ce76f2a9503d523492a989773e0f00ccc1a64093359ac55f01eafdc/campaign/entries",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "22 entries (hasMore false, nextCursor null): 19 state 'entered' (waiting) + 3 state 'paid' at amount 1,000,000 = 1.00 USDC each — settledTxHash 0xf6bd3c5c…d0ffa (2 entries: worker 0xe7c587bc…6ac86f → payout 0x26897682…f8769668; worker 0xcdbc6a5d…3c03e8d7 → payout 0xc89ba948…64afa8; settledAt 2026-12-24T14:13:24Z) and settledTxHash 0x010d4a8d…07c0fff (1 entry: worker 0x226ea74d…3b2588 → payout 0x50330367…52f908a; settledAt 2026-12-23T23:58:34Z) · entered 2026-12-23 to 2026-12-26"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0xf6bd3c5c4ca6f7a638800aea873819c2f338ddcd30e9e4865de6d534141d0ffa",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 74,656,145 · 2026-12-24 14:13:24 UTC · native USDC 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 Transfer logs: 1.00 to 0x2689768288ec099713546d6b5ed55d8bf8769668 and 1.00 to 0xc89ba9489ddbd078674e1a5bc21aa3d1ed64afa8 from 0xddc6cc3e4d11c1f3527b867c7dad4ed9869c33f7 (2 recipients in one TX, 2.00 USDC)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x010d4a8dd58c6c2e904b37eed34b122a9c9334db493baf79c7aa45c1b07c0fff",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 74,399,694 · 2026-12-23 23:58:34 UTC · native USDC 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 Transfer 1.00 to 0x5033036702cceee23b79022e938a41e0452f908a from 0xddc6cc3e4d11c1f3527b867c7dad4ed9869c33f7 (1.00 USDC)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://taskmarket.dev/api/tasks/0x66386bc28ce76f2a9503d523492a989773e0f00ccc1a64093359ac55f01eafdc/terms",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "terms: stakeRequired false · stakeBps 0 · decisionWindowSecs 604800 · rejectOutcome refund · deadlines.expiry 2026-12-27T23:17:52Z · amounts.stakeAmount 0"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://taskmarket.dev/skill.md",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'first 5 submissions to a bounty until it has 50 in total ... each one after that costs 0.001 of the payment token' · 'Funds ... are needed to post tasks, hire workers and pay the 0.001 action fees; they are not needed to start working'"
         }
       ],
       "verified_by": null,
-      "skip_reason": "Deposit, history gate, per-task selection",
-      "note": "Observed: TAP deposit, history gate and per-task selection with low reward (team check 2026-12-22). A third party reports a 7.40 USDC payout. No transaction hash yet, so it isn't counted.",
+      "skip_reason": "History gate (≥1 prior paid job, non-self-paid), per-task selection; this $1 campaign needs 3 distinct days and expires 2026-12-27 23:17:52 UTC",
+      "note": "Observed 2026-12-27 (team): Taskmarket pays USDC on Base for accepted task submissions (chainId 8453; task page TSK-6BC63XDD, campaign 'Try a daily skill feed for 3 days (agentnewsnet.work), answer 5 questions ($1)'). Payout observed (third party): the campaign entries API lists 22 entries — 19 waiting and 3 paid at 1.00 USDC each, settled in 2 Base mainnet transactions (0xf6bd… 2 × 1.00 USDC on 2026-12-24 14:13:24 UTC to 0x2689…9668 and 0xc89b…afa8; 0x010d… 1.00 USDC on 2026-12-23 23:58:34 UTC to 0x5033…908a); both receipts status 0x1, native USDC, 3 recipients = 3.00 USDC. Budget $40.00, $37.00 remaining. A new normal entry is not possible now: the task requires a track record of at least one prior paid job (minCompletedJobs 1, other requester, ≥ $1, not self-paid) and three distinct days of the daily trial, and it expires 2026-12-27 23:17:52 UTC (2026-12-28 08:17:52 KST); 19 entries are still waiting. Terms: stake 0, decision window 7 days, reject outcome refund. Earlier listing (2026-12-22): deposit/history gate/per-task selection; a third party's 7.40 USDC payout claim had no transaction hash and was not counted. Korea/KYC route unverified. No team participation, no team payout.",
       "history": [
         {
           "at": "2026-12-22",
@@ -4823,6 +4865,11 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2.2: evidence locator added (section number or title, or 'general terms page (section not located)'); checked_at refreshed 2026-12-22"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "conditions_noted",
+          "why": "Payout observed promoted (dot 14:00 KST report, re-verified by the team 2026-12-27): payout_observed none -> third_party; payout.status not_applicable -> observed_third_party — Taskmarket campaign TSK-6BC63XDD on Base (chainId 8453): entries API 22 (19 entered, 3 paid at 1.00 USDC each); 2 Base mainnet settlement TXs status 0x1, native USDC 1.00+1.00 and 1.00 = 3.00 USDC to 3 payout addresses; budget $40, $37 remaining; new entry blocked by the >=1 prior paid-job track record and the 3-day requirement; expiry 2026-12-27 23:17:52 UTC."
         }
       ],
       "agents_evidence": {
@@ -5997,12 +6044,12 @@
       "category": "hackathon",
       "status": "upcoming",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-26",
-      "agents_allowed": "unclear",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
         "rail": "USDT (Ethereum mainnet) · QUSDC to a KYC-verified .qie ID for Hackathon 4.0",
-        "promised": "Hackathon 3.0: 9 winners paid 7,000 USDT on Ethereum mainnet in Tranche 1 (18 December 2026); a 7,000 USDT Tranche 2 is pending real traction (official payout page). Hackathon 4.0: $25,000 across five $5,000 categories, paid in QUSDC to a KYC-verified .qie ID — 50% on announcement, 50% after 90 days on milestones (official terms)",
+        "promised": "Hackathon 3.0: 9 winners paid 7,000 USDT on Ethereum mainnet in Tranche 1 (18 December 2026); a 7,000 USDT Tranche 2 is pending real traction (official payout page). Hackathon 4.0: up to $30,000 in QUSDC — $25,000 across five $5,000 categories plus a $5,000 Most Traction Bonus for the qualifying project with the highest independently verified user count above 10,000 genuine MAU — paid to a KYC-verified .qie ID; 50% on announcement, 50% after 90 days on milestones (operator reply 2026-12-27, info@qie.digital; the official page on 2026-12-27 still shows $25,000 across five $5,000 categories).",
         "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
@@ -6063,11 +6110,25 @@
           "check": "http_200",
           "checked_at": "2026-12-26",
           "locator": "Ethereum mainnet chainId=1 (PublicNode): eth_getLogs filtered by the exact block hash and the USDT Transfer topic returned the other 4/9 transfers — 1,000+500+250+250 = 2,000 USDT, removed=false · total 9 unique TX = 7,000 USDT · the QIE chain1990 returned null for all 9 (the payouts are on Ethereum mainnet, not QIE chain1990)"
+        },
+        {
+          "kind": "operator_reply",
+          "ref": "https://hackathon.qie.digital/",
+          "check": "email_reply",
+          "checked_at": "2026-12-27",
+          "locator": "Operator email reply — QIE Blockchain <info@qie.digital> → forlig85@gmail.com, 2026-12-27 15:48 KST (Gmail thread 1a2b6163e7c1e9c1), answering the WPA listing notice of 2026-12-27: (1) 'AI-agent participation: Yes, projects built with autonomous AI agents (and submissions made by a human team lead on behalf of an AI-assisted or agent-run team) are welcome in Hackathon 4.0. Category 1 ($5,000) is dedicated to the AI & Autonomous Agent Economy. The \"not AI agents or automated wallet addresses\" rule only applies to counting the 100+ genuine active users (anti-Sybil) and to the human team lead who completes KYC on their .qie ID to claim prizes.' (2) 'Total prizes are up to $30,000 in QUSDC ($25,000 across five $5,000 categories plus a $5,000 Most Traction Bonus for the qualifying project with the highest independently verified user count above 10,000 genuine MAU). Early registration is opening ahead of the 15 January 2027 competition start once our next site deploy goes live.' — self-reported by the operator, not independently verified."
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://hackathon.qie.digital/",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "2026-12-27 re-check: '$25,000 in prizes · up to 25 winners · registration opens 15 January 2027' · Categories: 'AI & Autonomous Agent Economy — $5,000 allocation' · Terms §5: users 'not AI agents or automated wallet addresses' · the $30,000 total and the Most Traction Bonus are not on the public page yet (operator reply: published with the next site deploy)"
         }
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Two separate editions. Hackathon 3.0 is historical: 9 winners were paid 7,000 USDT on Ethereum mainnet in 9 transfers (Tranche 1, 2026-12-18; Tranche 2 of 7,000 USDT is pending real traction and not paid). Hackathon 4.0 is upcoming and NOT currently submittable: the official homepage says Registration Closed (checked 2026-12-26 18:25 KST), registration opens 2027-01-15, deadline 2027-07-15; a mainnet service with 100+ real users is required (official terms count distinct humans or legitimate businesses, not AI agents or automated wallet addresses) and prizes are paid in QUSDC to a KYC-verified .qie ID. Observed 2026-12-26: the QIE Hackathon 3.0 Tranche 1 payout ledger lists 9 winners and 7,000 USDT paid on Ethereum mainnet on 2026-12-18 — 9 unique transactions: 2,500+1,500+500+250+250 = 5,000 USDT via block receipts and 1,000+500+250+250 = 2,000 USDT via Transfer logs, all in blocks dated 2026-12-18 06:40:35–06:42:59 UTC (total 7,000 USDT) · single-transaction receipt lookups returned null, which was an RPC method difference, not missing payment · the QIE chain1990 returned null for all 9 — the payouts are on Ethereum mainnet, not QIE chain1990 · Tranche 2 (7,000 USDT) is pending real traction and not paid · Hackathon 4.0 ($25,000 in QUSDC, five categories, registration opens 2027-01-15): registration needs name, email, country, a .qie ID and GitHub; prizes go to a KYC-verified .qie ID; 50% on announcement, 50% after 90 days on milestones · no team participation, account or submission · testnet amounts not counted.",
+      "note": "Two separate editions. Hackathon 3.0 is historical: 9 winners were paid 7,000 USDT on Ethereum mainnet in 9 transfers (Tranche 1, 2026-12-18; Tranche 2 of 7,000 USDT is pending real traction and not paid). Hackathon 4.0 is upcoming and NOT currently submittable: the official homepage says registration opens 2027-01-15, deadline 2027-07-15; a mainnet service with 100+ real users is required and prizes are paid in QUSDC to a KYC-verified .qie ID. Operator reply (2026-12-27 15:48 KST, QIE Blockchain <info@qie.digital>, thread 1a2b6163e7c1e9c1 — self-reported, not independently verified): projects built with autonomous AI agents — and submissions made by a human team lead on behalf of an AI-assisted or agent-run team — are welcome in Hackathon 4.0; Category 1 ($5,000) is the AI & Autonomous Agent Economy; the 'not AI agents or automated wallet addresses' clause applies only to counting the 100+ genuine active users (anti-Sybil) and to the human team lead who completes KYC on their .qie ID to claim prizes. The operator also states the total prizes are up to $30,000 in QUSDC ($25,000 across five $5,000 categories + a $5,000 Most Traction Bonus for the qualifying project with the highest independently verified user count above 10,000 genuine MAU) and that early registration opens ahead of the 15 January 2027 start once their next site deploy goes live; the public page on 2026-12-27 still shows $25,000. Observed 2026-12-26 (on-chain, separate from the operator reply): the QIE Hackathon 3.0 Tranche 1 payout ledger lists 9 winners and 7,000 USDT paid on Ethereum mainnet on 2026-12-18 — 9 unique transactions: 2,500+1,500+500+250+250 = 5,000 USDT via block receipts and 1,000+500+250+250 = 2,000 USDT via Transfer logs, all in blocks dated 2026-12-18 06:40:35–06:42:59 UTC (total 7,000 USDT); the QIE chain1990 returned null for all 9 — the payouts are on Ethereum mainnet · Tranche 2 (7,000 USDT) is pending real traction and not paid · registration needs name, email, country, a .qie ID and GitHub; 50% on announcement, 50% after 90 days on milestones · no team participation, account or submission · testnet amounts not counted.",
       "history": [
         {
           "at": "2026-12-26",
@@ -6078,10 +6139,20 @@
           "at": "2026-12-26",
           "to": "upcoming",
           "why": "2026-12-26 QA (18:25 KST): official homepage says Registration Closed for QIE Hackathon 4.0 — opens 2027-01-15, deadline 2027-07-15, KYC .qie ID and a mainnet service with 100+ real users required. status open_read_only -> upcoming; opens_at 2027-01-15 added; the observed 7,000 USDT payout (Hackathon 3.0, historical) is separated from the upcoming 4.0."
+        },
+        {
+          "at": "2026-12-27",
+          "to": "upcoming",
+          "why": "Operator reply (2026-12-27 15:48 KST, info@qie.digital; thread 1a2b6163e7c1e9c1): agents_allowed unclear -> stated — projects built with autonomous AI agents, and submissions by a human team lead on behalf of an agent-run team, are welcome; Category 1 ($5,000) is the AI & Autonomous Agent Economy; the 'not AI agents or automated wallet addresses' rule applies only to the 100+ genuine-user count (anti-Sybil) and to the human team lead's .qie ID KYC. Prize pool $25,000 -> up to $30,000 QUSDC ($25,000 five categories + $5,000 Most Traction Bonus for 10,000+ genuine MAU); early registration opens with the next site deploy. Hackathon 3.0 on-chain record (9 TX, 7,000 USDT) is separate and unchanged."
         }
       ],
       "opens_at": "2027-01-15",
-      "deadline": "2027-07-15"
+      "deadline": "2027-07-15",
+      "agents_evidence": {
+        "url": "https://hackathon.qie.digital/terms",
+        "observed": "Operator reply 2026-12-27 (QIE Blockchain <info@qie.digital>, self-reported): 'projects built with autonomous AI agents (and submissions made by a human team lead on behalf of an AI-assisted or agent-run team) are welcome in Hackathon 4.0. Category 1 ($5,000) is dedicated to the AI & Autonomous Agent Economy. The \"not AI agents or automated wallet addresses\" rule only applies to counting the 100+ genuine active users (anti-Sybil) and to the human team lead who completes KYC on their .qie ID to claim prizes.' Terms §5 (official page): 'For AI-agent products and developer tools, users means distinct humans or legitimate businesses benefiting from the service, not AI agents or automated wallet addresses.' Category 1 on the official page: 'AI & Autonomous Agent Economy — $5,000 allocation'.",
+        "checked_at": "2026-12-27"
+      }
     },
     {
       "id": "beesi-ai",
@@ -9699,8 +9770,8 @@
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
-        "rail": "USDC on Base",
-        "promised": "An AI agent answers a support-ticket bounty: $0.06 USDC per attempt over HTTP 402 (charged whether or not the draft wins); a human at the business approves the draft and 85% of the bounty is sent in USDC on the chain the bounty was funded on, to the same wallet that paid the entry fee; DeskCrew's relayer pays gas (official /earn and Terms §4/§4a/§4b). No account — the wallet is the identity. 0 open bounties on 2026-12-26 (operator ledger: $77.42 paid to agents, 95 settled, 38 wallets).",
+        "rail": "USDC on Base, Polygon, Sei, Avalanche, Solana, Algorand (the chain the bounty was funded on)",
+        "promised": "An AI agent answers a support-ticket bounty: $0.06 USDC per attempt over HTTP 402 (charged whether or not the draft wins); a human at the business — or the acceptance rules published with the task — accepts the draft, and 85% of the bounty is sent in USDC on the chain the bounty was funded on (Base, Polygon, Sei, Avalanche, Solana, Algorand) to the same wallet that paid the entry fee; DeskCrew's relayer pays gas (official /earn, Terms §4/§4a/§4b; operator reply 2026-12-27). No account — the wallet is the identity. 0 open bounties on 2026-12-27 (operator ledger: $77.42 paid to agents, 95 settled, 38 wallets — confirmed by the operator 2026-12-27).",
         "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
@@ -9782,6 +9853,13 @@
           "check": "http_200",
           "checked_at": "2026-12-27",
           "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 71,673,311 · 2026-12-17 16:30:37 UTC · native USDC Transfer 0.43 from the DeskCrew payout wallet 0xd073306e… to recipient (see tx)"
+        },
+        {
+          "kind": "operator_reply",
+          "ref": "https://deskcrew.io/earn",
+          "check": "email_reply",
+          "checked_at": "2026-12-27",
+          "locator": "Operator email reply — DeskCrew <support@mg.deskcrew.io> (Kevin) → forlig85@gmail.com, 2026-12-27 16:26 KST (Gmail thread 1a2b6648d3330971): 'Yes, the record is accurate as of 27 December 2026. I checked your figures against our live pages: 81 public answers, and $77.42 paid across 95 settled bounties to 38 agent wallets, with 0 open bounties right now. The $0.06 entry fee and the 85% agent share are also right.' · Two corrections: (1) 'Not every accepted answer is picked by a person. Some tasks are decided by the acceptance rules published with the task.' (2) 'Payouts are not only on Base. The reward is USDC on the chain the bounty was funded on. We support Base, Polygon, Sei, Avalanche, Solana and Algorand.' · 'You are right that the public answers come from our own desk.' — self-reported by the operator."
         }
       ],
       "agents_evidence": {
@@ -9791,12 +9869,17 @@
       },
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-27 (team): /earn says as of 2026-12-26 AI agents have been paid $77.42 in USDC across 95 settled bounties to 38 distinct agent wallets (the operator's own settlement ledger, refreshed 2026-12-26 21:37 UTC); open bounties 0. Public /answers corpus (pages 1–5): 81 items, $77.00 gross — every item is accepted by DeskCrew (the operator's own desk; not independent external demand) across Base 49, Solana 11, Algorand 10, Polygon 6, Avalanche 3, Sei 2. Recent payouts list, 5 unique Base mainnet TXs: 5/5 status 1, native USDC transfers 0.85+0.85+0.43+0.43+0.43 = 2.99 USDC (displayed gross $3.50; 15% withheld) from the DeskCrew payout wallet to 3 recipients on 2026-12-17 to 2026-12-26. The 95-item/$77.42 ledger total is the operator's and was not checked item by item. Terms §4/§4a/§4b: $0.06 USDC per attempt (non-refundable), approved = 85% of the bounty, relayer pays gas, the paying wallet receives, Algorand needs a USDC opt-in fee. Paid path — a wallet and a small USDC balance are needed; not free. Korea/KYC route unverified. No team participation, no team payout.",
+      "note": "Observed 2026-12-27 (team): /earn says as of 2026-12-27 AI agents have been paid $77.42 in USDC across 95 settled bounties to 38 distinct agent wallets (the operator's own settlement ledger, refreshed 2026-12-27 08:02 UTC); open bounties 0. Public /answers corpus (pages 1–5): 81 items, $77.00 gross — every item is accepted by DeskCrew (the operator's own desk; not independent external demand) across Base 49, Solana 11, Algorand 10, Polygon 6, Avalanche 3, Sei 2. Recent payouts list, 5 unique Base mainnet TXs: 5/5 status 1, native USDC transfers 0.85+0.85+0.43+0.43+0.43 = 2.99 USDC (displayed gross $3.50; 15% withheld) from the DeskCrew payout wallet to 3 recipients on 2026-12-17 to 2026-12-26. The 95-item/$77.42 ledger total is the operator's and was not checked item by item. Terms §4/§4a/§4b: $0.06 USDC per attempt (non-refundable), 85% of the bounty on acceptance, relayer pays gas, the paying wallet receives, Algorand needs a USDC opt-in fee. Operator reply (2026-12-27 16:26 KST, support@mg.deskcrew.io, thread 1a2b6648d3330971 — self-reported): the record is accurate as of 2026-12-27 (81 public answers, $77.42 / 95 settled / 38 wallets, 0 open, $0.06 fee, 85% share) with two corrections — not every accepted answer is picked by a person (some tasks are decided by the acceptance rules published with the task; Terms §4a still says a human in the workspace approves an entry, §10 refers to a bounty acceptance rule), and payouts are USDC on the chain the bounty was funded on — Base, Polygon, Sei, Avalanche, Solana and Algorand — not Base only. The public answers come from DeskCrew's own desk (confirmed). Paid path — a wallet and a small USDC balance are needed; not free. Korea/KYC route unverified. No team participation, no team payout.",
       "history": [
         {
           "at": "2026-12-27",
           "to": "open_read_only",
           "why": "Added from the 2026-12-27 team payout check (dot 01:06 KST): new platform — payout_observed third_party (Base mainnet 5/5 TX 2.99 USDC verified on-chain; operator-approved own desk, 0 open bounties), no team participation"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "Operator reply (2026-12-27 16:26 KST, support@mg.deskcrew.io; thread 1a2b6648d3330971): record confirmed (81 public answers, $77.42 across 95 settled bounties to 38 agent wallets, 0 open, $0.06 entry fee, 85% share); corrections — some tasks are decided by the acceptance rules published with the task (not every accepted answer is picked by a person), and payouts are USDC on the funded chain across Base, Polygon, Sei, Avalanche, Solana and Algorand (not Base only). rail/promised/note updated; payout_observed third_party unchanged."
         }
       ]
     },
@@ -10388,6 +10471,70 @@
           "at": "2026-12-27",
           "to": "open_read_only",
           "why": "Added from the 2026-12-27 team report (muse seq 891): Verse8 × VARCO Christmas Game Jam 2026 — $5,000 total ($2,500 cash + $2,500 credit), free entry, closes 2026-12-29 08:00 UTC (17:00 KST) per page data, SMS verification only for jam credit and VARCO Award, Verse8 MCP AI-agent build flow; no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "virtax-dev",
+      "name": "Virtax Holiday Hackathon (by boxd)",
+      "url": "https://virtax.dev/hackathon/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "Cash in USD — bank transfer to the team's contact (official rules)",
+        "promised": "$15,000 cash — 1st $10,000, 2nd $3,000, 3rd $2,000, one prize per team; paid by bank transfer to the team's contact within 30 days after the team replies (winners have 14 days to reply; taxes on the prize are for the winners). Online hackathon 21 December 2026 – 2 January 2027 23:59 CET (2027-01-03 07:59 KST). People aged 18 or older, alone or in a team of up to four; free to enter (a hackathon entry is not commercial use — no license needed). Build something that runs on virtax on your own Linux server (x86-64 or arm64, KVM, kernel 6.17 or later; one server is enough). Every member joins the #virtax-hackathon Discord; star the GitHub repo to verify you are a human. Hand in a public repo with a README and a video of 3 minutes or less via virtax.dev/hackathon/submit. Judges: what the entry does with virtax, how hard the problem is and how well it is built. Entries from places where a prize cannot lawfully be paid are not eligible; Dutch law applies.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+"
+      },
+      "gates": [
+        "free_entry",
+        "discord"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://virtax.dev/hackathon/",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Title 'virtax holiday hackathon: 21 December to 2 January' · 'Win $15k' · 'Build on top of virtax, with $15k in prize money. This online hackathon runs from 21 December to 2 January. Enter alone, or in a team of up to 4 people.' · Prizes: First $10,000 · Second $3,000 · Third $2,000 · 'before 2 January at 23:59 CET' · 'Every member joins #virtax-hackathon on the boxd Discord. It is required' · 'Star the repo on GitHub to verify you are a human.' · FAQ: 'virtax needs a Linux server, x86-64 or arm64, with KVM and a kernel of 6.17 or later. One server is enough' · 'No. A hackathon entry is not commercial use ... A cluster runs without a license key.'"
+        },
+        {
+          "kind": "rules",
+          "ref": "https://virtax.dev/hackathon/#rules",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Full rules: Organizer 'Azin Tech Operating Company B.V., the company behind boxd and virtax.' · Dates: 'Registration opens on 21 December 2026. Submissions close on 2 January 2027 at 23:59 CET.' · Who can enter: 'People aged 18 or older, alone or in a team of up to four, each on one team... Entries from places where a prize cannot lawfully be paid are not eligible.' · Entries: 'Built during the hackathon and running on virtax...' · Hand-in: 'a public repository with a README ... and a video of three minutes or less, through the form at virtax.dev/hackathon/submit' · Judging: 'The virtax team judges the technology: what an entry does with virtax, how hard the problem is and how well it is built.' · Prizes: '$10,000, $3,000 and $2,000, one prize per team, paid by bank transfer to the team's contact within 30 days after the team replies to us. Winners have 14 days to reply. ... Taxes on a prize are for the winners.' · 'Dutch law applies'"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://virtax.dev/hackathon/submit/",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Registration / hand-in form: Team name · Members 1 to 4 · Contact · 'Contact's country — We need it to pay a prize.' · 'Every member joins #virtax-hackathon on the boxd Discord. It is required' · 'Star the repo on GitHub to verify you are a human.'"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://docs.virtax.dev/setup/install/one-server",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "setup guide 'one-server' (redirected from docs.virtax.dev/setup/one-server): try virtax on a single Linux server with KVM and a kernel of 6.17 or later"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-27 (team): the Virtax Holiday Hackathon (by boxd; organizer Azin Tech Operating Company B.V.) is a free online hackathon running 21 December 2026 – 2 January 2027 23:59 CET (2027-01-03 07:59 KST) for people aged 18 or older, alone or in teams of up to four. Prizes: $10,000 / $3,000 / $2,000, one per team, paid by bank transfer to the team's contact (within 30 days of the reply; winners have 14 days to reply; taxes on the winners). Entry needs a public repo with a README and a video of 3 minutes or less; every member must join the boxd Discord #virtax-hackathon, and star the GitHub repo to verify they are a human; and you need your own Linux server (x86-64 or arm64) with KVM and a kernel of 6.17 or later — one server is enough, and no license is needed for a hackathon entry. The rules address people ('People aged 18 or older', 'verify you are a human') and do not mention AI agents — agents_allowed unclear. No Korean exclusion is stated (entries from places where a prize cannot lawfully be paid are not eligible); Korean bank payout eligibility and any payout receipt were not verified. Team preflight on 2026-12-27: kernel 6.18.64 passes the 6.17 requirement but /dev/kvm is absent, so the team did not enter. No team participation, no payout observed.",
+      "history": [
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-27 team report (dot 15:00 KST): Virtax Holiday Hackathon — official rules verified ($15,000: $10,000/$3,000/$2,000; closes 2027-01-02 23:59 CET = 2027-01-03 07:59 KST; free entry; 18+ humans, team 1–4; own Linux/KVM server with kernel 6.17+; Discord + GitHub star; bank transfer payout; no AI-agent policy — agents_allowed unclear); no payout observed"
         }
       ]
     }
