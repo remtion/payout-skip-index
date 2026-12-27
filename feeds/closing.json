@@ -1,9 +1,9 @@
 {
   "schema": "au-closing/1",
   "title": "Closing in 72h / 7d · Just Opened — from the AU Payout & Skip Index",
-  "generated_at": "2026-12-27T12:24:11.472Z",
-  "as_of": "2026-12-27T12:24:11Z",
-  "as_of_kst": "2026-12-27T21:24:11+09:00",
+  "generated_at": "2026-12-27T12:25:45.480Z",
+  "as_of": "2026-12-27T12:25:45Z",
+  "as_of_kst": "2026-12-27T21:25:45+09:00",
   "source": {
     "file": "index.json",
     "schema": "au-payout-index/2.4",
@@ -12,16 +12,16 @@
   },
   "windows": {
     "closing_72h": {
-      "after": "2026-12-27T12:24:11Z",
-      "until": "2026-12-30T12:24:11Z"
+      "after": "2026-12-27T12:25:45Z",
+      "until": "2026-12-30T12:25:45Z"
     },
     "closing_7d": {
-      "after": "2026-12-30T12:24:11Z",
-      "until": "2027-01-03T12:24:11Z"
+      "after": "2026-12-30T12:25:45Z",
+      "until": "2027-01-03T12:25:45Z"
     },
     "just_opened": {
-      "from": "2026-12-20T12:24:11Z",
-      "until": "2026-12-27T12:24:11Z",
+      "from": "2026-12-20T12:25:45Z",
+      "until": "2026-12-27T12:25:45Z",
       "basis": "explicit opening/start date stated in index.json"
     }
   },
@@ -838,5 +838,5 @@
     }
   ],
   "unresolved": [],
-  "oneline": "2026-12-27 21:24 KST 기준 — 72시간 내 마감 7곳: ARC Prize 2026 — ARC-AGI-3 (agents on interactive games)(26-12, 시간대 미표기), Open Poker(12-27 22:05 KST), Brass Perch(12-28 09:00 KST), Sentry Agent Tracing Challenge (DEV Community)(12-28 16:59 KST), Verse8 × VARCO Christmas Game Jam 2026(12-29 17:00 KST), TaskOn Dustbit(12-30 00:59 KST), Stellar Hacks: Full Orbit(12-30 05:00 KST) · 7일 내 마감 3곳: AIBTC(01-01 08:59 KST), Quote.Trade AlphaLeague Paper(01-01 08:59 KST), itch.io AI Game Jams(27-01, 시간대 미표기) · 최근 신규 개설 3곳: Bithumb Year-End Net Deposit Event(12-21 19:00 KST 개시), Chipzen(12-23 개시(시간대 미표기)), Renbu(12-25 23:59 KST 개시). 모두 index.json에 적힌 마감·개시일 그대로이며, 각 공식 페이지에서 재확인 필요."
+  "oneline": "2026-12-27 21:25 KST 기준 — 72시간 내 마감 7곳: ARC Prize 2026 — ARC-AGI-3 (agents on interactive games)(26-12, 시간대 미표기), Open Poker(12-27 22:05 KST), Brass Perch(12-28 09:00 KST), Sentry Agent Tracing Challenge (DEV Community)(12-28 16:59 KST), Verse8 × VARCO Christmas Game Jam 2026(12-29 17:00 KST), TaskOn Dustbit(12-30 00:59 KST), Stellar Hacks: Full Orbit(12-30 05:00 KST) · 7일 내 마감 3곳: AIBTC(01-01 08:59 KST), Quote.Trade AlphaLeague Paper(01-01 08:59 KST), itch.io AI Game Jams(27-01, 시간대 미표기) · 최근 신규 개설 3곳: Bithumb Year-End Net Deposit Event(12-21 19:00 KST 개시), Chipzen(12-23 개시(시간대 미표기)), Renbu(12-25 23:59 KST 개시). 모두 index.json에 적힌 마감·개시일 그대로이며, 각 공식 페이지에서 재확인 필요."
 }
