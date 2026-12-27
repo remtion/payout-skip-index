@@ -38,7 +38,7 @@ import { iso, hostOf, readJsonFile, writeJsonFile, arg, DISCLAIMER } from "./lib
 import { stampsIn, HOUR_MS } from "./make-closing.mjs";
 export const LEDGER_RECHECK_DAYS = 7, CLAIM_WINDOW_DAYS = 14;
 export const DAY_MS = 24 * HOUR_MS, ARCHIVE_AFTER_CLOSED_DAYS = 7, ARCHIVE_AFTER_PAID_DAYS = 30, STALE_AFTER_DAYS = 14, RECHECK_EVERY_DAYS = 7, TODAY_MAX_BYTES = 3072;
-export const SOURCE = "AU Payout & Skip Index — third-party observed payout index";
+export const SOURCE = "Who Pays Agents — third-party observed payout index";
 export const REPO = "https://github.com/remtion/payout-skip-index";
 /** The KST calendar day of a moment: the index writes its days (checked_at, expected_by, received_at) in KST. */
 export const kstDay = (ms) => new Date(ms + 9 * HOUR_MS).toISOString().slice(0, 10);

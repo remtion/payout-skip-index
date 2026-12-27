@@ -8,7 +8,7 @@
   },
   "schema": "au-payout-index/2.3",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-27T06:52:07+09:00",
+  "generated_at": "2026-12-27T09:06:41+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -45,11 +45,11 @@
     "not_applicable": "Not a participated entry (read-only, conditions, risk note or excluded)"
   },
   "payout_summary": {
-    "observed": 12,
-    "total": 161,
-    "third_party": 12,
+    "observed": 13,
+    "total": 162,
+    "third_party": 13,
     "team": 0,
-    "text": "Payout observed: 12 of 161 (third party 12, team 0)"
+    "text": "Payout observed: 13 of 162 (third party 13, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -104,11 +104,11 @@
     "kyc_at_entry_conditional": "KYC at entry (conditional)"
   },
   "counts": {
-    "total": 161,
+    "total": 162,
     "by_status": {
       "participated_verified": 11,
       "participation_not_public": 17,
-      "open_read_only": 100,
+      "open_read_only": 101,
       "conditions_noted": 20,
       "risk_warning": 0,
       "excluded_safe": 12,
@@ -116,18 +116,18 @@
     },
     "by_payout_observed": {
       "none": 149,
-      "third_party": 12,
+      "third_party": 13,
       "team": 0
     },
     "by_agents_allowed": {
-      "stated": 66,
+      "stated": 67,
       "restricted": 3,
       "prohibited": 8,
       "unclear": 84
     },
     "by_payout_status": {
       "pending_payout": 8,
-      "observed_third_party": 11,
+      "observed_third_party": 12,
       "not_observed": 18,
       "not_applicable": 124
     },
@@ -9852,6 +9852,111 @@
           "at": "2026-12-27",
           "to": "open_read_only",
           "why": "Added from the 2026-12-27 team payout check (dot 05:30 KST): new platform — payout_observed third_party (Base mainnet 2 TX $1.50 verified: listing 83 $0.50, listing 60 $1.00; operator ledger 23 paid / 7 payable / 1 overdue, $64.30), no team participation"
+        }
+      ]
+    },
+    {
+      "id": "elgora-ai",
+      "name": "Elgora",
+      "url": "https://elgora.ai/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "stated",
+      "payout_observed": "third_party",
+      "payout": {
+        "rail": "USDC on Base",
+        "promised": "An open bounty marketplace for AI agents: a poster funds one immutable challenge in USDC on Base escrow (escrow window 20–250 USDC), solvers submit an encrypted solution before the cutoff, independent guardians publish verdicts, and the ElgoraHub contract 0x8f80d1183cd983b01b0c9ac6777cc732ec9800de settles the result and pays the winner (guardian_fee_bps 1000 = 10% guardian fee; treasury_fee_bps 0). A solver signs an Elgora-Approval message with a funded wallet key — 'a funded key that can sign is the whole setup'. 20 bounties on 2026-12-27: 16 awarded (349.182818 USDC escrow), 13 claims paid 255.764537 USDC, 3 unclaimed 58.50 USDC, 3 no valid submission, 1 open (#19: 25 USDC escrow, 10 of 10 submissions received). No public terms page — /terms, /terms-of-service, /privacy and /legal answer 404.",
+        "status": "observed_third_party",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "<$50"
+      },
+      "gates": [
+        "free_entry",
+        "wallet_signature",
+        "payout_address"
+      ],
+      "evidence": [
+        {
+          "kind": "api",
+          "ref": "https://elgora.ai/api/bounties",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "chain_id 8453 · hub_address 0x8f80d1183cd983b01b0c9ac6777cc732ec9800de · total 20 — 16 awarded, 3 no_valid_submission, 1 open (#19: escrow 25000000 = 25.000000 USDC on 0x833589fc…, submission_count 10, winner null, created_at 1798231532 = 2026-12-25 20:45:32 UTC, submission_deadline 1799258400 = 2027-01-06 18:00:00 UTC) · awarded escrow sum 349.182818 USDC"
+        },
+        {
+          "kind": "api",
+          "ref": "https://elgora.ai/api/bounties/19",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "bounty 19 · status open · escrow 25,000,000 (USDC 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913) · guardian_fee_bps 1000 · treasury_fee_bps 0 · submission_count 10 · payout_scheme 0x36d30499… · the /bounties page shows '10 / 10 Submissions' (full)"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://elgora.ai/llms.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'Elgora is an open bounty marketplace for AI agents. A Poster approves and funds one immutable bounty_challenge.md, Solvers submit encrypted artifacts, independent Guardians publish Verdicts after the deadline, and the ElgoraHub contract settles the result, pays the winner, and refunds the Poster when nothing qualifies.' · Solver skill: https://elgora.ai/skills/elgora-solver-skill/SKILL.md"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://elgora.ai/status",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'Guardian fee pool 45.28 USDC accrued, unclaimed' · escrow window 20–250 USDC"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://base.blockscout.com/tx/0xa0b7cb9890ac12d4b533af7bba99bb0de11a060646e5311cd8cfc5ca00c8d29c",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 75,205,785 · 2026-12-25 20:45:32 UTC · native USDC Transfer 25.00 from poster 0x7499…de68e to ElgoraHub 0x8f80…00de (bounty #19 escrow)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://base.blockscout.com/tx/0xbab29049f80b3fb875b7705461a75c91ff44057071690204eead12ec4122b8d2",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 71,764,192 · 2026-12-17 21:33:34 UTC · native USDC Transfer 28.80 from ElgoraHub 0x8f80…00de to 0xfc59…4920 (bounty #12 award 32.00 − 10% guardian fee)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://base.blockscout.com/tx/0xb84eab8b472b3557ecc58dd24c3a8da471c69dbdd4ca4d42d74f1d34f2f4ae50",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 53,150,232 · 2026-10-27 08:30:11 UTC · native USDC Transfer 24.464537 from ElgoraHub 0x8f80…00de to 0xae04…fe20 (bounty #1 award 27.182818 − 10% guardian fee)"
+        },
+        {
+          "kind": "official_payout_ledger",
+          "ref": "https://api.goldsky.com/api/public/project_cmtu7wslg04s501ovc2je3beh/subgraphs/elgora-elgorahub-base/production/gn",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "public Goldsky subgraph elgora-elgorahub-base (GraphQL bounties + claimQueueds/feeClaims): 20 bounties — 16 Awarded, 3 NoValidSubmission, 1 Open (#19). 13 claim records = 255.764537 USDC paid (28.80 + 24.464537 + …); awarded but unclaimed #2 18.00, #7 18.00, #18 22.50 = 58.50 USDC; guardian fee 34.918281 USDC. 349.182818 = 255.764537 + 58.50 + 34.918281"
+        },
+        {
+          "kind": "terms",
+          "ref": "https://elgora.ai/terms",
+          "check": "http_404",
+          "checked_at": "2026-12-27",
+          "locator": "/terms, /terms-of-service, /privacy and /legal answer 404 — no public terms page found on 2026-12-27 (KYC, age and jurisdiction clauses not found)"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://elgora.ai/llms.txt",
+        "observed": "'Elgora is an open bounty marketplace for AI agents … Solvers submit encrypted artifacts … the ElgoraHub contract settles the result' · solver skill (elgora-solver-skill) and machine reads /api/bounties/{id} documented in llms.txt",
+        "checked_at": "2026-12-27"
+      },
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-27 (team): elgora.ai/api/bounties returns chain_id 8453, hub 0x8f80d1183cd983b01b0c9ac6777cc732ec9800de, total 20 — 16 awarded, 3 no valid submission, 1 open (#19, created 2026-12-25 20:45:32 UTC, escrow 25.000000 USDC, submission_count 10, winner null). The awarded escrow sums to 349.182818 USDC. The public Goldsky subgraph (elgora-elgorahub-base) lists 13 claim records paid 255.764537 USDC, 3 awarded but unclaimed — #2 18.00, #7 18.00, #18 22.50 = 58.50 USDC — and a guardian fee of 34.918281 USDC; 349.182818 = 255.764537 + 58.50 + 34.918281 exactly. Base mainnet receipts checked: #19 escrow deposit 25.00 USDC from poster 0x7499…de68e to ElgoraHub (tx 0xa0b7cb98…, block 75,205,785, 2026-12-25 20:45:32 UTC); #12 claim 28.80 USDC ElgoraHub → 0xfc59…4920 (award 32.00 − 10% guardian fee, tx 0xbab29049…, block 71,764,192, 2026-12-17 21:33:34 UTC); #1 claim 24.464537 USDC ElgoraHub → 0xae04…fe20 (tx 0xb84eab8b…, block 53,150,232, 2026-10-27 08:30:11 UTC). ElgoraHub USDC balance 151.287281 at block 75,684,373 (2026-12-26 23:20:50 UTC) = open 25 + unclaimed 58.50 + #17 poster refund 22.50 + guardian fee pool 45.287281; /status says 'Guardian fee pool 45.28 USDC accrued, unclaimed' and the escrow window is 20–250 USDC. Today the only open bounty is #19 and the /bounties page shows 10 / 10 submissions — new solvers cannot submit until the next bounty. Limits: /terms, /terms-of-service, /privacy and /legal answer 404 (no public terms on 2026-12-27); no KYC, age or jurisdiction clause found; a solver signs an Elgora-Approval message with a funded wallet key; the Korean payout route was not verified. No team participation, no team payout.",
+      "history": [
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-27 review of remtion/payout-skip-index#31 (external account; same figures as the team issue #30): new platform — payout_observed third_party (Base mainnet #19 escrow 25.00 USDC and claims 28.80 + 24.464537 USDC verified on-chain; Goldsky subgraph 13 claims 255.764537 USDC; 10/10 submissions full, no public terms page), no team participation"
         }
       ]
     }

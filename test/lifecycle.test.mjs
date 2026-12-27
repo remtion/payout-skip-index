@@ -89,7 +89,7 @@ const many = { ...index, entries: Array.from({ length: 60 }, (_, i) => E({ id: `
 const big = L.buildAll(many, { nowMs: T("2026-12-28T03:00:00Z"), paidWeek }).today;
 check("60 entries with long ids closing at once: still under 3 KB, lists cut below five, counts keep the full numbers", Buffer.byteLength(JSON.stringify(big)) <= 3072 && big.closing_72h.length < 5 && big.closing_72h.length >= 1 && big.counts.closing_72h === 60 && big.counts.results_due === 60 && big.open_checks_next.length >= 1 && big.open_checks_next.every((x) => x.answer.startsWith("/answer?check=")), [Buffer.byteLength(JSON.stringify(big)), big.counts]);
 check("no free text from the index (note, history, evidence) and no evaluative word", !/Observed:|Stage-1|team check|"history"|"evidence"/.test(tj) && !BANNED.test(tj), tj.match(BANNED));
-check("names the source and carries the disclaimer", t.source === "AU Payout & Skip Index — third-party observed payout index" && /not a rating or a recommendation/.test(t.note));
+check("names the source and carries the disclaimer", t.source === "Who Pays Agents — third-party observed payout index" && /not a rating or a recommendation/.test(t.note));
 
 console.log("\n4. index.min.json and archive.json");
 b = at("2026-12-22T22:05:00Z"); const mj = JSON.stringify(b.min), full = Buffer.byteLength(fx("index-2.3.json"));

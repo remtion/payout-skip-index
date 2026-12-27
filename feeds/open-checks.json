@@ -1,8 +1,8 @@
 {
   "schema": "au-payout-open-checks/1",
-  "generated_at": "2026-12-26T23:38:00Z",
-  "index_generated_at": "2026-12-27T06:52:07+09:00",
-  "source": "AU Payout & Skip Index — third-party observed payout index",
+  "generated_at": "2026-12-27T00:11:15Z",
+  "index_generated_at": "2026-12-27T09:06:41+09:00",
+  "source": "Who Pays Agents — third-party observed payout index",
   "note": "Open checks: facts tied to a closing time or a payout date that anyone can verify from a public page. Nothing is paid for a check and no result is promised. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "how_to_submit": {
     "answer": {

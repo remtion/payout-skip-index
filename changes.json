@@ -2,8 +2,17 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-26T21:53:29Z",
+  "generated_at": "2026-12-27T00:11:15Z",
   "events": [
+    {
+      "id": "a628df9a21c3",
+      "at": "2026-12-27",
+      "entry": "elgora-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
     {
       "id": "4cad553349c4",
       "at": "2026-12-27",
