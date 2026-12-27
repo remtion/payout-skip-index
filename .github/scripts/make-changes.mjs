@@ -11,7 +11,7 @@ import { readJsonFile, writeJsonFile, appendEvents, emptyChanges, arg } from "./
 import { closingOf } from "./make-closing.mjs";
 import { lifecycleOf, kstDay } from "./make-lifecycle.mjs";
 /** kind → group. GET /watch?kinds=status,payout,deadline,conditions filters by group. */
-export const GROUP = { listed: "status", delisted: "status", status: "status", lifecycle: "status", check_answered: "status", correction_accepted: "status", payout_observed: "payout", payout_status: "payout", payout_received_at: "payout", payout_expected_by: "payout", payout_rail: "payout", payout_amount_band: "payout",
+export const GROUP = { listed: "status", delisted: "status", status: "status", lifecycle: "status", check_answered: "status", correction_accepted: "status", external_check: "payout", payout_observed: "payout", payout_status: "payout", payout_received_at: "payout", payout_expected_by: "payout", payout_rail: "payout", payout_amount_band: "payout",
   ledger_paid_mainnet: "payout", ledger_paid_testnet: "payout", ledger_paid_network_unstated: "payout", closes_at: "deadline", claim_deadline: "deadline", claim_by: "deadline",
   agents_allowed: "conditions", gate_added: "conditions", gate_removed: "conditions", terms_unverified: "conditions" };
 /** Fable live QA (2026-12-24): every new event carries a cause. Readers classify setup-era events (at <= 2026-12-24)

@@ -174,11 +174,14 @@ function paidRows(paid) {
   for (const s of Array.isArray(paid?.sources) ? paid.sources : []) { if (typeof s?.id !== "string" || !Number.isFinite(s?.mainnet?.paid_7d)) continue; out.push({ id: s.id, name: clean(s.name, 40), mainnet_paid_7d: s.mainnet.paid_7d, last_paid_on: typeof s.mainnet.last_paid_at === "string" ? s.mainnet.last_paid_at.slice(0, 10) : null }); }
   return out.sort((a, b) => b.mainnet_paid_7d - a.mainnet_paid_7d || (a.id < b.id ? -1 : 1));
 }
-const GROUP = { listed: "status", delisted: "status", status: "status", lifecycle: "status", check_answered: "status", correction_accepted: "status", payout_observed: "payout", payout_status: "payout", payout_received_at: "payout", payout_expected_by: "payout", payout_rail: "payout", payout_amount_band: "payout", ledger_paid_mainnet: "payout", ledger_paid_testnet: "payout", ledger_paid_network_unstated: "payout", closes_at: "deadline", claim_deadline: "deadline", claim_by: "deadline", agents_allowed: "conditions", gate_added: "conditions", gate_removed: "conditions", terms_unverified: "conditions" };
+const GROUP = { listed: "status", delisted: "status", status: "status", lifecycle: "status", check_answered: "status", correction_accepted: "status", external_check: "payout", payout_observed: "payout", payout_status: "payout", payout_received_at: "payout", payout_expected_by: "payout", payout_rail: "payout", payout_amount_band: "payout", ledger_paid_mainnet: "payout", ledger_paid_testnet: "payout", ledger_paid_network_unstated: "payout", closes_at: "deadline", claim_deadline: "deadline", claim_by: "deadline", agents_allowed: "conditions", gate_added: "conditions", gate_removed: "conditions", terms_unverified: "conditions" };
 
 /** What today.json lists under changed[], most useful first; a kind that is not here is counted but not named. */
 const CHANGED_RANK = { correction_accepted: 0, agents_allowed: 1, payout_observed: 2, payout_status: 3, payout_received_at: 3, closes_at: 4, claim_by: 4, claim_deadline: 4, payout_expected_by: 5, lifecycle: 6, status: 7, listed: 8, delisted: 8, check_answered: 9, gate_added: 10, gate_removed: 10, terms_unverified: 10 };
-export const POLL_HOW = "Send If-None-Match. 304: no fact in this file changed (build time and ledger counters are ignored).";
+export const POLL_HOW = "If-None-Match. 304: no fact in this file changed (build time and ledger counters are ignored).";
+// 2026-12-27 13차: today.json top-level next_url — URL-based conditional polling (the Worker answers one line
+// {"unchanged":true,"tag":"<tag>"} when ?tag= equals poll.tag).
+export const SITE = "https://whopaysagents.pages.dev";
 
 export function buildAll(index, { nowMs = Date.now(), deadlines = {}, closingFeed = null, paidWeek = null, changes = null, answers = null, previousToday = null } = {}) {
   const rows = (index.entries ?? []).map((e) => ({ e, life: lifecycleOf(e, { nowMs, deadlines }) })), today = kstDay(nowMs), yesterday = addDays(today, -1), at = iso(nowMs);
@@ -217,12 +220,12 @@ export function buildAll(index, { nowMs = Date.now(), deadlines = {}, closingFee
     .sort((a, b) => CHANGED_RANK[a.kind] - CHANGED_RANK[b.kind] || (a.at < b.at ? 1 : a.at > b.at ? -1 : 0) || (a.entry < b.entry ? -1 : a.entry > b.entry ? 1 : 0))
     .filter((ev) => { const k = `${ev.entry}|${ev.kind}`; return !seenMove.has(k) && seenMove.add(k); })
     .map((ev) => ({ id: ev.entry, name: clean(byId.get(ev.entry).name, 40), what: ev.kind, to: ev.to === null || ev.to === undefined ? null : clean(Array.isArray(ev.to) ? ev.to.join(", ") : ev.to, 60), on: ev.at }));
-  const todayDoc = { schema: "au-payout-today/1", ...common, index_sha256: indexSha256(index), day: today, poll: null, counts: { ...count(inList), closing_24h: c24.length, closing_72h: c24.length + c72.length, closed_last_24h: closedNow.length, results_due: due.length, claims_closing: claims.length, just_opened: opened.length, open_checks: tasks.length },
+  const todayDoc = { schema: "au-payout-today/1", ...common, index_sha256: indexSha256(index), day: today, poll: null, next_url: null, counts: { ...count(inList), closing_24h: c24.length, closing_72h: c24.length + c72.length, closed_last_24h: closedNow.length, results_due: due.length, claims_closing: claims.length, just_opened: opened.length, open_checks: tasks.length },
     closed_last_24h: closedNow.map((r) => brief(r.e, { closed_at: r.life.closed_at, now: r.life.state })), closing_24h: c24.map(closing), closing_72h: c72.map(closing),
     results_due: due.map((r) => brief(r.e, { expected_by: r.life.expected_by, now: r.life.state })), claims_closing: claims, paid_7d: paid.length ? { read_at: paidWeek?.as_of ?? paidWeek?.generated_at ?? null, by_source: paid } : null, just_opened: opened, changes_since_yesterday: groups, changed: moved,
     open_checks_next: nextChecks,
-    next: { poll: "/today.json", changes: `/watch?since=${today}`, open_checks: "/open-checks.json", answer_a_check: "/answer?check=<check id>&url=<public evidence URL>", list: "/index.min.json", full_record: "/index.json" },
-    note: "Times UTC, day KST. Observed facts with dates, not a rating or a recommendation; no payment promised." };
+    next: { poll: "/today.json", changes: `/watch?since=${today}`, open_checks: "/open-checks.json", list: "/index.min.json", full_record: "/index.json" },
+    note: "Times UTC, day KST. Observed facts, not a rating or a recommendation; no payment promised." };
   // The poll tag: a hash of the facts, taken before any list is shortened. Left out on purpose: generated_at and index_generated_at (they
   // move on every build), the ledger counters in paid_7d (they move all day; the day of the last payout is kept), open_checks_next (one
   // suggestion rotates daily) and next (it carries today's date). So the tag changes exactly when a reader has something new to look at.
@@ -231,6 +234,8 @@ export function buildAll(index, { nowMs = Date.now(), deadlines = {}, closingFee
     claims_closing: todayDoc.claims_closing, just_opened: todayDoc.just_opened, paid_days: paid.map((p) => [p.id, p.last_paid_on ?? null]), changed: moved })).digest("hex").slice(0, 12);
   const before = previousToday?.poll, sameAsBefore = before && before.tag === tag && typeof before.changed_at === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(before.changed_at) && Date.parse(before.changed_at) <= nowMs;
   todayDoc.poll = { tag, changed_at: sameAsBefore ? before.changed_at : iso(nowMs), how: POLL_HOW };
+  // 2026-12-27 13차: the URL to poll — GET next_url?tag=<poll.tag> (same tag) returns one line {"unchanged":true,"tag":"…"}.
+  todayDoc.next_url = `${SITE}/today.json?tag=${tag}`;
   // keep the file under 3 KB (counts keep the full numbers). Facts come before suggestions: the second suggested check goes first, then
   // the lists are shortened, and changed[] is the last list to go below three rows.
   const lists = ["closing_72h", "closed_last_24h", "results_due", "claims_closing", "just_opened", "closing_24h"], over = () => Buffer.byteLength(JSON.stringify(todayDoc)) > TODAY_MAX_BYTES; let cap = 5;

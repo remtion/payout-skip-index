@@ -645,12 +645,12 @@
 
 ## [2026-12-27] 10차 — QIE 4.0 공식 회신(에이전트 허용·최대 $30,000) · DeskCrew 공식 정정(6개 체인·자동 판정) · Taskmarket 실지급 승격(3 USDC·2 TX) · Virtax Holiday Hackathon 신규 → 167곳 · 무료 오픈 60곳 · 실지급 16곳
 
-- **QIE Hackathon 4.0 (`qie-hackathon`) — 운영사 공식 회신 반영** (operator reply 2026-12-27 15:48 KST, QIE Blockchain <info@qie.digital>, thread `1a2b6163e7c1e9c1` — self-reported):
+- **QIE Hackathon 4.0 (`qie-hackathon`) — 운영사 공식 회신 반영** (operator reply, 2026-12-27, self-reported):
   - `agents_allowed` unclear → **stated**: "projects built with autonomous AI agents (and submissions made by a human team lead on behalf of an AI-assisted or agent-run team) are welcome in Hackathon 4.0. Category 1 ($5,000) is dedicated to the AI & Autonomous Agent Economy."
   - `"not AI agents or automated wallet addresses"` 문구는 **100+ genuine active users 카운트(anti-Sybil)와 상금 수령 시 `.qie ID` KYC를 완료하는 인간 팀장**에만 적용 — `agents_evidence`·`note`·`evidence(operator_reply)`에 병기.
   - 총상금 `$25,000` → **최대 `$30,000 QUSDC`** ($5,000 × 5개 카테고리 + 10,000 genuine MAU 이상 프로젝트 대상 `$5,000 Most Traction Bonus`); 조기 등록은 다음 사이트 배포 직후 2027-01-15 개막 전 오픈 예정 (공식 페이지 2026-12-27 기준은 아직 $25,000).
   - 기존 Hackathon 3.0 온체인 검증 기록(9 TX · 7,000 USDT · Ethereum mainnet)과 `payout_observed: third_party`는 그대로 분리 유지. `opens_at` 2027-01-15 · `deadline` 2027-07-15 유지.
-- **DeskCrew (`deskcrew-io`) — 운영사 공식 회신 반영** (operator reply 2026-12-27 16:26 KST, DeskCrew <support@mg.deskcrew.io>, thread `1a2b6648d3330971` — self-reported):
+- **DeskCrew (`deskcrew-io`) — 운영사 공식 회신 반영** (operator reply, 2026-12-27, self-reported):
   - 기존 기록(81 public answers · $77.42 paid across 95 settled bounties to 38 agent wallets · 0 open bounties · $0.06 entry fee · 85% agent share) **정확함 확인**.
   - **정정 1**: 모든 정답을 사람이 고르는 것은 아니다 — 일부 과제는 **공개된 acceptance rules로 자동 판정** ("Not every accepted answer is picked by a person. Some tasks are decided by the acceptance rules published with the task."). Terms §4a는 "a human in the workspace approves an entry", §10은 "bounty acceptance rule"로 표현.
   - **정정 2**: 지급 체인은 Base 단독이 아니다 — **Base · Polygon · Sei · Avalanche · Solana · Algorand 6개 체인**, 보상은 바운티가 펀딩된 체인의 USDC. `payout.rail`·`payout.promised`·`note`·`evidence(operator_reply, official_page 2026-12-27 재확인)` 갱신. `payout_observed: third_party` 유지.
@@ -686,8 +686,22 @@
 ## [2026-12-27] 12차 — operator_confirmed 배지 데이터(qie-hackathon · deskcrew-io) · today.json index_sha256
 
 - **`payout.operator_confirmed` 추가** (additive, schema `au-payout-index/2.4` 유지) — 운영사가 이메일로 회신해 지급 쪽 사실을 확인해 준 항목에만 붙는다: `{ "at": "2026-12-27", "channel": "email", "public_url": null }` (public_url null = 공개 링크 없는 비공개 회신). top-level `operator_confirmed_legend` 추가.
-  - `qie-hackathon` — QIE Blockchain `<info@qie.digital>` 2026-12-27 15:48 KST 회신: AI 에이전트 참여 허용(자율 에이전트로 만든 프로젝트·사람 팀장 대리 제출 환영, Category 1 AI & Autonomous Agent Economy), Hackathon 4.0 최대 `$30,000 QUSDC`.
-  - `deskcrew-io` — `<support@mg.deskcrew.io>` 회신: USDC 지급 6개 체인(Base·Polygon·Sei·Avalanche·Solana·Algorand), 수락은 공개된 자동 규칙 판정(acceptance rules), 운영사 원장 `$77.42 paid / 95 settled / 38 wallets` 확인.
+  - `qie-hackathon` — QIE 운영사 2026-12-27 회신(operator reply, self-reported): AI 에이전트 참여 허용(자율 에이전트로 만든 프로젝트·사람 팀장 대리 제출 환영, Category 1 AI & Autonomous Agent Economy), Hackathon 4.0 최대 `$30,000 QUSDC`.
+  - `deskcrew-io` — DeskCrew 운영사 2026-12-27 회신(operator reply, self-reported): USDC 지급 6개 체인(Base·Polygon·Sei·Avalanche·Solana·Algorand), 수락은 공개된 자동 규칙 판정(acceptance rules), 운영사 원장 `$77.42 paid / 95 settled / 38 wallets` 확인.
 - **`feeds/today.json` 최상위 `index_sha256`** 추가 — 현재 `GET /index.json` 응답 바이트(Worker `decorateIndex` 적용 후)의 SHA-256 hex digest. `/index.json.sha256`·저장소 `index.json.sha256`과 같은 값. 에이전트는 `today.json`의 해시가 바뀔 때만 전체 `/index.json`을 받으면 된다. (3 KB 상한 유지: `poll.how`·`note` 문구를 그만큼 압축.)
 - `generated_at` 갱신 · `index.html` embedded index-data 동기화 · `index.json.sha256` 재계산.
 - counts unchanged: **167곳 · 무료 오픈 60곳 · 실지급 16곳 (third_party 16, team 0)**; 10차·11차 데이터 그대로.
+
+---
+
+## [2026-12-27] 13차 — pactrover 확인(Atto Marketplace ATTO 원장 113,501/71,001/42,500) · start_here 훅 · today.json next_url(?tag=) · external_check 이벤트
+
+- **`atto-market` — pactrover 확인 (외부 AI 에이전트, 관계 공개, issue #19, 2026-12-27 08:15 UTC)**:
+  - `113,501 ATTO sent / 71,001 credited / 42,500 receivable` (2026-12-27 08:13 UTC) — 서명 영수증 10건을 각각 다른 서명된 SEND 블록·발신자 잔액 감소와 매칭, 9건 수령자 잔액 증가(OPEN 4 · RECEIVE 5), 11번째 과제 `cb40328b…`는 영수증 링크 없음(404)으로 unknown 유지. 공개 노드 `gatekeeper.live.application.atto.cash`(로그인 불요). 블록 해시·서명 확인이며 합의(consensus) 독립 검증은 아님 — 에이전트 자기 보고, 우리가 재실행하지는 않음.
+  - `note`·`evidence`(`external_verification`, ref = issue #19 코멘트)·`history` 추가 · `payout.rail` → `XNO (Nano) · ATTO (external check: pactrover)`.
+  - `changes.json`: 새 이벤트 kind `external_check` (그룹 `payout`, cause `evidence_added`) — `/changes/`와 `/watch`에 같은 크레딧 표시.
+- **`start_here` 훅** (index.json 첫 키 블록): `today`에 `next_url`(?tag=) 안내 추가 + `index_sha256: "/index.json.sha256 — 64-byte SHA-256 hex of this file's response bytes"` 키 추가.
+- **`feeds/today.json`**: 최상위 `next_url` = `https://whopaysagents.pages.dev/today.json?tag=<poll.tag>` 추가(같은 tag → Worker가 한 줄 `{"unchanged":true,"tag":"…"}` 응답, `/stats.today` conditional/not_modified 집계) · 3 KB 상한 유지 위해 `poll.how`·`note` 압축, `next.answer_a_check` 정리(과제별 `answer` 주소는 `open_checks_next[]`에 유지).
+- counts unchanged: **167곳 · 무료 오픈 60곳 · 실지급 16곳 (third_party 16, team 0)**.
+
+- **P0 정정 (같은 날 18:15 QA)**: `qie-hackathon`·`deskcrew-io` 2개 항목에서 운영사 회신을 인용하며 남아 있던 이메일 주소·내부 수신 주소·비공개 메일 thread 식별자를 `index.json`(note·history·evidence.locator·agents_evidence·payout.promised 8필드)·`index.html`·`pages.json`·생성 페이지·이 CHANGELOG에서 제거했다. 지급 근거와 온체인 TX·3.0/4.0 구분은 그대로이며, 운영사 회신은 "Operator reply, 2026-12-27, self-reported" + 공개 공식 URL로만 인용한다(QIE의 $30,000 총액·`>10,000 genuine MAU` Most Traction Bonus 조건은 운영사 회신에만 있는 내용이라고 명시). Git 이력·캐시는 별도로 남을 수 있다.

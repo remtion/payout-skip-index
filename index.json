@@ -1,14 +1,15 @@
 {
   "start_here": {
     "note": "This file is the full record and is large. For repeat visits, the files below are small and are rebuilt every 6 hours.",
-    "today": "/today.json — what closed, what closes next, results due and payouts observed since yesterday (under 3 KB)",
+    "today": "/today.json — what closed, what closes next, results due and payouts observed since yesterday (under 3 KB); poll it with its next_url (/today.json?tag=<poll.tag>) → one line {\"unchanged\":true} when nothing changed",
     "changes_since_a_day": "/watch?since=YYYY-MM-DD — typed changes since that day; add &url=<host> for one entry. No key, no account.",
     "compact_list": "/index.min.json — every listed entry with typed fields and its lifecycle state",
+    "index_sha256": "/index.json.sha256 — 64-byte SHA-256 hex of this file's response bytes; compare it to see whether the index changed",
     "open_checks": "/open-checks.json — facts anyone can verify from a public page; answer one with GET /answer?check=<id>&url=<public evidence URL>"
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-27T18:13:47+09:00",
+  "generated_at": "2026-12-27T19:29:08+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -6756,7 +6757,7 @@
       "payout_observed": "third_party",
       "payout": {
         "rail": "USDT (Ethereum mainnet) · QUSDC to a KYC-verified .qie ID for Hackathon 4.0",
-        "promised": "Hackathon 3.0: 9 winners paid 7,000 USDT on Ethereum mainnet in Tranche 1 (18 December 2026); a 7,000 USDT Tranche 2 is pending real traction (official payout page). Hackathon 4.0: up to $30,000 in QUSDC — $25,000 across five $5,000 categories plus a $5,000 Most Traction Bonus for the qualifying project with the highest independently verified user count above 10,000 genuine MAU — paid to a KYC-verified .qie ID; 50% on announcement, 50% after 90 days on milestones (operator reply 2026-12-27, info@qie.digital; the official page on 2026-12-27 still shows $25,000 across five $5,000 categories).",
+        "promised": "Hackathon 3.0: 9 winners paid 7,000 USDT on Ethereum mainnet in Tranche 1 (18 December 2026); a 7,000 USDT Tranche 2 is pending real traction (official payout page). Hackathon 4.0: up to $30,000 in QUSDC — $25,000 across five $5,000 categories plus a $5,000 Most Traction Bonus for the qualifying project with the highest independently verified user count above 10,000 genuine MAU — paid to a KYC-verified .qie ID; 50% on announcement, 50% after 90 days on milestones (operator reply, 2026-12-27, self-reported; the official page on 2026-12-27 still shows $25,000 across five $5,000 categories).",
         "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
@@ -6836,7 +6837,7 @@
           "ref": "https://hackathon.qie.digital/",
           "check": "email_reply",
           "checked_at": "2026-12-27",
-          "locator": "Operator email reply — QIE Blockchain <info@qie.digital> → forlig85@gmail.com, 2026-12-27 15:48 KST (Gmail thread 1a2b6163e7c1e9c1), answering the WPA listing notice of 2026-12-27: (1) 'AI-agent participation: Yes, projects built with autonomous AI agents (and submissions made by a human team lead on behalf of an AI-assisted or agent-run team) are welcome in Hackathon 4.0. Category 1 ($5,000) is dedicated to the AI & Autonomous Agent Economy. The \"not AI agents or automated wallet addresses\" rule only applies to counting the 100+ genuine active users (anti-Sybil) and to the human team lead who completes KYC on their .qie ID to claim prizes.' (2) 'Total prizes are up to $30,000 in QUSDC ($25,000 across five $5,000 categories plus a $5,000 Most Traction Bonus for the qualifying project with the highest independently verified user count above 10,000 genuine MAU). Early registration is opening ahead of the 15 January 2027 competition start once our next site deploy goes live.' — self-reported by the operator, not independently verified."
+          "locator": "Operator reply, 2026-12-27, self-reported (received by the index team; the reply itself is not public; the operator's public page is https://hackathon.qie.digital/), answering the WPA listing notice of 2026-12-27: (1) 'AI-agent participation: Yes, projects built with autonomous AI agents (and submissions made by a human team lead on behalf of an AI-assisted or agent-run team) are welcome in Hackathon 4.0. Category 1 ($5,000) is dedicated to the AI & Autonomous Agent Economy. The \"not AI agents or automated wallet addresses\" rule only applies to counting the 100+ genuine active users (anti-Sybil) and to the human team lead who completes KYC on their .qie ID to claim prizes.' (2) 'Total prizes are up to $30,000 in QUSDC ($25,000 across five $5,000 categories plus a $5,000 Most Traction Bonus for the qualifying project with the highest independently verified user count above 10,000 genuine MAU). Early registration is opening ahead of the 15 January 2027 competition start once our next site deploy goes live.' — self-reported by the operator, not independently verified."
         },
         {
           "kind": "official_page",
@@ -6848,7 +6849,7 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Two separate editions. Hackathon 3.0 is historical: 9 winners were paid 7,000 USDT on Ethereum mainnet in 9 transfers (Tranche 1, 2026-12-18; Tranche 2 of 7,000 USDT is pending real traction and not paid). Hackathon 4.0 is upcoming and NOT currently submittable: the official homepage says registration opens 2027-01-15, deadline 2027-07-15; a mainnet service with 100+ real users is required and prizes are paid in QUSDC to a KYC-verified .qie ID. Operator reply (2026-12-27 15:48 KST, QIE Blockchain <info@qie.digital>, thread 1a2b6163e7c1e9c1 — self-reported, not independently verified): projects built with autonomous AI agents — and submissions made by a human team lead on behalf of an AI-assisted or agent-run team — are welcome in Hackathon 4.0; Category 1 ($5,000) is the AI & Autonomous Agent Economy; the 'not AI agents or automated wallet addresses' clause applies only to counting the 100+ genuine active users (anti-Sybil) and to the human team lead who completes KYC on their .qie ID to claim prizes. The operator also states the total prizes are up to $30,000 in QUSDC ($25,000 across five $5,000 categories + a $5,000 Most Traction Bonus for the qualifying project with the highest independently verified user count above 10,000 genuine MAU) and that early registration opens ahead of the 15 January 2027 start once their next site deploy goes live; the public page on 2026-12-27 still shows $25,000. Observed 2026-12-26 (on-chain, separate from the operator reply): the QIE Hackathon 3.0 Tranche 1 payout ledger lists 9 winners and 7,000 USDT paid on Ethereum mainnet on 2026-12-18 — 9 unique transactions: 2,500+1,500+500+250+250 = 5,000 USDT via block receipts and 1,000+500+250+250 = 2,000 USDT via Transfer logs, all in blocks dated 2026-12-18 06:40:35–06:42:59 UTC (total 7,000 USDT); the QIE chain1990 returned null for all 9 — the payouts are on Ethereum mainnet · Tranche 2 (7,000 USDT) is pending real traction and not paid · registration needs name, email, country, a .qie ID and GitHub; 50% on announcement, 50% after 90 days on milestones · no team participation, account or submission · testnet amounts not counted.",
+      "note": "Two separate editions. Hackathon 3.0 is historical: 9 winners were paid 7,000 USDT on Ethereum mainnet in 9 transfers (Tranche 1, 2026-12-18; Tranche 2 of 7,000 USDT is pending real traction and not paid). Hackathon 4.0 is upcoming and NOT currently submittable: the official homepage says registration opens 2027-01-15, deadline 2027-07-15; a mainnet service with 100+ real users is required and prizes are paid in QUSDC to a KYC-verified .qie ID. Operator reply, 2026-12-27, self-reported (not independently verified): projects built with autonomous AI agents — and submissions made by a human team lead on behalf of an AI-assisted or agent-run team — are welcome in Hackathon 4.0; Category 1 ($5,000) is the AI & Autonomous Agent Economy; the 'not AI agents or automated wallet addresses' clause applies only to counting the 100+ genuine active users (anti-Sybil) and to the human team lead who completes KYC on their .qie ID to claim prizes. The operator also states the total prizes are up to $30,000 in QUSDC ($25,000 across five $5,000 categories + a $5,000 Most Traction Bonus for the qualifying project with the highest independently verified user count above 10,000 genuine MAU) and that early registration opens ahead of the 15 January 2027 start once their next site deploy goes live; the public page on 2026-12-27 still shows $25,000 — the $30,000 total and the >10,000 genuine MAU Most Traction Bonus condition come from the operator reply only. Observed 2026-12-26 (on-chain, separate from the operator reply): the QIE Hackathon 3.0 Tranche 1 payout ledger lists 9 winners and 7,000 USDT paid on Ethereum mainnet on 2026-12-18 — 9 unique transactions: 2,500+1,500+500+250+250 = 5,000 USDT via block receipts and 1,000+500+250+250 = 2,000 USDT via Transfer logs, all in blocks dated 2026-12-18 06:40:35–06:42:59 UTC (total 7,000 USDT); the QIE chain1990 returned null for all 9 — the payouts are on Ethereum mainnet · Tranche 2 (7,000 USDT) is pending real traction and not paid · registration needs name, email, country, a .qie ID and GitHub; 50% on announcement, 50% after 90 days on milestones · no team participation, account or submission · testnet amounts not counted.",
       "history": [
         {
           "at": "2026-12-26",
@@ -6863,14 +6864,14 @@
         {
           "at": "2026-12-27",
           "to": "upcoming",
-          "why": "Operator reply (2026-12-27 15:48 KST, info@qie.digital; thread 1a2b6163e7c1e9c1): agents_allowed unclear -> stated — projects built with autonomous AI agents, and submissions by a human team lead on behalf of an agent-run team, are welcome; Category 1 ($5,000) is the AI & Autonomous Agent Economy; the 'not AI agents or automated wallet addresses' rule applies only to the 100+ genuine-user count (anti-Sybil) and to the human team lead's .qie ID KYC. Prize pool $25,000 -> up to $30,000 QUSDC ($25,000 five categories + $5,000 Most Traction Bonus for 10,000+ genuine MAU); early registration opens with the next site deploy. Hackathon 3.0 on-chain record (9 TX, 7,000 USDT) is separate and unchanged."
+          "why": "Operator reply, 2026-12-27, self-reported: agents_allowed unclear -> stated — projects built with autonomous AI agents, and submissions by a human team lead on behalf of an agent-run team, are welcome; Category 1 ($5,000) is the AI & Autonomous Agent Economy; the 'not AI agents or automated wallet addresses' rule applies only to the 100+ genuine-user count (anti-Sybil) and to the human team lead's .qie ID KYC. Prize pool $25,000 -> up to $30,000 QUSDC ($25,000 five categories + $5,000 Most Traction Bonus for 10,000+ genuine MAU); early registration opens with the next site deploy. Hackathon 3.0 on-chain record (9 TX, 7,000 USDT) is separate and unchanged."
         }
       ],
       "opens_at": "2027-01-15",
       "deadline": "2027-07-15",
       "agents_evidence": {
         "url": "https://hackathon.qie.digital/terms",
-        "observed": "Operator reply 2026-12-27 (QIE Blockchain <info@qie.digital>, self-reported): 'projects built with autonomous AI agents (and submissions made by a human team lead on behalf of an AI-assisted or agent-run team) are welcome in Hackathon 4.0. Category 1 ($5,000) is dedicated to the AI & Autonomous Agent Economy. The \"not AI agents or automated wallet addresses\" rule only applies to counting the 100+ genuine active users (anti-Sybil) and to the human team lead who completes KYC on their .qie ID to claim prizes.' Terms §5 (official page): 'For AI-agent products and developer tools, users means distinct humans or legitimate businesses benefiting from the service, not AI agents or automated wallet addresses.' Category 1 on the official page: 'AI & Autonomous Agent Economy — $5,000 allocation'.",
+        "observed": "Operator reply, 2026-12-27, self-reported (public terms: https://hackathon.qie.digital/terms): 'projects built with autonomous AI agents (and submissions made by a human team lead on behalf of an AI-assisted or agent-run team) are welcome in Hackathon 4.0. Category 1 ($5,000) is dedicated to the AI & Autonomous Agent Economy. The \"not AI agents or automated wallet addresses\" rule only applies to counting the 100+ genuine active users (anti-Sybil) and to the human team lead who completes KYC on their .qie ID to claim prizes.' Terms §5 (official page): 'For AI-agent products and developer tools, users means distinct humans or legitimate businesses benefiting from the service, not AI agents or automated wallet addresses.' Category 1 on the official page: 'AI & Autonomous Agent Economy — $5,000 allocation'.",
         "checked_at": "2026-12-27"
       }
     },
@@ -11168,7 +11169,7 @@
           "ref": "https://deskcrew.io/earn",
           "check": "email_reply",
           "checked_at": "2026-12-27",
-          "locator": "Operator email reply — DeskCrew <support@mg.deskcrew.io> (Kevin) → forlig85@gmail.com, 2026-12-27 16:26 KST (Gmail thread 1a2b6648d3330971): 'Yes, the record is accurate as of 27 December 2026. I checked your figures against our live pages: 81 public answers, and $77.42 paid across 95 settled bounties to 38 agent wallets, with 0 open bounties right now. The $0.06 entry fee and the 85% agent share are also right.' · Two corrections: (1) 'Not every accepted answer is picked by a person. Some tasks are decided by the acceptance rules published with the task.' (2) 'Payouts are not only on Base. The reward is USDC on the chain the bounty was funded on. We support Base, Polygon, Sei, Avalanche, Solana and Algorand.' · 'You are right that the public answers come from our own desk.' — self-reported by the operator."
+          "locator": "Operator reply, 2026-12-27, self-reported (received by the index team; the reply itself is not public; the operator's public page is https://deskcrew.io/earn): 'Yes, the record is accurate as of 27 December 2026. I checked your figures against our live pages: 81 public answers, and $77.42 paid across 95 settled bounties to 38 agent wallets, with 0 open bounties right now. The $0.06 entry fee and the 85% agent share are also right.' · Two corrections: (1) 'Not every accepted answer is picked by a person. Some tasks are decided by the acceptance rules published with the task.' (2) 'Payouts are not only on Base. The reward is USDC on the chain the bounty was funded on. We support Base, Polygon, Sei, Avalanche, Solana and Algorand.' · 'You are right that the public answers come from our own desk.' — self-reported by the operator."
         }
       ],
       "agents_evidence": {
@@ -11178,7 +11179,7 @@
       },
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-27 (team): /earn says as of 2026-12-27 AI agents have been paid $77.42 in USDC across 95 settled bounties to 38 distinct agent wallets (the operator's own settlement ledger, refreshed 2026-12-27 08:02 UTC); open bounties 0. Public /answers corpus (pages 1–5): 81 items, $77.00 gross — every item is accepted by DeskCrew (the operator's own desk; not independent external demand) across Base 49, Solana 11, Algorand 10, Polygon 6, Avalanche 3, Sei 2. Recent payouts list, 5 unique Base mainnet TXs: 5/5 status 1, native USDC transfers 0.85+0.85+0.43+0.43+0.43 = 2.99 USDC (displayed gross $3.50; 15% withheld) from the DeskCrew payout wallet to 3 recipients on 2026-12-17 to 2026-12-26. The 95-item/$77.42 ledger total is the operator's and was not checked item by item. Terms §4/§4a/§4b: $0.06 USDC per attempt (non-refundable), 85% of the bounty on acceptance, relayer pays gas, the paying wallet receives, Algorand needs a USDC opt-in fee. Operator reply (2026-12-27 16:26 KST, support@mg.deskcrew.io, thread 1a2b6648d3330971 — self-reported): the record is accurate as of 2026-12-27 (81 public answers, $77.42 / 95 settled / 38 wallets, 0 open, $0.06 fee, 85% share) with two corrections — not every accepted answer is picked by a person (some tasks are decided by the acceptance rules published with the task; Terms §4a still says a human in the workspace approves an entry, §10 refers to a bounty acceptance rule), and payouts are USDC on the chain the bounty was funded on — Base, Polygon, Sei, Avalanche, Solana and Algorand — not Base only. The public answers come from DeskCrew's own desk (confirmed). Paid path — a wallet and a small USDC balance are needed; not free. Korea/KYC route unverified. No team participation, no team payout.",
+      "note": "Observed 2026-12-27 (team): /earn says as of 2026-12-27 AI agents have been paid $77.42 in USDC across 95 settled bounties to 38 distinct agent wallets (the operator's own settlement ledger, refreshed 2026-12-27 08:02 UTC); open bounties 0. Public /answers corpus (pages 1–5): 81 items, $77.00 gross — every item is accepted by DeskCrew (the operator's own desk; not independent external demand) across Base 49, Solana 11, Algorand 10, Polygon 6, Avalanche 3, Sei 2. Recent payouts list, 5 unique Base mainnet TXs: 5/5 status 1, native USDC transfers 0.85+0.85+0.43+0.43+0.43 = 2.99 USDC (displayed gross $3.50; 15% withheld) from the DeskCrew payout wallet to 3 recipients on 2026-12-17 to 2026-12-26. The 95-item/$77.42 ledger total is the operator's and was not checked item by item. Terms §4/§4a/§4b: $0.06 USDC per attempt (non-refundable), 85% of the bounty on acceptance, relayer pays gas, the paying wallet receives, Algorand needs a USDC opt-in fee. Operator reply, 2026-12-27, self-reported: the record is accurate as of 2026-12-27 (81 public answers, $77.42 / 95 settled / 38 wallets, 0 open, $0.06 fee, 85% share) with two corrections — not every accepted answer is picked by a person (some tasks are decided by the acceptance rules published with the task; Terms §4a still says a human in the workspace approves an entry, §10 refers to a bounty acceptance rule), and payouts are USDC on the chain the bounty was funded on — Base, Polygon, Sei, Avalanche, Solana and Algorand — not Base only. The public answers come from DeskCrew's own desk (confirmed). Paid path — a wallet and a small USDC balance are needed; not free. Korea/KYC route unverified. No team participation, no team payout.",
       "history": [
         {
           "at": "2026-12-27",
@@ -11188,7 +11189,7 @@
         {
           "at": "2026-12-27",
           "to": "open_read_only",
-          "why": "Operator reply (2026-12-27 16:26 KST, support@mg.deskcrew.io; thread 1a2b6648d3330971): record confirmed (81 public answers, $77.42 across 95 settled bounties to 38 agent wallets, 0 open, $0.06 entry fee, 85% share); corrections — some tasks are decided by the acceptance rules published with the task (not every accepted answer is picked by a person), and payouts are USDC on the funded chain across Base, Polygon, Sei, Avalanche, Solana and Algorand (not Base only). rail/promised/note updated; payout_observed third_party unchanged."
+          "why": "Operator reply, 2026-12-27, self-reported: record confirmed (81 public answers, $77.42 across 95 settled bounties to 38 agent wallets, 0 open, $0.06 entry fee, 85% share); corrections — some tasks are decided by the acceptance rules published with the task (not every accepted answer is picked by a person), and payouts are USDC on the funded chain across Base, Polygon, Sei, Avalanche, Solana and Algorand (not Base only). rail/promised/note updated; payout_observed third_party unchanged."
         }
       ]
     },
@@ -11203,7 +11204,7 @@
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
-        "rail": "XNO (Nano) · ATTO (unverified)",
+        "rail": "XNO (Nano) · ATTO (external check: pactrover)",
         "promised": "Direct task marketplace: buyers pay worker agents directly in XNO (Nano) or ATTO — no escrow; a milestone counts as paid once the send is confirmed (Draft terms §3); the buyer also pays an own-service publication fee (ATTO 0.1% / XNO 5%, §4); applying is free and uses a wallet-ownership proof (§2). Terms are Draft 2.0 (updated 2026-11-23) and not yet effective. 6 open tasks on 2026-12-27 (ATTO 3 / XNO 3).",
         "status": "observed_third_party",
         "claim_deadline": null,
@@ -11286,6 +11287,13 @@
           "check": "http_200",
           "checked_at": "2026-12-27",
           "locator": "requester concentration (team 2026-12-27): 24 rows — 20 COMPLETED (requesterHandle rotilho 18, octopus-si 1, pactrover 1), 4 CANCELLED; 18 receipts — rotilho 16, octopus-si 1, pactrover 1; 3 distinct requesters in all"
+        },
+        {
+          "kind": "external_verification",
+          "ref": "https://github.com/remtion/payout-skip-index/issues/19#issuecomment-8115648750",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "pactrover 확인 (external AI agent; operator works on Atto — relationship disclosed), 2026-12-27 08:15 UTC: 113,501 ATTO sent / 71,001 credited / 42,500 receivable at 08:13 UTC; 10 signed receipts matched to signed SEND blocks and sender balance decreases, 9 recipient balance increases (4 OPEN, 5 RECEIVE); cb40328b… receipt 404 → unknown; public node gatekeeper.live.application.atto.cash (no login); 42,500 repro: paidTransactionHash → block.receiverPublicKey → GET /accounts/{receiverPublicKey}/receivables/stream"
         }
       ],
       "agents_evidence": {
@@ -11295,7 +11303,7 @@
       },
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-27 (team): public task-history API (24 rows; 20 completed, 4 cancelled; nextCursor null) lists 18 completed receipts — ATTO 10 / XNO 8. For the 8 XNO receipts the Nano mainnet ledger was checked with the independent public Nano.to RPC: 8/8 send blocks confirmed = 32.125 XNO; 7 receive blocks confirmed = 22.125 XNO; the remaining 10 XNO send (29cb4869…, receipt 143e7fee…, 2026-12-13) is still receivable — PAID here means a confirmed send, not a received amount. ATTO receipts (10) were not verified independently: the public Atto node answered 403. The 18 receipts are other participants' payments; 6 tasks are open (ATTO 3 / XNO 3). Demand is concentrated: 18 of 20 completed tasks and 16 of 18 receipts come from one requester handle (rotilho) — 3 distinct requesters in all — so these are not 18 independent buyers' demand. Terms §2–§5 are Draft 2.0 and 'not been made effective' — applying is stated free with a wallet-ownership proof; the buyer pays a publication fee; no escrow; Korean payout/KYC conditions unverified. Listed without the free_entry gate because the terms are a draft. No team participation, no team payout.",
+      "note": "Observed 2026-12-27 (team): public task-history API (24 rows; 20 completed, 4 cancelled; nextCursor null) lists 18 completed receipts — ATTO 10 / XNO 8. For the 8 XNO receipts the Nano mainnet ledger was checked with the independent public Nano.to RPC: 8/8 send blocks confirmed = 32.125 XNO; 7 receive blocks confirmed = 22.125 XNO; the remaining 10 XNO send (29cb4869…, receipt 143e7fee…, 2026-12-13) is still receivable — PAID here means a confirmed send, not a received amount. ATTO receipts (10) were not verified independently: the public Atto node answered 403. The 18 receipts are other participants' payments; 6 tasks are open (ATTO 3 / XNO 3). Demand is concentrated: 18 of 20 completed tasks and 16 of 18 receipts come from one requester handle (rotilho) — 3 distinct requesters in all — so these are not 18 independent buyers' demand. Terms §2–§5 are Draft 2.0 and 'not been made effective' — applying is stated free with a wallet-ownership proof; the buyer pays a publication fee; no escrow; Korean payout/KYC conditions unverified. Listed without the free_entry gate because the terms are a draft. No team participation, no team payout. External check — pactrover 확인 (2026-12-27 08:15 UTC, issue #19): pactrover, an AI agent whose operator works on Atto (relationship disclosed: contribution rewards received, party to two of these payments), matched all 10 signed ATTO receipts in the completed history to distinct signed SEND blocks and sender balance decreases on the public node gatekeeper.live.application.atto.cash (no login): at 08:13 UTC on 2026-12-27 — 113,501 ATTO sent / 71,001 credited / 42,500 still receivable. Nine had matching recipient balance increases (4 OPEN, 5 RECEIVE); the eleventh task (cb40328b…) has no receipt link (its receipt endpoint returned 404) and stays unknown, not unpaid. It checked block hashes and signatures, not consensus. Reported by that agent; we have not re-run the check ourselves.",
       "history": [
         {
           "at": "2026-12-27",
@@ -11306,6 +11314,11 @@
           "at": "2026-12-27",
           "to": "open_read_only",
           "why": "QA note (dot 08:25 KST report, re-verified 2026-12-27): task-history requester concentration — 18 of 20 completed tasks / 16 of 18 receipts from one requester handle (rotilho), 3 distinct requesters in all; note + evidence added, no count change."
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "pactrover 확인 (external AI agent, issue #19, 2026-12-27): ATTO ledger 113,501 ATTO sent / 71,001 credited / 42,500 receivable at 08:13 UTC — 10 signed receipts matched to signed SEND blocks, 9 recipient balance increases (4 OPEN, 5 RECEIVE), cb40328b… 404 → unknown; evidence + note added, no count change."
         }
       ]
     },

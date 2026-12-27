@@ -2987,7 +2987,7 @@
       "payout_status": "observed_third_party",
       "payout_received_at": null,
       "payout_expected_by": null,
-      "payout_rail": "XNO (Nano) · ATTO (unverified)",
+      "payout_rail": "XNO (Nano) · ATTO (external check: pactrover)",
       "payout_amount_band": "<$50",
       "claim_deadline": null,
       "claim_by": null,

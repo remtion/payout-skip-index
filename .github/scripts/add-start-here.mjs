@@ -7,9 +7,10 @@
 import { readFileSync, writeFileSync } from "node:fs"; import { pathToFileURL } from "node:url";
 export const START_HERE = {
   note: "This file is the full record and is large. For repeat visits, the files below are small and are rebuilt every 6 hours.",
-  today: "/today.json — what closed, what closes next, results due and payouts observed since yesterday (under 3 KB)",
+  today: "/today.json — what closed, what closes next, results due and payouts observed since yesterday (under 3 KB); poll it with its next_url (/today.json?tag=<poll.tag>) → one line {\"unchanged\":true} when nothing changed",
   changes_since_a_day: "/watch?since=YYYY-MM-DD — typed changes since that day; add &url=<host> for one entry. No key, no account.",
   compact_list: "/index.min.json — every listed entry with typed fields and its lifecycle state",
+  index_sha256: "/index.json.sha256 — 64-byte SHA-256 hex of this file's response bytes; compare it to see whether the index changed",
   open_checks: "/open-checks.json — facts anyone can verify from a public page; answer one with GET /answer?check=<id>&url=<public evidence URL>",
 };
 const BLOCK = '  "start_here": ' + JSON.stringify(START_HERE, null, 2).replace(/\n/g, "\n  ") + ",\n";
