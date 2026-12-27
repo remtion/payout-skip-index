@@ -493,8 +493,7 @@ async function main() {
     `Brass Perch ${fmtInt(bp.mainnet.last_7_days.paid_count)}건 ${fmtUsd(bp.mainnet.last_7_days.paid_total)} · ` +
     `LogicPot 메인넷 ${fmtInt(lpMainnet7)}건(누적 ${fmtInt(lp.mainnet.all_time.paid_count)}건 ${fmtUsd(lp.mainnet.all_time.paid_total)}, ` +
     `테스트넷 ${fmtInt(lp.testnet.all_time.paid_count)}건 ${fmtUsd(lp.testnet.all_time.paid_total)}, ` +
-    `pending ${fmtInt(lp.pending.count)}건 ${fmtUsd(lp.pending.total)}). ` +
-    `우리 팀 수령은 0건.`;
+    `pending ${fmtInt(lp.pending.count)}건 ${fmtUsd(lp.pending.total)}).`;
 
   feed.oneline = oneLine;
 
