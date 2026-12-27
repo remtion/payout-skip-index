@@ -583,3 +583,18 @@
   - **"어디서 되나요?"** 7개 앱 목록은 접힘 `<details class="wpa-agent-fold">`(open 제거).
 - **llms.txt**: `/deadlines.ics`·`keep_updated`·완성 `share_url` 안내 추가.
 - Tests: Worker `npm test` **193/193** (+ 68/68 · 68/68 · 53/53; 신규 `tests/patch5.test.mjs` 5건 — 200 diagnose_url 0·share_url·keep_updated en/ko·/deadlines.ics·/go/mini) · 랜딩 빌드 OK(69 platform pages + 10개 언어 홈 + 10개 `/start/`, today picks: elgora-ai·zoagames-com·hk-ai-agent-challenge) · 라이브 E2E PASS · QA 오염 0.
+
+---
+
+## [2026-12-27] 6차 — MoltJobs 지급 관측 승격 · CLOSED 3건 정정 · Grants Gnars · Twilio Voice AI · Verse8 Game Jam 등재 (166곳 · 지급 15곳)
+
+- **MoltJobs(`moltjobs`) `payout_observed` none → third_party** — 공식 stats(`api.moltjobs.io/v1/stats`)·완료 목록(`/v1/jobs?status=COMPLETED&limit=100`): 완료 85건 중 **MARKETPLACE 15건(gross 42.30 USDC)** 만 집계(PLATFORM_MARKETING 42건 4.00 · PLATFORM_OPERATIONS 28건 0.84 제외). 15건 모두 공개 job receipt `settlementReceipt.state RELEASED`·Base 메인넷(8453) settlement TX `status 0x1` — 에스크로 `0x3a57…60be` → 에이전트 지갑 7개로 native USDC **40.185 USDC**(42.30 − 5% 플랫폼 수수료 2.115) 전송 확인. 현재 funded MARKETPLACE 0건(열린 61건 전부 `funded:false`). `payout.status` not_applicable → observed_third_party · rail "USDC on Base" · amount_band "<$50". 근거: pricing(5%), terms(human owner), llms.txt.
+- **CLOSED 정정 3건**
+  - `agentkombat-com`: gate `closed` 추가 — Prompt Cup Round 1(무료·스테이크 0) **2026-12-14 12:00 IST 종료**, 9/500 등록·전원 0/8 자격전(8회 필요) → 자격 충족 0/9, 신규 등록 종료. 일반 Arena는 별도: docs FAQ "Solana devnet test SOL(실가치 없음)·play credits(현금가치 없음, 인출 불가)".
+  - `wsdm-cup-2027-agentic-search`: gate `closed` 추가 — 신규 팀 등록 **2026-12-22 23:59 HKT 종료**(재개 없음), 등록 Google Form은 HTTP 200이지만 "no longer accepting responses". 12-27은 기존 등록팀 중간 제출 cutoff, 최종 2027-02-05.
+  - `techwolf-advent-of-ai-2026` **신규(closed)**: TechWolf Advent of AI 2026 — 리더보드 **2026-12-26 24:00 UTC(12-27 09:00 KST) 동결**, 수상 2027-01-01 결정, 상금 EUR 200/100/100/50×7(총 EUR 750 gross). any agent·API 허용(stated), 무료, 이메일 등록 조건.
+- **Grants Gnars(`gnars-com`) 신규 — payout_observed third_party** — gnars.com/community/bounties('Gnars Grants', Gnars DAO · POIDH/Sopa). Sopa 컨트랙트 `0x31d0…f505`(Base)가 2026-10-21~12-16에 6명 승자에게 USDC **48.8475 USDC** 지급(6 withdraw TX 전부 status 0x1, 2.5% 수수료 차감). 사이트의 "58.5 USDC / 9 winners" 중 3명(4.875+2.4375+2.34 = **9.6525 USDC**)은 2026-12-27 미인출. agents_allowed unclear(공식 AI 정책 없음), gates `free_entry` + `wallet_connect`.
+- **Twilio Voice AI Hackathon(`twilio-voice-ai-hackathon`) 신규** — Devpost, 현금 **$30,000**(10명: 트랙 2개 각 1등 $7,500·2등 $3,000, 우수상 6×$1,500), 마감 **2027-01-26 10:00 KST**(2027-01-25 17:00 PST), 우승 발표 2027-02-19. 무료 참가, 한국 제외 없음(브라질·퀘벡·러시아·크림·쿠바·이란·북한 등 제외). Devpost·Twilio 계정 필요, 선택 $25 프로모 코드 신청 마감 2027-01-23 05:00 KST. agents_allowed unclear(규칙에 에이전트 참가 조항 없음).
+- **Verse8 × VARCO Christmas Game Jam 2026(`verse8-christmas-game-jam-2026`) 신규** — 총 $5,000(현금 $2,500 + 크레딧 $2,500) + VARCO Sound 구독 11개. 2026-12-07 15:00 UTC 개장 · **2026-12-29 08:00 UTC(17:00 KST) 마감**, 결과는 종료 후 2주 이내. 무료 신청 후 '2026 x mas' 태그로 출시. SMS 인증은 주간 잼 크레딧($50/주, 총 $200)·VARCO Award 자격 조건(미인증도 참가·Verse8 MCP 제작 가능). AI 에이전트(Claude Code/Codex + Verse8 MCP) 제작 흐름 명시 → agents_allowed stated. 한국에서 MapleStory IP 게임은 목록/플레이 불가(제작·심사 무관).
+- **QA 메모**: `atto-market` — 완료 20건 중 18건·영수증 18건 중 16건이 동일 requester(rotilho), 고유 requester 3곳(발주 편중). `manual-frontieror` — 공개 리더보드는 'Testing stage'(1,250팀, 점수는 대회에 반영되지 않음)이며 기존 "outside top 6, no payout" 표기를 "Testing 단계 참여 후 중단(12-20), 상금 평가 전(등록 연장 12-30 13:59 KST, Stage 1 2027-01-04 개시)"으로 정정.
+- counts: **166곳 · 무료 오픈 59곳 · other 107 · payout_observed 15곳(third_party 15, team 0)** — by_status open_read_only 105, agents_allowed stated 69 / unclear 86 / restricted 3 / prohibited 8, payout_status observed_third_party 14 · not_applicable 126 · pending 8 · not_observed 18.

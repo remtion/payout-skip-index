@@ -58,5 +58,13 @@
   "agentpit-dev": {
     "closes_at": "2026-12-26T20:00:00Z",
     "stated": "Official Rules §2/§4: Jingle Brawl submissions close 2026-12-27 05:00 KST (2026-12-26 20:00 UTC); winners are notified within 7 days after the end and prizes are paid manually within 30 days after verification (Official Rules §10 Prizes, §11 Winner verification)."
+  },
+  "twilio-voice-ai-hackathon": {
+    "closes_at": "2027-01-26T01:00:00Z",
+    "stated": "Official Rules §1: Registration and Submission Period ends January 25, 2027 5:00 pm Pacific Time = 2027-01-26 01:00 UTC (10:00 KST) (twilio.devpost.com/rules, checked 2026-12-27)"
+  },
+  "verse8-christmas-game-jam-2026": {
+    "closes_at": "2026-12-29T08:00:00Z",
+    "stated": "Official page data: opensAt 2026-12-07T15:00:00Z (2026-12-08 00:00 KST), closesAt 2026-12-29T08:00:00Z (17:00 KST) (verse8.io/2026-christmas-gamejam, checked 2026-12-27)"
   }
 }

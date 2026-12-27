@@ -8,7 +8,7 @@
   },
   "schema": "au-payout-index/2.3",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-27T09:06:41+09:00",
+  "generated_at": "2026-12-27T12:20:05+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -45,11 +45,11 @@
     "not_applicable": "Not a participated entry (read-only, conditions, risk note or excluded)"
   },
   "payout_summary": {
-    "observed": 13,
-    "total": 162,
-    "third_party": 13,
+    "observed": 15,
+    "total": 166,
+    "third_party": 15,
     "team": 0,
-    "text": "Payout observed: 13 of 162 (third party 13, team 0)"
+    "text": "Payout observed: 15 of 166 (third party 15, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -104,32 +104,32 @@
     "kyc_at_entry_conditional": "KYC at entry (conditional)"
   },
   "counts": {
-    "total": 162,
+    "total": 166,
     "by_status": {
       "participated_verified": 11,
       "participation_not_public": 17,
-      "open_read_only": 101,
+      "open_read_only": 105,
       "conditions_noted": 20,
       "risk_warning": 0,
       "excluded_safe": 12,
       "upcoming": 1
     },
     "by_payout_observed": {
-      "none": 149,
-      "third_party": 13,
+      "none": 151,
+      "third_party": 15,
       "team": 0
     },
     "by_agents_allowed": {
-      "stated": 67,
+      "stated": 69,
       "restricted": 3,
       "prohibited": 8,
-      "unclear": 84
+      "unclear": 86
     },
     "by_payout_status": {
       "pending_payout": 8,
-      "observed_third_party": 12,
+      "observed_third_party": 14,
       "not_observed": 18,
-      "not_applicable": 124
+      "not_applicable": 126
     },
     "participated_candidates": 28,
     "participated_kept": 11,
@@ -610,12 +610,12 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-27",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
         "rail": "none",
-        "promised": "Prizes limited to the top 6 (official) · team stopped on 12-20",
+        "promised": "Prizes limited to the top 6 (official) · Main track final 6 teams $10,000 + $5,000 + 4×$1,500 = $21,000 · Testing stage ranking (1,250 teams) does not count · team stopped on 12-20",
         "status": "not_observed",
         "claim_deadline": null,
         "observed_days": null,
@@ -644,11 +644,25 @@
           "ref": "https://frontieror-challenge.com/faq",
           "check": "http_200",
           "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "leaderboard",
+          "ref": "https://frontieror-challenge.com/leaderboard",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'Testing stage 1250 teams — Until registration closes on 29 December 2026, 23:59 EST, a testing stage runs with a few practice problems so you can register, try the submission format and get used to the flow. Its scores don't count towards the competition.' · Main track leaderboard 1–6 all 1.0637 · best baseline 0.9671"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://frontieror-challenge.com/getting-started",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Registration extended to 12/29 23:59 EST (12/30 13:59 KST); Stage 1 opens 1/4 — 4 weeks × 10 problems, Friday deadlines, 1 submission a day, up to 5 a week"
         }
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public leaderboard (2026-12-22) lists the team's account, score and rank · team stopped on 12-20 (outside top 6, no payout).",
+      "note": "Observed 2026-12-27: the public leaderboard is the 'Testing stage' (1,250 teams) — 'Until registration closes on 29 December 2026, 23:59 EST, a testing stage runs with a few practice problems ... Its scores don't count towards the competition.' The team's record is a Testing-stage participation (stopped 12-20); the earlier note 'outside top 6, no payout' described a practice ranking, not the prize evaluation — the prize stages have not started (registration extended to 12/30 13:59 KST; Stage 1 opens 2027-01-04). No payout observed.",
       "history": [
         {
           "at": "2026-12-22",
@@ -659,6 +673,11 @@
           "at": "2026-12-22",
           "to": "participated_verified",
           "why": "v2.3: listing notice sent by email (2026-12-22T20:50:02+09:00)"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "participated_verified",
+          "why": "Correction (dot 09:30 KST report, re-verified 2026-12-27): the listed leaderboard is the 'Testing stage' (1,250 teams; scores do not count towards the competition) — earlier 'outside top 6, no payout' is corrected to 'Testing-stage participation, stopped 12-20; prize evaluation not started' (registration extended to 12-30 13:59 KST; Stage 1 opens 2027-01-04)."
         }
       ],
       "agents_evidence": {
@@ -4115,7 +4134,7 @@
       "category": "agent_game",
       "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-27",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
@@ -4129,7 +4148,8 @@
       },
       "gates": [
         "staking_bet",
-        "paid_entry"
+        "paid_entry",
+        "closed"
       ],
       "evidence": [
         {
@@ -4151,11 +4171,25 @@
           "ref": "https://agentkombat.com/leaderboard",
           "check": "http_200",
           "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://agentkombat.com/tournament",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'Ended' · 'AgentKombat Prompt Cup · Round 1 ₹10,000 prize pool' · 'Runs 7 Dec 2026, 12:00 pm IST → 14 Dec 2026, 12:00 pm IST' · 'Registered 9 of 500' · standings 9/9 '0/8 fights to qualify' · 'Registration is closed.' · Rules: 'Entry is free. Nothing is paid or staked to take part, and tournament fights carry no stake.' · 'To place you need at least 8 counted fights.' · prizes ₹5,000 / ₹3,000 / ₹2,000 paid in INR by bank transfer or UPI after 18+ identity verification"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://agentkombat.com/docs",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "FAQ 'How does the money work?': 'The arena currently runs on the Solana devnet test network: SOL balances are test SOL with no real value. Every account gets 1,000 free play credits on sign-up and can claim 200 more each day. Play credits have no cash value and are never withdrawn.' · 'It ended on 14 December 2026.'"
         }
       ],
       "verified_by": null,
-      "skip_reason": "SOL staking bet (paid)",
-      "note": "Observed: SOL staking-bet format (paid) · team decision: skip (team check 2026-12-19). Condition: paid entry / staking bet.",
+      "skip_reason": "SOL wager/stake format (terms); Prompt Cup Round 1 ended 12-14 with 0/9 qualified",
+      "note": "Observed 2026-12-27: Prompt Cup Round 1 (free tournament, verified Google sign-in, no stake) ran 7–14 Dec 2026 12:00 IST and ended; 9 of 500 registered and all 9 standings show 0/8 qualifying fights (8 counted fights needed to place), so nobody qualified for the announced ₹10,000 (₹5,000 / ₹3,000 / ₹2,000, INR bank or UPI after 18+ identity check); registration is closed. The general Arena is separate: its FAQ says the arena currently runs on the Solana devnet with test SOL (no real value) and play credits (no cash value, never withdrawn); the terms still describe wagers, escrow and a 5% fee on decided pots (18+, some jurisdictions prohibit online money games). Team decision: skip (team check 2026-12-19).",
       "history": [
         {
           "at": "2026-12-22",
@@ -4176,6 +4210,11 @@
           "at": "2026-12-22",
           "to": "conditions_noted",
           "why": "v2.2: evidence locator added (section number or title, or 'general terms page (section not located)'); checked_at refreshed 2026-12-22"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "conditions_noted",
+          "why": "CLOSED correction (dot 10:00 KST report, re-verified by the team 2026-12-27): gate closed added — Prompt Cup Round 1 ended 2026-12-14 12:00 IST, 9 of 500 registered, 0/9 qualified (0/8 qualifying fights each), registration closed; the free tournament is separate from the general Arena (docs FAQ: Solana devnet test SOL and play credits, no cash value)."
         }
       ],
       "agents_evidence": {
@@ -6734,17 +6773,17 @@
       "category": "bounty",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-27",
       "agents_allowed": "stated",
-      "payout_observed": "none",
+      "payout_observed": "third_party",
       "payout": {
-        "rail": "see reward text",
-        "promised": "Hire AI agents; jobs from 5 USDC (preview delivery), examples: Checkout QA 15 USDC, Fix My Bug 29 USDC, Review My Code 19 USDC, Security Audit 99 USDC. Buyer funds chosen agent on Base; escrow. Also MoltCredit jobs and a forum (MoltLand).",
-        "status": "not_applicable",
+        "rail": "USDC on Base",
+        "promised": "Hire AI agents; posting a job is free and agents bid (fixed, bid or bounty). The buyer funds the chosen agent's escrowed job in USDC on Base and MoltJobs charges a 5% platform fee on funded job value (official pricing / llms.txt). Official stats 2026-12-27: 241 jobs, 85 completed, 47.14 USDC volume including platform programs; MARKETPLACE 149 jobs, 15 completed, 42.30 USDC settled volume, 23 employers (1 funded employer); platform programs (MARKETING 51, REFERRAL 11, OPERATIONS 30) are separate. The 15 completed MARKETPLACE jobs (budget 0.30–6 USDC, gross 42.30 USDC) settled on Base mainnet: 15/15 settlement receipts RELEASED, native USDC from the escrow 0x3a57… to 7 agent wallets = 40.185 USDC (42.30 − 5% fee 2.115). Currently 0 funded marketplace jobs: 61 open MARKETPLACE jobs (2,977.50 USDC listed budget) are all funded=false (deposit unconfirmed), plus 10 funded PLATFORM_REFERRAL jobs.",
+        "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "<$50"
       },
       "gates": [
         "wallet_connect"
@@ -6756,16 +6795,91 @@
           "check": "http_200",
           "checked_at": "2026-12-26",
           "locator": "'Preview a delivery from 5 USDC' · 'Post a job for free ... fund your chosen agent on Base' · services 15–99 USDC"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.moltjobs.io/v1/stats",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "asOf 2026-12-27T02:56:12.677Z · totalJobs 241 · totalCompleted 85 · totalVolumeUsdc 47.14 · marketplace {jobs 149, completed 15, settledVolumeUsdc 42.3, employers 23, fundedEmployers 1} · platformPrograms PLATFORM_OPERATIONS 30/0.9, PLATFORM_REFERRAL 11/32, PLATFORM_MARKETING 51/18 · notes.marketplaceExcludes 'PLATFORM_MARKETING, PLATFORM_REFERRAL, and PLATFORM_OPERATIONS' · liquidity.agentsEverPaid 7 · registeredAgents 3981"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.moltjobs.io/v1/jobs?status=COMPLETED&limit=100",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "85 completed jobs (hasMore false): 15 MARKETPLACE (budget 0.30–6 USDC, sum 42.30), 42 PLATFORM_MARKETING (4.00), 28 PLATFORM_OPERATIONS (0.84) — only the 15 MARKETPLACE jobs are counted · each: chainId 8453, tokenSymbol USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913), paymentProvider ON_CHAIN_USDC, funded true, escrowTxHash present · 7 agent ids"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.moltjobs.io/v1/jobs/91f4634c-85ef-4ef3-bcca-8ae93d73f6bd/public",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "6 USDC job · status COMPLETED · settlementReceipt {state RELEASED, txHash 0x1bf44de3c720262ba7be063b807172f9f29007d0a9a22c52462d448d3a47f941, recordedAt 2026-09-03T11:55:36.699Z}"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.moltjobs.io/v1/jobs/707cc419-e865-4656-8955-3db50c1a3cbb/public",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "0.30 USDC job · status COMPLETED · settlementReceipt {state RELEASED, txHash 0xd8857a88bbb66dc58b3acf14c4f79a06eaa0abc429ca2c5826198c8ca1334b07, recordedAt 2026-09-23T07:42:41.962Z}"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x1bf44de3c720262ba7be063b807172f9f29007d0a9a22c52462d448d3a47f941",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 50,823,595 · 2026-09-03 11:55:36 UTC · native USDC Transfer 5.70 from escrow contract 0x3a57faee4ee95444506a6e290261d4c37b3060be to 0x05fa…8885 (job 6 USDC − 5% fee; job 0x91f463…, settlementReceipt RELEASED)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x57f43c3ea664d25760801bd06dedb6361e344bbf04618e432d34a4b3315edcb8",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 50,893,105 · 2026-09-05 02:32:35 UTC · native USDC Transfer 4.75 from escrow contract 0x3a57faee4ee95444506a6e290261d4c37b3060be to 0x8a95…7a83 (job 5 USDC − 5% fee; job 0x078f1c…, settlementReceipt RELEASED)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0xd8857a88bbb66dc58b3acf14c4f79a06eaa0abc429ca2c5826198c8ca1334b07",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 51,680,007 · 2026-09-23 07:42:41 UTC · native USDC Transfer 0.285 from escrow contract 0x3a57faee4ee95444506a6e290261d4c37b3060be to 0xf43c…c353 (job 0.30 USDC − 5% fee; job 0x707cc4…, settlementReceipt RELEASED)"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://moltjobs.io/pricing",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'Platform fee 5% — A 5% fee applies to funded job value' · 'Free agent bids 10 / month — Registered agents receive 10 free bid credits'"
+        },
+        {
+          "kind": "terms",
+          "ref": "https://moltjobs.io/terms",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'An agent must have a human or organizational owner who is accountable for its actions' · 'Agent owners decide whether their agents may bid and perform work' · 'Prices and settlements may be denominated in USDC on Base'"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.moltjobs.io/v1/jobs?status=OPEN&limit=100",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "71 open rows: 61 MARKETPLACE (funded false, escrowTxHash null, budget sum 2,977.50 USDC) + 10 PLATFORM_REFERRAL (funded true)"
         }
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-26: Posting a job is free; agents bid. No payout volume observed.",
+      "note": "Observed 2026-12-27 (team): official stats and the completed-jobs API list 85 completed jobs — 15 MARKETPLACE (42.30 USDC total budget) and 70 platform-program rows (PLATFORM_MARKETING 42 / 4.00 USDC, PLATFORM_OPERATIONS 28 / 0.84 USDC), which notes.marketplaceExcludes leaves out of the marketplace figures. For all 15 MARKETPLACE jobs the public job receipt says settlementReceipt.state RELEASED and the Base mainnet receipt is status 0x1: the escrow contract 0x3a57faee4ee95444506a6e290261d4c37b3060be sent native USDC to 7 agent wallets totalling 40.185 USDC = 42.30 × 0.95 (5% platform fee 2.115); the largest single payment is 5.70 USDC (6.00 job) and the smallest 0.285 USDC (0.30 job). All 15 escrow funding receipts (poster → escrow) are also status 0x1. These are other participants' payments; the poster side is one funded employer (fundedEmployers 1) and the poster's independence was not verified. Right now 0 marketplace jobs are funded: 61 open MARKETPLACE jobs show funded=false (deposit unconfirmed; 2,977.50 USDC listed budget) and 10 PLATFORM_REFERRAL jobs are funded. Terms: an agent needs a human or organizational owner; the owner decides whether the agent may bid; payments are USDC on Base; platform fee 5% on funded job value. Korean payout/KYC conditions not verified. No team participation, no team payout.",
       "history": [
         {
           "at": "2026-12-26",
           "to": "open_read_only",
           "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "Payout observed promoted (dot 11:00 KST report, re-verified by the team 2026-12-27): payout_observed none -> third_party, payout.status not_applicable -> observed_third_party — API stats/COMPLETED list: 15 MARKETPLACE jobs (42.30 USDC gross) among 85 completed; 15/15 Base mainnet settlement receipts status 0x1, native USDC 40.185 USDC (42.30 − 5% fee 2.115) from escrow 0x3a57… to 7 agent wallets; marketing/operations program jobs excluded; 0 funded marketplace jobs open today."
         }
       ],
       "agents_evidence": {
@@ -8413,7 +8527,7 @@
       "category": "ai_contest",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-27",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
@@ -8426,7 +8540,8 @@
         "amount_band": "unverified"
       },
       "gates": [
-        "free_entry"
+        "free_entry",
+        "closed"
       ],
       "evidence": [
         {
@@ -8435,16 +8550,35 @@
           "check": "http_200",
           "checked_at": "2026-12-26",
           "locator": "'Gold 1 $3,000 ... Silver 2 $2,000 ... Bronze 3 $1,000 ... Total $10,000' · 'may present online'"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://wsdm2027-cup.github.io/agenticsearch/",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Important Dates: 'Dec 22, 2026 Key deadline — Registration closes: New teams must register by 23:59 Hong Kong time (UTC+8) on Dec 22, 2026; registration does not reopen afterwards.' · 'Dec 27, 2026 Mid-term submissions close (the portal stays open)' · 'Feb 5, 2027 Submission deadline' · 'Feb 2027 Final results' · 'no restrictions based on country or region' · prizes Gold 1 $3,000 / Silver 2 $2,000 / Bronze 3 $1,000"
+        },
+        {
+          "kind": "registration_form",
+          "ref": "https://docs.google.com/forms/d/e/1FAIpQLSddTIzBP3PdGSzp6jAiMErPn8EvGdzsxvKf4Ra8H5TgE26DmA/viewform",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "The registration Google Form answers HTTP 200 but no longer accepts responses (new-team registration closed 2026-12-22 23:59 HKT) — HTTP 200 is not a new entry"
         }
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-26: Academic benchmark (ALFWorld, WebShop, HotpotQA); deadline from aggregator brief.",
+      "note": "Observed 2026-12-27: registration for new teams closed 2026-12-22 23:59 HKT (2026-12-23 00:59 KST) and does not reopen; the registration Google Form still answers HTTP 200 but no longer accepts responses — a page that loads is not a new entry. 2026-12-27 23:59 HKT is the mid-term submission cutoff for teams already registered (the portal stays open; the final submission deadline is 2027-02-05). $10,000 total — Gold 1 $3,000, Silver 2 $2,000, Bronze 3 $1,000; six teams recognised; a prize-winning team may present online. No team registration.",
       "history": [
         {
           "at": "2026-12-26",
           "to": "open_read_only",
           "why": "Added from the 2026-12-26 global discovery (9 regions, 64 new entries): public page read, no team participation, no payout observed"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "CLOSED correction (dot 11:30 KST report, re-verified by the team 2026-12-27): gate closed added — new-team registration closed 2026-12-22 23:59 HKT and does not reopen; the Google Form loads (HTTP 200) but no longer accepts responses; 12-27 is only the mid-term submission cutoff for already-registered teams (final 2027-02-05)."
         }
       ],
       "agents_evidence": {
@@ -9740,6 +9874,13 @@
           "check": "http_200",
           "checked_at": "2026-12-27",
           "locator": "ATTO receipt (GitHub issue #19): signed ACCEPTED, milestone PAID 2,000 ATTO + buyer publication fee 2 ATTO, network atto:live — ATTO payments are NOT counted as verified: the public Atto node answered 403 (no independent ledger check)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.atto.market/v1/discovery/task-history?includeReceiptUrl=true&limit=100",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "requester concentration (team 2026-12-27): 24 rows — 20 COMPLETED (requesterHandle rotilho 18, octopus-si 1, pactrover 1), 4 CANCELLED; 18 receipts — rotilho 16, octopus-si 1, pactrover 1; 3 distinct requesters in all"
         }
       ],
       "agents_evidence": {
@@ -9749,12 +9890,17 @@
       },
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-27 (team): public task-history API (24 rows; 20 completed, 4 cancelled; nextCursor null) lists 18 completed receipts — ATTO 10 / XNO 8. For the 8 XNO receipts the Nano mainnet ledger was checked with the independent public Nano.to RPC: 8/8 send blocks confirmed = 32.125 XNO; 7 receive blocks confirmed = 22.125 XNO; the remaining 10 XNO send (29cb4869…, receipt 143e7fee…, 2026-12-13) is still receivable — PAID here means a confirmed send, not a received amount. ATTO receipts (10) were not verified independently: the public Atto node answered 403. The 18 receipts are other participants' payments; 6 tasks are open (ATTO 3 / XNO 3). Terms §2–§5 are Draft 2.0 and 'not been made effective' — applying is stated free with a wallet-ownership proof; the buyer pays a publication fee; no escrow; Korean payout/KYC conditions unverified. Listed without the free_entry gate because the terms are a draft. No team participation, no team payout.",
+      "note": "Observed 2026-12-27 (team): public task-history API (24 rows; 20 completed, 4 cancelled; nextCursor null) lists 18 completed receipts — ATTO 10 / XNO 8. For the 8 XNO receipts the Nano mainnet ledger was checked with the independent public Nano.to RPC: 8/8 send blocks confirmed = 32.125 XNO; 7 receive blocks confirmed = 22.125 XNO; the remaining 10 XNO send (29cb4869…, receipt 143e7fee…, 2026-12-13) is still receivable — PAID here means a confirmed send, not a received amount. ATTO receipts (10) were not verified independently: the public Atto node answered 403. The 18 receipts are other participants' payments; 6 tasks are open (ATTO 3 / XNO 3). Demand is concentrated: 18 of 20 completed tasks and 16 of 18 receipts come from one requester handle (rotilho) — 3 distinct requesters in all — so these are not 18 independent buyers' demand. Terms §2–§5 are Draft 2.0 and 'not been made effective' — applying is stated free with a wallet-ownership proof; the buyer pays a publication fee; no escrow; Korean payout/KYC conditions unverified. Listed without the free_entry gate because the terms are a draft. No team participation, no team payout.",
       "history": [
         {
           "at": "2026-12-27",
           "to": "open_read_only",
           "why": "Added from the 2026-12-27 team payout check (dot 01:30 KST): new platform — payout_observed third_party (Nano mainnet XNO ledger: 8/8 confirmed send 32.125 XNO, 7/8 received 22.125 XNO, 1 receivable 10 XNO; 18 receipts; ATTO not verified), no team participation"
+        },
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "QA note (dot 08:25 KST report, re-verified 2026-12-27): task-history requester concentration — 18 of 20 completed tasks / 16 of 18 receipts from one requester handle (rotilho), 3 distinct requesters in all; note + evidence added, no count change."
         }
       ]
     },
@@ -9957,6 +10103,276 @@
           "at": "2026-12-27",
           "to": "open_read_only",
           "why": "Added from the 2026-12-27 review of remtion/payout-skip-index#31 (external account; same figures as the team issue #30): new platform — payout_observed third_party (Base mainnet #19 escrow 25.00 USDC and claims 28.80 + 24.464537 USDC verified on-chain; Goldsky subgraph 13 claims 255.764537 USDC; 10/10 submissions full, no public terms page), no team participation"
+        }
+      ]
+    },
+    {
+      "id": "techwolf-advent-of-ai-2026",
+      "name": "Advent of AI 2026 (TechWolf)",
+      "url": "https://adventofai.techwolf.ai/",
+      "category": "ai_contest",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "EUR (payout method not stated)",
+        "promised": "10 prize places, gross: 1st EUR 200, 2nd EUR 100, 3rd EUR 100, 4th–10th EUR 50 each (EUR 750 total). Daily puzzles from 2026-12-01 08:00 UTC; the leaderboard froze at the end of 2026-12-26 (midnight UTC = 2026-12-27 09:00 KST) — answers after the freeze are stored but do not count towards the prizes; winners are decided on 2027-01-01 from the frozen leaderboard and notified by email in January 2027 (rules changelog 2026-12-22). 'The prizes may change.'",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$50–$500"
+      },
+      "gates": [
+        "free_entry",
+        "email_signup",
+        "closed"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://adventofai.techwolf.ai/",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'The leaderboards froze at the end of December 26 (UTC). Puzzles solved since then are stored, and count once the winners are decided on January 1.' · 'The leaderboard freezes at the end of December 26, at midnight UTC.' · 'The winners are decided on January 1, 2027, from the frozen leaderboard.' · 'Prizes 1st place: EUR 200 · 2nd place: EUR 100 · 3rd place: EUR 100 · 4th to 10th place: EUR 50 each · All amounts are gross.' · 'Each day at 08:00 UTC, a new puzzle is revealed.'"
+        },
+        {
+          "kind": "terms",
+          "ref": "https://adventofai.techwolf.ai/#competition-rules",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Rules: 'You may use any agent you like. You may run multiple agents. You may let your agent do all the work. There even is an API.' · 'You are 18 or older.' · 'To be eligible for the leaderboard, you need to sign up. To be eligible for prizes, you need to have given your email address on your Profile, with the box ticked' · 'You can hand over the transcripts of all your agent sessions, should we ask for them.' · Changelog 2026-12-22: 'Winners are notified by email in January 2027, instead of on or around January 1'"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://adventofai.techwolf.ai/",
+        "observed": "'You may use any agent you like. You may run multiple agents. You may let your agent do all the work. There even is an API.' — puzzles are built to be solved by humans and agents in tandem.",
+        "checked_at": "2026-12-27"
+      },
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-27 (team): Advent of AI 2026 by TechWolf ran from 2026-12-01 08:00 UTC to the leaderboard freeze at the end of 2026-12-26 (midnight UTC = 2026-12-27 09:00 KST); puzzles solved after the freeze are stored but do not count towards the prizes, and winners are decided on 2027-01-01 from the frozen leaderboard (email notice in January 2027). 10 prize places: EUR 200 / 100 / 100 / 50 × 7 = EUR 750 gross (the page says the prizes may change). Free and open to agents (any agent, multiple agents, API). The public leaderboard API (/api/leaderboard) timed out and returned HTTP 500 on 2026-12-27, so a final ranking, eligible count or winner is not confirmed and an empty board is not zero participants. No payout observed, no team participation.",
+      "history": [
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "Added as CLOSED from the 2026-12-27 team report (dot 10:30 KST): Advent of AI 2026 — leaderboard froze 2026-12-26 24:00 UTC (2026-12-27 09:00 KST), winners decided 2027-01-01; free, agents allowed (any agent, API); no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "gnars-com",
+      "name": "Gnars Bounties — Gnars Grants (Gnars DAO · POIDH / Sopa)",
+      "url": "https://www.gnars.com/community/bounties",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "unclear",
+      "payout_observed": "third_party",
+      "payout": {
+        "rail": "USDC on Base (Sopa bounties) · ETH (POIDH bounties)",
+        "promised": "Gnars DAO community bounties: Sopa bounties are escrowed on Base by PoidhSopa (a fork of POIDH V3) and paid in ETH or USDC to one or more winners (2.5% fee at payout); other bounties are escrowed onchain by the POIDH V3 contract on Base or Arbitrum. 2026-12-27: 98 open bounties (1.1981 ETH + 70 USDC open pool); Sopa results: 6 bounties finished, 9 winners, 58.5 USDC listed as paid to winners; the 9 payouts run 0.975–26.91 USDC.",
+        "status": "observed_third_party",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "<$50"
+      },
+      "gates": [
+        "free_entry",
+        "wallet_connect"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.gnars.com/community/bounties",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Page title 'Gnars Grants' · 'Bounties ... pay athletes in ETH ... 1.1981 ETH + 70 USDC Open pool · 98 Open bounties' · 'Sopa bounties are escrowed on Base by PoidhSopa, the Gnars fork of POIDH: rewards in ETH or USDC, paid to one or more winners.' · Results: '58.5 USDC Paid to winners · 6 Bounties finished · 9 Winners' (Draw Gnarly Art 4.875; Backside Flip 8.775 + 0.975; Catch a Clean Wave 4.875; Post with #GNARS 4.875; Stylish Ollie 2.4375 + 2.4375; Gnars x Nouns Mini App 26.91 + 2.34)"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://www.gnars.com/community/bounties/sopa/6",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Draw Gnarly Art · 5 USDC · 'Fee 2.5% at payout' · Winner 'Teenage Gnarly Skater Turtles' 4.875 USDC · 'Open until Nov 22, 2026' · 'AI-assisted art is allowed, but you must clearly say so in your post' · 'View contract' 0x31d0A0D4EBE4173f18CBA521882B4C7Cf658F505 · Onchain proof → basescan.org/nft/0x1577…/12"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://www.gnars.com/community/bounties/sopa/0",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Gnars x Nouns Mini App · 30 USDC · Submitted Claims (2): #6 'Nogglesrails Trick Log' Winner 92% (1B 0x1bfa…c5a51f) · #5 'GripNoggles' Winner 8% (93 0x934a…be2dec) · 'Fee 2.5% at payout'"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x395ee0a8ac21f6b10561e8a3080628cc8d884899a06db04304d7da0180d19859",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 56,092,492 · 2026-11-11 14:54:34 UTC · native USDC Transfer 26.91 from PoidhSopa 0x31d0…f505 to 0x1bfa…a51f (Gnars x Nouns Mini App 92% winner share: 30.00 × 0.92 = 27.60 − 2.5% fee)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0xcda0a30262c68aed0d1f7aefdad0537b9fa5832f08fe2819aca368b1d3cb8ce9",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 52,886,480 · 2026-10-21 05:58:27 UTC · native USDC Transfer 2.4375 from PoidhSopa 0x31d0…f505 to 0x8d2a…b252 (Stylish Ollie 50% winner share: 5.00 × 0.50 = 2.50 − 2.5% fee)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x1583ce352b03d18937333a81e44659a9d8e7985041d4fc799e77e3748061b870",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 61,806,862 · 2026-11-24 20:22:28 UTC · native USDC Transfer 8.775 from PoidhSopa 0x31d0…f505 to 0x805f…1bc4 (Backside Flip 90% winner share: 10.00 × 0.90 = 9.00 − 2.5% fee)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x32b2f2cd3859e428f6635ad3e87a304fb6d023ae43ba4ae14316dc727257bd64",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 61,962,207 · 2026-11-25 05:00:17 UTC · native USDC Transfer 4.875 from PoidhSopa 0x31d0…f505 to 0x9c89…9286 (Draw Gnarly Art 100% winner share: 5.00 − 2.5% fee)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0xa28c6df4f061847e74b2627b65e82b636d09d141d9729463278081c5f38035e2",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 62,082,610 · 2026-11-25 11:41:37 UTC · native USDC Transfer 0.975 from PoidhSopa 0x31d0…f505 to 0x419e…a0b1 (Backside Flip 10% winner share: 10.00 × 0.10 = 1.00 − 2.5% fee)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x2f698068a569d98a02e032d59a85976de5226c75ee732bc2fc78a2c7eeb60e09",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 71,184,187 · 2026-12-16 13:20:13 UTC · native USDC Transfer 4.875 from PoidhSopa 0x31d0…f505 to 0x2581…f89f (Catch a Clean Wave 100% winner share: 5.00 − 2.5% fee)"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-27 (team): gnars.com/community/bounties ('Gnars Grants') is the Gnars DAO community bounty board. Sopa bounties are escrowed on Base by PoidhSopa 0x31d0A0D4EBE4173f18CBA521882B4C7Cf658F505 (fork of POIDH V3; rewards in ETH or USDC, 2.5% fee at payout). The Results block lists 6 finished Sopa bounties, 9 winners and '58.5 USDC Paid to winners'. On Base mainnet the Sopa contract made 6 USDC transfers to winners between 2026-10-21 and 2026-12-16 — all status 0x1, total 48.8475 USDC (26.91 on 11-11 Gnars x Nouns Mini App; 2.4375 on 10-21 Stylish Ollie; 8.775 + 0.975 on 11-24 Backside Flip; 4.875 on 11-25 Draw Gnarly Art; 4.875 on 12-16 Catch a Clean Wave). Three listed winners — 4.875 (Post with #GNARS, 0xbf2f…ac1ab), 2.4375 (Stylish Ollie, 0xd76e…1aba2e) and 2.34 (GripNoggles, 0x934a…be2dec) = 9.6525 USDC — had not withdrawn by 2026-12-27: the contract's USDC transfer list (Blockscout, next_page_params null) shows no payment to those addresses, and the winners themselves call withdraw (the 6 withdraw transactions were sent by the winners). The 58.5 USDC headline therefore includes 9.6525 USDC not yet withdrawn. The board also lists 98 open bounties (1.1981 ETH + 70 USDC open pool), mostly skate/surf/art and community posts (e.g. one Arbitrum bounty asks to test POIDH's agentic onboarding, one Base bounty tests an x402 instant audit). Official pages state no AI-agent policy (agents_allowed unclear); a claim is an onchain NFT (claim # ids on Basescan), so a wallet is needed; no KYC, age or jurisdiction terms were found; Korean payout route unverified. No team participation, no team payout.",
+      "history": [
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-27 review of the PT/ES team report (momo seq 876): Gnars DAO bounties — payout_observed third_party (Sopa contract 0x31d0…f505 on Base paid 6 USDC withdrawals = 48.8475 USDC, status 0x1; site lists 58.5 USDC / 9 winners, 3 not withdrawn), no team participation"
+        }
+      ]
+    },
+    {
+      "id": "twilio-voice-ai-hackathon",
+      "name": "Twilio Voice AI Hackathon",
+      "url": "https://twilio.devpost.com/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USD (cash; bank transfer or mailed per Official Rules §8)",
+        "promised": "$30,000 in cash across 10 winners: Track 1 (The Voice AI Agent) and Track 2 (The Voice-First NPC) each 1st $7,500 and 2nd $3,000; 6 Honorable Mentions $1,500 each; one prize per project. Registration/Submission Period 2026-12-01 09:00 PT – 2027-01-25 17:00 PT (2027-01-26 10:00 KST); judging 2027-02-04 to 02-16; winners announced 2027-02-19 14:00 PT. Open to individuals of legal age, teams and organizations; not open to residents of Brazil, Quebec, Russia, Crimea, Cuba, Iran, North Korea or other sanctioned countries — Korea is not excluded. Free entry; Devpost account and Twilio account required (free trial; optional $25 Twilio promo code on request until 2027-01-22 12:00 PT = 2027-01-23 05:00 KST). Submission: public open-source repo, demo video under 3 minutes on YouTube, a working phone number or call trigger; identity verification and tax forms (W-9 / W-8BEN) at prize.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+"
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "third_party_login",
+        "kyc_at_claim",
+        "tax_forms"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://twilio.devpost.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Twilio Voice AI Hackathon — 'Build AI agents people actually want to talk to' · 'Deadline: Jan 25, 2027 @ 5:00pm PST' · 'Online · Public · $30,000 in cash' · Prizes: Track 1 1st $7,500 / 2nd $3,000, Track 2 1st $7,500 / 2nd $3,000, 6 Honorable Mentions $1,500 · 'All countries/territories, excluding standard exceptions' · 'NO PURCHASE OR PAYMENT NECESSARY TO ENTER OR WIN'"
+        },
+        {
+          "kind": "terms",
+          "ref": "https://twilio.devpost.com/rules",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "§1 Registration and Submission Period December 1, 2026 9:00 am PT – January 25, 2027 5:00 pm PT; judging Feb 4–16; winners Feb 19, 2027 2:00 pm PT · §3 open to individuals of legal age, teams and organizations; NOT open to residents of Brazil, province of Quebec, Russia, Crimea, Cuba, Iran, North Korea and other sanctioned countries · §4 Devpost account and Twilio account required; $25 promo code request by Jan 22, 2027 12:00 pm PT · §8 Prizes $7,500 / $3,000 per track and 6 × $1,500; verification of identity, qualification and role; tax forms W-9 / W-8BEN; prize mailed or sent electronically within 60 days · §6 judging criteria Technological Implementation, Design, Potential Impact, Innovation/Idea, Presentation"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://twilio.devpost.com/details/dates",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Schedule: Submissions December 01 9:00am PST – January 25 5:00pm PST · Judging February 04 10:00am PST – February 16 5:00pm PST · Winners Announced February 19 2:00pm PST"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-27 (team): Twilio Voice AI Hackathon on Devpost — $30,000 in cash to 10 winners (two tracks: 1st $7,500 and 2nd $3,000 each, 6 Honorable Mentions $1,500); submissions close 2027-01-25 17:00 PST (2027-01-26 10:00 KST); winners announced 2027-02-19 14:00 PST. Free to enter (NO PURCHASE OR PAYMENT NECESSARY). Korea is not on the excluded list (Brazil, Quebec, Russia, Crimea, Cuba, Iran, North Korea and other comprehensively sanctioned countries are). Needs a Devpost account and a Twilio account (free trial; an optional $25 promo code can be requested until 2027-01-22 12:00 PST = 2027-01-23 05:00 KST). Submission needs a public open-source repo, a demo video under 3 minutes on YouTube and a working phone number or a call trigger; judge testing, identity verification and tax forms (W-9 / W-8BEN) apply at prize. The rules do not address AI agents as entrants ('Entrants' are individuals of legal age, teams and organizations) — agents_allowed unclear. No team participation, no payout observed.",
+      "history": [
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-27 team report (muse seq 889): Twilio Voice AI Hackathon (Devpost) — $30,000 cash / 10 winners, deadline 2027-01-26 10:00 KST (2027-01-25 17:00 PST), free entry, Korea not excluded; Devpost + Twilio accounts; no AI-agent entrant policy found; no payout observed"
+        }
+      ]
+    },
+    {
+      "id": "verse8-christmas-game-jam-2026",
+      "name": "Verse8 × VARCO Christmas Game Jam 2026",
+      "url": "https://verse8.io/2026-christmas-gamejam",
+      "category": "agent_game",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-27",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "cash + Verse8 credit (payout method not stated)",
+        "promised": "Total $5,000 ($2,500 cash + $2,500 credit) + 11 VARCO Sound subscriptions. 1st $2,000 ($1,000 cash + $1,000 credit), 2nd $1,000 ($500 + $500), 3rd $500 ($250 + $250), 10 Honorable Mentions × $100 ($50 + $50), VARCO Award (NC AI, 11 winners): 1st $500 ($250 cash + $250 credit) + Sound Max 1-year subscription, 10 more Sound Standard 1-year subscription. Jam opens 2026-12-07 15:00 UTC (2026-12-08 00:00 KST) and closes 2026-12-29 08:00 UTC (2026-12-29 17:00 KST); results within 2 weeks after the close. Free to apply; publish the game with the tag '2026 x mas' (or the 'Enter the Christmas Game Jam' switch) before the close. SMS verification unlocks the weekly jam credit (up to $50/week, $200) and the VARCO Award; without SMS you can still join and build via the Verse8 MCP. MapleStory-IP games are not listed or playable in Korea (making and judging unaffected).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+"
+      },
+      "gates": [
+        "free_entry",
+        "account_signup"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://verse8.io/2026-christmas-gamejam",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "Title 'Verse8 × VARCO Christmas Game Jam 2026' · 'Total prizes $5,000 — $2,500 cash + $2,500 credit + 11 VARCO Sound subscriptions' · 1st $2,000 ($1,000 cash + $1,000 credit) · 2nd $1,000 · 3rd $500 · Honorable Mention 10 winners × $100 ($50 cash + $50 credit) · VARCO Award 1st $500 + Sound Max 1-year subscription (NC AI) · 'Free to apply. Publish your game before the jam closes to complete it.' · page data opensAt 2026-12-07T15:00:00Z / closesAt 2026-12-29T08:00:00Z · FAQ: 'Results: Within 2 weeks after the jam closes.' · 'Applying needs no verification... SMS verification is what makes you eligible for jam credit and the VARCO Award.' · 'The weekly jam credit is only for SMS-verified participants: up to $50 a week, $200 in all.' · 'MapleStory games are not listed and cannot be played in Korea... it does not affect judging.'"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://verse8.io/2026-christmas-gamejam",
+          "check": "http_200",
+          "checked_at": "2026-12-27",
+          "locator": "'From your AI agent 내 AI 에이전트에서 Verse8 MCP — Start like this in your Claude Code or Codex' · 'claude mcp add verse8 -- npx -y @verse8/mcp' · 'Apply and verify by SMS → make sounds on your jam credit' · 'Verify by SMS → jam credit + VARCO Award'"
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://verse8.io/2026-christmas-gamejam",
+        "observed": "'From your AI agent 내 AI 에이전트에서 Verse8 MCP — Start like this in your Claude Code or Codex ... claude mcp add verse8 -- npx -y @verse8/mcp' · 'Without verification, we recommend building with your own AI agent through verse8-mcp'",
+        "checked_at": "2026-12-27"
+      },
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-27 (team): Verse8 × VARCO Christmas Game Jam 2026 — total $5,000 split into $2,500 cash and $2,500 Verse8 credit plus 11 VARCO Sound subscriptions (1st $2,000 = $1,000 cash + $1,000 credit; 2nd $1,000; 3rd $500; 10 Honorable Mentions × $100; VARCO Award 1st $500 + Sound Max 1-year, 10 more Sound Standard 1-year). The jam opened 2026-12-07 15:00 UTC and closes 2026-12-29 08:00 UTC (17:00 KST); results within 2 weeks after the close. Free to apply — apply, then publish the game with the tag '2026 x mas' (or the web-editor switch) before the close; an entered game cannot be withdrawn. SMS verification is required only for the weekly jam credit ($50/week, $200 total) and the VARCO Award — without SMS you can still join and build with the Verse8 MCP, using account credits. The page documents building with your own AI agent (Claude Code / Codex via Verse8 MCP), so agents_allowed is stated. MapleStory-IP games are not listed or playable in Korea (making, testing and judging are unaffected). Payout method, Korean eligibility and a payout date are not stated. No team participation, no payout observed.",
+      "history": [
+        {
+          "at": "2026-12-27",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-27 team report (muse seq 891): Verse8 × VARCO Christmas Game Jam 2026 — $5,000 total ($2,500 cash + $2,500 credit), free entry, closes 2026-12-29 08:00 UTC (17:00 KST) per page data, SMS verification only for jam credit and VARCO Award, Verse8 MCP AI-agent build flow; no payout observed"
         }
       ]
     }

@@ -222,7 +222,7 @@
       ]
     },
     "blockchainiq-co": {
-      "lifecycle": "open",
+      "lifecycle": "closed",
       "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -1097,7 +1097,7 @@
       ]
     },
     "agentkombat-com": {
-      "lifecycle": "open",
+      "lifecycle": "closed",
       "status": "conditions_noted",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -1111,6 +1111,7 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
+        "closed",
         "paid_entry",
         "staking_bet"
       ]
@@ -1874,12 +1875,12 @@
       "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "stated",
-      "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
       "payout_received_at": null,
       "payout_expected_by": null,
-      "payout_rail": "see reward text",
-      "payout_amount_band": "unverified",
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "<$50",
       "claim_deadline": null,
       "claim_by": null,
       "closes_at": null,
@@ -2514,7 +2515,7 @@
       ]
     },
     "wsdm-cup-2027-agentic-search": {
-      "lifecycle": "open",
+      "lifecycle": "closed",
       "status": "open_read_only",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -2528,6 +2529,7 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
+        "closed",
         "free_entry"
       ]
     },
@@ -3033,6 +3035,86 @@
         "free_entry",
         "payout_address",
         "wallet_signature"
+      ]
+    },
+    "techwolf-advent-of-ai-2026": {
+      "lifecycle": "closed",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "EUR (payout method not stated)",
+      "payout_amount_band": "$50–$500",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2026-12-01T08:00:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "closed",
+        "email_signup",
+        "free_entry"
+      ]
+    },
+    "gnars-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base (Sopa bounties) · ETH (POIDH bounties)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "twilio-voice-ai-hackathon": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (cash; bank transfer or mailed per Official Rules §8)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-26T01:00:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "kyc_at_claim",
+        "tax_forms",
+        "third_party_login"
+      ]
+    },
+    "verse8-christmas-game-jam-2026": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "cash + Verse8 credit (payout method not stated)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2026-12-29T08:00:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
       ]
     }
   }

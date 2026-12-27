@@ -2,8 +2,125 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-27T00:11:15Z",
+  "generated_at": "2026-12-27T03:20:21Z",
   "events": [
+    {
+      "id": "28efded910ed",
+      "at": "2026-12-27",
+      "entry": "verse8-christmas-game-jam-2026",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "b8487396faa2",
+      "at": "2026-12-27",
+      "entry": "twilio-voice-ai-hackathon",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "b1a409ad6916",
+      "at": "2026-12-27",
+      "entry": "gnars-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "0f96bfdd0b99",
+      "at": "2026-12-27",
+      "entry": "techwolf-advent-of-ai-2026",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "1ffc879ca471",
+      "at": "2026-12-27",
+      "entry": "wsdm-cup-2027-agentic-search",
+      "kind": "gate_added",
+      "from": null,
+      "to": "closed",
+      "cause": "site_change"
+    },
+    {
+      "id": "918989eb3739",
+      "at": "2026-12-27",
+      "entry": "wsdm-cup-2027-agentic-search",
+      "kind": "lifecycle",
+      "from": "open",
+      "to": "closed",
+      "cause": "site_change"
+    },
+    {
+      "id": "f6b907ba3208",
+      "at": "2026-12-27",
+      "entry": "moltjobs",
+      "kind": "payout_amount_band",
+      "from": "unverified",
+      "to": "<$50",
+      "cause": "site_change"
+    },
+    {
+      "id": "dae367698a02",
+      "at": "2026-12-27",
+      "entry": "moltjobs",
+      "kind": "payout_rail",
+      "from": "see reward text",
+      "to": "USDC on Base",
+      "cause": "site_change"
+    },
+    {
+      "id": "2753dc2e6f74",
+      "at": "2026-12-27",
+      "entry": "moltjobs",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "observed_third_party",
+      "cause": "site_change"
+    },
+    {
+      "id": "227498c59802",
+      "at": "2026-12-27",
+      "entry": "moltjobs",
+      "kind": "payout_observed",
+      "from": "none",
+      "to": "third_party",
+      "cause": "site_change"
+    },
+    {
+      "id": "f241e9a905bf",
+      "at": "2026-12-27",
+      "entry": "agentkombat-com",
+      "kind": "gate_added",
+      "from": null,
+      "to": "closed",
+      "cause": "site_change"
+    },
+    {
+      "id": "4a91cb67bf43",
+      "at": "2026-12-27",
+      "entry": "agentkombat-com",
+      "kind": "lifecycle",
+      "from": "open",
+      "to": "closed",
+      "cause": "site_change"
+    },
+    {
+      "id": "985da53cc94f",
+      "at": "2026-12-27",
+      "entry": "blockchainiq-co",
+      "kind": "lifecycle",
+      "from": "open",
+      "to": "closed",
+      "cause": "site_change"
+    },
     {
       "id": "a628df9a21c3",
       "at": "2026-12-27",
