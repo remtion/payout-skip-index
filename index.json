@@ -8,7 +8,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-27T17:43:12+09:00",
+  "generated_at": "2026-12-27T18:13:47+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -56,6 +56,12 @@
     "tx_count_basis": "index_confirmed = counted from transactions checked on a public block explorer or chain RPC by the index; null with tx_count.",
     "ledger_tx_count": "Number of payouts or settlements stated by the operator's own ledger or public payout page (not necessarily independently verified); null when none is stated.",
     "payout_stale_90d": "true when last_payout_at is more than 90 days before this file's generated_at; false when within 90 days or when last_payout_at is null. Computed against generated_at."
+  },
+  "operator_confirmed_legend": {
+    "note": "payout.operator_confirmed is present only when the operator replied to the index team and confirmed a payout-side fact (channel: how the reply came; at: the day the reply was received, KST; public_url: a public link to the reply, null when the reply was private).",
+    "at": "Day (YYYY-MM-DD, KST) the operator reply was received.",
+    "channel": "How the operator replied (email).",
+    "public_url": "Public link to the reply; null when the reply came privately and has no public URL."
   },
   "payout_summary": {
     "observed": 16,
@@ -6770,7 +6776,12 @@
         "tx_count": 9,
         "tx_count_basis": "index_confirmed",
         "ledger_tx_count": 9,
-        "payout_stale_90d": false
+        "payout_stale_90d": false,
+        "operator_confirmed": {
+          "at": "2026-12-27",
+          "channel": "email",
+          "public_url": null
+        }
       },
       "gates": [
         "free_entry",
@@ -11069,7 +11080,12 @@
         "tx_count": 5,
         "tx_count_basis": "index_confirmed",
         "ledger_tx_count": 95,
-        "payout_stale_90d": false
+        "payout_stale_90d": false,
+        "operator_confirmed": {
+          "at": "2026-12-27",
+          "channel": "email",
+          "public_url": null
+        }
       },
       "gates": [
         "paid_entry",

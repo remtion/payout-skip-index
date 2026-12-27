@@ -36,6 +36,8 @@
 import { createHash } from "node:crypto"; import { mkdirSync } from "node:fs"; import { join } from "node:path"; import { pathToFileURL } from "node:url";
 import { iso, hostOf, readJsonFile, writeJsonFile, arg, DISCLAIMER } from "./lib-feeds.mjs";
 import { stampsIn, HOUR_MS } from "./make-closing.mjs";
+// 2026-12-27 12차: today.json top-level index_sha256 = SHA-256 of the bytes served at GET /index.json (same as /index.json.sha256).
+import { indexSha256 } from "./lib-index-sha.mjs";
 export const LEDGER_RECHECK_DAYS = 7, CLAIM_WINDOW_DAYS = 14;
 export const DAY_MS = 24 * HOUR_MS, ARCHIVE_AFTER_CLOSED_DAYS = 7, ARCHIVE_AFTER_PAID_DAYS = 30, STALE_AFTER_DAYS = 14, RECHECK_EVERY_DAYS = 7, TODAY_MAX_BYTES = 3072;
 export const SOURCE = "Who Pays Agents — third-party observed payout index";
@@ -176,7 +178,7 @@ const GROUP = { listed: "status", delisted: "status", status: "status", lifecycl
 
 /** What today.json lists under changed[], most useful first; a kind that is not here is counted but not named. */
 const CHANGED_RANK = { correction_accepted: 0, agents_allowed: 1, payout_observed: 2, payout_status: 3, payout_received_at: 3, closes_at: 4, claim_by: 4, claim_deadline: 4, payout_expected_by: 5, lifecycle: 6, status: 7, listed: 8, delisted: 8, check_answered: 9, gate_added: 10, gate_removed: 10, terms_unverified: 10 };
-export const POLL_HOW = "Send If-None-Match with your last ETag. 304: no fact in this file changed (build time and ledger counters are ignored).";
+export const POLL_HOW = "Send If-None-Match. 304: no fact in this file changed (build time and ledger counters are ignored).";
 
 export function buildAll(index, { nowMs = Date.now(), deadlines = {}, closingFeed = null, paidWeek = null, changes = null, answers = null, previousToday = null } = {}) {
   const rows = (index.entries ?? []).map((e) => ({ e, life: lifecycleOf(e, { nowMs, deadlines }) })), today = kstDay(nowMs), yesterday = addDays(today, -1), at = iso(nowMs);
@@ -215,12 +217,12 @@ export function buildAll(index, { nowMs = Date.now(), deadlines = {}, closingFee
     .sort((a, b) => CHANGED_RANK[a.kind] - CHANGED_RANK[b.kind] || (a.at < b.at ? 1 : a.at > b.at ? -1 : 0) || (a.entry < b.entry ? -1 : a.entry > b.entry ? 1 : 0))
     .filter((ev) => { const k = `${ev.entry}|${ev.kind}`; return !seenMove.has(k) && seenMove.add(k); })
     .map((ev) => ({ id: ev.entry, name: clean(byId.get(ev.entry).name, 40), what: ev.kind, to: ev.to === null || ev.to === undefined ? null : clean(Array.isArray(ev.to) ? ev.to.join(", ") : ev.to, 60), on: ev.at }));
-  const todayDoc = { schema: "au-payout-today/1", ...common, day: today, poll: null, counts: { ...count(inList), closing_24h: c24.length, closing_72h: c24.length + c72.length, closed_last_24h: closedNow.length, results_due: due.length, claims_closing: claims.length, just_opened: opened.length, open_checks: tasks.length },
+  const todayDoc = { schema: "au-payout-today/1", ...common, index_sha256: indexSha256(index), day: today, poll: null, counts: { ...count(inList), closing_24h: c24.length, closing_72h: c24.length + c72.length, closed_last_24h: closedNow.length, results_due: due.length, claims_closing: claims.length, just_opened: opened.length, open_checks: tasks.length },
     closed_last_24h: closedNow.map((r) => brief(r.e, { closed_at: r.life.closed_at, now: r.life.state })), closing_24h: c24.map(closing), closing_72h: c72.map(closing),
     results_due: due.map((r) => brief(r.e, { expected_by: r.life.expected_by, now: r.life.state })), claims_closing: claims, paid_7d: paid.length ? { read_at: paidWeek?.as_of ?? paidWeek?.generated_at ?? null, by_source: paid } : null, just_opened: opened, changes_since_yesterday: groups, changed: moved,
     open_checks_next: nextChecks,
     next: { poll: "/today.json", changes: `/watch?since=${today}`, open_checks: "/open-checks.json", answer_a_check: "/answer?check=<check id>&url=<public evidence URL>", list: "/index.min.json", full_record: "/index.json" },
-    note: "Built every 6 hours. Times are UTC; the day is KST. Observed facts with dates, not a rating or a recommendation; no payment is promised." };
+    note: "Times UTC, day KST. Observed facts with dates, not a rating or a recommendation; no payment promised." };
   // The poll tag: a hash of the facts, taken before any list is shortened. Left out on purpose: generated_at and index_generated_at (they
   // move on every build), the ledger counters in paid_7d (they move all day; the day of the last payout is kept), open_checks_next (one
   // suggestion rotates daily) and next (it carries today's date). So the tag changes exactly when a reader has something new to look at.

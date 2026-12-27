@@ -2,8 +2,10 @@
 // Tests for the poll tag and the changed[] list in today.json (au-108). Runs inside the repository: it uses the other scripts and the
 // fixtures that lifecycle.test.mjs uses. No network.
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs"; import { tmpdir } from "node:os"; import { dirname, join } from "node:path"; import { fileURLToPath } from "node:url"; import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 const here = dirname(fileURLToPath(import.meta.url)), S = join(here, "..", ".github", "scripts"), fx = (n) => readFileSync(join(here, "fixtures", n), "utf8");
 const L = await import(join(S, "make-lifecycle.mjs"));
+const { decorateIndex } = await import(join(S, "lib-index-sha.mjs"));
 let pass = 0, fail = 0; const check = (label, ok, extra) => { if (ok) { pass++; console.log(`  PASS  ${label}`); } else { fail++; console.log(`  FAIL  ${label}${extra !== undefined ? ` — ${JSON.stringify(extra).slice(0, 600)}` : ""}`); } };
 const T = (s) => Date.parse(s), clone = (v) => JSON.parse(JSON.stringify(v));
 const index = JSON.parse(fx("index-2.3.json")), deadlines = JSON.parse(readFileSync(join(here, "..", "deadlines.json"), "utf8")), closingFeed = JSON.parse(fx("closing-au-closing-1.json")), paidWeek = JSON.parse(fx("paid-week-projects.json")), changes = JSON.parse(fx("changes.json"));
@@ -12,9 +14,15 @@ const ev = (list) => ({ ...changes, events: [...changes.events, ...list] }), NOW
 
 console.log("\n1. The poll block");
 const t0 = build(NOW);
+const ix0 = clone(index); ix0.entries[0].name = `${ix0.entries[0].name} (renamed)`;
 check("today.json has a poll block right after the day: a 12-character tag, the time it last changed, and one line on how to use it", Object.keys(t0).indexOf("poll") === Object.keys(t0).indexOf("day") + 1 && /^[0-9a-f]{12}$/.test(t0.poll.tag) && t0.poll.changed_at === "2026-12-28T03:00:00Z" && t0.poll.how === L.POLL_HOW && Object.keys(t0.poll).join() === "tag,changed_at,how");
 check("the how line says what to send, what 304 means and what the tag ignores", /If-None-Match/.test(L.POLL_HOW) && /304: no fact in this file changed/.test(L.POLL_HOW) && /build time and ledger counters are ignored/.test(L.POLL_HOW) && L.POLL_HOW.length <= 130);
-check("every key that was there before is still there, in the same order", Object.keys(t0).filter((k) => k !== "poll" && k !== "changed").join() === "schema,generated_at,index_generated_at,source,day,counts,closed_last_24h,closing_24h,closing_72h,results_due,claims_closing,paid_7d,just_opened,changes_since_yesterday,open_checks_next,next,note" && t0.schema === "au-payout-today/1");
+check("every key that was there before is still there, in the same order", Object.keys(t0).filter((k) => k !== "poll" && k !== "changed" && k !== "index_sha256").join() === "schema,generated_at,index_generated_at,source,day,counts,closed_last_24h,closing_24h,closing_72h,results_due,claims_closing,paid_7d,just_opened,changes_since_yesterday,open_checks_next,next,note" && t0.schema === "au-payout-today/1");
+// 2026-12-27 12차: today.json top-level index_sha256 = SHA-256 of the bytes served at GET /index.json.
+const shaOf = (idx) => createHash("sha256").update(JSON.stringify(decorateIndex(idx)), "utf8").digest("hex");
+check("today.json carries top-level index_sha256: 64 hex, right after source, equal to SHA-256 of the decorated index bytes", /^[0-9a-f]{64}$/.test(t0.index_sha256) && Object.keys(t0).indexOf("index_sha256") === Object.keys(t0).indexOf("source") + 1 && t0.index_sha256 === shaOf(index), t0.index_sha256);
+check("index_sha256 changes when index bytes change and stays when they do not", build(NOW).index_sha256 === t0.index_sha256 && build("2026-12-29T03:00:00Z").index_sha256 === t0.index_sha256 && build(NOW, { index: ix0 }).index_sha256 !== t0.index_sha256);
+check("the index_sha256 field does not move the poll tag by itself", build(NOW).poll.tag === t0.poll.tag);
 
 console.log("\n2. The tag stays the same until a fact changes");
 const t6 = build("2026-12-28T09:00:00Z", { previousToday: t0 });

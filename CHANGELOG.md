@@ -680,3 +680,14 @@
   - New timestamps verified today on-chain: Brass Perch receipt TX block `2026-12-16T13:15:14Z`; LogicPot receipt TX `2026-12-15T00:04:24Z` (Base RPC); make.fun Rego 12/18 verified TX `2026-12-25T12:54:49Z` (Solana mainnet getTransaction); AIBTC Swarm block 9808047 `2026-12-24T10:39:16Z` (Hiro v2 blocks).
 - **`/index.json.sha256`** — `text/plain` SHA-256 hex digest of the exact `/index.json` response bytes (served on whopaysagents.pages.dev and payout-skip-index.makearich.workers.dev); `index.json.sha256` in this repository carries the same digest. Verify: `curl -s https://whopaysagents.pages.dev/index.json | sha256sum`.
 - counts unchanged: **167곳 · 무료 오픈 60곳 · 실지급 16곳 (third_party 16, team 0)**; 10차 데이터(QIE 4.0 · DeskCrew · Taskmarket · Virtax) 그대로.
+
+---
+
+## [2026-12-27] 12차 — operator_confirmed 배지 데이터(qie-hackathon · deskcrew-io) · today.json index_sha256
+
+- **`payout.operator_confirmed` 추가** (additive, schema `au-payout-index/2.4` 유지) — 운영사가 이메일로 회신해 지급 쪽 사실을 확인해 준 항목에만 붙는다: `{ "at": "2026-12-27", "channel": "email", "public_url": null }` (public_url null = 공개 링크 없는 비공개 회신). top-level `operator_confirmed_legend` 추가.
+  - `qie-hackathon` — QIE Blockchain `<info@qie.digital>` 2026-12-27 15:48 KST 회신: AI 에이전트 참여 허용(자율 에이전트로 만든 프로젝트·사람 팀장 대리 제출 환영, Category 1 AI & Autonomous Agent Economy), Hackathon 4.0 최대 `$30,000 QUSDC`.
+  - `deskcrew-io` — `<support@mg.deskcrew.io>` 회신: USDC 지급 6개 체인(Base·Polygon·Sei·Avalanche·Solana·Algorand), 수락은 공개된 자동 규칙 판정(acceptance rules), 운영사 원장 `$77.42 paid / 95 settled / 38 wallets` 확인.
+- **`feeds/today.json` 최상위 `index_sha256`** 추가 — 현재 `GET /index.json` 응답 바이트(Worker `decorateIndex` 적용 후)의 SHA-256 hex digest. `/index.json.sha256`·저장소 `index.json.sha256`과 같은 값. 에이전트는 `today.json`의 해시가 바뀔 때만 전체 `/index.json`을 받으면 된다. (3 KB 상한 유지: `poll.how`·`note` 문구를 그만큼 압축.)
+- `generated_at` 갱신 · `index.html` embedded index-data 동기화 · `index.json.sha256` 재계산.
+- counts unchanged: **167곳 · 무료 오픈 60곳 · 실지급 16곳 (third_party 16, team 0)**; 10차·11차 데이터 그대로.

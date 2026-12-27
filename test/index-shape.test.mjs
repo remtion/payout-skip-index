@@ -17,6 +17,17 @@ export function checkIndex(d, files = {}) {
     if (!/^https:\/\//.test(e.url ?? "")) say("url must start with https://");
     for (const [k, legend] of [["status", d.status_legend], ["agents_allowed", d.agents_allowed_legend], ["payout_observed", d.payout_observed_legend]]) if (!(e[k] in legend)) say(`${k}: unknown value ${e[k]}`);
     if (!((e.payout ?? {}).status in d.payout_status_legend)) say(`payout.status: unknown value ${(e.payout ?? {}).status}`);
+    // 2026-12-27 12차: payout.operator_confirmed (only when an operator replied): { at, channel, public_url }.
+    if (e.payout && "operator_confirmed" in e.payout) {
+      const oc = e.payout.operator_confirmed;
+      if (!oc || typeof oc !== "object" || Array.isArray(oc)) say("payout.operator_confirmed must be an object");
+      else {
+        if (Object.keys(oc).join() !== "at,channel,public_url") say(`payout.operator_confirmed keys must be at,channel,public_url: ${Object.keys(oc).join()}`);
+        if (!day.test(oc.at ?? "")) say("payout.operator_confirmed.at must be a date");
+        if (oc.channel !== "email") say(`payout.operator_confirmed.channel: unknown value ${oc.channel}`);
+        if (oc.public_url !== null && !/^https:\/\//.test(oc.public_url ?? "")) say("payout.operator_confirmed.public_url must be null or https");
+      }
+    }
     for (const g of e.gates ?? []) if (!(g in d.gate_labels)) say(`gate without a label: ${g}`);
     if (!day.test(e.checked_at ?? "")) say("checked_at must be a date");
     if (!(e.evidence ?? []).length) say("at least one evidence item is needed");
@@ -38,6 +49,8 @@ export function checkIndex(d, files = {}) {
     for (const [, a, b] of text.matchAll(/\b(\d+) of (\d+) \(third party/g)) if (+a !== seenPaid || +b !== E.length) bad.push(`${name}: says ${a} of ${b}, counted ${seenPaid} of ${E.length}`);
     for (const [, x, y] of text.matchAll(/au-payout-index\/[\d.]+"`, (\d+) entries|\b(\d+) entries, `au-payout-index/g)) if (+(x ?? y) !== E.length) bad.push(`${name}: says ${x ?? y} entries, counted ${E.length}`);
   }
+  const confirmed = E.filter((e) => e.payout && e.payout.operator_confirmed).map((e) => e.id).sort();
+  if (confirmed.length && !(d.operator_confirmed_legend && /operator_confirmed/.test(JSON.stringify(d.operator_confirmed_legend)))) bad.push("operator_confirmed_legend is needed once an entry carries payout.operator_confirmed");
   const html = files["index.html"], embedded = html && /<script id="index-data" type="application\/json">([\s\S]*?)<\/script>/.exec(html);
   if (html && !embedded) bad.push("index.html: embedded index-data not found");
   if (embedded && JSON.stringify(JSON.parse(embedded[1].replace(/<\\\//g, "</")).entries) !== JSON.stringify(E)) bad.push("index.html: the embedded entries differ from index.json (regenerate the page)");
