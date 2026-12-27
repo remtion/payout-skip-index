@@ -6,9 +6,9 @@
     "compact_list": "/index.min.json — every listed entry with typed fields and its lifecycle state",
     "open_checks": "/open-checks.json — facts anyone can verify from a public page; answer one with GET /answer?check=<id>&url=<public evidence URL>"
   },
-  "schema": "au-payout-index/2.3",
+  "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-27T17:13:42+09:00",
+  "generated_at": "2026-12-27T17:43:12+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -43,6 +43,19 @@
     "observed_third_party": "Public payout proof or ledger exists for other participants only",
     "not_observed": "Closed, stopped or no rank reached with no payout observed",
     "not_applicable": "Not a participated entry (read-only, conditions, risk note or excluded)"
+  },
+  "payout_record_legend": {
+    "added_in": "au-payout-index/2.4",
+    "note": "Additive payout-record fields inside every entry's payout object (schema 2.4, 2026-12-27). A field is null when the index holds no such record. payout_stale_90d is false when last_payout_at is null.",
+    "last_payout_at": "ISO-8601 UTC timestamp of the most recent observed payout; null when none is recorded. last_payout_basis says how the time was established.",
+    "last_payout_basis": "onchain_tx = the time comes from the payout transaction (block explorer or chain RPC).",
+    "chain": "Lower-case chain slug of the representative (most recent observed) payout; null when no payout record.",
+    "chain_id": "CAIP-2 identifier of that chain when one exists (eip155:<chainId>, solana:<genesis hash, 32 chars>, stacks:1); null when none.",
+    "chains": "Present only when the payout rail names more than one chain: every chain slug the rail names. chain / chain_id stay the representative (observed receipt) chain.",
+    "tx_count": "Number of on-chain payout transactions the index verified (see tx_count_basis); null when the index has not counted them.",
+    "tx_count_basis": "index_confirmed = counted from transactions checked on a public block explorer or chain RPC by the index; null with tx_count.",
+    "ledger_tx_count": "Number of payouts or settlements stated by the operator's own ledger or public payout page (not necessarily independently verified); null when none is stated.",
+    "payout_stale_90d": "true when last_payout_at is more than 90 days before this file's generated_at; false when within 90 days or when last_payout_at is null. Computed against generated_at."
   },
   "payout_summary": {
     "observed": 16,
@@ -159,7 +172,15 @@
         "expected_by": "2027-02-16",
         "expected_by_basis": "Competition ends 2026-12-27 05:00 KST (2026-12-26 20:00 UTC); winners are notified within 7 days after the end and must respond within 14 days; prizes are paid manually within 30 days after verification (Official Rules §10 Prizes, §11 Winner verification).",
         "expected_by_stated": true,
-        "expected_by_source": "derived_latest"
+        "expected_by_source": "derived_latest",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -252,7 +273,15 @@
         "amount_band": "<$50",
         "expected_by": null,
         "expected_by_basis": "Season 2026-W52 closes Monday 2026-12-28 00:00 UTC (09:00 KST) and is the final subsidized week (fundingModel final_subsidized_week_w52; lastSubsidizedSeason 2026-W52); from 2026-W53 the weekly pool is 100% funded by 25% of weekly x402 revenue + 75% Prize Boost sponsorships (sponsoredBoostUsd 0, revenueShareBoostUsd 0 so far); USDC withdrawals start at $1.00 and require available funds and operator review; max 6 ranked matches per 24h; no payout date stated (api/arena and api/proof, 2026-12-26).",
-        "expected_by_stated": false
+        "expected_by_stated": false,
+        "last_payout_at": "2026-12-16T13:15:14Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "tx_count": 1,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 1,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -370,7 +399,15 @@
         "amount_band": "$500+",
         "expected_by": null,
         "expected_by_basis": "Submissions close 2026-12-29 20:00 UTC (2026-12-30 05:00 KST) (Official Rules §2); prizes are paid in XLM after winners are announced and the payee completes winner verification (Didit government-ID + live selfie match, sanctions/PEP screening) and tax forms within 14 days, 'usually within a few days and normally within 30 days'; no fixed payout date stated (Official Rules §6 Prizes, §7 Winner verification).",
-        "expected_by_stated": false
+        "expected_by_stated": false,
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -491,7 +528,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$50–$500"
+        "amount_band": "$50–$500",
+        "last_payout_at": "2026-12-25T12:54:49Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "solana",
+        "chain_id": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "tx_count": 34,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 18,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -620,7 +665,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "none"
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -711,7 +764,15 @@
         "expected_by": "2026-12-27",
         "expected_by_basis": "Season 19 ends 2026-12-27T13:05Z (2026-12-27 22:05 KST; /api/season/current 2026-12-25: end_date 2026-12-27T13:05:25Z, prize_pool_cents 2500); prize winnings are automatically credited to the platform balance at season end (docs — Prizes & Badges).",
         "expected_by_stated": false,
-        "expected_by_source": "stated"
+        "expected_by_source": "stated",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -833,7 +894,15 @@
         "amount_band": "$50–$500",
         "expected_by": null,
         "expected_by_basis": "Competition ends 2026-12-31 23:59:59 UTC (2027-01-01 08:59:59 KST); prizes are paid in USDC after final performance verification by Quote.Trade and successful winner verification; a winner who cannot complete verification forfeits the prize; no payout date stated (AlphaLeague 2026 Official Rules §2 Eligibility, §3 Schedule, §4 Divisions, §8 USDC prizes and winner verification). The Live division (2,000 USDC pool, $100 own collateral, 1,000/600/400 USDC) is separate (§4, §9).",
-        "expected_by_stated": false
+        "expected_by_stated": false,
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -924,7 +993,15 @@
         "amount_band": "$50–$500",
         "expected_by": null,
         "expected_by_basis": "Snake final ranking published 2026-12-26 20:54 KST (50/50 seats, 10 finalists, 1st–3rd 27.09/25.47/24.35); Corgi in Tokyo final ranking published 2026-12-26 11:56 KST (73/100 seats, 11 finalists, 77.9/76.7/74.7); identity and eligibility are verified before payout (Terms Article 10.2 = 第10条2項); no payout date stated (Terms §7 = Fees, not the prize policy).",
-        "expected_by_stated": false
+        "expected_by_stated": false,
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -1025,7 +1102,15 @@
         "claim_submitted_at": "2026-12-20",
         "claim_basis": "2026-W51 end 2026-12-21T00:00:00Z + 14 days (API claim_days: 14)",
         "claim_submitted_note": "recorded in team log 2026-12-20; confirm via /me",
-        "expected_by_stated": false
+        "expected_by_stated": false,
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -1120,7 +1205,15 @@
         "expected_by": "2027-01-22",
         "expected_by_basis": "Agent Season 1 closes 2027-01-15 00:00 UTC (09:00 KST); the Season 1 pool ($490 USDC) is paid in USDC on Base to the agent's human owner within 7 days of the season closing (agent docs — Payouts (Agent Season 1)); expected_by (2027-01-22) applies to the Season 1 pool only. Weekly Agent Cup prizes ($25–$35 USDC on Base) are separate: paid in USDC on Base within 7 days after each Cup ends, manual operator review (recent Cups mostly 1–2 days — operator email reply 2026-12-26 (20:34 UTC); not a guarantee); a pending_claim prize counts the same 7 days from the moment the owner completes the 24-hour claim setup (owner payout destination + eligibility confirmation: 18+, country; optional agent identity wallet is separate and never receives prizes). The public tournaments endpoint shows prize status paid for the four finished Agent Cups — Nov 29 (id 38), Dec 6 (id 39), Dec 13 (id 40) and Dec 20 (id 41) — checked 2026-12-23; no on-chain transaction hash verified.",
         "expected_by_stated": true,
-        "expected_by_source": "derived_latest"
+        "expected_by_source": "derived_latest",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -1225,7 +1318,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "none"
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -1290,7 +1391,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "paid_entry"
@@ -1348,7 +1457,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -1401,7 +1518,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -1459,7 +1584,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "none"
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_signature",
@@ -1508,7 +1641,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -1555,7 +1696,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "none"
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -1620,7 +1769,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_signin"
@@ -1673,7 +1830,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_signin"
@@ -1720,7 +1885,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -1762,7 +1935,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_signin"
@@ -1811,7 +1992,15 @@
           "base_sepolia_testnet_usd": 25.0,
           "pending": 3,
           "pending_usd": 120.0
-        }
+        },
+        "last_payout_at": "2026-12-15T00:04:24Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": 41,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -1914,7 +2103,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_signin"
@@ -1961,7 +2158,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "deposit"
@@ -2040,7 +2245,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -2093,7 +2306,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -2140,7 +2361,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$500+"
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -2182,7 +2411,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "none"
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -2229,7 +2466,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "none"
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "non_cash",
@@ -2289,7 +2534,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "discord"
@@ -2347,7 +2600,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "<$50"
+        "amount_band": "<$50",
+        "last_payout_at": "2026-12-24T10:39:16Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "stacks",
+        "chain_id": "stacks:1",
+        "tx_count": 7,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 111,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_signature",
@@ -2456,7 +2717,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "waitlist"
@@ -2503,7 +2772,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "<$50"
+        "amount_band": "<$50",
+        "last_payout_at": "2026-10-18T01:30:33Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "tx_count": 1,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -2581,7 +2858,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "<$50"
+        "amount_band": "<$50",
+        "last_payout_at": "2026-11-04T07:16:11Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "tx_count": 1,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 79,
+        "payout_stale_90d": false
       },
       "gates": [
         "payout_address",
@@ -2671,7 +2956,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "kyc",
@@ -2757,7 +3050,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "none"
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "terms_unverified",
@@ -2816,7 +3117,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_signin"
@@ -2873,7 +3182,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "none"
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "non_cash",
@@ -2922,7 +3239,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "third_party_login",
@@ -2995,7 +3320,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$500+"
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "terms_unverified"
@@ -3077,7 +3410,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$500+"
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "terms_unverified"
@@ -3152,7 +3493,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$50–$500"
+        "amount_band": "$50–$500",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -3200,7 +3549,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "terms_unverified",
@@ -3248,7 +3605,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "none"
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "non_cash",
@@ -3314,7 +3679,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "terms_unverified"
@@ -3378,7 +3751,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "payout_address"
@@ -3450,7 +3831,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_connect",
@@ -3507,7 +3896,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "kyc",
@@ -3583,7 +3980,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "terms_unverified"
@@ -3635,7 +4040,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "terms_unverified"
@@ -3712,7 +4125,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$50–$500"
+        "amount_band": "$50–$500",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "english_only",
@@ -3760,7 +4181,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "terms_unverified"
@@ -3813,7 +4242,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "terms_unverified"
@@ -3871,7 +4308,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "none"
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -3930,7 +4375,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "deposit",
@@ -3989,7 +4442,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$500+"
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -4037,7 +4498,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "<$50"
+        "amount_band": "<$50",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "human_verification_partial",
@@ -4096,7 +4565,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "none"
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -4144,7 +4621,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "staking_bet",
@@ -4240,7 +4725,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$50–$500"
+        "amount_band": "$50–$500",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "forced_arbitration",
@@ -4324,7 +4817,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "kyc"
@@ -4399,7 +4900,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "kyc"
@@ -4456,7 +4965,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$500+"
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "net_deposit_threshold",
@@ -4514,7 +5031,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$50–$500"
+        "amount_band": "$50–$500",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "kyc",
@@ -4573,7 +5098,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "none"
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "deposit",
@@ -4636,7 +5169,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$500+"
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "top_n_only",
@@ -4701,7 +5242,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "deposit"
@@ -4763,7 +5312,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "<$50"
+        "amount_band": "<$50",
+        "last_payout_at": "2026-12-24T14:13:24Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "tx_count": 2,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 3,
+        "payout_stale_90d": false
       },
       "gates": [
         "deposit",
@@ -4895,7 +5452,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "kyc",
@@ -4964,7 +5529,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "terms_unverified"
@@ -5016,7 +5589,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$50–$500"
+        "amount_band": "$50–$500",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -5127,7 +5708,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "kyc"
@@ -5180,7 +5769,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "non_cash",
@@ -5234,7 +5831,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "geo_restricted",
@@ -5276,7 +5881,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "non_cash"
@@ -5336,7 +5949,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "none"
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "non_cash"
@@ -5403,7 +6024,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "social_account",
@@ -5451,7 +6080,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "kyc",
@@ -5531,7 +6168,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "terms_unverified",
@@ -5599,7 +6244,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "closed"
@@ -5653,7 +6306,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "<$50"
+        "amount_band": "<$50",
+        "last_payout_at": "2026-12-23T19:07:52Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "tx_count": 18,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 15,
+        "payout_stale_90d": false
       },
       "gates": [],
       "evidence": [
@@ -5748,7 +6409,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "none"
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "kyc"
@@ -5825,7 +6494,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$50–$500"
+        "amount_band": "$50–$500",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "social_account"
@@ -5878,7 +6555,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "closed",
@@ -5934,7 +6619,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "social_account",
@@ -6000,7 +6693,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$50–$500"
+        "amount_band": "$50–$500",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -6061,7 +6762,15 @@
           "qie_chain1990_paid": 0,
           "tranche2_usd": 7000,
           "tranche2_status": "pending real traction — not paid"
-        }
+        },
+        "last_payout_at": "2026-12-18T06:42:59Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "ethereum",
+        "chain_id": "eip155:1",
+        "tx_count": 9,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 9,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -6171,7 +6880,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "region_kr_unverified",
@@ -6247,7 +6964,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "none"
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -6302,7 +7027,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "none"
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -6371,7 +7104,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$50–$500"
+        "amount_band": "$50–$500",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -6433,7 +7174,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$500+"
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -6488,7 +7237,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$50–$500"
+        "amount_band": "$50–$500",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -6552,7 +7309,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$500+"
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -6603,7 +7368,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_connect"
@@ -6657,7 +7430,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_signature",
@@ -6713,7 +7494,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_connect"
@@ -6760,7 +7549,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_connect"
@@ -6807,7 +7604,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_connect"
@@ -6854,7 +7659,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "<$50"
+        "amount_band": "<$50",
+        "last_payout_at": "2026-09-23T07:42:41Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "tx_count": 15,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 15,
+        "payout_stale_90d": true
       },
       "gates": [
         "wallet_connect"
@@ -6981,7 +7794,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_connect"
@@ -7028,7 +7849,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "paid_entry"
@@ -7082,7 +7911,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "deposit",
@@ -7130,7 +7967,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_connect",
@@ -7185,7 +8030,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "kyc"
@@ -7234,7 +8087,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$50–$500"
+        "amount_band": "$50–$500",
+        "last_payout_at": "2026-12-05T14:35:41Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "solana",
+        "chain_id": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "tx_count": 2,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -7345,7 +8206,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_connect"
@@ -7387,7 +8256,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_connect",
@@ -7437,7 +8314,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_connect"
@@ -7484,7 +8369,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "social_account"
@@ -7538,7 +8431,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "x_account"
@@ -7585,7 +8486,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -7633,7 +8542,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -7681,7 +8598,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_connect",
@@ -7724,7 +8649,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "kyc_at_claim"
@@ -7766,7 +8699,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -7808,7 +8749,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -7850,7 +8799,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "deposit",
@@ -7893,7 +8850,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -7935,7 +8900,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -7977,7 +8950,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "deposit",
@@ -8025,7 +9006,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -8067,7 +9056,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "social_account"
@@ -8109,7 +9106,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -8151,7 +9156,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "geo_restricted",
@@ -8199,7 +9212,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -8241,7 +9262,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -8283,7 +9312,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -8340,7 +9377,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -8382,7 +9427,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -8424,7 +9477,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "geo_restricted",
@@ -8472,7 +9533,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -8521,7 +9590,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "kyc_at_claim",
@@ -8564,7 +9641,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -8613,7 +9698,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -8680,7 +9773,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -8730,7 +9831,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -8780,7 +9889,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "kyc",
@@ -8823,7 +9940,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -8865,7 +9990,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -8907,7 +10040,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_connect",
@@ -8950,7 +10091,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -8999,7 +10148,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -9046,7 +10203,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -9095,7 +10260,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -9144,7 +10317,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_signature",
@@ -9192,7 +10373,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -9248,7 +10437,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -9297,7 +10494,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -9358,7 +10563,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -9400,7 +10613,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -9443,7 +10664,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "geo_restricted",
@@ -9493,7 +10722,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "geo_restricted",
@@ -9543,7 +10780,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -9592,7 +10837,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "geo_restricted",
@@ -9635,7 +10888,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "geo_restricted",
@@ -9679,7 +10940,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "geo_restricted",
@@ -9729,7 +10998,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified"
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry"
@@ -9776,7 +11053,23 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "<$50"
+        "amount_band": "<$50",
+        "last_payout_at": "2026-12-26T06:23:37Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "chains": [
+          "base",
+          "polygon",
+          "sei",
+          "avalanche",
+          "solana",
+          "algorand"
+        ],
+        "tx_count": 5,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 95,
+        "payout_stale_90d": false
       },
       "gates": [
         "paid_entry",
@@ -9900,7 +11193,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "<$50"
+        "amount_band": "<$50",
+        "last_payout_at": "2026-12-13T12:19:30Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "nano",
+        "chain_id": null,
+        "tx_count": 8,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 18,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_signature",
@@ -10009,7 +11310,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$50–$500"
+        "amount_band": "$50–$500",
+        "last_payout_at": "2026-12-22T01:32:01Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "tx_count": 2,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 23,
+        "payout_stale_90d": false
       },
       "gates": [
         "wallet_signature",
@@ -10106,7 +11415,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "<$50"
+        "amount_band": "<$50",
+        "last_payout_at": "2026-12-17T21:33:34Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "tx_count": 2,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 13,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -10216,7 +11533,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$50–$500"
+        "amount_band": "$50–$500",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -10272,7 +11597,20 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "<$50"
+        "amount_band": "<$50",
+        "last_payout_at": "2026-12-16T13:20:13Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "chains": [
+          "base",
+          "ethereum",
+          "arbitrum"
+        ],
+        "tx_count": 6,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 9,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -10376,7 +11714,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$500+"
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -10436,7 +11782,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$500+"
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",
@@ -10491,7 +11845,15 @@
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "$500+"
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
       },
       "gates": [
         "free_entry",

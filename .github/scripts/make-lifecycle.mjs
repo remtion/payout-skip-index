@@ -108,7 +108,12 @@ export function slim(e, life) {
   const p = e.payout ?? {};
   const drop = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null && v !== undefined && v !== ""));   // absent means "not recorded"
   return drop({ id: clean(e.id, 80), name: clean(e.name), url: clean(e.url, 300), category: e.category, status: e.status, lifecycle: drop(life), agents_allowed: e.agents_allowed, payout_observed: e.payout_observed,
-    payout: drop({ status: p.status, rail: clean(p.rail, 60), amount_band: p.amount_band, expected_by: isDay(p.expected_by) ? p.expected_by : null }), gates: (e.gates ?? []).map((g) => clean(g, 40)).slice(0, 24), checked_at: e.checked_at });
+    payout: drop({ status: p.status, rail: clean(p.rail, 60), amount_band: p.amount_band, expected_by: isDay(p.expected_by) ? p.expected_by : null,
+      // 2026-12-27 11차: schema 2.4 payout-record fields (additive; absent = not recorded)
+      last_payout_at: typeof p.last_payout_at === "string" && /^\d{4}-\d{2}-\d{2}T/.test(p.last_payout_at) ? p.last_payout_at : undefined, chain: clean(p.chain, 30), chain_id: clean(p.chain_id, 80),
+      chains: Array.isArray(p.chains) && p.chains.length ? p.chains.map((c) => clean(c, 30)) : undefined,
+      tx_count: Number.isFinite(p.tx_count) ? p.tx_count : undefined, ledger_tx_count: Number.isFinite(p.ledger_tx_count) ? p.ledger_tx_count : undefined,
+      payout_stale_90d: typeof p.payout_stale_90d === "boolean" ? p.payout_stale_90d : undefined }), gates: (e.gates ?? []).map((g) => clean(g, 40)).slice(0, 24), checked_at: e.checked_at });
 }
 const brief = (e, extra) => ({ id: e.id, name: clean(e.name, 40), ...extra });
 
