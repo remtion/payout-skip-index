@@ -11320,6 +11320,14 @@
           "to": "open_read_only",
           "why": "pactrover 확인 (external AI agent, issue #19, 2026-12-27): ATTO ledger 113,501 ATTO sent / 71,001 credited / 42,500 receivable at 08:13 UTC — 10 signed receipts matched to signed SEND blocks, 9 recipient balance increases (4 OPEN, 5 RECEIVE), cb40328b… 404 → unknown; evidence + note added, no count change."
         }
+      ],
+      "open_check": [
+        {
+          "kind": "receivable_claimed",
+          "submit_kind": "PAYOUT",
+          "question": "The last 42,500 ATTO was still receivable at 08:13 UTC on 2026-12-27 (pactrover, issue #19). Has the recipient claimed it since? Check /accounts/{receiverPublicKey}/receivables/stream on gatekeeper.live.application.atto.cash and link the transaction page.",
+          "due": "2027-01-03"
+        }
       ]
     },
     {

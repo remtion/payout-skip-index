@@ -136,6 +136,12 @@ export function openChecks(rows, { nowMs, paidWeek = null, answers = null, deadl
   for (const { e, life } of rows) {
     if (life.state === "excluded" || life.state === "archived") continue;
     const closedDay = life.closed_at ? kstDay(Date.parse(life.closed_at)) : null;
+    // 2026-12-27 13차: maintainer-declared checks on an entry (index.json open_check: [{ kind, submit_kind, question, due? }]).
+    // Same answer address and review path as the derived checks; nothing is paid and no result is promised.
+    for (const spec of Array.isArray(e.open_check) ? e.open_check : []) {
+      if (!spec || typeof spec.kind !== "string" || typeof spec.question !== "string" || !/^[a-z_]{1,40}$/.test(spec.kind) || !["PAYOUT", "TERMS", "CLOSED", "CONTEST", "SKIP"].includes(spec.submit_kind)) continue;
+      add(e, spec.kind, spec.submit_kind, clean(spec.question, 260), isDay(spec.due) ? spec.due : null);
+    }
     if (life.state === "overdue") add(e, "payout_after_expected_date", "PAYOUT", `The stated payout date ${life.expected_by} has passed and the index records no payout. Is a payout visible on a public ledger, a block explorer or an official page?`, life.expected_by, { lifecycle: life.state });
     if (life.state === "closed_awaiting_result") {
       add(e, "result_after_close", "CONTEST", `This closed on ${closedDay}. Has the operator published results or winners on a public page since then?`, life.expected_by ?? addDays(closedDay, 7), { lifecycle: life.state, closed_at: life.closed_at, ...(life.payout_eligibility ? { payout_eligibility: life.payout_eligibility } : {}) });
