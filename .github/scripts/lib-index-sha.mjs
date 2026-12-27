@@ -11,7 +11,12 @@ const TESTNET = /\btestnet\b|\(test\s/i;
 const POINTS = /\bpoints?\b|\bxp\b/i;
 const NON_CASH = /\bvouchers?\b|non-cash/i;
 const CASH = /\b(usdc|usdt|usd|krw|sbtc|btc|sats?|sol|eth|bnb|skl|fox|xlm)\b/i;
-const REGION_OVERRIDES = {};
+const REGION_OVERRIDES = {
+  // "some-id": { scope: "denylist", restricted: ["US", "KR"], basis: "terms", source_url: "https://...", checked_at: "2026-12-24" },
+  "sentry-agent-tracing": {"scope": "list", "restricted": ["Afghanistan", "Belarus", "Brazil", "Central African Republic", "Cuba", "Equatorial Guinea", "Iran", "Iraq", "Kosovo", "Libya", "Myanmar", "North Korea", "Russia", "South Sudan", "Sudan", "Syria", "Tanzania", "Venezuela", "Yemen"], "korea_allowed": true, "basis": "Major League Hacking PBC Inc General Contest Official Rules §ELIGIBILITY (linked from the contest rules page)", "checked_at": "2026-12-27"},
+  "speed-demon-2": {"scope": "none stated", "restricted": [], "korea_allowed": true, "basis": "https://speeddemon.dev/2027/online-hackathon/ 'Anyone aged 18 or over can enter ... fully online'; payment via Wise/Payoneer/bank wire USD; no country exclusion found", "checked_at": "2026-12-27"},
+  "callin-voice-agent": {"scope": "none stated", "restricted": [], "korea_allowed": true, "basis": "Rules: 'Participation is free and open to anyone aged 18 or over'; registration form country list includes South Korea (KR); no exclusion found", "checked_at": "2026-12-27"},
+};
 
 const gatesOf = (e) => (Array.isArray(e?.gates) ? e.gates : []);
 
