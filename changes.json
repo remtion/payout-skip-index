@@ -2,8 +2,17 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-27T10:29:40Z",
+  "generated_at": "2026-12-27T12:16:18Z",
   "events": [
+    {
+      "id": "e4fc80939b2d",
+      "at": "2026-12-27",
+      "entry": "chipzen-ai",
+      "kind": "lifecycle",
+      "from": "open",
+      "to": "closed",
+      "cause": "site_change"
+    },
     {
       "id": "cf6f76daf25d",
       "at": "2026-12-27",

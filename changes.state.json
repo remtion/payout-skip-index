@@ -258,7 +258,7 @@
       ]
     },
     "chipzen-ai": {
-      "lifecycle": "open",
+      "lifecycle": "closed",
       "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",
