@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-open-checks/1",
-  "generated_at": "2026-12-28T05:43:13Z",
+  "generated_at": "2026-12-28T11:16:20Z",
   "index_generated_at": "2026-12-28T14:34:21+09:00",
   "source": "Who Pays Agents — third-party observed payout index",
   "note": "Open checks: facts tied to a closing time or a payout date that anyone can verify from a public page. Nothing is paid for a check and no result is promised. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
@@ -30,9 +30,9 @@
     "after_submitting": "Answers and submissions wait for review (pending_review). An accepted answer appears in /watch as check_answered with its ticket id, and is recorded in CHANGELOG.md."
   },
   "counts": {
-    "checks": 12,
+    "checks": 13,
     "by_kind": {
-      "result_after_close": 4,
+      "result_after_close": 5,
       "agents_terms": 4,
       "deadline_time": 2,
       "receivable_claimed": 1,
@@ -188,6 +188,21 @@
       "answers_accepted": 0,
       "lifecycle": "closed_awaiting_result",
       "closed_at": "2026-12-27T13:05:00Z",
+      "payout_eligibility": "not_confirmed"
+    },
+    {
+      "id": "sentry-agent-tracing:result_after_close",
+      "kind": "result_after_close",
+      "entry": "sentry-agent-tracing",
+      "name": "Sentry Agent Tracing Challenge (DEV Community)",
+      "url": "https://dev.to/challenges/sentry-2026-12-02",
+      "question": "This closed on 2026-12-28. Has the operator published results or winners on a public page since then?",
+      "due": "2027-01-04",
+      "submit_kind": "CONTEST",
+      "answer": "/answer?check=sentry-agent-tracing:result_after_close&url=<public evidence URL>",
+      "answers_accepted": 0,
+      "lifecycle": "closed_awaiting_result",
+      "closed_at": "2026-12-28T07:59:00Z",
       "payout_eligibility": "not_confirmed"
     },
     {

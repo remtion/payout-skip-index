@@ -2,8 +2,17 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-28T02:29:24Z",
+  "generated_at": "2026-12-28T11:16:20Z",
   "events": [
+    {
+      "id": "dab3d16ae5f4",
+      "at": "2026-12-28",
+      "entry": "sentry-agent-tracing",
+      "kind": "lifecycle",
+      "from": "open",
+      "to": "closed_awaiting_result",
+      "cause": "site_change"
+    },
     {
       "id": "ab73c34504d7",
       "at": "2026-12-28",

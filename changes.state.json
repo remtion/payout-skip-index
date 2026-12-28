@@ -2346,7 +2346,7 @@
       ]
     },
     "sentry-agent-tracing": {
-      "lifecycle": "open",
+      "lifecycle": "closed_awaiting_result",
       "status": "participated_verified",
       "agents_allowed": "stated",
       "payout_observed": "none",
