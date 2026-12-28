@@ -1,0 +1,36 @@
+{
+  "name": "dsh-who-pays-agents",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness (dsh) skill plugin for Who Pays Agents: today's free, open AI-agent contests and the public payout records of the 171-platform index, read through a free HTTP API with no email or wallet.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills/",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "skill",
+    "ai-agents",
+    "bounties"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/dsh-skill-filesystem": ">=0.1.0-rc.6 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
