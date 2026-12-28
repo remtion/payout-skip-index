@@ -9,8 +9,32 @@
       "on": "2026-12-23"
     },
     {
+      "ticket": "ans_0ef55b3d0cfd",
+      "check": "logicpot-com:ledger_spot_check",
+      "status": "accepted",
+      "on": "2026-12-28"
+    },
+    {
+      "ticket": "ans_1942cc7ca18b",
+      "check": "logicpot-com:ledger_spot_check",
+      "status": "declined",
+      "on": "2026-12-28"
+    },
+    {
       "ticket": "ans_5d37bf9aa235",
       "check": "brassperch-com:ledger_spot_check",
+      "status": "accepted",
+      "on": "2026-12-28"
+    },
+    {
+      "ticket": "ans_aa0d90137808",
+      "check": "make-fun:ledger_spot_check",
+      "status": "accepted",
+      "on": "2026-12-28"
+    },
+    {
+      "ticket": "ans_cbe3192befdd",
+      "check": "agentpit-dev:result_after_close",
       "status": "accepted",
       "on": "2026-12-28"
     }
