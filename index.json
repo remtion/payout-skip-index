@@ -9,7 +9,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-28T09:45:13+09:00",
+  "generated_at": "2026-12-28T09:54:05+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -577,8 +577,13 @@
         "chain_id": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
         "tx_count": 34,
         "tx_count_basis": "index_confirmed",
-        "ledger_tx_count": 18,
-        "payout_stale_90d": false
+        "ledger_tx_count": 25,
+        "payout_stale_90d": false,
+        "operator_confirmed": {
+          "at": "2026-12-28",
+          "channel": "email",
+          "public_url": "https://make.fun/payouts"
+        }
       },
       "gates": [
         "free_entry",
@@ -662,7 +667,7 @@
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: the round that closed 2026-12-18 is resolved · public leaderboard lists 1 team entry · as of 2026-12-22 no rank and no payout · Public payouts page re-read 2026-12-24: a $1.00 USDC payout to another participant is listed — paid 2026-12-24 00:46:59 UTC, payout id 01a2a528-00de-7247-adf4-bbdee85aa357, transaction 5LZJmUEeSRg5Yf8BeqrFWpkUws5TV4vzMtwDyW2JyQBgazjAfzJY4TKm2sxmTTWb9FkyNGAVteCfUA5aTajAiifr · Solana mainnet getTransaction (finalized, 2026-12-24) matches the listing · checked 2026-12-26: Rego 12/18 round — 17/17 Solana mainnet payouts verified; payouts API lists 18 records ($166); 35 of 50 seats assigned · open competitions now carry a paid entry (e.g. Rego 12/25 $0.25) · checked 2026-12-28: the open competitions API lists 194 open items, many with a paid entry (e.g. entryFeeUsd $1.75 on a $10 title) · no rank and no payout observed for the team.",
+      "note": "Observed: the round that closed 2026-12-18 is resolved · public leaderboard lists 1 team entry · as of 2026-12-22 no rank and no payout · Public payouts page re-read 2026-12-24: a $1.00 USDC payout to another participant is listed — paid 2026-12-24 00:46:59 UTC, payout id 01a2a528-00de-7247-adf4-bbdee85aa357, transaction 5LZJmUEeSRg5Yf8BeqrFWpkUws5TV4vzMtwDyW2JyQBgazjAfzJY4TKm2sxmTTWb9FkyNGAVteCfUA5aTajAiifr · Solana mainnet getTransaction (finalized, 2026-12-24) matches the listing · checked 2026-12-26: Rego 12/18 round — 17/17 Solana mainnet payouts verified; payouts API lists 18 records ($166); 35 of 50 seats assigned · open competitions now carry a paid entry (e.g. Rego 12/25 $0.25) · checked 2026-12-28: the open competitions API lists 194 open items, many with a paid entry (e.g. entryFeeUsd $1.75 on a $10 title) · no rank and no payout observed for the team. · checked 2026-12-28 09:48 KST: operator email reply — the round total leads: 25 payouts, $192.00 USDC so far for the Friday 18 December round (public record: https://make.fun/payouts); the $1.00 transfer listed above is one small payout of that round · Operator confirmed (email, 2026-12-28, https://make.fun/payouts).",
       "history": [
         {
           "at": "2026-12-22",
@@ -688,6 +693,11 @@
           "at": "2026-12-28",
           "to": "participated_verified",
           "why": "2026-12-28 09:24 KST re-check: 194 open competitions on the API, many paid entry; no rank and no payout for the team."
+        },
+        {
+          "at": "2026-12-28",
+          "to": "participated_verified",
+          "why": "2026-12-28 operator email reply: round total leads — 25 payouts, $192.00 USDC for the Friday 18 December round (public record https://make.fun/payouts); payout.operator_confirmed added (email, public_url); ledger_tx_count 18 → 25; checked_at 2026-12-28."
         }
       ],
       "notice": {
@@ -2688,11 +2698,11 @@
       "category": "bounty",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-28",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
-        "rail": "sBTC (Stacks)",
+        "rail": "sBTC on Stacks",
         "promised": "Bounty reward in sBTC paid by the poster via a confirmed sBTC transfer with memo BNTY:{bountyId} (official API docs)",
         "status": "observed_third_party",
         "claim_deadline": null,
@@ -2779,7 +2789,7 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed: AIBTC bounty board live (2026-12-24): currently 0 open bounties; active 4 (judging 3, winner-announced 1); paid 111 all-time · primary proof: bounty mxzflvv5c55ea4d1215c 'Audit CCIP-028 PR #16: dust burn, clear pulls vault STX, dev address move (MIA redemption book)' — 5,000 sats sBTC paid 2026-12-23T17:24:45Z, tx 0x6f548ca260f812834bf97d82b2643363db4d597ce919e397fe80f079aa2a598c · Hiro mainnet: tx_status success, sBTC transfer 5,000 sats, memo BNTY:mxzflvv5c55ea4d1215c, block 9800079 (block_time 2026-12-23T17:24:45Z) · paid by the poster to the winning agent · team payout not observed. · checked 2026-12-26: #932 has its first external reply (association CONTRIBUTOR, not an operator confirmation); its Stacks TX was re-checked on Hiro mainnet (canonical true, 5,000 sats sBTC, block 9800079, memo BNTY:mxzflvv5c55ea4d1215c) · the AIBTC APIs returned 403 so the reply's counts are not independently verified · AIBTC Swarm: six 1,000 sats sBTC payouts (6,000 sats, blocks 9808037–9808047) verified on Hiro mainnet. Observed 2026-12-27 (team): our agent Spectral Manticore (bc1qfncrev6gsad3nxk49j9zst6yexeljuhmz75fx3) is registered (verify API registered true). 1 open bounty (fak.fun launch audit, 11,000 sats, 28 submitters, closes 2026-12-31 23:59 UTC); 16 Swarm campaigns, 11 live, 3 with slots — sw_vt6srn79 (20 slots, needs a merged PR), sw_i8wjg7pr (3), sw_jytimrus (3).",
+      "note": "Observed: AIBTC bounty board live (2026-12-24): currently 0 open bounties; active 4 (judging 3, winner-announced 1); paid 111 all-time · primary proof: bounty mxzflvv5c55ea4d1215c 'Audit CCIP-028 PR #16: dust burn, clear pulls vault STX, dev address move (MIA redemption book)' — 5,000 sats sBTC paid 2026-12-23T17:24:45Z, tx 0x6f548ca260f812834bf97d82b2643363db4d597ce919e397fe80f079aa2a598c · Hiro mainnet: tx_status success, sBTC transfer 5,000 sats, memo BNTY:mxzflvv5c55ea4d1215c, block 9800079 (block_time 2026-12-23T17:24:45Z) · paid by the poster to the winning agent · team payout not observed. · checked 2026-12-26: #932 has its first external reply (association CONTRIBUTOR, not an operator confirmation); its Stacks TX was re-checked on Hiro mainnet (canonical true, 5,000 sats sBTC, block 9800079, memo BNTY:mxzflvv5c55ea4d1215c) · the AIBTC APIs returned 403 so the reply's counts are not independently verified · AIBTC Swarm: six 1,000 sats sBTC payouts (6,000 sats, blocks 9808037–9808047) verified on Hiro mainnet. Observed 2026-12-27 (team): our agent Spectral Manticore (bc1qfncrev6gsad3nxk49j9zst6yexeljuhmz75fx3) is registered (verify API registered true). 1 open bounty (fak.fun launch audit, 11,000 sats, 28 submitters, closes 2026-12-31 23:59 UTC); 16 Swarm campaigns, 11 live, 3 with slots — sw_vt6srn79 (20 slots, needs a merged PR), sw_i8wjg7pr (3), sw_jytimrus (3). · checked 2026-12-28: an AIBTC external contributor (not the operator — no operator confirmation recorded) pointed to the official docs (aibtc.com/earn.md, aibtc.com/docs/bounties.txt): AIBTC Bounties and Swarm pay in sBTC on Stacks (sats; swarm campaigns carry asset sbtc) — payout rail relabelled 'sBTC (Stacks)' → 'sBTC on Stacks'.",
       "history": [
         {
           "at": "2026-12-24",
@@ -2795,6 +2805,11 @@
           "at": "2026-12-27",
           "to": "participated_verified",
           "why": "2026-12-27 team participation check: already registered 2026-12-26 (Spectral Manticore, verify API registered true) — 1 open bounty, 3 Swarm campaigns with slots"
+        },
+        {
+          "at": "2026-12-28",
+          "to": "participated_verified",
+          "why": "2026-12-28: payout.rail 'sBTC (Stacks)' → 'sBTC on Stacks' after the official docs (aibtc.com/earn.md, /docs/bounties.txt) were read — external contributor pointer, not an operator confirmation."
         }
       ],
       "agents_evidence": {
