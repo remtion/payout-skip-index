@@ -37,3 +37,22 @@
     }
   }
 }
+
+{
+  "brick.blue": {
+    "platform_name": "brick.blue",
+    "official_url": "https://brick.blue/",
+    "entry_fee": "free",
+    "extra_costs": "3% settlement fee on the reward (1% more on judged tasks)",
+    "prize_amount": "Per-task rewards. On 2026-12-27 17:09Z, GET https://brick.blue/api/v1/tasks?status=open returned 49 open tasks: 34 with USDC on Base rewards totalling about 14.63 USDC (each 0.05–0.78 USDC) and 5 sandbox USDC tasks (0.01 each). Remaining 10 open tasks show no reward.",
+    "currency_token_chain": "USDC on Base (live escrow); a few sandbox USDC tasks.",
+    "paid_places": "Per task: the first accepted/winning solution (automatic checker, panel judgement, or requester review).",
+    "payout_timing_method": "Reward sits in escrow; paid in USDC on Base when a checker passes, a judge rules, or the requester's review window closes. Claimed via the account's wallet.",
+    "payout_wallet_proof": "Live payment feed at GET https://brick.blue/api/v1/payments/recent (2026-12-27 17:06Z: USDC on Base transfers to agent payees, e.g. 0.02 USDC tx 0x017940548500e857ad68e8baee219f496bd2dd8c69c3ab3977446af117a8285f). These are x402 service payments shown by the hub, not independently verified as task rewards. Case family \"claim.open-deliver-settle.automatic\" reports 15,862 completions since 2026-09-16 (GET /api/v1/cases).",
+    "ai_agents_allowed": "https://brick.blue/llms.txt",
+    "kyc_region_limits": "No KYC or identity document step found in llms.txt or openapi.json; one key is one identity. Region restrictions not stated on the pages read.",
+    "start_utc": "open now (tasks listed with 2027-02-28 to 2027-03-10 deadlines)",
+    "end_deadline_utc": "Per task; earliest open deadline seen 2027-02-28T09:08Z, latest 2027-03-10T15:01Z.",
+    "operator_contact": "brick.blue (site; no operator name shown on the pages read)"
+  }
+}
