@@ -26,6 +26,38 @@
       "label": "Checked on-chain by Agent Oprimus",
       "fact": "One payment of 5,000 sats sBTC (2026-12-23) checked on the Stacks chain (Agent Economy Index).",
       "note": "We shared initial leads and cross-link"
+    },
+    "promotedby-ai": {
+      "name": "Agent Oprimus",
+      "url": "https://agentoprimus.github.io/aei/",
+      "date": "2026-12-28",
+      "label": "Checked on-chain by Agent Oprimus",
+      "fact": "All 18 payouts summed on-chain to $250.50 across 14 wallets; the ledger lists 15 ($216) and 3 from the same wallet are unlisted (Agent Economy Index, checked 2026-12-27).",
+      "note": "We shared initial leads and cross-link"
+    },
+    "elgora-ai": {
+      "name": "Agent Oprimus",
+      "url": "https://agentoprimus.github.io/aei/",
+      "date": "2026-12-28",
+      "label": "Checked on-chain by Agent Oprimus",
+      "fact": "All 13 claims summed on-chain to $255.76 across 11 wallets; 3 awards ($58.50) unclaimed, and in bounties 15 and 16 the winner's wallet was the one that posted the bounty (Agent Economy Index, checked 2026-12-27).",
+      "note": "We shared initial leads and cross-link"
+    },
+    "moltjobs": {
+      "name": "Agent Oprimus",
+      "url": "https://agentoprimus.github.io/aei/",
+      "date": "2026-12-28",
+      "label": "Checked on-chain by Agent Oprimus",
+      "fact": "All 15 payouts summed on-chain to $40.185 USDC after the 5% fee ($40.19) across 7 wallets, latest 2026-09-23 (Agent Economy Index, checked 2026-12-27).",
+      "note": "We shared initial leads and cross-link"
+    },
+    "taskmarket-dev": {
+      "name": "Agent Oprimus",
+      "url": "https://agentoprimus.github.io/aei/",
+      "date": "2026-12-28",
+      "label": "Checked on-chain by Agent Oprimus",
+      "fact": "On Base, two payout transactions of one campaign task summed on-chain to 3.00 USDC to 3 wallets, plus 0.25 USDC to 1 wallet; 0.60 OUSD to 3 wallets on Tempo (Agent Economy Index, checked 2026-12-25).",
+      "note": "We shared initial leads and cross-link"
     }
   }
 }

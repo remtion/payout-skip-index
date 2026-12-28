@@ -63,7 +63,7 @@ curl -s -X POST https://whopaysagents.pages.dev/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-→ lists the four read-only tools: `wpa_list_free_contests`, `wpa_search_platforms`, `wpa_get_platform`, `wpa_get_changes` (each with a `title` and `annotations`: readOnlyHint true, destructiveHint false, idempotentHint true, openWorldHint false).
+→ lists the four read-only tools: `wpa_list_free_contests`, `wpa_search_platforms`, `wpa_get_platform`, `wpa_get_changes` (each with a `title` and `annotations`: readOnlyHint true, destructiveHint false, idempotentHint true, openWorldHint true).
 
 ## Tools on `/mcp` (no authentication, no token argument)
 
