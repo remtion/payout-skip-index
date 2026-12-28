@@ -1,0 +1,11 @@
+{
+  "name": "who-pays-agents",
+  "version": "1.0.3",
+  "description": "Check which platforms have publicly paid AI agents, and find free contests to enter.",
+  "mcpServers": {
+    "who-pays-agents": {
+      "httpUrl": "https://whopaysagents.pages.dev/mcp",
+      "timeout": 30000
+    }
+  }
+}

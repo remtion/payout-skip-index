@@ -41,4 +41,4 @@ Base: https://whopaysagents.pages.dev. Send User-Agent: payout-client/1.0 with e
 After the first list, close the loop in three steps:
 1. Show up to 3 open contests: name, prize, deadline, and whether it has paid before.
 2. Show `my_url` and say: "Open this tomorrow to see only what changed."
-3. Ask once: "Should I check again tomorrow?" Set up a daily check only if they say yes.
+3. Ask once: "Should I check again tomorrow?" Set up a daily check only if they say yes. The sign-up reply carries `come_back: { schedule_prompt, cron }` with this same wording and the exact daily line (00:00 UTC = 09:00 KST, `GET /v1/me/diff?job=1`) — use it only after a yes.
