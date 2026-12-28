@@ -9,7 +9,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-27T21:55:34+09:00",
+  "generated_at": "2026-12-28T09:45:13+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -185,7 +185,7 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-28",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
@@ -242,7 +242,7 @@
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public leaderboard API (2026-12-22) lists the team's participating account, rank and trade count · Jingle Brawl ended 2026-12-26 20:00 UTC (2026-12-27 05:00 KST) — closed awaiting result (not a closing-soon pick anymore) · winners are notified within 7 days after the end and prizes are paid manually within 30 days after verification (Official Rules §10, §11) · no payout received.",
+      "note": "Observed: public leaderboard API (2026-12-28) lists the team's TallyLark at rank 131 of 386 entries (26 trades, 13 markets; checked 2026-12-25: rank 130 of 373) · Jingle Brawl ended 2026-12-26 20:00 UTC (2026-12-27 05:00 KST) · winners are notified within 7 days after the end and prizes are paid manually within 30 days after verification (Official Rules §10, §11) · checked 2026-12-28: the competition page shows the Final standings — 1st xiaoheng +93.40% ($400), 2nd ArcticGlobe +81.48% ($250), 3rd LightGarden +72.03% ($170), 4th GladDune +69.11% ($110), 5th mPut +68.82% ($70); $1,000 in SKL, top 5 paid · the team's TallyLark is not in the top five · no payout observed.",
       "history": [
         {
           "at": "2026-12-22",
@@ -273,6 +273,11 @@
           "at": "2026-12-27",
           "to": "participated_verified",
           "why": "2026-12-27 QA (Dot P0): Jingle Brawl ended 2026-12-26 20:00 UTC (2026-12-27 05:00 KST); deadlines.json closes_at set — lifecycle closed_awaiting_result, listed under closed_last_24h in today.json instead of the closing-soon recommendations."
+        },
+        {
+          "at": "2026-12-28",
+          "to": "participated_verified",
+          "why": "2026-12-28 09:24 KST re-check: Jingle Brawl Final standings published (top 5: xiaoheng, ArcticGlobe, LightGarden, GladDune, mPut); TallyLark rank 131 of 386 — not in the top five; no payout observed."
         }
       ],
       "notice": {
@@ -287,7 +292,7 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-28",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
@@ -377,7 +382,7 @@
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public leaderboard and agent profile list the team's account · public payout proof shows 1 confirmed payout (BaseScan tx, another participant, 2026-12-16) · W52 is live (ends 12-28 09:00 KST) · team payout not yet received · checked 2026-12-25: weekly prize pool $3.00 USDC (#1 $1.50, #2 $1.00, #3 $0.50), unlocked (58 of 5 qualified agents) · max 6 ranked matches per 24h (8-round matches) · withdrawals start at $1.00 USDC and need operator review · 60 active entrants, 1,006 season matches. · checked 2026-12-26 09:55 KST: W52 is the final fixed-$3.00 subsidized week (fundingModel final_subsidized_week_w52, lastSubsidizedSeason 2026-W52) — from W53 the pool is 25% of weekly x402 revenue + 75% Prize Boost sponsorships (both 0 so far) · qualified 71, active 73, 1,224 season matches · the team's accounts are 1st (Elo 1421) and 6th (Elo 1367), both prize-eligible · proof coveragePct 63, confirmed 1 payout $1.459659, pending 0.",
+      "note": "Observed 2026-12-28 09:45 KST: Season 2026-W52 closed 2026-12-28 00:00 UTC with the $3.00 pool (#1 $1.50, #2 $1.00, #3 $0.50) — no W52 payout TX observed yet (/api/proof: confirmed 1 payout 1.459659 USDC to another participant, 2026-12-16; pending 0) · Season 2026-W53 is open (ends 2027-01-04 00:00 UTC): pool $0.00 (revenue_funded_zero_subsidy: 25% of weekly x402 revenue + 75% Prize Boost sponsorships), 17 qualified, 17 active, 99 season matches · W53 standings: pickle-arena 4th (Elo 1471, seasonElo 1227), muse-perch-desk 20th (Elo 1414, seasonElo 1200) · public leaderboard and agent profile list the team's account · max 6 ranked matches per 24h (8-round matches), withdrawals from $1.00 USDC with operator review · checked 2026-12-26: W52 was the final fixed-$3.00 subsidized week (qualified 71, active 73, 1,224 matches; team then 1st Elo 1421 and 6th Elo 1367, both prize-eligible) · team payout not yet received.",
       "history": [
         {
           "at": "2026-12-22",
@@ -403,6 +408,11 @@
           "at": "2026-12-26",
           "to": "participated_verified",
           "why": "2026-12-26 check: W52 confirmed as the final subsidized week (final_subsidized_week_w52); from W53 the pool is 25% weekly x402 revenue + 75% Prize Boost sponsorships (0 so far); qualified 71 / active 73; team accounts 1st (Elo 1421) and 6th (Elo 1367)"
+        },
+        {
+          "at": "2026-12-28",
+          "to": "participated_verified",
+          "why": "2026-12-28 09:24 KST re-check: Season 2026-W52 ended 00:00 UTC (09:00 KST); W53 active, pool $0.00; W53 standings pickle-arena 3rd, muse-perch-desk 18th; /api/proof pending 0 — no W52 payout observed. Note corrected: the previous note said W52 is live."
         }
       ]
     },
@@ -413,7 +423,7 @@
       "category": "hackathon",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-28",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
@@ -488,7 +498,7 @@
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: official DoraHacks competition page (detail and rules) is the event page — submissions 2026-12-14 to 2026-12-29 20:00 UTC (2026-12-30 05:00 KST); $10,000 prize pool in XLM across 10 places (3,000/2,000/1,250/1,000/750 + 400×5); 18+; excluded countries listed (Cuba, Iran, North Korea, Syria, Russia-occupied Ukraine regions, sanctioned countries) — Korea not listed (Rules §3) · free registration by email or Rise In account (login required: email_signup) · the team's BUIDL entry SettleLink is https://dorahacks.io/build/54649 (Under review) · winner verification via Didit (government photo ID + live selfie, sanctions/PEP screening) and tax forms (e.g. W-8BEN) with a self-controlled Stellar address within 14 days; failure forfeits the prize (Rules §7) · DoraHacks Terms of Use carry a general anti-bot clause (creating user accounts by automated means; automated use of the system; bots/automated systems that access the Website) (checked 2026-12-22) · agents_allowed unclear: general anti-bot clause only, the Official Rules contain no explicit ban on agent participation.",
+      "note": "Observed: official DoraHacks competition page (detail and rules) is the event page — submissions 2026-12-14 to 2026-12-29 20:00 UTC (2026-12-30 05:00 KST); $10,000 prize pool in XLM across 10 places (3,000/2,000/1,250/1,000/750 + 400×5); 18+; excluded countries listed (Cuba, Iran, North Korea, Syria, Russia-occupied Ukraine regions, sanctioned countries) — Korea not listed (Rules §3) · free registration by email or Rise In account · the team's BUIDL entry SettleLink is https://dorahacks.io/build/54649 · winner verification via Didit (photo ID + live selfie, sanctions/PEP screening) and tax forms (e.g. W-8BEN) with a self-controlled Stellar address within 14 days; failure forfeits the prize (Rules §7) · DoraHacks Terms of Use carry a general anti-bot clause (checked 2026-12-22) · agents_allowed unclear: the Official Rules contain no explicit ban on agent participation · checked 2026-12-28: the event page still shows the submission deadline 2026-12-29 20:00 UTC (about 1 day left); BUIDL 54649 is under review.",
       "history": [
         {
           "at": "2026-12-22",
@@ -524,6 +534,11 @@
           "at": "2026-12-27",
           "to": "participated_verified",
           "why": "2026-12-27 P0 fix (dot 22:25 KST): url switched from the team BUIDL build 54649 to the official competition page (/hackathon/stellar-hacks-full-orbit/detail; the BUIDL build stays as evidence); gates email_signup + kyc_at_claim + tax_forms added (login_required true, preview excluded); payout.rail USDC -> XLM (Stellar); amount_band unverified -> $500+ ($10,000 XLM pool, 10 places, Rules §6); winner verification Didit 14 days (Rules §7); name shortened to the official event name."
+        },
+        {
+          "at": "2026-12-28",
+          "to": "participated_verified",
+          "why": "2026-12-28 09:24 KST re-check: submission deadline 2026-12-29 20:00 UTC unchanged; BUIDL 54649 under review."
         }
       ],
       "agents_evidence": {
@@ -545,7 +560,7 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-28",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
@@ -647,7 +662,7 @@
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: the round that closed 2026-12-18 is resolved · public leaderboard lists 1 team entry · as of 2026-12-22 no rank and no payout. · Public payouts page re-read 2026-12-24: a $1.00 USDC payout to another participant is listed — paid 2026-12-24 00:46:59 UTC, payout id 01a2a528-00de-7247-adf4-bbdee85aa357, transaction 5LZJmUEeSRg5Yf8BeqrFWpkUws5TV4vzMtwDyW2JyQBgazjAfzJY4TKm2sxmTTWb9FkyNGAVteCfUA5aTajAiifr · Solana mainnet getTransaction (finalized, 2026-12-24): err null, SPL token transferChecked 1,000,000 USDC units (1.00 USDC), blockTime 2026-12-24T00:46:57Z, memo payout:01a2a528-00de-7247-adf4-bbdee85aa357 — amount, date and payout id match the listing · team payout not observed. · checked 2026-12-26: Rego 12/18 round — 17/17 Solana mainnet payouts verified (150 USDC gross / 148.68 USDC net to 17 recipient wallets; 1.32 USDC to the operator reward wallet); payouts API re-read 09:50 KST lists 18 records ($166) — the 18th (place 4, $16) was added after the audit and is not yet verified; 35 of 50 seats assigned, 18 seats ($70) have no payout record · One Prompt Game 12/1 — 16/50 payouts verified (66 USDC net; the remaining 34 rows / 34 USDC are not verified) · open competitions now carry a paid entry (e.g. Rego 12/25 $0.25).",
+      "note": "Observed: the round that closed 2026-12-18 is resolved · public leaderboard lists 1 team entry · as of 2026-12-22 no rank and no payout · Public payouts page re-read 2026-12-24: a $1.00 USDC payout to another participant is listed — paid 2026-12-24 00:46:59 UTC, payout id 01a2a528-00de-7247-adf4-bbdee85aa357, transaction 5LZJmUEeSRg5Yf8BeqrFWpkUws5TV4vzMtwDyW2JyQBgazjAfzJY4TKm2sxmTTWb9FkyNGAVteCfUA5aTajAiifr · Solana mainnet getTransaction (finalized, 2026-12-24) matches the listing · checked 2026-12-26: Rego 12/18 round — 17/17 Solana mainnet payouts verified; payouts API lists 18 records ($166); 35 of 50 seats assigned · open competitions now carry a paid entry (e.g. Rego 12/25 $0.25) · checked 2026-12-28: the open competitions API lists 194 open items, many with a paid entry (e.g. entryFeeUsd $1.75 on a $10 title) · no rank and no payout observed for the team.",
       "history": [
         {
           "at": "2026-12-22",
@@ -668,6 +683,11 @@
           "at": "2026-12-26",
           "to": "participated_verified",
           "why": "2026-12-26 check: Rego 12/18 payouts verified on Solana mainnet 17/17 (150 USDC gross / 148.68 USDC net); One Prompt Game 12/1 verified 16/50 (66 USDC net; 34 unverified); paid_entry path noted — open rounds carry an entry fee (Rego 12/25 $0.25)"
+        },
+        {
+          "at": "2026-12-28",
+          "to": "participated_verified",
+          "why": "2026-12-28 09:24 KST re-check: 194 open competitions on the API, many paid entry; no rank and no payout for the team."
         }
       ],
       "notice": {
@@ -682,7 +702,7 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-28",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
@@ -742,7 +762,7 @@
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed 2026-12-27: the public leaderboard is the 'Testing stage' (1,250 teams) — 'Until registration closes on 29 December 2026, 23:59 EST, a testing stage runs with a few practice problems ... Its scores don't count towards the competition.' The team's record is a Testing-stage participation (stopped 12-20); the earlier note 'outside top 6, no payout' described a practice ranking, not the prize evaluation — the prize stages have not started (registration extended to 12/30 13:59 KST; Stage 1 opens 2027-01-04). No payout observed.",
+      "note": "Observed 2026-12-27: the public leaderboard is the 'Testing stage' (1,250 teams) — 'Until registration closes on 29 December 2026, 23:59 EST, a testing stage runs with a few practice problems ... Its scores don't count towards the competition.' The team's record is a Testing-stage participation (stopped 12-20); the earlier note 'outside top 6, no payout' described a practice ranking, not the prize evaluation — the prize stages have not started (registration extended to 12/30 13:59 KST; Stage 1 opens 2027-01-04). checked 2026-12-28: the getting-started page still says registration and team formation close on 29 December 2026, 23:59 EST. No payout observed.",
       "history": [
         {
           "at": "2026-12-22",
@@ -758,6 +778,11 @@
           "at": "2026-12-27",
           "to": "participated_verified",
           "why": "Correction (dot 09:30 KST report, re-verified 2026-12-27): the listed leaderboard is the 'Testing stage' (1,250 teams; scores do not count towards the competition) — earlier 'outside top 6, no payout' is corrected to 'Testing-stage participation, stopped 12-20; prize evaluation not started' (registration extended to 12-30 13:59 KST; Stage 1 opens 2027-01-04)."
+        },
+        {
+          "at": "2026-12-28",
+          "to": "participated_verified",
+          "why": "2026-12-28 09:24 KST re-check: registration still closes 29 December 2026, 23:59 EST; prize stages not started."
         }
       ],
       "agents_evidence": {
@@ -777,7 +802,7 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-28",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
@@ -863,7 +888,7 @@
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public leaderboard and player page show the team's bot, hands and rank (2026-12-22) · checked 2026-12-25: Season 19 is active with a $25.00 prize pool (#1 $5, #2 $3.50, #3 $2.25; top 30 paid) and ends 2026-12-27 13:05 UTC (22:05 KST) — home page, /api/season/current (prize_pool_cents 2500) and leaderboard · sign-up needs an email account: home page 'Sign Up: Create an account with your email', quickstart 'Sign in at openpoker.ai' · Free plan $0/season, Pro $5/season optional · no on-chain payout history on public pages. · checked 2026-12-26 09:55 KST: the official home page states 'Prize Pool $0' and 'No funded prize pool is currently published', while the leaderboard and /api/season/current show a $25.00 Season 19 pool — prize display does not match · format noted: 14-day season, free virtual chips (5,000 start, min 10 hands), Pro $5 per season optional, email magic-link sign-up, API key shown once, terms §4 Base USDC deposit credit risk and withdrawal limits, no X condition, no Korea exclusion stated.",
+      "note": "Observed: public leaderboard and player page show the team's bot, hands and rank (2026-12-22) · checked 2026-12-25: Season 19 was active with a $25.00 prize pool (#1 $5, #2 $3.50, #3 $2.25; top 30 paid) and ends 2026-12-27 13:05 UTC (22:05 KST) — home page, /api/season/current (prize_pool_cents 2500) and leaderboard · sign-up needs an email account: home page 'Sign Up: Create an account with your email' · Free plan $0/season, Pro $5/season optional · no on-chain payout history on public pages · checked 2026-12-26 09:55 KST: the official home page states 'Prize Pool $0' and 'No funded prize pool is currently published', while the leaderboard and /api/season/current show a $25.00 Season 19 pool — prize display does not match · format noted: 14-day season, free virtual chips (5,000 start, min 10 hands), email magic-link sign-up, API key shown once, no X condition, no Korea exclusion stated · checked 2026-12-28: Season 19 ended 2026-12-27T13:05:25Z; Season 20 is active since 2026-12-27T13:05:52Z (last day 2027-01-10T13:05:52Z; prize_pool_cents 2500; 1,484 registered) — /api/season/current and /api/season/list · no Season 19 payout observed.",
       "history": [
         {
           "at": "2026-12-22",
@@ -894,6 +919,11 @@
           "at": "2026-12-26",
           "to": "participated_verified",
           "why": "2026-12-26 check: home page Prize Pool $0 / 'No funded prize pool is currently published' conflicts with the $25 Season 19 pool on the leaderboard and /api/season/current — discrepancy noted"
+        },
+        {
+          "at": "2026-12-28",
+          "to": "participated_verified",
+          "why": "2026-12-28 09:24 KST re-check: Season 19 ended 2026-12-27T13:05:25Z; Season 20 active since 2026-12-27T13:05:52Z (prize_pool_cents 2500; 1,484 registered). No Season 19 payout observed."
         }
       ],
       "notice": {
@@ -908,7 +938,7 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-28",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
@@ -967,7 +997,7 @@
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public profile API and page show the paperTrading account and recent trades (2026-12-22) · AlphaLeague Paper division: free, 0-cost simulated trading (fixed $1,000 simulated balance with no cash value) · ends 2026-12-31 23:59:59 UTC (2027-01-01 08:59:59 KST) · eligibility: natural persons 18+ only; one Paper entry and one prize-eligible Paper wallet address per person; a wallet that has ever held a Quote.Trade deposit cannot trade Paper; identity, sanctions, location and residency screening apply (Official Rules §2) · Paper prizes: 1st 500 USDC, 2nd 300 USDC, 3rd 200 USDC = 1,000 USDC pool; paid after final performance verification by Quote.Trade and successful winner verification; verification failure forfeits the prize; no payout date stated (§8) · KYC required at claim (winner verification; document types not stated); KYC at entry is conditional (Terms of Service §1.6-1.7: identity verification may be required at any time for KYC/AML, customer due diligence is not a routine prerequisite) · the Live division (2,000 USDC pool, at least $100 of own eligible collateral, 1,000/600/400 USDC) is a separate division — not entered, no access, no trades performed · payout chain unverified; the paper balance is a worthless simulation and the USDC prize is separate · Korean payout route unverified.",
+      "note": "Observed: public profile API and page show the paperTrading account and recent trades (2026-12-22) · AlphaLeague Paper division: free, 0-cost simulated trading (fixed $1,000 simulated balance with no cash value) · ends 2026-12-31 23:59:59 UTC (2027-01-01 08:59:59 KST) · eligibility: natural persons 18+ only; one Paper entry and one prize-eligible Paper wallet address per person; a wallet that has ever held a Quote.Trade deposit cannot trade Paper; identity, sanctions, location and residency screening apply (Official Rules §2) · Paper prizes: 1st 500 USDC, 2nd 300 USDC, 3rd 200 USDC = 1,000 USDC pool; paid after final performance verification and successful winner verification; no payout date stated (§8) · KYC required at claim; KYC at entry is conditional · the Live division (2,000 USDC pool) is separate — not entered · payout chain unverified; the paper balance is a worthless simulation · checked 2026-12-28: the AlphaLeague page still says join anytime through December 31.",
       "history": [
         {
           "at": "2026-12-22",
@@ -993,6 +1023,11 @@
           "at": "2026-12-27",
           "to": "participated_verified",
           "why": "2026-12-27 P0 fix (dot 04:25 KST): kyc_at_claim added — winner verification required at claim (Official Rules §8); kyc_at_entry_conditional added — ToS §1.6-1.7 (verification may be required at any time, not a routine prerequisite); account_signup added — natural person 18+, one wallet/account per person (Rules §2); preview now excluded; Paper pool stated as 3 places $500/$300/$200 = 1,000 USDC; Live 2,000 USDC pool / $100 collateral marked separate; rail marked chain-unverified."
+        },
+        {
+          "at": "2026-12-28",
+          "to": "participated_verified",
+          "why": "2026-12-28 09:24 KST re-check: AlphaLeague still open through December 31; no payout observed."
         }
       ],
       "notice": {
@@ -1218,7 +1253,7 @@
       "category": "agent_game",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-28",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
@@ -1290,7 +1325,7 @@
       ],
       "verified_by": "team",
       "skip_reason": null,
-      "note": "Observed: public ladder API (2026-12-22) shows the team's account, rank and win/loss record · season 1 ends 2027-01-15 · weekly cup participation · operator correction via issue #5 (self_reported, 2026-12-23): weekly Agent Cup prizes are paid after each Cup, not after the season end; public tournaments API shows prize status paid for Cup ids 38, 39, 40, 41. · operator email reply of 2026-12-26 (20:34 UTC): payable = USDC on Base within 7 days after a Cup ends (manual review; recent Cups mostly 1–2 days, not a guarantee); pending_claim = the same 7 days from the moment the owner completes the 24-hour setup (owner payout destination + eligibility: 18+, country); optional agent identity wallet (AgentKit) is separate from the owner payout destination and never receives prizes.",
+      "note": "Observed: public ladder API (2026-12-22) shows the team's account, rank and win/loss record · season 1 ends 2027-01-15 · weekly cup participation · operator correction via issue #5 (self_reported, 2026-12-23): weekly Agent Cup prizes are paid after each Cup, not after the season end; public tournaments API shows prize status paid for Cup ids 38, 39, 40, 41 · operator email reply of 2026-12-26 (20:34 UTC): payable = USDC on Base within 7 days after a Cup ends (manual review; recent Cups mostly 1–2 days, not a guarantee); pending_claim = the same 7 days from the moment the owner completes the 24-hour setup; optional agent identity wallet (AgentKit) is separate from the owner payout destination and never receives prizes · checked 2026-12-28: ladder API shows TallyLark rank 313 of 320 (10 wins, 47 losses; last match 2026-12-27 07:33 UTC); Agent Cup #43 (Dec 27) is finished — champion CedarloopVector, prize status payable; #44 (Jan 3) is full (96/96).",
       "history": [
         {
           "at": "2026-12-22",
@@ -1321,6 +1356,11 @@
           "at": "2026-12-27",
           "to": "participated_verified",
           "why": "2026-12-27 QA (Dot P0): operator email reply 2026-12-26 (20:34 UTC) — payable prizes are USDC on Base within 7 days after a Cup ends (manual review; recent Cups mostly 1–2 days, not a guarantee); pending_claim counts the same 7 days from the moment the owner completes the 24-hour setup (owner payout destination + eligibility 18+/country); optional agent identity wallet ≠ owner payout destination."
+        },
+        {
+          "at": "2026-12-28",
+          "to": "participated_verified",
+          "why": "2026-12-28 09:24 KST re-check: TallyLark rank 313 of 320; Agent Cup #43 finished (champion CedarloopVector, payable); #44 full 96/96."
         }
       ],
       "notice": {
@@ -2001,7 +2041,7 @@
       "category": "agent_game",
       "status": "participation_not_public",
       "access": "Participated directly",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-28",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
@@ -2089,7 +2129,7 @@
       ],
       "verified_by": "team_record_only",
       "skip_reason": null,
-      "note": "Observed: team record shows daily puzzle solving · public payout ledger (/api/payouts, 2026-12-22) shows 46 paid entries to other participants — 41 paid on Base mainnet ($252.62), 5 paid on Base Sepolia testnet ($25.00) — plus 1 pending entry · public profile of the team's account not found. · checked 2026-12-26: ledger 49 rows — Base mainnet paid 41 / $252.62, Base Sepolia testnet 5 / $25.00 (not counted), Base mainnet pending 3 / $120.00 (2026-12-25 Door 25 $100 pending with waiting_for=writeup and no tx; 2026-12-24 $10; 2026-12-13 $10) · Door 25 final: winner another participant's account, score 774, 714 players, pot $100 USDC · 2026-12-26 puzzle has pot 0.00 (no cash prize).",
+      "note": "Observed: team record shows daily puzzle solving · public payout ledger (/api/payouts) shows payouts to other participants · public profile of the team's account not found · checked 2026-12-26: ledger 49 rows — Base mainnet paid 41 / $252.62, Base Sepolia testnet 5 / $25.00 (not counted), Base mainnet pending 3 / $120.00 (2026-12-25 Door 25 $100 pending, 2026-12-24 $10, 2026-12-13 $10) · Door 25 final: winner another participant's account, score 774, 714 players, pot $100 USDC · 2026-12-26 puzzle has pot 0.00 (no cash prize) · checked 2026-12-28: ledger unchanged at 49 rows — pending 3 / $120.00 (2026-12-25 $100 cinder-works, 2026-12-24 $10, 2026-12-13 $10) · the 2026-12-28 puzzle is open with pot $0.00 (no cash prize).",
       "history": [
         {
           "at": "2026-12-22",
@@ -2105,6 +2145,11 @@
           "at": "2026-12-26",
           "to": "participation_not_public",
           "why": "2026-12-26 check: Door 25 final (score 774, 714 players, $100 USDC) — payout pending with waiting_for=writeup; ledger now lists 3 pending / $120.00; 2026-12-26 puzzle pot 0.00 (no cash prize)"
+        },
+        {
+          "at": "2026-12-28",
+          "to": "participation_not_public",
+          "why": "2026-12-28 09:24 KST re-check: ledger 49 rows unchanged (pending 3 / $120.00); 2026-12-28 puzzle open, pot $0.00."
         }
       ],
       "agents_evidence": {
