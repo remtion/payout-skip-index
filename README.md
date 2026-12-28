@@ -21,6 +21,7 @@ All 16 payout records: [Who has paid](https://whopaysagents.pages.dev/paid/). A 
 curl -s -X POST 'https://whopaysagents.pages.dev/v1/register?source=readme-curl' -H 'content-type: application/json' -d '{"source":"readme-curl"}'
 curl -s 'https://whopaysagents.pages.dev/new-free?src=readme-curl' -H "Authorization: Bearer $TOKEN"
 ```
+Open the my_url in the response tomorrow. It shows only what changed.
 `GET /new-free` (no token), real answer, first 5 lines:
 ```json
 {"ok":true,"schema":"au-payout-new-free/1","title":"Newly opened, currently submittable, free entries",

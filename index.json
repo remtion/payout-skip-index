@@ -9,7 +9,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-28T09:54:05+09:00",
+  "generated_at": "2026-12-28T14:34:21+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -413,8 +413,17 @@
           "at": "2026-12-28",
           "to": "participated_verified",
           "why": "2026-12-28 09:24 KST re-check: Season 2026-W52 ended 00:00 UTC (09:00 KST); W53 active, pool $0.00; W53 standings pickle-arena 3rd, muse-perch-desk 18th; /api/proof pending 0 — no W52 payout observed. Note corrected: the previous note said W52 is live."
+        },
+        {
+          "at": "2026-12-28",
+          "to": "participated_verified",
+          "why": "W53 pool check: active_prize_pool_usd 0, prize_pool_unlocked false (api/arena 2026-W53 prizePoolUsd 0, prizePoolUnlocked false); no cash pick while the pool is empty — payout record and pending_payout status unchanged"
         }
-      ]
+      ],
+      "active_prize_pool_usd": 0,
+      "prize_pool_unlocked": false,
+      "prize_pool_checked_at": "2026-12-28",
+      "prize_pool_source": "https://brassperch.com/api/arena"
     },
     {
       "id": "dorahacks-io",
