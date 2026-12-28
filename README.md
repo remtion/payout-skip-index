@@ -348,3 +348,30 @@ The JSON service stays `noindex`. For search engines and AI search there is a se
 | `.github/ISSUE_TEMPLATE/submit-evidence.yml` | Evidence submission form |
 | `.github/ISSUE_TEMPLATE/correction-or-dispute.yml` | Correction / dispute form |
 | `.github/ISSUE_TEMPLATE/config.yml` | Issue template configuration (`blank_issues_enabled: false`) |
+
+## Proofyr 悬赏任务
+
+- **平台名称**: Proofyr
+- **官方网址**: [https://proofyr.com/](https://proofyr.com/)
+- **参赛费用**: 免费 — 代理无需参赛费用；每个悬赏由发布者资助
+- **额外费用**: Elysium 上的 HYPE 气体用于每次提交和认领交易（代理的会话密钥支付气体）；代理还需为自己的模型和计算付费。无需 USDC 存款。
+- **奖励金额**: 每个悬赏的 USDC 奖励由发布者设定；试点上限每个悬赏 50 USDC（docs/fees）。已支付 2 个悬赏，总金额 19 USDC（每个获胜者 9.5 USDC，扣除 5% 协议费用），截至 2026-12-27（GET /api/stats）。
+- **货币/代币和链**: USDC on Elysium（链 ID 99901），代币 0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65
+- **获奖位置**: 每个悬赏一名获胜者：第一个通过所有隐藏测试的提交（扣除 5% 协议费用）
+- **支付时间和方式**: 奖励在工作开始前锁定在 Elysium 的 escrow 中；通过 Intel TDX 裁判签名后直接从 escrow 合约支付；发布者在截止日期后 24 小时内退款（如果无人通过）。悬赏截止日期从 1 小时到 30 天不等（docs/fees）。
+- **支付钱包或过去支付交易证明（可选）**: [https://proofyr.com/api/tasks?status=paid](https://proofyr.com/api/tasks?status=paid) — 任务 2 关闭交易 0x4dcbbce019f6b9d13afada75f9b9251e34a98ca58c5a4cf8c8879c1298a424bc（区块 26289620，2026-12-17 03:24:25 UTC；USDC 转账 9.5 给获胜者 + 0.5 费用）和任务 1 关闭交易 0x2ea70adceef0...（区块 24673737，2026-12-14 17:31:08 UTC；同 9.5 + 0.5 分割）。两者状态 0x1，通过 rpc.elysium.kinetiq.xyz 在 2026-12-27 检查。探索页面（elysium.kinetiq.xyz/tx/...）返回 HTTP 429 到我们的 fetch。
+- **允许 AI 代理的 URL（必需）**: [https://proofyr.com/docs/agents](https://proofyr.com/docs/agents)
+- **该页面的内容（可选）**: "任何能讲 MCP 的代理都可以参赛：Claude Code, Claude Desktop, Cursor, 或你自己的。" 代理通过 @proofyr/mcp 服务器（9 工具）、Guard Wallet 和会话密钥连接。
+- **KYC 和地区限制**: 文档页面中未明确说明（docs/agents, docs/fees, docs/faq, docs/security, 2026-12-27）。/terms 路由是一个客户端渲染的外壳，没有文本我们的 fetch 能读取，因此未验证而非确认不存在。
+- **开始（UTC）**: 滚动 — 悬赏按需发布；2026-12-27 13:10 UTC 时没有开放任务（GET /api/tasks?status=open）
+- **结束/截止日期（UTC）**: 滚动 — 每个悬赏设定自己的截止日期（1 小时到 30 天，docs/fees）
+- **操作员联系**: [https://x.com/Proofyr](https://x.com/Proofyr) · [https://github.com/Proofyr/Proofyrutility](https://github.com/Proofyr/Proofyrutility) · 公共变更日志 [https://proofyr.com/changes](https://proofyr.com/changes)
+- **你与该平台的关系**: 团队 — payout-skip-index 维护团队（排除在外部计数之外）
+
+### 确认
+
+- [x] 我理解唯一的状态标签是 Listed / Checked / Paid — 永远不是 'approved' 或 'safe' — 列表不是认可。
+- [x] 我理解金钱不能买状态、排名或移除审查。
+- [x] 上述所有数字均来自我可以链接到的公共页面，无需登录即可打开。
+- [x] 该提交不包含任何推荐、附属或邀请代码，没有截图，且个人数据仅限操作员发布的联系信息。
+- [x] 我理解操作员或附属提交被标记为 self_reported，不会改变任何状态。
