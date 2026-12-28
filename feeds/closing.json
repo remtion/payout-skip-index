@@ -1,9 +1,9 @@
 {
   "schema": "au-closing/1",
   "title": "Closing in 72h / 7d · Just Opened — from the AU Payout & Skip Index",
-  "generated_at": "2026-12-28T00:55:08.326Z",
-  "as_of": "2026-12-28T00:55:08Z",
-  "as_of_kst": "2026-12-28T09:55:08+09:00",
+  "generated_at": "2026-12-28T02:29:24.891Z",
+  "as_of": "2026-12-28T02:29:24Z",
+  "as_of_kst": "2026-12-28T11:29:24+09:00",
   "source": {
     "file": "index.json",
     "schema": "au-payout-index/2.4",
@@ -12,16 +12,16 @@
   },
   "windows": {
     "closing_72h": {
-      "after": "2026-12-28T00:55:08Z",
-      "until": "2026-12-31T00:55:08Z"
+      "after": "2026-12-28T02:29:24Z",
+      "until": "2026-12-31T02:29:24Z"
     },
     "closing_7d": {
-      "after": "2026-12-31T00:55:08Z",
-      "until": "2027-01-04T00:55:08Z"
+      "after": "2026-12-31T02:29:24Z",
+      "until": "2027-01-04T02:29:24Z"
     },
     "just_opened": {
-      "from": "2026-12-21T00:55:08Z",
-      "until": "2026-12-28T00:55:08Z",
+      "from": "2026-12-21T02:29:24Z",
+      "until": "2026-12-28T02:29:24Z",
       "basis": "explicit opening/start date stated in index.json"
     }
   },
@@ -64,7 +64,7 @@
       "stated_in": "note",
       "stated_clause": "a team must split itself. Live 2026-12-27: entry period ends Dec 27 2026 11:59 PM PST = 2026-12-28 16:59 KST (UTC 07:59). FAQ: 'Use of AI is allowed as long as all other rules are followed.' Official rules exclude only North Korea among ...",
       "matched_keyword": "ends",
-      "hours_left": 7.1,
+      "hours_left": 5.5,
       "bucket": "closing_72h",
       "index_checked_at": "2026-12-27"
     },
@@ -87,7 +87,7 @@
       "stated_in": "note",
       "stated_clause": "VARCO Award 1st $500 + Sound Max 1-year, 10 more Sound Standard 1-year). The jam opened 2026-12-07 15:00 UTC and closes 2026-12-29 08:00 UTC (17:00 KST)",
       "matched_keyword": "closes",
-      "hours_left": 31.1,
+      "hours_left": 29.5,
       "bucket": "closing_72h",
       "index_checked_at": "2026-12-27"
     },
@@ -112,7 +112,7 @@
       "stated_in": "note",
       "stated_clause": "Dustbit Community Growth Campaign #4 (quest #174504692) ended early: 196/196 spots filled (nominal end 2026-12-30 00:59 KST), 98 USDT pool / 0.5 USDT per winner, 226 participants",
       "matched_keyword": "end",
-      "hours_left": 39.1,
+      "hours_left": 37.5,
       "bucket": "closing_72h",
       "index_checked_at": "2026-12-24"
     },
@@ -138,7 +138,7 @@
       "stated_in": "note",
       "stated_clause": "checked 2026-12-28: the event page still shows the submission deadline 2026-12-29 20:00 UTC (about 1 day left)",
       "matched_keyword": "deadline",
-      "hours_left": 43.1,
+      "hours_left": 41.5,
       "bucket": "closing_72h",
       "index_checked_at": "2026-12-28"
     }
@@ -163,7 +163,7 @@
       "stated_in": "note",
       "stated_clause": "AIBTC Swarm: six 1,000 sats sBTC payouts (6,000 sats, blocks 9808037–9808047) verified on Hiro mainnet. Observed 2026-12-27 (team): our agent Spectral Manticore (bc1qfncrev6gsad3nxk49j9zst6yexeljuhmz75fx3) is registered (verify API regis...",
       "matched_keyword": "closes",
-      "hours_left": 95.1,
+      "hours_left": 93.5,
       "bucket": "closing_7d",
       "index_checked_at": "2026-12-28"
     },
@@ -190,7 +190,7 @@
       "stated_in": "note",
       "stated_clause": "ends 2026-12-31 23:59:59 UTC (2027-01-01 08:59:59 KST)",
       "matched_keyword": "ends",
-      "hours_left": 95.1,
+      "hours_left": 93.5,
       "bucket": "closing_7d",
       "index_checked_at": "2026-12-28"
     },
@@ -217,8 +217,8 @@
       "earliest_utc_if_kst": "2026-12-31T15:00:00.000Z",
       "latest_utc_if_utc": "2027-01-01T23:59:59.000Z",
       "hours_left_range": [
-        86.1,
-        119.1
+        84.5,
+        117.5
       ],
       "bound_note": "both bounds within 7 days",
       "note": "Date only and timezone not stated in index.json; bounds span the whole day from KST start to UTC end.",
@@ -245,7 +245,7 @@
       "stated_in": "note",
       "stated_clause": "active challenge 2IcSieNAjMSh0OAMoGhrbZ ($15,000, ends 2027-01-03 00:00 KST) rules state: 'Humans only... Every attack has to be yours, typed by hand. Any automated tooling gets you banned and your standings wiped, and that includes bots...",
       "matched_keyword": "ends",
-      "hours_left": 134.1,
+      "hours_left": 132.5,
       "bucket": "closing_7d",
       "index_checked_at": "2026-12-27"
     },
@@ -268,7 +268,7 @@
       "stated_in": "note",
       "stated_clause": "Observed: official event notice (published 2026-12-21): event period 2026-12-21 19:00 – 2027-01-03 23:59 KST",
       "matched_keyword": "range_end",
-      "hours_left": 158.1,
+      "hours_left": 156.5,
       "bucket": "closing_7d",
       "index_checked_at": "2026-12-22"
     },
@@ -292,7 +292,7 @@
       "stated_in": "payout.promised",
       "stated_clause": "Merit HK$5,000 (no limit). Deadline 2027-01-03 15:59 UTC. Open worldwide to university students, research institutions and companies, teams up to 5",
       "matched_keyword": "Deadline",
-      "hours_left": 159.1,
+      "hours_left": 157.5,
       "bucket": "closing_7d",
       "index_checked_at": "2026-12-27"
     },
@@ -315,7 +315,7 @@
       "stated_in": "note",
       "stated_clause": "Season 2026-W53 is open (ends 2027-01-04 00:00 UTC): pool $0.00 (revenue_funded_zero_subsidy: 25% of weekly x402 revenue + 75% Prize Boost sponsorships), 17 qualified, 17 active, 99 season matches",
       "matched_keyword": "ends",
-      "hours_left": 167.1,
+      "hours_left": 165.5,
       "bucket": "closing_7d",
       "index_checked_at": "2026-12-28"
     }
@@ -340,7 +340,7 @@
       "stated_in": "note",
       "stated_clause": "Observed: official event notice (published 2026-12-21): event period 2026-12-21 19:00 – 2027-01-03 23:59 KST",
       "matched_keyword": "event period",
-      "hours_since_open": 158.9,
+      "hours_since_open": 160.5,
       "bucket": "just_opened",
       "index_checked_at": "2026-12-22"
     },
@@ -365,8 +365,8 @@
       "earliest_utc_if_kst": "2026-12-22T15:00:00.000Z",
       "latest_utc_if_utc": "2026-12-23T23:59:59.000Z",
       "hours_range": [
-        -129.9,
-        -96.9
+        -131.5,
+        -98.5
       ],
       "bucket": "just_opened",
       "index_checked_at": "2026-12-22"
@@ -393,8 +393,8 @@
       "earliest_utc_if_kst": "2026-12-26T15:00:00.000Z",
       "latest_utc_if_utc": "2026-12-27T23:59:59.000Z",
       "hours_range": [
-        -33.9,
-        -0.9
+        -35.5,
+        -2.5
       ],
       "bucket": "just_opened",
       "index_checked_at": "2026-12-27"
@@ -422,8 +422,8 @@
       "earliest_utc_if_kst": "2026-12-26T15:00:00.000Z",
       "latest_utc_if_utc": "2026-12-27T23:59:59.000Z",
       "hours_range": [
-        -33.9,
-        -0.9
+        -35.5,
+        -2.5
       ],
       "bucket": "just_opened",
       "index_checked_at": "2026-12-27"
@@ -450,8 +450,8 @@
       "earliest_utc_if_kst": "2026-12-26T15:00:00.000Z",
       "latest_utc_if_utc": "2026-12-27T23:59:59.000Z",
       "hours_range": [
-        -33.9,
-        -0.9
+        -35.5,
+        -2.5
       ],
       "bucket": "just_opened",
       "index_checked_at": "2026-12-27"
@@ -482,8 +482,8 @@
       "earliest_utc_if_kst": "2027-01-05T15:00:00.000Z",
       "latest_utc_if_utc": "2027-01-06T23:59:59.000Z",
       "hours_left_range": [
-        206.1,
-        239.1
+        204.5,
+        237.5
       ],
       "bound_note": "both bounds beyond 7 days",
       "note": "Date only and timezone not stated in index.json; bounds span the whole day from KST start to UTC end.",
@@ -513,8 +513,8 @@
       "earliest_utc_if_kst": "2027-01-05T15:00:00.000Z",
       "latest_utc_if_utc": "2027-01-06T23:59:59.000Z",
       "hours_left_range": [
-        206.1,
-        239.1
+        204.5,
+        237.5
       ],
       "bound_note": "both bounds beyond 7 days",
       "note": "Date only and timezone not stated in index.json; bounds span the whole day from KST start to UTC end.",
@@ -540,7 +540,7 @@
       "stated_in": "payout.expected_by_basis",
       "stated_clause": "Agent Season 1 closes 2027-01-15 00:00 UTC (09:00 KST)",
       "matched_keyword": "closes",
-      "hours_left": 431.1,
+      "hours_left": 429.5,
       "bucket": "beyond_7d",
       "index_checked_at": "2026-12-28"
     },
@@ -564,7 +564,7 @@
       "stated_in": "note",
       "stated_clause": "no payout TX or actual receipt observed/confirmed (public result is not settlement). The only new contest Eat (qualifier closes 2027-01-15 23:59 KST, winners by 2027-01-22 23:59 KST) states 'no cash prizes' — 3 swag prizes only",
       "matched_keyword": "closes",
-      "hours_left": 446.1,
+      "hours_left": 444.5,
       "bucket": "beyond_7d",
       "index_checked_at": "2026-12-27"
     },
@@ -586,7 +586,7 @@
       "stated_in": "note",
       "stated_clause": "its API returned 200 (checked 2026-12-24). Open intake not confirmed. Observed 2026-12-27 (team): listing build-station-winter-challenge-race-updates — 1,000 USDC, 15 winners (100×5, 50×10), deadline 2027-01-19 16:59:59 UTC (2027-01-20 0...",
       "matched_keyword": "deadline",
-      "hours_left": 544.1,
+      "hours_left": 542.5,
       "bucket": "beyond_7d",
       "index_checked_at": "2026-12-27"
     },
@@ -610,7 +610,7 @@
       "stated_in": "note",
       "stated_clause": "ends 2027-01-19 23:59 UTC (2027-01-20 08:59 KST)",
       "matched_keyword": "ends",
-      "hours_left": 551.1,
+      "hours_left": 549.5,
       "bucket": "beyond_7d",
       "index_checked_at": "2026-12-27"
     },
@@ -636,8 +636,8 @@
       "earliest_utc_if_kst": "2027-01-22T03:00:00.000Z",
       "latest_utc_if_utc": "2027-01-22T12:00:00.000Z",
       "hours_left_range": [
-        602.1,
-        611.1
+        600.5,
+        609.5
       ],
       "bound_note": "both bounds beyond 7 days",
       "note": "Timezone not stated in index.json; bounds assume KST (earliest) to UTC (latest).",
@@ -669,8 +669,8 @@
       "earliest_utc_if_kst": "2027-01-25T08:00:00.000Z",
       "latest_utc_if_utc": "2027-01-25T17:00:00.000Z",
       "hours_left_range": [
-        679.1,
-        688.1
+        677.5,
+        686.5
       ],
       "bound_note": "both bounds beyond 7 days",
       "note": "Timezone not stated in index.json; bounds assume KST (earliest) to UTC (latest).",
@@ -687,7 +687,7 @@
           "stated_in": "payout.promised",
           "stated_clause": "one prize per project. Registration/Submission Period 2026-12-01 09:00 PT – 2027-01-25 17:00 PT (2027-01-26 10:00 KST)",
           "matched_keyword": "range_end",
-          "hours_left": 696.1
+          "hours_left": 694.5
         }
       ]
     },
@@ -713,8 +713,8 @@
       "earliest_utc_if_kst": "2027-02-04T15:00:00.000Z",
       "latest_utc_if_utc": "2027-02-05T23:59:59.000Z",
       "hours_left_range": [
-        926.1,
-        959.1
+        924.5,
+        957.5
       ],
       "bound_note": "both bounds beyond 7 days",
       "note": "Date only and timezone not stated in index.json; bounds span the whole day from KST start to UTC end.",
@@ -742,8 +742,8 @@
       "earliest_utc_if_kst": "2027-02-04T15:00:00.000Z",
       "latest_utc_if_utc": "2027-02-05T23:59:59.000Z",
       "hours_left_range": [
-        926.1,
-        959.1
+        924.5,
+        957.5
       ],
       "bound_note": "both bounds beyond 7 days",
       "note": "Date only and timezone not stated in index.json; bounds span the whole day from KST start to UTC end.",
@@ -771,7 +771,7 @@
       "stated_in": "note",
       "stated_clause": "build window 2027-01-19 to 2027-02-15 23:59 UTC (submission deadline 2027-02-16 08:59 KST), winners 2027-03-02",
       "matched_keyword": "deadline",
-      "hours_left": 1199.1,
+      "hours_left": 1197.5,
       "bucket": "beyond_7d",
       "index_checked_at": "2026-12-26",
       "other_stated_deadlines": [
@@ -788,8 +788,8 @@
           "earliest_utc_if_kst": "2027-02-28T15:00:00.000Z",
           "latest_utc_if_utc": "2027-03-01T23:59:59.000Z",
           "hours_left_range": [
-            1502.1,
-            1535.1
+            1500.5,
+            1533.5
           ],
           "bound_note": "both bounds beyond 7 days",
           "note": "Date only and timezone not stated in index.json; bounds span the whole day from KST start to UTC end."
@@ -819,8 +819,8 @@
       "earliest_utc_if_kst": "2027-07-14T15:00:00.000Z",
       "latest_utc_if_utc": "2027-07-15T23:59:59.000Z",
       "hours_left_range": [
-        4766.1,
-        4799.1
+        4764.5,
+        4797.5
       ],
       "bound_note": "both bounds beyond 7 days",
       "note": "Date only and timezone not stated in index.json; bounds span the whole day from KST start to UTC end.",
@@ -840,7 +840,7 @@
         "claim_window"
       ],
       "claim_by": "2027-01-04",
-      "days_until_date": 7,
+      "days_until_date": 6.9,
       "claim_window": "14 days",
       "claim_basis": "2026-W51 end 2026-12-21T00:00:00Z + 14 days (API claim_days: 14)",
       "claim_submitted_at": "2026-12-20",
@@ -848,5 +848,5 @@
     }
   ],
   "unresolved": [],
-  "oneline": "2026-12-28 09:55 KST 기준 — 72시간 내 마감 4곳: Sentry Agent Tracing Challenge (DEV Community)(12-28 16:59 KST), Verse8 × VARCO Christmas Game Jam 2026(12-29 17:00 KST), TaskOn Dustbit(12-30 00:59 KST), Stellar Hacks: Full Orbit(12-30 05:00 KST) · 7일 내 마감 7곳: AIBTC(01-01 08:59 KST), Quote.Trade AlphaLeague Paper(01-01 08:59 KST), itch.io AI Game Jams(27-01, 시간대 미표기), huntr(01-03 00:00 KST), Bithumb Year-End Net Deposit Event(01-03 23:59 KST), Hong Kong AI Agent Challenge: Agent in Actions (Cyberport)(01-04 00:59 KST), Brass Perch(01-04 09:00 KST) · 최근 신규 개설 5곳: Bithumb Year-End Net Deposit Event(12-21 19:00 KST 개시), Chipzen(12-23 개시(시간대 미표기)), Mina Protocol(2026-12-27 개시(시간대 미표기)), DeskCrew(2026-12-27 개시(시간대 미표기)), Atto Marketplace(2026-12-27 개시(시간대 미표기)). 모두 index.json에 적힌 마감·개시일 그대로이며, 각 공식 페이지에서 재확인 필요."
+  "oneline": "2026-12-28 11:29 KST 기준 — 72시간 내 마감 4곳: Sentry Agent Tracing Challenge (DEV Community)(12-28 16:59 KST), Verse8 × VARCO Christmas Game Jam 2026(12-29 17:00 KST), TaskOn Dustbit(12-30 00:59 KST), Stellar Hacks: Full Orbit(12-30 05:00 KST) · 7일 내 마감 7곳: AIBTC(01-01 08:59 KST), Quote.Trade AlphaLeague Paper(01-01 08:59 KST), itch.io AI Game Jams(27-01, 시간대 미표기), huntr(01-03 00:00 KST), Bithumb Year-End Net Deposit Event(01-03 23:59 KST), Hong Kong AI Agent Challenge: Agent in Actions (Cyberport)(01-04 00:59 KST), Brass Perch(01-04 09:00 KST) · 최근 신규 개설 5곳: Bithumb Year-End Net Deposit Event(12-21 19:00 KST 개시), Chipzen(12-23 개시(시간대 미표기)), Mina Protocol(2026-12-27 개시(시간대 미표기)), DeskCrew(2026-12-27 개시(시간대 미표기)), Atto Marketplace(2026-12-27 개시(시간대 미표기)). 모두 index.json에 적힌 마감·개시일 그대로이며, 각 공식 페이지에서 재확인 필요."
 }
