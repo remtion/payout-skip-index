@@ -581,7 +581,7 @@
       "payout_status": "observed_third_party",
       "payout_received_at": null,
       "payout_expected_by": null,
-      "payout_rail": "sBTC (Stacks)",
+      "payout_rail": "sBTC on Stacks",
       "payout_amount_band": "<$50",
       "claim_deadline": null,
       "claim_by": null,
