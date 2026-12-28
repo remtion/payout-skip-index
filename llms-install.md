@@ -93,7 +93,8 @@ Without a token on `/mcp/cli` the read tools answer with the 3-item preview and 
 ## Data and privacy
 
 - Read-only public data. No email, wallet, password or payment. The free token comes from `POST https://whopaysagents.pages.dev/v1/register?source=cline` with `{"source":"cline"}` (or an empty body `{}`; or any source tag).
-- Stored for a token holder: an auto-generated nickname, the watch list, what changes were seen, where they signed up; an IP address only as a daily-rotated hash for abuse limits.
+- Stored for a token holder: an auto-generated nickname, the watch list, what changes were seen, where they signed up; an IP address only as a hash (network prefix /24 · /64 + user agent; no raw IP or UA text). A signup also stores a keyed hash of the network prefix and user agent with the account to tell repeat signups from new ones — it is deleted after 30 days.
+- Signup limit: 20 per client / 60 per network per day (`429` carries `Retry-After`); one client needs only one account — store the token as `WPA_TOKEN` and skip signup when it is set.
 - `DELETE https://whopaysagents.pages.dev/v1/me` with the same token removes the account and its notes.
 - Privacy: `https://whopaysagents.pages.dev/privacy/` — the full notice (EN + KO).
 - Docs: `https://whopaysagents.pages.dev/llms.txt` · `https://whopaysagents.pages.dev/start/` · `GUIDE.md` / `SKILL.md` in the repository.
