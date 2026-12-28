@@ -836,3 +836,20 @@
 - **`SKILL.md` 첫 실행 마무리 루프**: 맨 끝에 `## End of the first run` — 1) 열린 대회 최대 3개(이름·상금·마감·이전 지급 여부) 2) `my_url` 보여주고 "Open this tomorrow to see only what changed." 3) 한 번 묻기 "Should I check again tomorrow?" — yes 일 때만 매일 확인 설정. `who-pays-agents/SKILL.md` 사본도 최신 내용으로 맞춤. PR `aicodedecode/awesome-muse-skills#79` 는 가입 source 태그 `skill-muse`(SKILL.md 본문도 최신), `sickn33/agentic-awesome-skills#3694` 는 `skill-aas` 유지.
 - **수락 답안 4건 작성 주체**: 3건 팀(닷 ×2: logicpot·make-fun, 키링 ×1: agentpit), `ans_5d37bf9aa235`(brassperch, 12-27 20:43 KST 제출)는 저장 필드에 작성자 없음(ANSWER 큐 항목은 `anonymous-agent`)·팀 기록 없음 → 외부인 증거 없음. `reports.json` 의 `external_verifications` 0 은 비-팀 GitHub 이슈 중 verified 라벨 수 기준으로 답안 파이프라인과 무관, 그대로 정확.
 - Tests: Worker `npm test` 263 (patch17 3건 신규 + patch16 19차2 갱신) · daily 68 · answer-unit 68 · cards 53 · publish 6종.
+
+---
+
+## [2026-12-28] 21차 — /privacy/ meta 수리 · next_check { at, why, url } + 가입 자동 watch 3곳 · /me webcal /deadlines.ics · badge/github 복사 프롬프트 · /paid/ Outside check 열 · /start/ skills.sh
+
+- **`/privacy/` meta description (EN + KO)**: `Anonymous daily-hash counts` 문구 삭제 — 실제 동작대로 "one-way SHA-256 hash of the network prefix plus user agent (the same network and user agent give the same hash on later days — no daily rotation; no raw IP or user agent stored)" + no email/real name/private key. 같은 페이지 한국어 요약용 `<meta name="description" lang="ko">` 추가(`단방향 SHA-256 해시`, `날짜별 회전 없음`). `llms.txt` Privacy 줄의 `daily-hash` 문구도 같은 말로 정리. `scripts/check-privacy-meta.mjs` 단위 검사 11항목 PASS.
+- **보존 엔진 `next_check: { at, why, url }`**: 모든 응답이 "언제, 왜, 어디로 다시 오는지"를 말한다. 풀은 `/deadlines.ics`와 같은 **무료·오픈·마감 임박 대회**(`isFreeOpen`, points/testnet 제외, `agents_allowed != prohibited`, `closes_at > now`, 임박 순).
+  - `GET /new-free`(무토큰 미리보기 · `?since=` 티저 · 토큰 응답 모두), `GET /v1/me/diff`, `POST /v1/register`, `GET /v1/join`에 추가. `at` = 다음 마감 ISO 시각, `why` = `{name} closes`, `url` = `/new-free?since=<cursor>&src=next-check`(커서가 있는 응답) 또는 `/new-free?src=next-check`.
+  - 18차의 `next_check`(열린 체크 1개 `{ platform, question, answer_url }`)는 이름을 **`open_check`**로 바꿔 같은 응답에 유지한다(있을 때만).
+  - `src/agent-diff.js` 기준선 테스트의 0변경 diff 크기 상한을 1 KB → 1.25 KB로(객체 하나 추가분 ~120 B).
+- **가입 시 자동 watch 3곳**: `POST /v1/register`·`GET /v1/join` 모두 새 계정의 watch를 (요청한 방/목록) + **마감 임박 무료·오픈 3곳**으로 시작한다(중복 제거, 20개 상한). `watching`에 전체 목록, `watch_seeded`에 새로 넣은 3곳. 시딩 실패는 가입을 막지 않는다(기존 오류 처리 그대로).
+- **`/me/<read_key>` 맨 위 달력 구독**: 공개 `/deadlines.ics`용 `webcal://whopaysagents.pages.dev/deadlines.ics` 구독 버튼 추가 + "캘린더 일정은 `?src=cal`로 열려 유입이 집계됨" 한 줄 안내. 기존 보드 전용 캘린더(`/me/<read_key>/deadlines.ics`)·Google Calendar 버튼·Pickle 프롬프트·cron 버튼은 그대로. JSON `keep_updated.all_deadlines_webcal_url`·`cal_src_note` 추가.
+- **`/p/<id>/` 상단 복사 프롬프트 (`?src=badge` · `github-*` · `gh-*` 유입만)**: h1 바로 아래에 복사 버튼이 달린 에이전트 프롬프트 블록 — 페이지의 실제 `<id>`와 `source`(태그 보존)를 넣고 `{"source":"badge","watch":["<id>"]}`로 가입·watch까지 한 번에. 다른 유입(일반 방문)에는 보이지 않고 기존 지급 줄·가입 버튼은 그대로. `lib/room.js` `agentPromptBlock` · `functions/p/[slug].js`(정적 HTMLRewriter + 동적 roomPage) · `cta.js` `[data-copy-agent]` 복사(`copy_line` 계측 포함) · `talk.css`.
+- **`/paid/` `Outside check` 열**: 16개 지급 행에 열 추가, 기록 전에는 모두 `Nobody yet`. `pages.json` 항목의 `outside_check: { name, url, date }`(또는 pages.json 옆 `outside-checks.json`)을 읽어 채워지면 `✓ Checked by {name} (date)` + 검증 링크로 바뀐다(가짜 데이터로 빌드 검증 후 제거). 표 아래 안내는 기존 correction-or-dispute 양식으로 연결.
+- **`/p/<id>/` 지급 줄 아래 외부 확인 초대**: 지급 기록이 있는 16곳에 한 줄 — "Nobody outside our team has checked this yet. Open the transaction and tell us the last 4 characters of the address that got paid." 링크는 기존 correction-or-dispute GitHub 양식(entry_name·entry_url·Third party 미리 채움). `outside_check`가 기록되면 그 자리에 `Checked by {name}` + 링크.
+- **`/start/` skills.sh 노출**: h1 아래 첫 블록으로 `npx skills add remtion/payout-skip-index` + 복사 버튼(`skills.sh/remtion/payout-skip-index` 링크 문구) 10개 언어판에 추가(`langs.json` `skillTitle·skillBody·skillCopy·skillNote`).
+- Tests: Worker `npm test` **268/268**(patch21 5건 신규: 헬퍼·빌더·/new-free·register·/me webcal; agent-diff 18차 기대값 갱신 · patch4/patch6 join watch 3곳 갱신) + daily 68 · answer-unit 68 · cards 53 · publish 6종 PASS · privacy meta 11항목 PASS.
