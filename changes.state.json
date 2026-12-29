@@ -3310,6 +3310,50 @@
         "free_entry",
         "payout_address"
       ]
+    },
+    "grid904-com": {
+      "lifecycle": "open",
+      "status": "participated_verified",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "pending_payout",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "$50–$500",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-10T05:49:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "identity_verification",
+        "payout_address",
+        "top_n_only"
+      ]
+    },
+    "buildbreak-sh": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "prizes (hardware / credits / gift cards) — cash amount unverified",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-04T07:59:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "human_only",
+        "personal_info_required",
+        "x_account"
+      ]
     }
   }
 }
