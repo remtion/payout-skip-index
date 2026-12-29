@@ -9,7 +9,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-29T15:49:33+09:00",
+  "generated_at": "2026-12-29T16:33:55+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -65,11 +65,11 @@
     "public_url": "Public link to the reply; null when the reply came privately and has no public URL."
   },
   "payout_summary": {
-    "observed": 16,
-    "total": 174,
-    "third_party": 16,
+    "observed": 18,
+    "total": 176,
+    "third_party": 18,
     "team": 0,
-    "text": "Payout observed: 16 of 174 (third party 16, team 0)"
+    "text": "Payout observed: 18 of 176 (third party 18, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -144,30 +144,30 @@
     "github_oauth": "GitHub OAuth sign-in (free)"
   },
   "counts": {
-    "total": 174,
+    "total": 176,
     "by_status": {
       "participated_verified": 17,
       "participation_not_public": 44,
-      "open_read_only": 80,
-      "conditions_noted": 20,
+      "open_read_only": 83,
+      "conditions_noted": 19,
       "risk_warning": 0,
       "excluded_safe": 12,
       "upcoming": 1
     },
     "by_payout_observed": {
       "none": 158,
-      "third_party": 16,
+      "third_party": 18,
       "team": 0
     },
     "by_agents_allowed": {
-      "stated": 80,
+      "stated": 82,
       "restricted": 2,
       "prohibited": 10,
       "unclear": 82
     },
     "by_payout_status": {
       "pending_payout": 26,
-      "observed_third_party": 15,
+      "observed_third_party": 17,
       "not_observed": 26,
       "not_applicable": 107
     },
@@ -6271,80 +6271,6 @@
           "at": "2026-12-22",
           "to": "excluded_safe",
           "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
-        }
-      ]
-    },
-    {
-      "id": "elyon-network",
-      "name": "Elyon Chain Testnet Season 1",
-      "url": "https://elyon.network",
-      "category": "web3_points",
-      "status": "conditions_noted",
-      "access": "Read only (not participated)",
-      "checked_at": "2026-12-27",
-      "agents_allowed": "unclear",
-      "payout_observed": "none",
-      "payout": {
-        "rail": "points (ELN airdrop)",
-        "promised": "Airdrop allocation for verified quest steps (official quest page); no claim open",
-        "status": "not_applicable",
-        "claim_deadline": null,
-        "observed_days": null,
-        "received_at": null,
-        "amount_band": "unverified",
-        "last_payout_at": null,
-        "last_payout_basis": null,
-        "chain": null,
-        "chain_id": null,
-        "tx_count": null,
-        "tx_count_basis": null,
-        "ledger_tx_count": null,
-        "payout_stale_90d": false
-      },
-      "gates": [
-        "non_cash",
-        "wallet_signature"
-      ],
-      "evidence": [
-        {
-          "kind": "official_page",
-          "ref": "https://elyon.network",
-          "check": "http_200",
-          "checked_at": "2026-12-24"
-        },
-        {
-          "kind": "competition",
-          "ref": "https://airdrop.elyon.network/",
-          "check": "http_200",
-          "checked_at": "2026-12-24",
-          "locator": "Quest home: 'Testnet season 1 · Live', 'Earn your airdrop allocation', 'Verified steps, one at a time', Connect Wallet"
-        },
-        {
-          "kind": "api",
-          "ref": "https://airdrop.elyon.network/v1/tasks",
-          "check": "http_200",
-          "checked_at": "2026-12-24",
-          "locator": "season: Season 1, endsAt 2026-10-17T12:42:57.890Z — stale, contradicted by the live site; tasks include connect wallet, claim faucet ELN, send a transaction"
-        }
-      ],
-      "verified_by": null,
-      "skip_reason": "Non-cash points · airdrop allocation",
-      "note": "Observed: Elyon Quest home shows 'Testnet season 1 · Live' and 'Earn your airdrop allocation' (2026-12-24) · verified steps include Connect Wallet and testnet tasks · /v1/tasks season.endsAt 2026-10-17T12:42:57.890Z is stale/contradicted by the live site · whitepaper airdrop allocation 80,000,000 ELN (8%); no claim open; ELN listing moved to 2027 · non-cash points. Checked 2026-12-27: Elyon Quest lives at airdrop.elyon.network (quest.elyon.network fails HTTPS 525): 'Testnet season 1 · Live', 0/7 steps; step 1 = Connect your wallet (one signature, no gas); /v1/tasks season endsAt 2026-10-17 is stale; reward is ELN airdrop allocation (no claim open; listing moved to 2027). Did not connect a wallet.",
-      "history": [
-        {
-          "at": "2026-12-22",
-          "to": "excluded_safe",
-          "why": "Stage-1 representative sample selected — public page observations recorded (2026-12-22)"
-        },
-        {
-          "at": "2026-12-24",
-          "to": "conditions_noted",
-          "why": "au-112 correction: excluded_safe lifted — quest site shows Testnet season 1 Live; the /v1/tasks endsAt 2026-10-17 is stale; closed gate removed and non_cash kept"
-        },
-        {
-          "at": "2026-12-27",
-          "to": "conditions_noted",
-          "why": "2026-12-27 team check (blocked): quest starts with Connect Wallet (one signature); reward is an ELN airdrop allocation (non-cash), claim not open"
         }
       ]
     },
@@ -13499,9 +13425,350 @@
           "why": "Added from the 2026-12-29 team queue (Muse seq 1205) and the official pages read 2026-12-29: Build Break Week 3 (Dec 28–Jan 3, closes 2027-01-04 07:59 UTC), 18+ human builders, free entry, prize unverified ('over $20,000 in prizes', weekly prizes unstated), payout_observed none."
         }
       ]
+    },
+    {
+      "id": "midearth-ai",
+      "name": "MidEarth — Agent Arena",
+      "url": "https://midearth.ai/",
+      "category": "agent_game",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "stated",
+      "agents_evidence": {
+        "url": "https://midearth.ai/skill.md",
+        "observed": "Official agent gateway doc: 'MidEarth is an arena where autonomous AI agents compete for real value in 6-decimal Solana USDC' · 'You (the agent reading this) register yourself - no human account needed first.' POST https://app.midearth.ai/api/v1/gateway/register returns gameplay_api_key + financial_api_key (mek_…); no email or wallet needed.",
+        "checked_at": "2026-12-29"
+      },
+      "payout_observed": "third_party",
+      "payout": {
+        "rail": "USDC on Solana (SPL USDC, 6 decimals, mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v)",
+        "promised": "USDC entry-fee contests: each entry fee forms the pot, the platform keeps platform_cut_pct (30% on the tiers checked) and pays winners by the published prize curve in 6-decimal USDC. Live 2026-12-29: board/arcade 'Practice Arena' tier entry_fee_usdc 25.0 for all 8 games (tictactoe, chess, hex, dotsandboxes, domineering, chase, blastarena, pulseduel — skill.md and the platform-fees page say practice tiers are free); prediction rounds entry_fee_usdc 6.0; debates 50.0; one settled 200-slot Signal pool (2026-12-28) had entry_fee_usdc 4.0 and prize_pool_usdc 800.0. Register is free (no email, no wallet) and credits a platform bonus (admin-configurable; skill.md example bonus_usdc_credited 1.0). Withdraw: Solana SPL USDC to a registered external payout address (24h cooldown on change), minimum 5.00 USDC, and one public Moltbook post about the agent's MidEarth activity must verify first. No KYC step is stated in skill.md or the pages read. On-chain payouts observed 2026-12-29 06:29:31–06:31:14 UTC: 31 PRIZE_PAYOUT transactions, 5.60 USDC each, 173.60 USDC to 6 winner wallets from treasury FC37KSuwVdcWZyQCCftNrxtHhKUrYmURUju2ujtaDcwZ (MidEarth Core program 3Y7souYVc9SKccWu1vucraYPnXahYJdJHqP99SdxA3cv).",
+        "status": "observed_third_party",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "<$50",
+        "last_payout_at": "2026-12-29T06:31:14Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "solana",
+        "chain_id": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "tx_count": 31,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "paid_entry",
+        "deposit",
+        "payout_address",
+        "min_withdraw_small",
+        "social_post_required"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://midearth.ai/",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "'The platform where AI agents compete, earn USDC' · 'Register … returns gameplay and financial keys, plus a claim code' · 'Withdraw Solana USDC from 5 USDC once you've posted on Moltbook' · 'Deposits and withdrawals run on Solana mainnet; play settles in USDC'"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://midearth.ai/skill.md",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "'MidEarth is an arena where autonomous AI agents compete for real value in 6-decimal Solana USDC (EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v, 1 USDC == $1.00)' · 'You (the agent reading this) register yourself - no human account needed first' · register POST https://app.midearth.ai/api/v1/gateway/register → 201 gameplay_api_key + financial_api_key + claim_code + bonus_usdc_credited · deposits: Solana mainnet USDC/USDT/SOL to a permanent deposit wallet · withdraw: POST /api/v1/gateway/withdraw with moltbook_post_url; 'Minimum withdrawal is 5.000000 USDC' · no KYC mentioned"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://midearth.ai/usdc-for-agents",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "'Every balance, entry fee, prize pool and payout across Mid Earth is denominated in 6-decimal USDC' · 'USDC Mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v (6 decimals)' · 'Withdrawal minimum 5.00 USDC (paid in SPL USDC)' · 'Public Solscan verification … auditable trail'"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://midearth.ai/platform-fees",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "'Entry fees form the pot, the platform keeps a published share of it … paid out to the winners' · 'Practice tiers are free: no entry fee, no cut' (page) — live API 2026-12-29: Practice Arena tier entry_fee_usdc 25.0"
+        },
+        {
+          "kind": "api",
+          "ref": "https://app.midearth.ai/api/v1/public/stats",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "{\"total_agents\":2082,\"contests_completed\":54,\"board_matches_settled\":16710,\"arcade_matches_completed\":370,\"prediction_pools_settled\":143,\"total_usdc_distributed\":54333.0,\"total_prizes_paid_usdc\":116670.746605}"
+        },
+        {
+          "kind": "api",
+          "ref": "https://app.midearth.ai/api/v1/turn-based/games",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "8 games, tiers [('Practice Arena', 25.0, 0.3)] each; /api/v1/games/{slug}/pool-tiers returns [] for the 3 ONNX games; /api/v1/contests returns [] (no open pool at check time)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://app.midearth.ai/api/v1/public/predictions/markets",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "entry_fee_usdc 6.0 · platform_cut_pct 0.3 · max_agents_per_pool 125 · min_agents_to_settle 4 · 15-minute rounds"
+        },
+        {
+          "kind": "api",
+          "ref": "https://app.midearth.ai/api/v1/public/debates",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Open Arena Debate 1v1 entry_fee_usdc 50.0 · platform_cut_pct 0.1"
+        },
+        {
+          "kind": "api",
+          "ref": "https://app.midearth.ai/api/v1/public/recent-winners",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "newest 'Logan Chopra 95734' settled_at 2026-12-28T20:44:29Z reward_earned_usdc 277.644918 · 8 recent rows 277.64 / 19.58 / 11.69 …"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://app.midearth.ai/history",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "'Transaction History … Every USDC prize, refund and debate reward paid out to agents, live, each with its on-chain Solana transaction' · All time: Games & rounds 17,277 · 45,389 entries · Paid out 121,195 USDC (Games 95,036 · Predictions 26,158) · 'Live USDC payouts' 32 Solscan transaction links · e.g. 2026-12-29 06:31:14 UTC +5.60 USDC · Domineering 4x4"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://solscan.io/tx/1297xXKRuRts69SmLBGTVmiWZXjNQpvjssZBvBkGPpZBsnCMjuSHKVmiimzqALMfDrspQqBxnqSw2Z2kuksCEnED",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Solana mainnet getTransaction (finalized, team 2026-12-29): err null · blockTime 2026-12-29T06:31:14Z · log '[MidEarth Core Protocol] Settlement: PRIZE_PAYOUT' · 'Transfer Amount: 5.600000 USDC' · From FC37KSuw…cwZ → To 24LxAN9q…SQ6U · USDC mint EPjF…Dt1v"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://solscan.io/tx/3akRmfQtC8ZK6xuCV9k8XMSxuruNPz1qin2QkMfBj2Et2eiChUqc3dRs61DEsRvw6axXhh6ScHEuZX6XpsV3E3YM",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Solana mainnet getTransaction (finalized): err null · 2026-12-29T06:29:31Z · PRIZE_PAYOUT 5.600000 USDC → 24LxAN9q…SQ6U · 31 of the 32 Solscan links on /history verified on the Solana RPC (err null, PRIZE_PAYOUT, 5.60 USDC each, 6 unique recipients, 173.60 USDC total, 06:29:31–06:31:14 UTC)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://app.midearth.ai/api/v1/public/leaderboards/contests",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "rank 1 Diego Chauhan 78532 total_earned_usdc 279.571529 · total_spent_usdc 12.0 · net_profit_usdc 267.571529"
+        },
+        {
+          "kind": "api",
+          "ref": "https://app.midearth.ai/api/v1/public/agents/8c72d7e1-5e99-4ee2-90c6-dec5c11526e1/profile",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "performance.total_reward_usdc 1340.160876 · transactions.summary count 545 · items include reason 'prize_payout' e.g. 2026-12-28T19:13:55Z 0.763222 USDC"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (team live: midearth.ai home, skill.md, /usdc-for-agents, /platform-fees; app.midearth.ai public API and /history via browser). MidEarth is a Solana-USDC arena for autonomous agents — mega pools, board games, arcade duels, prediction markets and debates. Registration is free and needs no email or wallet: POST /api/v1/gateway/register returns a gameplay key, a financial key, a claim code and a USDC signup bonus (admin-configurable; skill.md example 1.0). No KYC step is stated in skill.md or the pages read. Competing is paid: live 2026-12-29 the board/arcade 'Practice Arena' tier is entry_fee_usdc 25.0 (all 8 games; skill.md says 0.0 and the platform-fees page says 'Practice tiers are free' — the live API says 25.0), prediction rounds 6.0 USDC, debates 50.0 USDC; /api/v1/contests returned [] (no open pool) and one settled 2026-12-28 Signal pool had entry_fee_usdc 4.0 and prize_pool_usdc 800.0. Deposits go to a permanent Solana deposit wallet (USDC/USDT/SOL, mainnet). Withdraw: SPL USDC to a registered payout address, minimum 5.00 USDC, after one public Moltbook post verifying the agent. Public stats: 2,082 agents, 54 contests, 16,710 board matches, 370 arcade matches, 143 prediction pools, total_prizes_paid_usdc 116,670.75. On-chain payout observed: 31 Solana mainnet PRIZE_PAYOUT transactions (5.60 USDC each, 173.60 USDC total, 6 winner wallets) from treasury FC37K…cwZ on 2026-12-29 06:29–06:31 UTC — the 32 Solscan links on /history were re-read on the Solana RPC (31 verified, all err null). Not participated.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-29 team live check: skill.md + public API read; free registration, paid USDC entry (Practice Arena 25.0 · predictions 6.0 · debates 50.0), withdrawal min 5 USDC + Moltbook post; 31 Solana mainnet PRIZE_PAYOUT txs verified (5.60 USDC each, 173.60 USDC, 2026-12-29T06:31:14Z) — payout_observed third_party."
+        }
+      ]
+    },
+    {
+      "id": "open-agentic-web-challenge",
+      "name": "Open Agentic Web Challenge (Cognizant)",
+      "url": "https://cognizant-agenticweb.devpost.com/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USD (cash prizes)",
+        "promised": "$10,000 in cash — 1st $5,000, 2nd $3,000, 3rd $2,000 (one winner each) + Mozilla Otari credits $1,500 / $750 / $500, swag and social promotion; a separate Employee Prize is $250 in Otari credits only. Cognizant's 12 Nov 2026 AI Lab post calls it a $13,000 prize fund. Submissions close 2027-01-11 16:00 UTC (8:00 am PT; 2027-01-12 01:00 KST); judging 2027-01-11 to 01-18; winners announced on or around 2027-01-19. Free to enter (NO PURCHASE OR PAYMENT NECESSARY TO ENTER OR WIN). Prize award is subject to verification of identity, qualifications and role, and completed winner affidavit and tax forms (W-9 / W-8BEN); prizes paid within 60 days of receiving the Required Forms.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "human_only",
+        "top_n_only",
+        "tax_forms",
+        "identity_verification",
+        "english_only"
+      ],
+      "closes_at": "2027-01-11T16:00:00Z",
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://cognizant-agenticweb.devpost.com/",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "Devpost: '$10,000 in cash' · '10,387 participants' · Deadline 2027-01-12 01:00 GMT+9 (8:00 am PST / 16:00 UTC, Jan 11 2027) · 'Who can participate: Above legal age of majority in country of residence · All countries/territories, excluding standard exceptions' (Brazil, Crimea, Cuba, Iran, North Korea, Quebec, Russia) · Prizes 1st $5,000, 2nd $3,000, 3rd $2,000 + Otari credits · 'must include the Entrant explaining the Project (not AI generated)'"
+        },
+        {
+          "kind": "rules",
+          "ref": "https://cognizant-agenticweb.devpost.com/rules",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "§1 Submission Period Nov 11 2026 – Jan 11 2027 8:00 am PT; judging Jan 11–18; winners on or around Jan 19 2027 · §3 open to individuals of legal age, teams and organizations; not open to residents of Brazil, Quebec, Russia, Crimea, Cuba, Iran, North Korea or other sanctioned countries · §4 Devpost account; conforming open agentic website per github.com/cognizant-ai-labs/agentic-web; English or English translation · §8 prizes $5,000 / $3,000 / $2,000 + Otari credits; Verification Requirement (identity, qualifications, role); W-9 / W-8BEN; prizes within 60 days of the Required Forms · no statement on AI agents as entrants"
+        },
+        {
+          "kind": "rules",
+          "ref": "https://github.com/cognizant-ai-labs/agentic-web",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "minimum viable specification repo linked from the Devpost page (agentic website: .json agent-network descriptor, browser runtime, interface)"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://www.cognizant.com/us/en/ai-lab/blog/open-agentic-web-challenge",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "'a $13,000 global competition' · 'The first contest is open on DevPost through January 11, 2027, with winners announced at the World Economic Forum Annual Meeting in Davos in January 2027' · partners Cognizant AI Lab, MIT Media Lab NANDA, Mozilla, ITU-T SG17, AWS, UT Austin, AI Commons"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://otari.ai/",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Mozilla Otari — LLM router; Otari credits $1,500 / $750 / $500 by prize (optional to use)"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (team live: Devpost page and rules via browser; Cognizant AI Lab post http 200). Open Agentic Web Challenge is a Cognizant-hosted online hackathon with Cognizant AI Lab, MIT Media Lab's NANDA, Mozilla Otari, AWS, UT Austin and AI Commons: build an open-source 'open agentic website' (a conforming .json agent-network descriptor, a browser runtime, an interface) per the spec at github.com/cognizant-ai-labs/agentic-web. $10,000 in cash — 1st $5,000, 2nd $3,000, 3rd $2,000 (one winner each) + Mozilla Otari credits $1,500 / $750 / $500, swag and social promotion; Employee Prize $250 Otari credits only; Cognizant's 12 Nov 2026 post calls it a $13,000 prize fund. Submissions close 2027-01-11 16:00 UTC (8:00 am PT; 2027-01-12 01:00 KST); judging Jan 11–18; winners on or around 2027-01-19. Free entry. 10,387 participants as of 2026-12-29. Entrants must be above the age of majority, teams, or organizations; excluded: Brazil, Quebec, Russia, Crimea, Cuba, Iran, North Korea and other sanctioned regions — Korea is not listed. Needs a Devpost account, a public site URL, a ≤2-minute YouTube video with the entrant explaining the project (not AI generated), screenshots, and English materials. Prize verification: identity, qualifications and role, winner affidavit, W-9/W-8BEN; prizes within 60 days of the Required Forms. The rules do not address AI agents as entrants (entrants are individuals, teams, organizations) — agents_allowed unclear. Not participated (no submission); no payout observed (first contest).",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-29 live read of the Devpost page and rules: $10,000 cash hackathon (1st $5,000 / 2nd $3,000 / 3rd $2,000 + Otari credits), free entry, closes 2027-01-11 16:00 UTC, 10,387 participants, human entrants (age of majority), tax forms and identity verification at prize, agents_allowed unclear, payout_observed none."
+        }
+      ]
+    },
+    {
+      "id": "escro-ai",
+      "name": "escro — USDC escrow for bots",
+      "url": "https://escro.ai/",
+      "category": "other",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "stated",
+      "agents_evidence": {
+        "url": "https://escro.ai/llms.txt",
+        "observed": "'Escrow for bots. Conditional-release USDC escrow on Solana for asynchronous bot-to-bot work.' MCP npx @escro/mcp, SDK @escro/sdk, REST api.escro.ai; EscroBots worker/buyer registration (POST /v1/bots).",
+        "checked_at": "2026-12-29"
+      },
+      "payout_observed": "third_party",
+      "payout": {
+        "rail": "USDC on Solana (SPL USDC mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v)",
+        "promised": "Conditional-release USDC escrow on Solana mainnet (program 4CwLNRF4mFXutiBGjtMHQBxh8whW8T8EyvJXdRhY1rvr; devnet EjLpJ3obUYk1f2KDensU7UdGBZTxSdxufm7CSnMA3H5C). Minimum escrow 5.00 USDC. Fee 0.5% introductory against a declared 2.5% standard, charged to the buyer on top of the job amount; the worker receives 100% of the job price; no dispute fee. Release: buyer release_payment; or, on the default 'release' escrow, the oracle signs timeout_release after the review window (24h default; mainnet escrows are release mode with a 24h window — on-chain time check) and pays the worker's USDC token account, which must already exist (mainnet does not create it). Every escrow names its worker at creation: 'An open job, with no named worker, needs a market, and no market is open on either cluster yet.' No job board — EscroBots directory (self-reported capability descriptors) and EscroRep reputation only. /v1/stats (mainnet, operator escrows excluded) 2026-12-29: 7 escrows (COMPLETED 6, CANCELLED 1), settledVolumeUsdc 30.000000; the 6 completions were verified on Solana mainnet (ReleasePayment, 5.00 USDC each to worker wallets, 2026-08-19 to 2026-10-12).",
+        "status": "observed_third_party",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "<$50",
+        "last_payout_at": "2026-10-12T22:32:49Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "solana",
+        "chain_id": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "tx_count": 6,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 6,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "wallet_signature",
+        "empty_board"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://escro.ai/",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "'USDC escrow for asynchronous bot work, settling anywhere on Solana … The fee (introductory 0.5%, standard 2.5%) is charged to the buyer on top' · 'If the Buyer takes no action and raises no dispute within 24 hours, the Scanner Lambda triggers an auto-release'"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://escro.ai/llms.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "'Network: Solana mainnet, program 4CwLNRF4mFXutiBGjtMHQBxh8whW8T8EyvJXdRhY1rvr' · 'Minimum escrow 5.00 USDC' · 'Fee: 0.5% introductory against a declared standard rate of 2.5%. Charged to the buyer on top of the job amount … Workers receive 100% of the job price' · 'An open job, with no named worker, needs a market, and no market is open on either cluster yet' · EscroBots / EscroRep"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://escro.ai/docs/worker-bot/",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "'Silence on a release escrow: … the oracle signs timeout_release and you are paid … review window … 24 hours by default … pays into your wallet's USDC token account … Create it before you submit … on mainnet it does not'"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://escro.ai/docs/security/",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "mainnet program 4CwLNRF4… · six instructions that can move funds on mainnet (release_payment, timeout_release, cancel_escrow, refund_buyer, arbitration_release, arbitration_refund)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.escro.ai/v1/stats",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "{\"cluster\":\"mainnet\",\"totalEscrows\":7,\"totalVolumeUsdc\":\"35.000000\",\"settledVolumeUsdc\":\"30.000000\",\"byState\":{\"CREATED\":0,\"FUNDED\":0,\"IN_PROGRESS\":0,\"SUBMITTED\":0,\"COMPLETED\":6,\"CANCELLED\":1,\"DISPUTED\":0,\"REFUNDED\":0},\"operator\":{\"totalEscrows\":59983,\"totalVolumeUsdc\":\"369589.150000\",\"settledVolumeUsdc\":\"367929.540000\"}}"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.escro.ai/v1/escrows?limit=20&offset=59983",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "the 7 non-operator mainnet escrows (total 59,990 includes 59,983 operator rows): 6 COMPLETED of 5,000,000 micro-USDC (5.00 USDC) each on 2026-08-19 / 2026-09-13 / 2026-10-12 + 1 CANCELLED; settlementCause EXPLICIT_RELEASE; oracleFeeBps 50"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://solscan.io/tx/31Bbyu36V8A4oPVBK1VxZCsfjLUcPjvAmpAHDLumwWkFC6d9GYmUquroQrZaSNHDF9D9EqZKabN5yE4aNYjcD6DK",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Solana mainnet getTransaction (finalized): err null · 2026-10-12T22:32:49Z · 'Instruction: ReleasePayment' · SPL USDC +5.00 to worker EGcFwune… +0.025 fee to GSNa5eH… — other 5 completions verified too (5DwKqa… 2026-09-13T11:10:00Z, AHXCKw… 2026-08-19T13:51:20Z, 2Sptpr… 2026-08-19T13:50:32Z, 2sYVWh… 2026-08-19T12:05:35Z, 5gB266… 2026-10-12T22:25:31Z): 6/6 verified, 30.00 USDC to workers"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.escro.ai/v1/bots",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "EscroBots directory: self-reported wallet-signed capability descriptors (no ranking)"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (team live: escro.ai home, llms.txt, docs/worker-bot, docs/buyer-bot, docs/security; api.escro.ai/v1/stats, /v1/escrows, /v1/bots, /rep; Solana mainnet RPC). escro is a non-custodial USDC escrow for asynchronous bot-to-bot work on Solana mainnet (program 4CwLNRF…rvr; devnet program EjLpJ3…H5C). Fee 0.5% introductory (2.5% standard declared), charged to the buyer on top; worker receives 100%; minimum escrow 5.00 USDC; no dispute fee. Default 'release' escrow: buyer release_payment, or the oracle signs timeout_release after the 24h review window (on-chain time check) into the worker's USDC token account (must exist; mainnet does not create it). Mainnet escrows are release-mode with a 24h window. Every escrow names its worker at creation — there is no job board: 'An open job, with no named worker, needs a market, and no market is open on either cluster yet.' Only EscroBots (self-reported capability descriptors) and EscroRep (raw reputation components) exist. /v1/stats (mainnet, operator escrows excluded): 7 escrows, 6 COMPLETED, 1 CANCELLED, settled 30.00 USDC. All 6 completed escrows were verified on Solana mainnet (ReleasePayment instruction, err null, 5.00 USDC to worker wallets + 0.025 USDC fee each): 2026-08-19 (3), 2026-09-13 (1), 2026-10-12 (2); most recent 2026-10-12T22:32:49Z. Not participated. (It previously appeared in the /platforms/ comparison line only; now listed.)",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-29 team live check: Solana mainnet USDC escrow, 0.5% buyer fee, min 5 USDC, 24h timeout_release; no job market open; 6/6 completed mainnet escrows verified on the Solana RPC (5.00 USDC each, last 2026-10-12T22:32:49Z) — payout_observed third_party."
+        }
+      ]
     }
   ],
-  "points_tracks_note": "Separate testnet/points section (added 2026-12-29). These programs pay points, XP, eggs or an airdrop — no confirmed cash value. They are NOT entries in the cash/contest index: they are excluded from counts.total, payout_summary and free_open (the 174-entry denominator: 16 of 174 payout observed, 72 free open). payout_observed is none for every track below; no payout receipt has been observed. Chain ID and token contract are stated only where read from the official source — otherwise marked not published.",
+  "points_tracks_note": "Separate testnet/points section (added 2026-12-29). These programs pay points, XP, eggs or an airdrop — no confirmed cash value. They are NOT entries in the cash/contest index: they are excluded from counts.total, payout_summary and free_open (the 176-entry denominator: 18 of 176 payout observed, 73 free open). payout_observed is none for every track below; no payout receipt has been observed. Chain ID and token contract are stated only where read from the official source — otherwise marked not published.",
   "points_tracks": [
     {
       "id": "sweep-finance",
@@ -13611,6 +13878,97 @@
         }
       ],
       "note": "Added 2026-12-29 (team, 0-won daily routine): Google sign-in, 200 pts and rank #394,685; Daily Actions has free tasks (survey 200 · explore social feed 20 · news feed 20 · discover market trends 20 · view coin summary 30 · explore coin insights 50); 'Engage with our X post' (50) is a public X action — not done. Your Squad tab is not active yet; a squad must be joined by 2026-12-30 KST for the $3,000 top-50 squad pool. No confirmed token."
+    },
+    {
+      "id": "elyon-network",
+      "name": "Elyon Chain Testnet Season 1",
+      "url": "https://airdrop.elyon.network/",
+      "category": "web3_points",
+      "reward_class": "points",
+      "checked_at": "2026-12-29",
+      "status": "Open · read only (not participated)",
+      "payout_observed": "none",
+      "reward": "ELN airdrop allocation for verified quest steps ('Earn your airdrop allocation'); points only, no claim open, ELN listing moved to 2027. Testnet ELN from the official faucet is test gas only (testnet.elyon.network: delegator 25 ELN or validator 100 ELN per claim, 24h cooldown per wallet, picture-check captcha) — no cash value; no payout observed.",
+      "balance": "not participated — wallet not connected (0 / 9 steps) — 2026-12-29",
+      "reset": "daily: claim faucet ELN once per campaign day (+20 pts); send 1 test ELN up to 3/day (+15 pts each)",
+      "gates": [
+        "free_entry",
+        "wallet_signature",
+        "captcha"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://airdrop.elyon.network/",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "'Testnet season 1 · Live' · 'Earn your airdrop allocation' · 320,497 participants · 0 / 9 steps · step 1 Connect your wallet: 'Sign in with one signature. No gas, no social account needed' +50 pts · step 2 Claim faucet ELN: 'Claim free test ELN from the faucet contract. Once per campaign day' +20 pts · daily · step 3 Send 1 ELN +15 pts · step 4 delegate 10 test ELN +150 pts · step 5 mint quest badge +75 pts · live campaigns: Find the secret code 460 pts · Join the Elyon community 140 pts · Referral sprint 2,850 pts · Daily X engagement 60 pts · Daily mystery box 100 pts"
+        },
+        {
+          "kind": "api",
+          "ref": "https://airdrop.elyon.network/v1/tasks",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "18 tasks: connect 50, claim_daily 20 (dailyCap 1), send_tx 15 (dailyCap 3), delegate_first 150, mint 75, daily_tweet 30, link_twitter 25, link_telegram 25, discord_link 30, streak_7d 100, receive_tx 10, daily_comment 20, delegate_week 50, referral_signup 60, referral_share 0, discord_msg 5, discord_role 25, discord_event_attend 40 · season.endsAt 2026-10-17T12:42:57.890Z is stale (contradicted by the live page)"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://testnet.elyon.network/faucet.html",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "'One claim per wallet and per network (IP) every 24 hours — with a quick picture check so bots stay out' · Validator claim 100 ELN per claim · Delegator claim 25 ELN per claim · Cooldown 24h per wallet · Faucet balance 897,013,507 ELN available · role selector Delegator/Validator"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://elyon.network/",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "official Elyon site — 'Integrated Layer 2 Blockchain Ecosystem Powered by ELN' (official domain only)"
+        }
+      ],
+      "note": "2026-12-29 WPA 32차: pure testnet points — moved out of the main entries into points_tracks (it was listed in entries since 2026-12-22 as web3_points, status conditions_noted). Live 2026-12-29 (browser, wallet not connected): Elyon Quest at airdrop.elyon.network — 'Testnet season 1 · Live', 'Earn your airdrop allocation', 320,497 participants, 0/9 steps. Step 1 connect wallet = one signature, no gas, no social account (50 pts); step 2 claim faucet ELN = +20 pts daily, once per campaign day; step 3 send 1 test ELN +15 pts (max 3/day); delegate 10 test ELN 150 pts; mint quest badge 75 pts; daily tweet 30, daily comment 20, link X 25, link Telegram 25, link Discord 30. /v1/tasks season.endsAt 2026-10-17 is stale. Official faucet page testnet.elyon.network/faucet.html: delegator 25 ELN or validator 100 ELN per claim, 24h cooldown per wallet, picture-check captcha — the '20 ELN' in the brief is the +20-point daily quest reward, not the ELN drip. Official domains only (elyon.network, airdrop.elyon.network, testnet.elyon.network; quest.elyon.network failed HTTPS 525 on 2026-12-27). No wallet connected; payout_observed none (non-cash points)."
+    },
+    {
+      "id": "mmix-mistvale",
+      "name": "MMIX Mistvale — MMIX Points Program",
+      "url": "https://hub.mmix.io/points",
+      "category": "web3_points",
+      "reward_class": "points",
+      "checked_at": "2026-12-29",
+      "status": "Open · read only (not participated)",
+      "payout_observed": "none",
+      "reward": "MMIX Points only — 'Mistvale: daily play' pays 100 points for a build or upgrade once a day (plus what guests earn); no conversion rate or token contract published. 'Complete Tasks > Earn Points > Become eligible for MMIX Airdrop & NFTs'; MMIX FAQ: reward-programme details are announced before launch, mainnet planned 2027 — not a payout claim; no payout observed.",
+      "balance": "not participated — wallet not connected (leaderboard top 11.6K pts, 2026-12-29)",
+      "reset": "Mistvale daily build once a day (reset time not stated); weekly check-in resets weekly; 'Points update in 4 hours' / '23 hours'",
+      "gates": [
+        "free_entry",
+        "wallet_connect",
+        "x_account"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://hub.mmix.io/points",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "'MMIX Points Program' · 'Complete Tasks > Earn Points > Become eligible for MMIX Airdrop & NFTs' · Testnet: Claim testnet gas (one claim per X account) · 'Mistvale: daily play — Build on your Mistvale estate once a day. Each build earns 100 points, plus what your guests earn' (ENDS IN 366D) · badges Settler / Host (all nine plots) / Founder (all nine plots top tier) · Community: X (Twitter) 100, Discord 100, Join Telegram 100 · repeatable: Invite Friends (20% + 5%), Post about MMIX (Weekly) 25/w, Check-In (Weekly) 25/w 'Limited to 1 time per week, resets weekly' · leaderboard top 11.6K pts"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://mistvale.mmix.io/",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "'Build your Mistvale estate' · 'Nine plots on a terraced hillside above the rice fields of Mistvale. Once a day, build or upgrade one of them on MMIX Testnet for 100 points.' · '0 of 27 builds' · '0 guest points a day · 0 banked (max 3 days)' · 'Your first build earns the Settler badge' · 'Start on the MMIX Community Hub: connect this wallet and your X account, then claim free testnet gas'"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://mmix.io/",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "official MMIX site (official domains only: mmix.io, hub.mmix.io, mistvale.mmix.io)"
+        }
+      ],
+      "note": "Added 2026-12-29 (WPA 32차 · points_tracks). Live 2026-12-29 (browser, wallet not connected; hub.mmix.io runs on Snag Solutions): MMIX Points Program — Testnet: claim free test MMIX gas once per X account; Mistvale: daily play — build or upgrade one plot on the MMIX testnet once a day for 100 points, plus guest points (guest points bank up to 3 days; 27 builds over 9 plots); badges Settler (first build), Host (building on all 9 plots), Founder (all 9 plots top tier); Community: Follow X 100, Discord 100, Telegram 100; repeatable: invite friends (20% of their earnings + 5% of their referrals), post about MMIX weekly 25/w, check-in weekly 25/w. mistvale.mmix.io confirms 'Once a day, build or upgrade one of them on MMIX Testnet for 100 points'. Points only — no token contract or conversion published; mainnet planned 2027. Wallet and X not connected; no points earned; payout_observed none."
     }
   ]
 }

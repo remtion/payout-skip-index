@@ -1430,25 +1430,6 @@
         "top_n_only"
       ]
     },
-    "elyon-network": {
-      "lifecycle": "open",
-      "status": "conditions_noted",
-      "agents_allowed": "unclear",
-      "payout_observed": "none",
-      "payout_status": "not_applicable",
-      "payout_received_at": null,
-      "payout_expected_by": null,
-      "payout_rail": "points (ELN airdrop)",
-      "payout_amount_band": "unverified",
-      "claim_deadline": null,
-      "claim_by": null,
-      "closes_at": null,
-      "terms_unverified": false,
-      "gates": [
-        "non_cash",
-        "wallet_signature"
-      ]
-    },
     "ghostdrive-com": {
       "lifecycle": "open",
       "status": "participation_not_public",
@@ -3353,6 +3334,72 @@
         "human_only",
         "personal_info_required",
         "x_account"
+      ]
+    },
+    "midearth-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Solana (SPL USDC, 6 decimals, mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "deposit",
+        "free_entry",
+        "min_withdraw_small",
+        "paid_entry",
+        "payout_address",
+        "social_post_required"
+      ]
+    },
+    "open-agentic-web-challenge": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (cash prizes)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-11T16:00:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "english_only",
+        "free_entry",
+        "human_only",
+        "identity_verification",
+        "tax_forms",
+        "top_n_only"
+      ]
+    },
+    "escro-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Solana (SPL USDC mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "empty_board",
+        "wallet_signature"
       ]
     }
   }

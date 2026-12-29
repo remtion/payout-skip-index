@@ -2,8 +2,44 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-29T04:19:34Z",
+  "generated_at": "2026-12-29T07:37:36Z",
   "events": [
+    {
+      "id": "e6a2aa7386d3",
+      "at": "2026-12-29",
+      "entry": "elyon-network",
+      "kind": "delisted",
+      "from": "conditions_noted",
+      "to": null,
+      "cause": "site_change"
+    },
+    {
+      "id": "a190651033a4",
+      "at": "2026-12-29",
+      "entry": "escro-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "a2aa64d0ab1f",
+      "at": "2026-12-29",
+      "entry": "open-agentic-web-challenge",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "2ee67a7d47f9",
+      "at": "2026-12-29",
+      "entry": "midearth-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
     {
       "id": "9b1262a7f043",
       "at": "2026-12-29",
