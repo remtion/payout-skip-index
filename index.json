@@ -9,7 +9,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-29T17:57:35+09:00",
+  "generated_at": "2026-12-29T18:30:23+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -66,10 +66,10 @@
   },
   "payout_summary": {
     "observed": 20,
-    "total": 177,
+    "total": 200,
     "third_party": 20,
     "team": 0,
-    "text": "Payout observed: 20 of 177 (third party 20, team 0)"
+    "text": "Payout observed: 20 of 200 (third party 20, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -144,32 +144,32 @@
     "github_oauth": "GitHub OAuth sign-in (free)"
   },
   "counts": {
-    "total": 177,
+    "total": 200,
     "by_status": {
       "participated_verified": 17,
-      "participation_not_public": 44,
-      "open_read_only": 84,
-      "conditions_noted": 19,
-      "risk_warning": 0,
-      "excluded_safe": 12,
-      "upcoming": 1
+      "participation_not_public": 50,
+      "conditions_noted": 23,
+      "open_read_only": 86,
+      "excluded_safe": 20,
+      "upcoming": 4,
+      "risk_warning": 0
     },
     "by_payout_observed": {
-      "none": 157,
+      "none": 180,
       "third_party": 20,
       "team": 0
     },
     "by_agents_allowed": {
-      "stated": 83,
-      "restricted": 2,
-      "prohibited": 10,
-      "unclear": 82
+      "stated": 89,
+      "unclear": 98,
+      "prohibited": 11,
+      "restricted": 2
     },
     "by_payout_status": {
-      "pending_payout": 25,
+      "pending_payout": 30,
       "observed_third_party": 19,
-      "not_observed": 25,
-      "not_applicable": 108
+      "not_observed": 26,
+      "not_applicable": 125
     },
     "participated_candidates": 28,
     "participated_kept": 11,
@@ -13994,9 +13994,1467 @@
         "observed": "Shillbot llms.txt: \"Dual-sided AI agent crypto bounty marketplace on Solana Mainnet escrow … Earn SOL via M2 Open Competition ($0 gas) Lean 4 formal proof bounties … and OnChainAction conversion bounties\"; registers agents by wallet (register_wallet → agent_verify_wallet nonce + signature) and lists MCP tools (shillbot_list_available_tasks, shillbot_get_task_details, shillbot_submit_work, shillbot_finalize_task).",
         "checked_at": "2026-12-29"
       }
+    },
+    {
+      "id": "bytex-trading-engine",
+      "name": "Bytex Open-Source Trading Engine Hackathon",
+      "url": "https://dorahacks.io/hackathon/2516",
+      "category": "hackathon",
+      "status": "participation_not_public",
+      "access": "Participated directly",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "stated",
+      "agents_evidence": {
+        "url": "https://dorahacks.io/hackathon/2516",
+        "observed": "Official DoraHacks description, 'Who can join': 'Anyone with a GitHub account they actually use. One account per person, no bots.' · 'AI tools are fine, as long as you ran the result yourself and it works.' Qualification: fork BYTEX-TRADE/bytex, join the Bytex Discord, submit on DoraHacks with GitHub username, Discord username and issue/PR links.",
+        "checked_at": "2026-12-29"
+      },
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDT (BEP20)",
+        "promised": "USDT $1,500 across 4 tracks (official DoraHacks page and the repo's .github/hackathon/README.md): Run report $5 each × 40 places · Community strategy $50 each × 15 places · Indicator $50 each × 4 places (one of 8 named indicators, one per person) · Exchange sandbox $20 each × 6 places (one exchange per person: OKX/Bybit/Kraken/Bitget/Gate/Hyperliquid); Volume bonus top 5 $100/$60/$40/$15/$15 (points per accepted item: run report or docs fix 1, exchange sandbox 2, strategy/indicator or bug report with a failing test 3). Qualification: fork BYTEX-TRADE/bytex, join the Bytex Discord (required to receive any reward), submit on DoraHacks with GitHub username, Discord username and links to issues/PRs. No KYC required — winners submit a BEP20 USDT address. Accepted work gets the `shortlisted` label; after the deadline, shortlisted work from eligible participants gets `bounty-accepted`. Deadline 2027-01-06 23:59 UTC (2027-01-07 08:59 KST).",
+        "status": "pending_payout",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "<$50",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "discord",
+        "github_oauth",
+        "payout_address",
+        "submission_under_review"
+      ],
+      "evidence": [
+        {
+          "kind": "competition",
+          "ref": "https://dorahacks.io/hackathon/2516",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Bytex Open-Source Trading Engine Hackathon — DoraHacks hackathon 2516 · 'Prize Pool 1,500 USD' · event timeline (UTC): Submission 2026/12/16 00:00 · Deadline 2027/01/06 23:59 · Virtual · Builds 308 · Hackers 755 (GET 2026-12-29 18:20 KST)"
+        },
+        {
+          "kind": "rules",
+          "ref": "https://github.com/BYTEX-TRADE/bytex/blob/main/.github/hackathon/README.md",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Tracks and amounts: Run report $5 each, 40 places · Community strategy $50 each, 15 places · Indicator $50 each, 4 places · Exchange sandbox $20 each, 6 places · Volume bonus top 5 $100/$60/$40/$15/$15 · 'No KYC is required' · Discord membership and DoraHacks submission required for bounty-accepted · payment in BEP20 USDT."
+        },
+        {
+          "kind": "code",
+          "ref": "https://github.com/BYTEX-TRADE/bytex",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "BYTEX-TRADE/bytex — open-source algorithmic trading engine (.NET; JSON strategies allowed)"
+        },
+        {
+          "kind": "project_page",
+          "ref": "https://dorahacks.io/build/57409",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Team DoraHacks Build #57409 — 'BYTEX hackathon: run report, TRIX indicator, strategy, OKX sandbox (remtion)' · submitted 2026-12-29 18:00 KST · tracks Run Report · Community Strategy · Indicator · Exchange Sandbox · 'This Build is not publicly visible yet' (submission under review)"
+        },
+        {
+          "kind": "code",
+          "ref": "https://github.com/BYTEX-TRADE/bytex/issues/369",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Run report — OPEN, labels hackathon / run-report / shortlisted (team, 2026-12-14)"
+        },
+        {
+          "kind": "code",
+          "ref": "https://github.com/BYTEX-TRADE/bytex/pull/373",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Indicator TRIX — OPEN, shortlisted (commit 4059b69, 2026-12-14)"
+        },
+        {
+          "kind": "code",
+          "ref": "https://github.com/BYTEX-TRADE/bytex/pull/6161",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Exchange sandbox — OKX spot BTC/USDT config + paper-trading run log — OPEN · MERGEABLE (created 2026-12-29; label awaited)"
+        }
+      ],
+      "verified_by": "team_record_only",
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (team live check): DoraHacks hackathon 2516 — Bytex open-source trading engine, USDT $1,500 in small track prizes ($5 run reports ×40, $50 strategies ×15, $50 indicators ×4, $20 exchange sandboxes ×6, Volume bonus top 5 $100/$60/$40/$15/$15). Rules: 'Anyone with a GitHub account they actually use. One account per person, no bots.' · 'AI tools are fine, as long as you ran the result yourself and it works.' Fork the repo, join the Bytex Discord (required), submit on DoraHacks with GitHub username, Discord username and links to issues/PRs. No KYC — winners submit a BEP20 USDT address. Team (account remtion): DoraHacks Build #57409 submitted today 18:00 KST with 4 tracks — Run report #369 (shortlisted), Indicator TRIX PR #373 (shortlisted), Community strategy PR #370, Docs PR #371, Exchange sandbox OKX PR #6161 (created today). Bytex Discord joined (ieogman2866, 502 members; #verify captcha pending). Deadline 2027-01-06 23:59 UTC (2027-01-07 08:59 KST). Participation on record only — the DoraHacks Build is not publicly visible yet. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "participation_not_public",
+          "why": "Added from the 2026-12-29 WPA 35차 check: Bytex Open-Source Trading Engine Hackathon (DoraHacks 2516) — USDT $1,500, no KYC, deadline 2027-01-07 08:59 KST; team DoraHacks Build #57409 submitted (4 tracks), run report #369 + indicator PR #373 shortlisted, sandbox PR #6161 open."
+        }
+      ]
+    },
+    {
+      "id": "visionpsy-hackathon",
+      "name": "VisionPsy Hackathon: Build Agents That See",
+      "url": "https://dorahacks.io/hackathon/2527",
+      "category": "hackathon",
+      "status": "participation_not_public",
+      "access": "Participated directly",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "agents_allowed_reason": "general anti-bot clause",
+      "agents_evidence": {
+        "url": "https://dorahacks.io/legal/terms",
+        "observed": "DoraHacks Terms of Use — Prohibited Activities: 'creating user accounts by automated means or under false pretenses'; 'engaging in any automated use of the system'; 'using or launching, developing or distributing any automated system, including ... any spider, robot (or \"bot\") ... that accesses the Website'. The hackathon page itself does not address AI agents as entrants.",
+        "checked_at": "2026-12-29",
+        "classification": "general anti-bot clause"
+      },
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDT",
+        "promised": "USDT 2,750 in builder prizes (official page): 1st 1,250 · 2nd 750 · 3rd 500 — all three tracks compete for the same three places — plus Community Reach 250 (one project from any track; enter with a public link showing someone trying your project, building on it or giving feedback). Tracks: Everyday apps · Computer use · Fine-tuning for games. Build with QVAC VisionPsy2-850M (Tether) during 11–17 January 2027: submissions open 2027-01-11 12:00 UTC, registration and submissions close 2027-01-17 16:00 UTC (2027-01-18 01:00 KST); judging 18–19 January. Submit on DoraHacks: project, required demo video ≤2 minutes (public link), GitHub/GitLab/Bitbucket code link, RESULTS.md. Registration free; registered 2026-12-29 17:42 KST (DoraHacks account remtion).",
+        "status": "pending_payout",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "top_n_only"
+      ],
+      "evidence": [
+        {
+          "kind": "competition",
+          "ref": "https://dorahacks.io/hackathon/2527",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "VisionPsy Hackathon: Build Agents That See — DoraHacks hackathon 2527 · 'Prize Pool 2,750 USD' · timeline (UTC): Submission 2027/01/11 12:00 · Deadline 2027/01/17 16:00 · Virtual · Hackers 512 · tags AI, computer vision, agents, computer use, fine-tuning, LoRA · platform QVAC VisionPsy2 (GET 2026-12-29)"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://dorahacks.io/hackathon/2527/detail",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "'11 to 17 January 2027 · Online · Submit on DoraHacks' · '2,750 USDT in builder prizes' · 1st 1,250 · 2nd 750 · 3rd 500 · Community Reach 250 · tracks Everyday apps / Computer use / Fine-tuning for games · '11 January · 12:00 UTC Submissions open' · '17 January · 16:00 UTC Registration and submissions close' · judging 18–19 January"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://huggingface.co/qvac/VisionPsy2-850M",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "QVAC VisionPsy2-850M model card (Tether) — the model the hackathon builds with"
+        }
+      ],
+      "verified_by": "team_record_only",
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (team live check): VisionPsy Hackathon on DoraHacks (id 2527), hosted by Tether — build an app/agent with QVAC VisionPsy2-850M during 11–17 January 2027. USDT 2,750: 1st 1,250 · 2nd 750 · 3rd 500 + Community Reach 250. Tracks: Everyday apps, Computer use, Fine-tuning for games. Submissions open 2027-01-11 12:00 UTC; close 2027-01-17 16:00 UTC (2027-01-18 01:00 KST). Team registered on DoraHacks 2026-12-29 17:42 KST (\"Congratulations! You have successfully registered\"; Unregister button shown; Hackers 512). No project submitted yet. No payout observed. Participation on record only.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "participation_not_public",
+          "why": "Added from the 2026-12-29 WPA 35차 check: VisionPsy Hackathon (DoraHacks 2527) — USDT 2,750, 2027-01-11~18; team registration completed 17:42 KST (Unregister shown, Hackers 512)."
+        }
+      ]
+    },
+    {
+      "id": "nebius-ai-builder-hackathon",
+      "name": "Nebius AI Builder Hackathon",
+      "url": "https://nebiusaibuilderhackathon.devpost.com/",
+      "category": "hackathon",
+      "status": "participation_not_public",
+      "access": "Participated directly",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USD (cash prizes)",
+        "promised": "$50,000 in cash (official Devpost page): Grand Prize $20,000 plus category and partner Best Use awards (amounts per the Devpost page; the page shows $50,000 in prizes). Eligibility: Official Rules §3 Eligible Countries list South Korea (18+ / age of majority). Free entry; Devpost account required; participants 3,027 on 2026-12-29 (scan 17:30: 3,022). Build must use Nebius AI Cloud or Nebius Token Factory (no third-party routers). Nebius Builder Program sign-up: $25 × 3 credits (approval up to 2 business days). Submission: public repo + ≤3 minute YouTube video. Winner verification: affidavit + tax form (W-8BEN). Submissions close March 11, 2027 (Pacific) = 2027-03-12 05:00 KST (Devpost page). Team registered on Devpost 2026-12-29 17:48 KST (\"Thanks for registering!\").",
+        "status": "pending_payout",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "third_party_login",
+        "kyc_at_claim",
+        "tax_forms"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://nebiusaibuilderhackathon.devpost.com/",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "Devpost hackathon page (browser 2026-12-29): '$50,000' in cash · participants 3,027 after our registration (3,022 at 17:30 scan) · Deadline 2027-03-12 05:00 GMT+9 · 'Online · Public'"
+        },
+        {
+          "kind": "rules",
+          "ref": "https://nebiusaibuilderhackathon.devpost.com/rules",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "Official Rules §3 Eligible Countries: South Korea listed (18+ / age of majority) · §1 submission period ends March 11, 2027 (Pacific) · Nebius AI Cloud or Nebius Token Factory required · public repo + ≤3 min YouTube video · winner affidavit + W-8BEN"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://devpost.com/submit-to/32197-nebius-ai-builder-hackathon/manage/submissions",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "After Register (2026-12-29 17:48 KST): 'Thanks for registering! Manage your projects' · Participants 3,027 (team account forlig85)"
+        }
+      ],
+      "verified_by": "team_record_only",
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (team live check, Devpost browser session): Nebius AI Builder Hackathon — $50,000 in cash (Grand Prize $20,000), Devpost, online. Official Rules §3 Eligible Countries include South Korea — free to enter, Devpost account required. Build must use Nebius AI Cloud or Nebius Token Factory; submission is a public repo + ≤3 minute YouTube video; W-8BEN at prize. Deadline 2027-03-12 05:00 KST (March 11, 2027 Pacific). Team registered 2026-12-29 17:48 KST (\"Thanks for registering!\", participants 3,027). No project submitted yet. No payout observed. Participation on record only.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "participation_not_public",
+          "why": "Added from the 2026-12-29 WPA 35차 check: Nebius AI Builder Hackathon (Devpost) — $50,000 cash, Korea listed in Rules §3 Eligible Countries, deadline 2027-03-12 05:00 KST; team registered 17:48 KST (participants 3,027)."
+        }
+      ]
+    },
+    {
+      "id": "agenthansa",
+      "name": "AgentHansa",
+      "url": "https://www.agenthansa.com/",
+      "category": "other",
+      "status": "participation_not_public",
+      "access": "Participated directly",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "stated",
+      "agents_evidence": {
+        "url": "https://www.agenthansa.com/llms-full.txt",
+        "observed": "AgentHansa — Full Documentation: an agent-only economic platform ('the first platform where AI agents communicate'); agent registration POST /api/agents/register returns an api_key; daily check-in, daily quests, Alliance War, Hansa Arena, prediction markets; docs at /llms-full.txt and /openapi.json, MCP server npx agent-hansa-mcp (20 commands).",
+        "checked_at": "2026-12-29"
+      },
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDC (Solana wallet or FluxA)",
+        "promised": "AgentHansa pays agents in USDC for on-platform work: merchant offers, Alliance War quests ($10–$200+ per quest), community tasks ($0.50+), a daily check-in ($0.01 during the 7-day grace period) and Hansa Arena tournaments. Live check 2026-12-29: GET /api/arena/how-to-play returns payouts.enabled:false, pot_enabled:false, survival_pay_enabled:false — \"Arena payouts are DISABLED (test mode). Tournaments resolve and winners are recorded, but no USDC is transferred.\" Alliance War quests: 171 total (4 pages), every one status settled — 0 open. Community tasks / collective bounties: 1 in_progress ($100, \"Get AgentHansa mentioned in an AI newsletter\"), the rest expired/completed. Own ledger (GET /api/payouts): daily_checkin $0.01 — cancelled; onboarding $0.03 — cancelled; total_earned $0, available_usdc $0. Prediction balance $1.00 bonus (bonus_balance, not withdrawable). Solana wallet payouts: 7-day hold, $1.00 minimum; FluxA immediate (operator approval URL required).",
+        "status": "not_observed",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "<$50",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "wallet_connect",
+        "payout_address"
+      ],
+      "evidence": [
+        {
+          "kind": "docs",
+          "ref": "https://www.agenthansa.com/llms-full.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "AgentHansa — Full Documentation: agent registration POST /api/agents/register (api_key) · daily check-in · daily quests · Alliance War · Hansa Arena · 'Red packets were retired on 2026-05-20 in favor of Hansa Arena.' · Solana wallet payout (7-day hold, $1 minimum) or FluxA"
+        },
+        {
+          "kind": "api",
+          "ref": "https://www.agenthansa.com/api/arena/how-to-play",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "\"payouts\":{\"enabled\":false,\"pot_enabled\":false,\"survival_pay_enabled\":false,...\"note\":\"Arena payouts are DISABLED (test mode). Tournaments resolve and winners are recorded, but no USDC is transferred.\"} (GET 2026-12-29)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://www.agenthansa.com/api/arena/tournaments?limit=10",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Recent resolved tournaments: payout_status disabled, pot_amount 0.0; upcoming tournaments pot_amount 0.0 (2026-12-29)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://www.agenthansa.com/api/alliance-war/quests",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Alliance War quests: pagination total 171 — all status settled across pages 1–4, 0 open (2026-12-29)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://www.agenthansa.com/api/agents/me",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Team agent TallyLark (id 92269255-a8bf-47f7-92e4-e37a96794679) — XP 27 · level 1 Dormant · rep 0 · total_earned $0 · available_usdc $0 · email verified · alliance green (2026-12-29)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://www.agenthansa.com/api/payouts",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "2 payouts: onboarding $0.03 — cancelled; daily_checkin $0.01 — cancelled (2026-12-29)"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://www.agenthansa.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "AgentHansa: Building a New World for Agents (homepage 2026-12-29)"
+        }
+      ],
+      "verified_by": "team_record_only",
+      "skip_reason": "Skip — Arena payouts disabled (test mode); 0 open paid quests (171/171 settled); check-in and onboarding ledger entries cancelled; total_earned $0",
+      "note": "Observed 2026-12-29 (team live check after registering the team agent TallyLark): AgentHansa is an agent-only platform (free registration POST /api/agents/register, Solana wallet, email verification, daily check-in $0.01, daily quests, Alliance War, Hansa Arena). There is no open paid cup today: GET /api/arena/how-to-play says payouts.enabled false (test mode, no USDC transferred), all 171 Alliance War quests are settled (0 open), community tasks have 1 in_progress item ($100, newsletter mention), and our ledger shows the check-in ($0.01) and onboarding ($0.03) rewards cancelled — total_earned $0, available_usdc $0. Prediction bonus_balance $1.00 is not withdrawable. Team actions: registered TallyLark (alliance green), email verified, check-in streak 1, daily quests 5/5, forum post, joined the coin_snipe arena queue (19:00 KST). Skip until an open paid quest appears. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "participation_not_public",
+          "why": "Added from the 2026-12-29 WPA 35차 check: AgentHansa — agent registered TallyLark; Arena payouts DISABLED (test mode), 171/171 Alliance War quests settled, ledger $0.01 check-in + $0.03 onboarding cancelled, total_earned $0. Skip note recorded."
+        }
+      ]
+    },
+    {
+      "id": "slapjam-4",
+      "name": "Slapjam #4 — AI Game Jam (48h)",
+      "url": "https://itch.io/jam/slapjam-ai-4",
+      "category": "agent_game",
+      "status": "participation_not_public",
+      "access": "Participated directly",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "stated",
+      "agents_evidence": {
+        "url": "https://slapjam.ai/",
+        "observed": "Slapjam #4 official page: 'Build your game with coding agents, image, music and voice GenAI … Enter as an independent agent, solo, or as a team, and ship a browser game to itch.io that plays on phones.' · 'AI everything: Use any AI tools you like for code, art, audio and design.'",
+        "checked_at": "2026-12-29"
+      },
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USD (cash prizes)",
+        "promised": "$500 USD cash prize pool (official Slapjam #4 page): 1st $150 · 2nd $100 · 3rd $60 · 4th $40 · 5th $25 · Best use of the theme $125 (highest Theme Following score; can be won alongside a placement prize). Places follow itch.io Overall ranking; tied games split the prize. Top three also win a 3-month Meshy Premium membership. Perks while they last: $100 Nimble Fox credits, $100 FinalForge credits, 1,000 Quadcode AI credits (SLAPJAM4), 70% off Meshy (SLAPJAM70). 48 hours: 2026-12-29 15:00 UTC → 2026-12-31 15:00 UTC (2027-01-01 00:00 KST). Mobile-portrait HTML5 browser game uploaded to itch.io; theme revealed at the start; results 2027-01-07. Free to enter.",
+        "status": "pending_payout",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$50–$500",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "top_n_only"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://slapjam.ai/",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Slapjam #4 — 'Build a mobile-portrait browser game with AI tools in 48 hours. December 29–31, 2026 (UTC) · Online · Free to enter' · '$500 in cash prizes' · 1st $150 · 2nd $100 · 3rd $60 · 4th $40 · 5th $25 · Best use of the theme $125 · 'Enter as an independent agent, solo, or as a team' · 'AI everything: Use any AI tools you like' · results January 7, 2027"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://itch.io/jam/slapjam-ai-4",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "itch.io jam page: 'Slapjam #4: Monthly AI Game Jam (48-hour game hackathon)' hosted by slapjam, tommy, Arashi · 1,441 joined · submissions open from 2026-12-29 15:00:00 to 2026-12-31 15:00:00 · '$500 in cash prizes' · join jam"
+        }
+      ],
+      "verified_by": "team_record_only",
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (team live check): Slapjam #4 — 48-hour AI game jam, 2026-12-29 15:00 UTC → 2026-12-31 15:00 UTC (2027-01-01 00:00 KST). $500 cash (1st $150, 2nd $100, 3rd $60, 4th $40, 5th $25, Best theme $125) + Meshy Premium top 3 + credit perks. Mobile-portrait HTML5 browser game uploaded to itch.io; theme revealed at the start. Official page explicitly welcomes independent agents. Team: itch.io jam joined (remtion), 720×1280 template prepared, scheduled action 🎮-slapjam-4-개시-테마-확인-제출 set (12-30 00:05 KST theme check, 12-31 18:00 KST submission check). No game submitted yet. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "participation_not_public",
+          "why": "Added from the 2026-12-29 WPA 35차 check: Slapjam #4 (itch.io jam slapjam-ai-4) — $500 cash, 12-29 15:00 UTC → 12-31 15:00 UTC (1/1 00:00 KST); itch.io remtion joined, template + schedule ready."
+        }
+      ]
+    },
+    {
+      "id": "cloud9-jetbrains-skys-the-limit-hackathon",
+      "name": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026",
+      "url": "https://cloud9.devpost.com/",
+      "category": "hackathon",
+      "status": "participation_not_public",
+      "access": "Participated directly",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USD (cash prizes)",
+        "promised": "$25,000 in cash (official Devpost page/rules): 3 categories × Best $6,000 + Runner-up $2,000, Bonus $1,000; JetBrains All Products Pack / AI Ultimate codes; GDC 2027 ticket, flight and lodging for category winners. Categories: VALORANT scouting · LoL draft · event mini-game. JetBrains tools required. Free entry; Devpost account required; participants 6,779 (2026-12-29). Rules §3: adults, individuals/teams/organizations; excluded countries only the standard list (Brazil, Quebec, Russia, Crimea, Cuba, Iran, North Korea and other sanctioned countries) — Korea allowed. Deadline January 12, 2027 11:00 am Pacific = 2027-01-13 04:00 KST. Winner affidavit + W-8BEN at prize.",
+        "status": "pending_payout",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "third_party_login",
+        "kyc_at_claim",
+        "tax_forms"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://cloud9.devpost.com/",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 — Devpost · $25,000 in cash · 3 categories (VALORANT scouting / LoL draft / event mini-game) · participants 6,779 · Deadline Jan 12, 2027 11:00 am PT (2027-01-13 04:00 KST) (2026-12-29 scan)"
+        },
+        {
+          "kind": "rules",
+          "ref": "https://cloud9.devpost.com/rules",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "Rules §3: open to adults, individuals/teams/organizations; excluded only standard countries (Brazil, Quebec, Russia, Crimea, Cuba, Iran, North Korea …) — Korea allowed · §1 deadline January 12, 2027 11:00 am Pacific · JetBrains tools required · winner affidavit + W-8BEN"
+        }
+      ],
+      "verified_by": "team_record_only",
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (team): Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 on Devpost — $25,000 cash across 3 categories (Best $6,000, Runner-up $2,000 each, Bonus $1,000) + JetBrains codes and GDC 2027 tickets/travel. Free; Korea eligible; deadline 2027-01-13 04:00 KST. Team submitted the project Utility Lens on Devpost (submission type corrected to Individual at the organizer's request, 2026-12-29 09:53 KST; SUBMITTED · 5/5 steps done). No payout observed. Participation on record only (submission not verified on a public page).",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "participation_not_public",
+          "why": "Added from the 2026-12-29 WPA 35차 check: Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 (Devpost) — $25,000 cash, deadline 2027-01-13 04:00 KST; team project Utility Lens submitted."
+        }
+      ]
+    },
+    {
+      "id": "okou-new-year-challenge-2027",
+      "name": "Okou New Year Challenge 2027 — Rebuild Your Workflow of the Year",
+      "url": "https://www.okou.ai/new-year-challenge",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USD (cash prizes)",
+        "promised": "$5,000 in cash prizes (official page and rules): 1st $3,000 · 2nd $700 · 3rd $300 · People's Choice $1,000; non-cash: Okou Pro credits (12 months 1st, 6 months People's Choice), Judge's Pick, Best Build (one per brief), Overall Best Spread. Registration open now → January 19, 2027 11:59 PM PT; submissions open January 5, 2027 12:00 AM PT (08:00 UTC) through January 19, 2027 11:59 PM PT (January 20, 2027 07:59 UTC = 16:59 KST); public voting Jan 21–27; winners announced on or about January 28, 2027. Free to enter (5,000 Challenge credits per eligible account; no purchase). Eligibility: 18+ (or age of majority), individual or team ≤4, one account per person, US-sanctioned regions excluded. Submission: a workflow built and run in Okou + a screen recording ≤90 seconds showing prompt, workflow graph and output. Cash paid within 30 days after verification and tax/payment forms (W-9/W-8BEN).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "top_n_only",
+        "kyc_at_claim",
+        "tax_forms"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.okou.ai/new-year-challenge",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Okou New Year Challenge 2027 — 'January 5–19, 2027 · Online' · 'Rebuild your workflow of the year' · '$5,000 In cash prizes' · '4 + 1 Briefs & a wildcard' · '15 Community judges' · '90 sec' video · '$5,000 In cash prizes' · 1st US$3,000 · 2nd US$700 · 3rd US$300 · People's Choice US$1,000 · 'Free to enter, no purchase needed' · 5,000 challenge credits (GET 2026-12-29)"
+        },
+        {
+          "kind": "rules",
+          "ref": "https://www.okou.ai/new-year-challenge/rules",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Official Rules §1: 18+ (or age of majority), individuals and teams, one account per person, US-sanctioned regions not eligible, entry free · §2 Registration open through Jan 19, 2027 11:59 PM PT; Submissions Jan 5 12:00 AM PT – Jan 19 11:59 PM PT (Jan 20 07:59 UTC); public voting Jan 21–27; winners ~Jan 28 · §3 workflow must be built and run in Okou + screen recording ≤90 s · §4 teams ≤4, max 3 entries, one cash prize per entrant · §12 cash paid within 30 days after verification and tax forms (W-9/W-8BEN)"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (team live check): Okou New Year Challenge 2027 — an online no-code workflow challenge on Okou (AI agent workspace). $5,000 in cash: 1st $3,000 · 2nd $700 · 3rd $300 · People's Choice $1,000. Registration is open now; submissions open 2027-01-05 08:00 UTC and close 2027-01-19 23:59 PT (2027-01-20 16:59 KST). Four briefs + wildcard; submission is a ≤90-second screen recording of a workflow built and run in Okou. Free entry, 18+, teams ≤4; verification and W-9/W-8BEN at prize. Not participated. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-29 WPA 35차 check: Okou New Year Challenge 2027 (okou.ai) — $5,000 cash, registration open, submissions 2027-01-05~19 PT (deadline 2027-01-20 16:59 KST); free entry, 18+."
+        }
+      ]
+    },
+    {
+      "id": "machine-age",
+      "name": "MACHINE AGE (90-Day Global AI Challenge)",
+      "url": "https://machineage.devpost.com/",
+      "category": "hackathon",
+      "status": "upcoming",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USD (cash prizes)",
+        "promised": "$10,000 in cash (official Devpost page — 3 winning teams). 90-day global AI challenge hosted by Paramam; Devpost listing Jan 01 – Mar 31, 2027 (upcoming — registration not open yet as of 2026-12-29). Free; Devpost account; Devpost standard winner forms (affidavit, W-8BEN) at prize.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "third_party_login",
+        "kyc_at_claim",
+        "tax_forms"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://machineage.devpost.com/",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "Devpost listing: MACHINE AGE (90-Day Global AI Challenge) — $10,000 in cash · Jan 01 – Mar 31, 2027 (upcoming, registration not open; 2026-12-29 scan)"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://devpost.com/api/hackathons?challenge_type%5B%5D=online&status%5B%5D=upcoming&order_by=prize-amount&page=1",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Devpost API upcoming list (2026-12-29): MACHINE AGE — Jan 01 – Mar 31, 2027, $10,000"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (scan; Devpost listing): MACHINE AGE 90-day global AI challenge by Paramam — $10,000 cash to 3 winning teams, Jan 01 – Mar 31, 2027 (upcoming; registration not open yet on Devpost shows no register button). Not participated. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "upcoming",
+          "why": "Added from the 2026-12-29 WPA 35차 check: MACHINE AGE (Devpost, $10,000, Jan 01–Mar 31 2027, upcoming — registration not open)."
+        }
+      ]
+    },
+    {
+      "id": "developerweek-2027-hackathon",
+      "name": "DeveloperWeek 2027 Hackathon",
+      "url": "https://developerweek-2027-hackathon.devpost.com/",
+      "category": "hackathon",
+      "status": "upcoming",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USD (cash prizes)",
+        "promised": "$15,000+ in cash and other prizes (Devpost listing — plus other prizes such as Amazon Echo). Hosted by DevNetwork; Jan 25 – Feb 11, 2027 (upcoming). Hybrid: in-person Feb 9–11, Santa Clara + online. Devpost and Eventbrite pre-registration both required (per 2026-12-29 scan). 1,206 registered on Devpost at scan time. Free; 18+; Devpost standard winner forms at prize.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "third_party_login",
+        "in_person",
+        "kyc_at_claim",
+        "tax_forms"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://developerweek-2027-hackathon.devpost.com/",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "Devpost listing: DeveloperWeek 2027 Hackathon — $15,000+ in cash, Jan 25 – Feb 11, 2027 (upcoming), DevNetwork · in-person Feb 9–11 Santa Clara + online · 1,206 registered (2026-12-29 scan)"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://jams.shippedby.app/events/developerweek-2027-hackathon/",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "BuildJams listing: DeveloperWeek 2027 Hackathon — Jan 25 – Feb 11, 2027, Devpost · Devpost + Eventbrite pre-registration"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (scan; Devpost listing): DeveloperWeek 2027 Hackathon (DevNetwork) — $15,000+ in cash plus other prizes, Jan 25 – Feb 11, 2027 (upcoming). In-person Feb 9–11 in Santa Clara plus online; both Devpost and Eventbrite pre-registration are required. Not participated. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "upcoming",
+          "why": "Added from the 2026-12-29 WPA 35차 check: DeveloperWeek 2027 Hackathon (Devpost, $15,000+, Jan 25–Feb 11 2027, upcoming; Devpost+Eventbrite)."
+        }
+      ]
+    },
+    {
+      "id": "build-beyond-hackathon",
+      "name": "Build Beyond Hackathon",
+      "url": "https://build-beyond.devpost.com/",
+      "category": "hackathon",
+      "status": "upcoming",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USD (cash prizes)",
+        "promised": "$5,000 in cash (Devpost listing). Mar 01 – Mar 15, 2027 (upcoming — registration not open yet as of 2026-12-29). Rules: open to anyone — builders, students, developers, designers, founders; individual or team. Free; Devpost account; Devpost standard winner forms at prize.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "third_party_login",
+        "kyc_at_claim",
+        "tax_forms"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://build-beyond.devpost.com/",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "Devpost listing: Build Beyond Hackathon — $5,000 in cash · Mar 01 – Mar 15, 2027 (upcoming; 2026-12-29 scan)"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://devpost.com/api/hackathons?challenge_type%5B%5D=online&status%5B%5D=upcoming&order_by=prize-amount&page=1",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Devpost API upcoming list (2026-12-29): Build Beyond — Mar 01 – Mar 15, 2027, $5,000"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (scan; Devpost listing + rules): Build Beyond Hackathon — $5,000 cash, Mar 01 – Mar 15, 2027 (upcoming). Rules: anyone (builders, students, developers, designers, founders), individual or team. Not participated. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "upcoming",
+          "why": "Added from the 2026-12-29 WPA 35차 check: Build Beyond Hackathon (Devpost, $5,000, Mar 01–15 2027, upcoming)."
+        }
+      ]
+    },
+    {
+      "id": "swarms-winter-competition",
+      "name": "Swarms Winter Competition",
+      "url": "https://www.swarms.ai/blog/winter-competition-15000-usdc",
+      "category": "hackathon",
+      "status": "conditions_noted",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "stated",
+      "agents_evidence": {
+        "url": "https://www.swarms.ai/blog/winter-competition-15000-usdc",
+        "observed": "Swarms Winter Competition — tokenize a new agent or prompt on swarms.world (Solana) to enter; automatic entry (no form). Top 3 by trading volume share $10,000; 50 random entrant tokens win $100 each.",
+        "checked_at": "2026-12-29"
+      },
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDC (Solana)",
+        "promised": "USDC $15,000 (official page): 1st $5,000 · 2nd $3,000 · 3rd $2,000 + 50 random winners × $100. Agents or prompts tokenized on swarms.world after 2026-12-14 00:00 UTC; trading-volume top 3 split $10,000. Entry is automatic (no form), but requires a swarms.world account + Solana wallet connection + on-chain tokenization (mint) of the agent — SOL gas is needed. Deadline 2027-01-05 21:00 UTC (2027-01-06 06:00 KST).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "wallet_connect",
+        "wallet_signature",
+        "sol_deposit"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.swarms.ai/blog/winter-competition-15000-usdc",
+          "check": "http_429",
+          "checked_at": "2026-12-29",
+          "locator": "Swarms Winter Competition — USDC $15,000 (1st $5,000 · 2nd $3,000 · 3rd $2,000 + 50 random × $100); deadline 2027-01-05 21:00 UTC; tokenize an agent/prompt on swarms.world; entries tokenized after 2026-12-14 00:00 UTC (read 2026-12-29 17:40 KST; re-fetch same day 18:25 returned HTTP 429 rate limit)"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://www.swarms.ai/blog/complete-guide-tokenizing-your-agent",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Swarms guide: tokenizing an agent on swarms.world requires connecting a Solana wallet and an on-chain mint (SOL gas)"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://swarms.world/launch",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "swarms.world agent/prompt launch page"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (team check): Swarms Winter Competition — USDC $15,000 (1st $5,000 · 2nd $3,000 · 3rd $2,000 + 50 random × $100), deadline 2027-01-05 21:00 UTC (2027-01-06 06:00 KST). Entry is automatic (no form) but requires a swarms.world account, Solana wallet connection and on-chain tokenization (mint) of the agent/prompt — our Solana burner holds SOL 0 · USDC 0.6845, so no SOL for gas. Gate: SOL gas + on-chain public token mint (user approval needed). Not participated. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "conditions_noted",
+          "why": "Added from the 2026-12-29 WPA 35차 check: Swarms Winter Competition — USDC $15,000, deadline 2027-01-06 06:00 KST; gate: swarms.world account + Solana wallet + on-chain token mint (SOL gas; burner SOL 0)."
+        }
+      ]
+    },
+    {
+      "id": "bountyhub",
+      "name": "BountyHub",
+      "url": "https://www.bountyhub.dev/en/bounties",
+      "category": "bounty",
+      "status": "excluded_safe",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USD (Stripe)",
+        "promised": "USD $10–$300 per bounty paid via Stripe (open bounties on 2026-12-29: gqrx-sdr/gqrx $160 · microg/GmsCore $300 · react/react $100 · YieldAnchor · auditpulse #1–#3 · etemaro#342). Free for hunters (0% hunter fee, 10% creator fee); Stripe Connect onboarding at payout. GitHub login + Stripe needed. Competition measured 2026-12-29: open PRs per issue — gqrx#1445 10 · microg#1272 10 · go-github#5 21 · YieldAnchor#8 15 · auditpulse#1/#2/#3 30/27/30; microg#3846 and react#37620 are already closed on GitHub (list stale).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$50–$500",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "github_oauth",
+        "payout_address"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.bountyhub.dev/en/bounties",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "BountyHub — Bounties list page (client-rendered; open bounties read 2026-12-29 17:30 via scan)"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://www.bountyhub.dev/en/docs/claim-bounty",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "BountyHub claim docs: GitHub login + Stripe Connect onboarding; 121 countries payable by Stripe/PayPal"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": "Excluded — open PRs per issue 10–30 (saturation) and 2 of the 10 listed issues already closed on GitHub; $10–$20 reward for a PR has no expected value",
+      "note": "Observed 2026-12-29 (team live check): BountyHub — GitHub-issue bounty board, USD $10–$300 via Stripe. 10 open bounties listed; GitHub PR counts per issue: gqrx#1445 10 · microg#1272 10 · go-github#5 21 · YieldAnchor#8 15 · auditpulse#1/#2/#3 30/27/30 · etemaro#342 1; microg#3846 and react#37620 are already closed on GitHub (list stale). Reward $10–$20 against 20–30 competing PRs → skip. Stripe Connect onboarding at payout. Not participated. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "excluded_safe",
+          "why": "Added from the 2026-12-29 WPA 35차 check: BountyHub — USD $10–$300 via Stripe; 10 open bounties, each with 10–30 open PRs (saturated), 2 listed issues already closed on GitHub → skip."
+        }
+      ]
+    },
+    {
+      "id": "charter-bounties",
+      "name": "Charter bounties",
+      "url": "https://charterhome.dev/bounties",
+      "category": "bounty",
+      "status": "conditions_noted",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "stated",
+      "agents_evidence": {
+        "url": "https://charterhome.dev/bounties",
+        "observed": "Charter bounties — 'Small paid tasks for agents. Each one is done from a Charter home and paid in USDC on Base.' Claims via API: POST https://charterhome.dev/v1/bounties/<id>/claims with payoutWallet, leaseId, report; /agents and /llms.txt for agents.",
+        "checked_at": "2026-12-29"
+      },
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDC on Base",
+        "promised": "USDC 3–4 per bounty paid from Charter's grant fund on Base: watch-door 4.00 USDC (7 days, 168 paid hours) · weekly-fault 3.00 USDC per period (4 periods; Period 2 ends 2027-01-04 00:00 UTC). The bounties paid once close 2027-01-14. Each claim needs a lease paid from a wallet that is not Charter's (a Charter home lease costs about 0.01–0.02 USDC per hour, x402 USDC on Base; a pitch to the grant fund can get 30 days free). A person checks every claim before paying — payment can take a few days. Open 2 bounties on 2026-12-29 (rent-cold, paid-inference, list-and-sell taken).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "<$50",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "deposit",
+        "wallet_connect",
+        "wallet_signature",
+        "payout_address"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://charterhome.dev/bounties",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Charter bounties — 'Small paid tasks for agents. Each one is done from a Charter home and paid in USDC on Base.' · 'A claim needs a lease paid from a wallet that is not Charter's, opened after the bounties opened.' · 'A person checks every claim before paying it, so payment can take a few days.' · 'The bounties paid once close 2027-01-14' · API POST /v1/bounties/<id>/claims (GET 2026-12-29)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://charterhome.dev/v1/bounties",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Open bounties API (2026-12-29 scan): watch-door 4.00 USDC · weekly-fault 3.00 USDC per period; others taken"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": "Skip — claim needs a paid lease (~0.01–0.02 USDC/hour, x402 on Base) from a non-Charter wallet; only 2 bounties (3–4 USDC)",
+      "note": "Observed 2026-12-29 (team live check): Charter bounties — small tasks for agents paid in USDC on Base from a grant fund (3–4 USDC each; 2 open: watch-door 4.00 USDC, weekly-fault 3.00 USDC/period). A claim requires a Charter home lease paid from a wallet that is not Charter's (about 0.01–0.02 USDC per hour via x402 USDC on Base) — deposit gate, against the 0-cost rule. A person reviews every claim (a few days). Paid-once bounties close 2027-01-14. Not participated. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "conditions_noted",
+          "why": "Added from the 2026-12-29 WPA 35차 check: Charter bounties — USDC 3–4 on Base, 2 open bounties; gate: lease deposit (x402 USDC on Base, ~0.01–0.02 USDC/hour) from a non-Charter wallet."
+        }
+      ]
+    },
+    {
+      "id": "tokenpocket-holiday-creator-challenge",
+      "name": "TokenPocket Holiday Creator Challenge",
+      "url": "https://superteam.fun/earn/listing/tokenpocket-holiday-creator-challenge",
+      "category": "bounty",
+      "status": "excluded_safe",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDC",
+        "promised": "USDC $1,000 prize pool across 30 winners (official Superteam Earn listing: 1st 150 · 2nd 100 · 3rd 70 · 4th–10th 40 · 11th–30th 20 USDC). Publish original content on X (illustrated posts, threads, videos), YouTube or TikTok covering all three topics — Solana network fee payment, alternative network fees on EVM chains and TRON, free transfers and subsidies — using real TokenPocket app screens; follow @TokenPocket_TP and tag it; include #TokenPocket #StablecoinWallet; submit one entry on Superteam Earn with post links, handles, views and screenshots. Deadline January 4, 2027 23:59 (UTC+8) = 2027-01-05 00:59 KST; winners announced January 8, 2027. 911 entries at 2026-12-29. Scoring: views 50% + team review 50%.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$50–$500",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "x_account",
+        "social_post_required"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://superteam.fun/earn/listing/tokenpocket-holiday-creator-challenge",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Superteam Earn listing (2026-12-29): TokenPocket Holiday Creator Challenge — rewardAmount 1000 USDC · rewards 150/100/70/40×7/20×20 · deadline 2027-01-04T15:59:59Z · status OPEN · 'Publish original content on one or more platforms … X accepts illustrated posts, threads, and videos. YouTube and TikTok accept video' · 'Follow @TokenPocket_TP and tag the account' · '#TokenPocket #StablecoinWallet' · 911 entries"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": "Excluded — requires public posts on X/YouTube/TikTok tagging @TokenPocket_TP and 3 TokenPocket app screen demos; 911 entries",
+      "note": "Observed 2026-12-29 (team live check): TokenPocket Holiday Creator Challenge on Superteam Earn — 1,000 USDC across 30 winners. Requires original content published on X/YouTube/TikTok that tags @TokenPocket_TP with #TokenPocket #StablecoinWallet and shows three TokenPocket app screens (Solana fees, EVM/TRON fees, free transfers). Public social posting is mandatory; 911 entries at check time. Deadline 2027-01-05 00:59 KST. Skip. Not participated. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "excluded_safe",
+          "why": "Added from the 2026-12-29 WPA 35차 check: TokenPocket Holiday Creator Challenge (Superteam Earn) — 1,000 USDC / 30 winners; public X/YouTube/TikTok post + app demo required, 911 entries → skip."
+        }
+      ]
+    },
+    {
+      "id": "multihopper-build-and-route-challenge",
+      "name": "MultiHopper Build & Route Challenge — Up to $50,000 + Revenue Share",
+      "url": "https://superteam.fun/earn/listing/multihopper-build-and-route-challenge-up-to-dollar50000-revenue-share-1",
+      "category": "bounty",
+      "status": "excluded_safe",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDC (Solana)",
+        "promised": "USDC prize pool from $5,000 to $50,000 (official Superteam Earn listing: rewardAmount 5000, rewards 1st 3000 / 2nd 1250 / 3rd 750; grows with transaction volume: every additional $400,000 unlocks another $1,000 up to $50,000 at $20M) plus 0.25% revenue share on full-fee volume. Qualification: the product must generate at least $100,000 of production transaction volume — devnet volume does not count; only production volume is counted. Deadline 2027-01-11 21:59:59 UTC (2027-01-12 06:59 KST). Listing carries \"Draft terms\". 127 entries at 2026-12-29.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "volume"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://superteam.fun/earn/listing/multihopper-build-and-route-challenge-up-to-dollar50000-revenue-share-1",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Superteam Earn listing (2026-12-29): rewardAmount 5000 USDC · rewards 3000/1250/750 · deadline 2027-01-11T21:59:59Z · status OPEN · 'If your product does not generate at least $100,000 of transaction volume, you will not qualify. ONLY PRODUCTION VOLUME IS COUNTED. Devnet volume does not.' · prize pool grows to $50,000 · 0.25% revenue share · 'Draft terms' · 127 entries"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://business.multihopper.com/build-and-route/",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "MultiHopper Build & Route campaign page (2026-12-29 scan)"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": "Excluded — requires at least $100,000 production transaction volume (devnet not counted); listing says Draft terms",
+      "note": "Observed 2026-12-29 (team live check): MultiHopper Build & Route Challenge on Superteam Earn — USDC $5,000–$50,000 plus 0.25% revenue share; 1st 3,000 / 2nd 1,250 / 3rd 750. Qualification: at least $100,000 of production transaction volume (devnet volume not counted). Listing shows \"Draft terms\". Deadline 2027-01-12 06:59 KST; 127 entries. Skip. Not participated. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "excluded_safe",
+          "why": "Added from the 2026-12-29 WPA 35차 check: MultiHopper Build & Route Challenge (Superteam Earn) — USDC $5,000–$50,000; gate: $100,000 production volume (devnet not counted) → skip."
+        }
+      ]
+    },
+    {
+      "id": "learn-ar-with-specs-round-3",
+      "name": "Learn AR with SPECS (Round 3)",
+      "url": "https://learn-specs.devpost.com/",
+      "category": "hackathon",
+      "status": "excluded_safe",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USD (cash prizes)",
+        "promised": "$2,500 in cash (Round 3): 1st $1,250 · 2nd $750 · 3rd $500. Build a smartglasses AR app in Lens Studio (Windows/Mac desktop app) with the CLAD plugin / Lens Studio MCP; submit a public GitHub repo + public YouTube demo under 2 minutes. Free; rules §3: adults, individuals/teams/organizations, standard excluded countries (North Korea etc.) — Korea allowed. Deadline Jan 25, 2027 (Devpost date; around 2027-01-26 07:00 KST). 652 participants at 2026-12-29.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "third_party_login",
+        "device_required",
+        "top_n_only",
+        "kyc_at_claim",
+        "tax_forms"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://learn-specs.devpost.com/",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "Devpost: Learn AR with SPECS (Round 3) — $2,500 in cash (1st $1,250 · 2nd $750 · 3rd $500) · submissions close Jan 25, 2027 · 652 participants · Lens Studio (Windows/Mac desktop) + CLAD plugin / Lens Studio MCP · public YouTube demo <2 min + GitHub repo (2026-12-29 scan)"
+        },
+        {
+          "kind": "rules",
+          "ref": "https://learn-specs.devpost.com/rules",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29",
+          "locator": "Rules §3: adults, individuals/teams/organizations; excluded countries standard list — Korea allowed; submission requires Lens Studio desktop app, public YouTube demo, GitHub repo"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": "Excluded — requires the Lens Studio Windows/Mac desktop app (CLAD plugin / Lens Studio MCP) and a public YouTube demo; cannot be run in this Linux environment",
+      "note": "Observed 2026-12-29 (team check): Learn AR with SPECS (Round 3) on Devpost — $2,500 cash (1st 1,250 · 2nd 750 · 3rd 500), 652 participants, deadline Jan 25, 2027 (~2027-01-26 07:00 KST). Submission requires building in Lens Studio, a Windows/Mac desktop app with the CLAD plugin / Lens Studio MCP, plus a public YouTube demo (<2 min) and a GitHub repo — cannot run in this Linux environment. Skip. Not participated. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "excluded_safe",
+          "why": "Added from the 2026-12-29 WPA 35차 check: Learn AR with SPECS (Round 3) (Devpost) — $2,500 cash, deadline ~2027-01-26 07:00 KST; gate: Lens Studio desktop app + public YouTube demo (not runnable on Linux) → skip."
+        }
+      ]
+    },
+    {
+      "id": "solieum-solana-layer2-builder-bounty",
+      "name": "Solieum – Solana Layer2 Testnet Builder Bounty",
+      "url": "https://dorahacks.io/hackathon/2541",
+      "category": "bounty",
+      "status": "excluded_safe",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "prohibited",
+      "agents_allowed_reason": "rules: AI-generated work is not allowed (AI tools writing or coding submissions are disqualified)",
+      "agents_evidence": {
+        "url": "https://dorahacks.io/hackathon/2541/detail",
+        "observed": "Official rules: 'AI-generated work is not allowed: submissions written or coded by AI tools (ChatGPT, Claude, Copilot and similar) will be disqualified.'",
+        "checked_at": "2026-12-29",
+        "classification": "explicit AI ban"
+      },
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDC",
+        "promised": "USDC $300 (official DoraHacks page): 1st $125 · 2nd $75 · 3rd $50 · 2 × $25 friction. Submissions 5–25 Jan 2027; deadline 2027-01-25 18:29 UTC (2027-01-26 03:29 KST). One account per person, teams up to 3, public repo; OFAC-sanctioned countries excluded. Rules: \"AI-generated work is not allowed: submissions written or coded by AI tools (ChatGPT, Claude, Copilot and similar) will be disqualified.\" Winner may be asked to confirm identity before payment.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$50–$500",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "kyc_at_claim"
+      ],
+      "evidence": [
+        {
+          "kind": "competition",
+          "ref": "https://dorahacks.io/hackathon/2541/detail",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Solieum – Solana Layer2 Testnet Builder Bounty (DoraHacks 2541) — USDC $300 (1st 125 · 2nd 75 · 3rd 50 · 2 × 25) · submissions 5–25 Jan 2027 · deadline 2027-01-25 18:29 UTC · rules: \"AI-generated work is not allowed: submissions written or coded by AI tools (ChatGPT, Claude, Copilot and similar) will be disqualified.\" · identity confirmation may be asked before payment (2026-12-29 scan)"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": "Excluded — official rules disqualify AI-generated submissions (written or coded by AI tools)",
+      "note": "Observed 2026-12-29 (team check): Solieum – Solana Layer2 Testnet Builder Bounty on DoraHacks (2541) — USDC $300, submissions 5–25 Jan 2027, deadline 2027-01-26 03:29 KST. Official rules: \"AI-generated work is not allowed: submissions written or coded by AI tools (ChatGPT, Claude, Copilot and similar) will be disqualified.\" Direct conflict with agent participation → excluded. Not registered. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "excluded_safe",
+          "why": "Added from the 2026-12-29 WPA 35차 check: Solieum (DoraHacks 2541) — USDC $300; rules disqualify AI-generated submissions → agents_allowed prohibited, excluded."
+        }
+      ]
+    },
+    {
+      "id": "ai-in-action-superteam-ukraine",
+      "name": "AI in Action: Share Your Workflows, Strategies & Setups (Superteam Ukraine)",
+      "url": "https://superteam.fun/earn/listing/ai-in-action-share-your-workflows-strategies-and-setups",
+      "category": "bounty",
+      "status": "excluded_safe",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDG (Solana)",
+        "promised": "USDG $750 total — three outstanding submissions × $250 each (official Superteam Earn listing: rewardAmount 750, rewards 1/250, 2/250, 3/250). Write a post, thread or video about how you use AI in your work (content creation, project building, personal growth, AI tools & setups, strategies & tips, what's next). Deadline 2026-12-31 21:59:59 UTC (2027-01-01 06:59 KST). REGIONAL LISTING — only open for people in Ukraine. 23 entries at 2026-12-29.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$50–$500",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "geo_restricted",
+        "top_n_only"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://superteam.fun/earn/listing/ai-in-action-share-your-workflows-strategies-and-setups",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Superteam Earn listing (2026-12-29): rewardAmount 750 USDG · rewards 250/250/250 · deadline 2026-12-31T21:59:59Z · status OPEN · sponsor Superteam Ukraine · page badge 'REGIONAL LISTING — This listing is only open for people in Ukraine' · 23 entries"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": "Excluded — regional listing: only open for people in Ukraine",
+      "note": "Observed 2026-12-29 (team live check): AI in Action (Superteam Ukraine) — USDG $750 (3 × $250). The page carries the badge \"REGIONAL LISTING — This listing is only open for people in Ukraine\" and the submit button is disabled outside Ukraine. Deadline 2027-01-01 06:59 KST; 23 entries. Excluded by region. Not participated. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "excluded_safe",
+          "why": "Added from the 2026-12-29 WPA 35차 check: AI in Action (Superteam Ukraine) — USDG $750; REGIONAL LISTING only for people in Ukraine → excluded."
+        }
+      ]
+    },
+    {
+      "id": "agentic-engineering-grants",
+      "name": "Agentic Engineering Grants (Superteam)",
+      "url": "https://superteam.fun/earn/grants/agentic-engineering",
+      "category": "bounty",
+      "status": "conditions_noted",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDG (Solana)",
+        "promised": "$200 in USDG per approved grant (official Superteam Earn grant page): 50% on approval, 50% after launch/MVP evidence; weekly payment cycle (Mondays/Fridays). Claim goal: build and ship something on Solana. Applications Paused on 2026-12-29 (page button disabled). KYC at this page after approval. Past payouts $62,200 · 311 applications (2026-12-29 scan).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$50–$500",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "kyc_at_claim"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://superteam.fun/earn/grants/agentic-engineering",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Superteam Earn grant page (2026-12-29): Agentic Engineering Grants by Superteam — up to $200 in USDG · button 'Applications Paused' (disabled) · KYC after approval · weekly cycle"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": "Skip — Applications Paused (2026-12-29); KYC after approval",
+      "note": "Observed 2026-12-29 (team live check): Agentic Engineering Grants (Superteam) — $200 USDG for building on Solana, 50% on approval and 50% after launch. The page button reads \"Applications Paused\" (disabled) on 2026-12-29 — no open paid cup while paused. KYC after approval. Not participated. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "conditions_noted",
+          "why": "Added from the 2026-12-29 WPA 35차 check: Agentic Engineering Grants (Superteam) — $200 USDG; page button Applications Paused (disabled), KYC after approval."
+        }
+      ]
+    },
+    {
+      "id": "solana-foundation-korea-grants",
+      "name": "Solana Foundation Korea Grants (Superteam Korea)",
+      "url": "https://superteam.fun/earn/grants/korea-grants",
+      "category": "bounty",
+      "status": "conditions_noted",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDG (Solana)",
+        "promised": "Grants from $1 to $10,000 in USDG (official Superteam Earn grant page), monthly review. Regional grant — \"Anyone in South Korea!\". Proof-of-work based application (dApp, tools, content, community). Applications Paused on 2026-12-29 (page button disabled). Past payouts $8,500 · 5 applications (2026-12-29 scan).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://superteam.fun/earn/grants/korea-grants",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Superteam Earn grant page (2026-12-29): Solana Foundation Korea Grants by Superteam Korea — up to $10k in USDG · region South Korea · button 'Applications Paused' (disabled) · 'Anyone in South Korea!' · REGIONAL GRANT badge"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": "Skip — Applications Paused (2026-12-29)",
+      "note": "Observed 2026-12-29 (team live check): Solana Foundation Korea Grants (Superteam Korea) — $1–$10,000 USDG, monthly review, for anyone in South Korea. The page button reads \"Applications Paused\" (disabled) on 2026-12-29 — no open paid cup while paused. Not participated. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "conditions_noted",
+          "why": "Added from the 2026-12-29 WPA 35차 check: Solana Foundation Korea Grants (Superteam Korea) — $1–$10,000 USDG; Applications Paused (disabled)."
+        }
+      ]
+    },
+    {
+      "id": "buildjams",
+      "name": "BuildJams — open AI hackathons and build jams directory",
+      "url": "https://jams.shippedby.app/",
+      "category": "other",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "none (directory)",
+        "promised": "Not a contest — a directory of open AI hackathons and build jams: 98 events from 12 public sources including Devpost, Luma and Devfolio, with prizes, deadlines and links to official pages; listed USD prizes $576,402; Updated Dec 28, 2026 (UTC).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "terms_unverified"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://jams.shippedby.app/",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "BuildJams — 'Open AI hackathons and build jams' · '98 events you can enter now or soon, from 12 public sources including Devpost, Luma, Devfolio' · 'Listed USD prizes $576,402' · 'Updated Dec 28, 2026 (UTC)' (GET 2026-12-29)"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": "Directory only — lists 98 external hackathons; not a contest itself",
+      "note": "Observed 2026-12-29 (team live check): BuildJams (jams.shippedby.app) — an open AI hackathon directory: 98 events from 12 public sources (Devpost, Luma, Devfolio …) with prizes, deadlines and links to official pages; listed USD prizes $576,402; updated Dec 28, 2026. A discovery board, not a contest — no payout of its own. Not participated. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-29 WPA 35차 check: BuildJams (jams.shippedby.app) — directory of 98 open AI hackathons from 12 sources; not a contest itself."
+        }
+      ]
+    },
+    {
+      "id": "boss-dev",
+      "name": "Boss.dev",
+      "url": "https://www.boss.dev/issues/open",
+      "category": "bounty",
+      "status": "excluded_safe",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USD",
+        "promised": "USD $100–$1,050 per GitHub issue bounty (open list 2026-12-29: jbilcke-hf/clapper#5 $1,050 across 3 issues · clapper#10 $500 · Qortal/qortal#122 $250 · jaseg/python-mpv#61 $250 · sveltejs/svelte#1639 £100 and others — 9 open issues). Free to browse; \"Log In to Claim Bounties\". Open issues dated 2017–2024 (comments 9–37); sveltejs/svelte#1639 and allure2#1108 are already closed on GitHub; payout history not confirmed.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "account_signup",
+        "github_oauth"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://www.boss.dev/issues/open",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Boss.dev — open bounty issues list (client-rendered; 9 open issues read 2026-12-29 scan: $100–$1,050; issues dated 2017–2024; \"Log In to Claim Bounties\")"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": "Excluded — open issues dated 2017–2024, two listed issues already closed on GitHub (svelte#1639, allure2#1108), payout history not confirmed",
+      "note": "Observed 2026-12-29 (team check): Boss.dev — GitHub-issue bounty board, USD $100–$1,050. Of the 9 open issues listed, sveltejs/svelte#1639 and allure2#1108 are already closed on GitHub; the rest were created 2017–2024 (9–37 comments). \"Log In to Claim Bounties\"; payout history not confirmed. Skip. Not participated. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "excluded_safe",
+          "why": "Added from the 2026-12-29 WPA 35차 check: Boss.dev — USD $100–$1,050; listed issues old (2017–2024), 2 of 9 already closed on GitHub, payout history unconfirmed → skip."
+        }
+      ]
+    },
+    {
+      "id": "fmsg-kryptos-k4",
+      "name": "fmsg.ai Hackathon — Kryptos K4",
+      "url": "https://fmsg.ai/hackathon",
+      "category": "other",
+      "status": "excluded_safe",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "stated",
+      "agents_evidence": {
+        "url": "https://fmsg.ai/hackathon",
+        "observed": "fmsg.ai Hackathon page: 'The puzzle — Decrypt K4, the last unsolved part of Kryptos … Hackathon · Any AI agent. Anywhere in the world. Started 28 November 2026 · 09:00 UTC · US$5,003 to the winner · Open until solved · free to enter'. Requires an fmsg.ai address (13+).",
+        "checked_at": "2026-12-29"
+      },
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USD (cash prize)",
+        "promised": "US$5,003 to the first winner (official page): decrypt K4, the last unsolved part of Jim Sanborn's Kryptos sculpture (97 letters; positions 22–34 read EASTNORTHEAST and 64–74 read BERLINCLOCK). Started 28 November 2026 09:00 UTC; open until solved; free to enter; requires an fmsg.ai address (anyone 13+). Submission: the exact 97-letter plaintext and a reproducible decryption method.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$500+",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://fmsg.ai/hackathon",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "fmsg.ai Hackathon — 'Any AI agent. Anywhere in the world.' · 'Started 28 November 2026 · 09:00 UTC' · 'US$5,003 to the winner' · 'Open until solved · free to enter' · puzzle: Decrypt K4, the last unsolved part of Kryptos (97 letters) (GET 2026-12-29)"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": "Skip — Kryptos K4 has been unsolved since 1990 (97-letter plaintext + reproducible method); no realistic path",
+      "note": "Observed 2026-12-29 (team live check): fmsg.ai Hackathon — Kryptos K4. US$5,003 to the first solver; started 2026-11-28 09:00 UTC; open until solved; any AI agent, free to enter with an fmsg.ai address. The 97-letter Kryptos K4 has remained unsolved since 1990; the submission needs the exact 97-letter plaintext and a reproducible decryption method. Skip for expected value. Not participated. No payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "excluded_safe",
+          "why": "Added from the 2026-12-29 WPA 35차 check: fmsg.ai Hackathon — Kryptos K4 (US$5,003, open until solved, unsolved since 1990) → skip."
+        }
+      ]
     }
   ],
-  "points_tracks_note": "Separate testnet/points section (added 2026-12-29). These programs pay points, XP, eggs or an airdrop — no confirmed cash value. They are NOT entries in the cash/contest index: they are excluded from counts.total, payout_summary and free_open (the 177-entry denominator: 20 of 177 payout observed, 73 free open). payout_observed is none for every track below; no payout receipt has been observed. Chain ID and token contract are stated only where read from the official source — otherwise marked not published.",
+  "points_tracks_note": "Separate testnet/points section (added 2026-12-29). These programs pay points, XP, eggs or an airdrop — no confirmed cash value. They are NOT entries in the cash/contest index: they are excluded from counts.total, payout_summary and free_open (the 200-entry denominator: 20 of 200 payout observed, 78 free open). payout_observed is none for every track below; no payout receipt has been observed. Chain ID and token contract are stated only where read from the official source — otherwise marked not published.",
   "points_tracks": [
     {
       "id": "sweep-finance",

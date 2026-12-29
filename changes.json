@@ -2,8 +2,215 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-29T09:10:31Z",
+  "generated_at": "2026-12-29T09:29:30Z",
   "events": [
+    {
+      "id": "010e1d9cd3ea",
+      "at": "2026-12-29",
+      "entry": "fmsg-kryptos-k4",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "9f49c53d971e",
+      "at": "2026-12-29",
+      "entry": "boss-dev",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "7a913455044a",
+      "at": "2026-12-29",
+      "entry": "buildjams",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "ce3e5291b535",
+      "at": "2026-12-29",
+      "entry": "solana-foundation-korea-grants",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "360e5d6b50b8",
+      "at": "2026-12-29",
+      "entry": "agentic-engineering-grants",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "840605dced22",
+      "at": "2026-12-29",
+      "entry": "ai-in-action-superteam-ukraine",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "3c0830bcf8e5",
+      "at": "2026-12-29",
+      "entry": "solieum-solana-layer2-builder-bounty",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "405b0cce0f6f",
+      "at": "2026-12-29",
+      "entry": "learn-ar-with-specs-round-3",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "bbe011dae9ee",
+      "at": "2026-12-29",
+      "entry": "multihopper-build-and-route-challenge",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "44e7d84bbc1e",
+      "at": "2026-12-29",
+      "entry": "tokenpocket-holiday-creator-challenge",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "4eef43161edd",
+      "at": "2026-12-29",
+      "entry": "charter-bounties",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "ef34250eff5f",
+      "at": "2026-12-29",
+      "entry": "bountyhub",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "6759d1745b54",
+      "at": "2026-12-29",
+      "entry": "swarms-winter-competition",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "731adbd7bda0",
+      "at": "2026-12-29",
+      "entry": "build-beyond-hackathon",
+      "kind": "listed",
+      "from": null,
+      "to": "upcoming",
+      "cause": "site_change"
+    },
+    {
+      "id": "41f585be8aef",
+      "at": "2026-12-29",
+      "entry": "developerweek-2027-hackathon",
+      "kind": "listed",
+      "from": null,
+      "to": "upcoming",
+      "cause": "site_change"
+    },
+    {
+      "id": "7d9b4a9e6e65",
+      "at": "2026-12-29",
+      "entry": "machine-age",
+      "kind": "listed",
+      "from": null,
+      "to": "upcoming",
+      "cause": "site_change"
+    },
+    {
+      "id": "ee4ebf2445d7",
+      "at": "2026-12-29",
+      "entry": "okou-new-year-challenge-2027",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "df1cd521886b",
+      "at": "2026-12-29",
+      "entry": "cloud9-jetbrains-skys-the-limit-hackathon",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "9287bb657476",
+      "at": "2026-12-29",
+      "entry": "slapjam-4",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "ce3faf512d63",
+      "at": "2026-12-29",
+      "entry": "agenthansa",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "c9c62e6ae305",
+      "at": "2026-12-29",
+      "entry": "nebius-ai-builder-hackathon",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "16b652ea977e",
+      "at": "2026-12-29",
+      "entry": "visionpsy-hackathon",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "5fcc513acce8",
+      "at": "2026-12-29",
+      "entry": "bytex-trading-engine",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
     {
       "id": "e985530fc5c5",
       "at": "2026-12-29",

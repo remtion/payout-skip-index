@@ -70,5 +70,95 @@
   "virtax-dev": {
     "closes_at": "2027-01-02T22:59:00Z",
     "stated": "Official rules (virtax.dev/hackathon/#rules): 'Submissions close on 2 January 2027 at 23:59 CET.' = 2027-01-02 23:59 CET = 22:59 UTC = 2027-01-03 07:59 KST (checked 2026-12-27)"
+  },
+  "bytex-trading-engine": {
+    "closes_at": "2027-01-06T23:59:00Z",
+    "stated": "DoraHacks hackathon 2516 page: Deadline 2027/01/06 23:59 UTC (event timeline, UTC) = 2027-01-07 08:59 KST (checked 2026-12-29)"
+  },
+  "visionpsy-hackathon": {
+    "closes_at": "2027-01-17T16:00:00Z",
+    "stated": "DoraHacks hackathon 2527 page: Deadline 2027/01/17 16:00 UTC (submissions open 2027-01-11 12:00 UTC) = 2027-01-18 01:00 KST (checked 2026-12-29)"
+  },
+  "nebius-ai-builder-hackathon": {
+    "closes_at": "2027-03-11T20:00:00Z",
+    "stated": "Devpost page: Deadline 2027-03-12 05:00 GMT+9 = 2027-03-11 20:00 UTC; Official Rules §1: submission period ends March 11, 2027 (Pacific) (checked 2026-12-29)"
+  },
+  "slapjam-4": {
+    "opens_at": "2026-12-29T15:00:00Z",
+    "closes_at": "2026-12-31T15:00:00Z",
+    "stated": "Slapjam #4 page: 48 hours, from 15:00 UTC on December 29 to 15:00 UTC on December 31, 2026 = 2026-12-30 00:00 KST – 2027-01-01 00:00 KST (checked 2026-12-29)"
+  },
+  "cloud9-jetbrains-skys-the-limit-hackathon": {
+    "closes_at": "2027-01-12T19:00:00Z",
+    "stated": "Official Rules: deadline January 12, 2027 11:00 am Pacific = 19:00 UTC = 2027-01-13 04:00 KST (checked 2026-12-29)"
+  },
+  "okou-new-year-challenge-2027": {
+    "closes_at": "2027-01-20T07:59:00Z",
+    "stated": "Official Rules §2: submissions through January 19, 2027 11:59 PM PT (January 20, 2027 07:59 UTC = 16:59 KST); registration open now; submissions open January 5, 2027 12:00 AM PT (checked 2026-12-29)"
+  },
+  "machine-age": {
+    "opens_at": "2027-01-01T00:00:00Z",
+    "closes_at_earliest": "2027-03-31T00:00:00Z",
+    "closes_at_latest": "2027-04-01T06:59:59Z",
+    "precision": "day",
+    "stated": "Devpost API: Jan 01 – Mar 31, 2027 (dates only, upcoming) — opens_at 00:00 UTC on the day, closes between 2027-03-31 00:00 UTC and PT end of March 31 (checked 2026-12-29)"
+  },
+  "developerweek-2027-hackathon": {
+    "opens_at": "2027-01-25T00:00:00Z",
+    "closes_at_earliest": "2027-02-11T00:00:00Z",
+    "closes_at_latest": "2027-02-12T07:59:59Z",
+    "precision": "day",
+    "stated": "Devpost API: Jan 25 – Feb 11, 2027 (dates only, upcoming) — opens_at 00:00 UTC on the day, closes between 2027-02-11 00:00 UTC and PT end of Feb 11 (checked 2026-12-29)"
+  },
+  "build-beyond-hackathon": {
+    "opens_at": "2027-03-01T00:00:00Z",
+    "closes_at_earliest": "2027-03-15T00:00:00Z",
+    "closes_at_latest": "2027-03-16T06:59:59Z",
+    "precision": "day",
+    "stated": "Devpost API: Mar 01 – Mar 15, 2027 (dates only, upcoming) — opens_at 00:00 UTC on the day, closes between 2027-03-15 00:00 UTC and PT end of Mar 15 (checked 2026-12-29)"
+  },
+  "swarms-winter-competition": {
+    "closes_at": "2027-01-05T21:00:00Z",
+    "stated": "Swarms Winter Competition page: deadline 2027-01-05 21:00 UTC = 2027-01-06 06:00 KST (checked 2026-12-29)"
+  },
+  "charter-bounties": {
+    "closes_at_earliest": "2027-01-14T00:00:00Z",
+    "closes_at_latest": "2027-01-15T07:59:59Z",
+    "precision": "day",
+    "stated": "Charter bounties page: 'The bounties paid once close 2027-01-14' (no time or zone stated); weekly-fault Period 2 ends 2027-01-04 00:00 UTC (checked 2026-12-29)"
+  },
+  "tokenpocket-holiday-creator-challenge": {
+    "closes_at": "2027-01-04T15:59:59Z",
+    "stated": "Superteam Earn listing: deadline 2027-01-04T15:59:59Z = January 4, 2027 23:59 UTC+8 = 2027-01-05 00:59 KST (checked 2026-12-29)"
+  },
+  "multihopper-build-and-route-challenge": {
+    "closes_at": "2027-01-11T21:59:59Z",
+    "stated": "Superteam Earn listing: deadline 2027-01-11T21:59:59Z = 2027-01-12 06:59 KST (checked 2026-12-29)"
+  },
+  "learn-ar-with-specs-round-3": {
+    "closes_at_earliest": "2027-01-25T00:00:00Z",
+    "closes_at_latest": "2027-01-26T07:59:59Z",
+    "precision": "day",
+    "stated": "Devpost listing: submissions close Jan 25, 2027 (date only) — around 2027-01-26 07:00 KST (checked 2026-12-29)"
+  },
+  "solieum-solana-layer2-builder-bounty": {
+    "closes_at": "2027-01-25T18:29:00Z",
+    "stated": "DoraHacks feed: end 2027-01-25 18:29 UTC = 2027-01-26 03:29 KST; page: submissions 5–25 Jan 2027 (checked 2026-12-29)"
+  },
+  "ai-in-action-superteam-ukraine": {
+    "closes_at": "2026-12-31T21:59:59Z",
+    "stated": "Superteam Earn listing: deadline 2026-12-31T21:59:59Z = 2027-01-01 06:59 KST (checked 2026-12-29)"
+  },
+  "buildjams": {
+    "deadline": "unknown",
+    "stated": "directory of open hackathons — no deadline of its own"
+  },
+  "boss-dev": {
+    "deadline": "unknown",
+    "stated": "bounty board — per-issue deadlines not shown on the list page"
+  },
+  "fmsg-kryptos-k4": {
+    "deadline": "unknown",
+    "stated": "fmsg.ai hackathon — 'Open until solved' (no deadline date)"
   }
 }

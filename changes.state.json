@@ -3421,6 +3421,488 @@
         "payout_address",
         "wallet_signature"
       ]
+    },
+    "bytex-trading-engine": {
+      "lifecycle": "open",
+      "status": "participation_not_public",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "pending_payout",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDT (BEP20)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-06T23:59:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "discord",
+        "free_entry",
+        "github_oauth",
+        "payout_address",
+        "submission_under_review"
+      ]
+    },
+    "visionpsy-hackathon": {
+      "lifecycle": "open",
+      "status": "participation_not_public",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "pending_payout",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDT",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-17T16:00:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "top_n_only"
+      ]
+    },
+    "nebius-ai-builder-hackathon": {
+      "lifecycle": "open",
+      "status": "participation_not_public",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "pending_payout",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (cash prizes)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-03-11T20:00:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "kyc_at_claim",
+        "tax_forms",
+        "third_party_login"
+      ]
+    },
+    "agenthansa": {
+      "lifecycle": "open",
+      "status": "participation_not_public",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_observed",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC (Solana wallet or FluxA)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "payout_address",
+        "wallet_connect"
+      ]
+    },
+    "slapjam-4": {
+      "lifecycle": "upcoming",
+      "status": "participation_not_public",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "pending_payout",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (cash prizes)",
+      "payout_amount_band": "$50–$500",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2026-12-31T15:00:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "top_n_only"
+      ]
+    },
+    "cloud9-jetbrains-skys-the-limit-hackathon": {
+      "lifecycle": "open",
+      "status": "participation_not_public",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "pending_payout",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (cash prizes)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-12T19:00:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "kyc_at_claim",
+        "tax_forms",
+        "third_party_login"
+      ]
+    },
+    "okou-new-year-challenge-2027": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (cash prizes)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-20T07:59:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "kyc_at_claim",
+        "tax_forms",
+        "top_n_only"
+      ]
+    },
+    "machine-age": {
+      "lifecycle": "upcoming",
+      "status": "upcoming",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (cash prizes)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "kyc_at_claim",
+        "tax_forms",
+        "third_party_login"
+      ]
+    },
+    "developerweek-2027-hackathon": {
+      "lifecycle": "upcoming",
+      "status": "upcoming",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (cash prizes)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "in_person",
+        "kyc_at_claim",
+        "tax_forms",
+        "third_party_login"
+      ]
+    },
+    "build-beyond-hackathon": {
+      "lifecycle": "upcoming",
+      "status": "upcoming",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (cash prizes)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "kyc_at_claim",
+        "tax_forms",
+        "third_party_login"
+      ]
+    },
+    "swarms-winter-competition": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC (Solana)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-05T21:00:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "sol_deposit",
+        "wallet_connect",
+        "wallet_signature"
+      ]
+    },
+    "bountyhub": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (Stripe)",
+      "payout_amount_band": "$50–$500",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "github_oauth",
+        "payout_address"
+      ]
+    },
+    "charter-bounties": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-04T00:00:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "deposit",
+        "payout_address",
+        "wallet_connect",
+        "wallet_signature"
+      ]
+    },
+    "tokenpocket-holiday-creator-challenge": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC",
+      "payout_amount_band": "$50–$500",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-04T15:59:59Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "social_post_required",
+        "x_account"
+      ]
+    },
+    "multihopper-build-and-route-challenge": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC (Solana)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-11T21:59:59Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "volume"
+      ]
+    },
+    "learn-ar-with-specs-round-3": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (cash prizes)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-25T22:00:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "device_required",
+        "free_entry",
+        "kyc_at_claim",
+        "tax_forms",
+        "third_party_login",
+        "top_n_only"
+      ]
+    },
+    "solieum-solana-layer2-builder-bounty": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "prohibited",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC",
+      "payout_amount_band": "$50–$500",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2027-01-25T18:29:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "kyc_at_claim"
+      ]
+    },
+    "ai-in-action-superteam-ukraine": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDG (Solana)",
+      "payout_amount_band": "$50–$500",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2026-12-31T21:59:59Z",
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "geo_restricted",
+        "top_n_only"
+      ]
+    },
+    "agentic-engineering-grants": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDG (Solana)",
+      "payout_amount_band": "$50–$500",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "kyc_at_claim"
+      ]
+    },
+    "solana-foundation-korea-grants": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDG (Solana)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "buildjams": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "boss-dev": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "github_oauth"
+      ]
+    },
+    "fmsg-kryptos-k4": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (cash prize)",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
     }
   }
 }

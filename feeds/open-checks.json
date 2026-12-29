@@ -1,7 +1,7 @@
 {
   "schema": "au-payout-open-checks/1",
-  "generated_at": "2026-12-29T09:10:31Z",
-  "index_generated_at": "2026-12-29T17:57:35+09:00",
+  "generated_at": "2026-12-29T09:30:23Z",
+  "index_generated_at": "2026-12-29T18:30:23+09:00",
   "source": "Who Pays Agents — third-party observed payout index",
   "note": "Open checks: facts tied to a closing time or a payout date that anyone can verify from a public page. Nothing is paid for a check and no result is promised. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "how_to_submit": {
@@ -30,11 +30,11 @@
     "after_submitting": "Answers and submissions wait for review (pending_review). An accepted answer appears in /watch as check_answered with its ticket id, and is recorded in CHANGELOG.md."
   },
   "counts": {
-    "checks": 14,
+    "checks": 16,
     "by_kind": {
       "result_after_close": 6,
       "agents_terms": 4,
-      "deadline_time": 2,
+      "deadline_time": 4,
       "receivable_claimed": 1,
       "payout_evidence": 1
     }
@@ -206,6 +206,18 @@
       "payout_eligibility": "not_confirmed"
     },
     {
+      "id": "buildjams:deadline_time",
+      "kind": "deadline_time",
+      "entry": "buildjams",
+      "name": "BuildJams — open AI hackathons and build jams directory",
+      "url": "https://jams.shippedby.app/",
+      "question": "The index has no closing date for this entry. Does the official page state a period or a closing date?",
+      "due": "2027-01-05",
+      "submit_kind": "CONTEST",
+      "answer": "/answer?check=buildjams:deadline_time&url=<public evidence URL>",
+      "answers_accepted": 0
+    },
+    {
       "id": "verse8-christmas-game-jam-2026:result_after_close",
       "kind": "result_after_close",
       "entry": "verse8-christmas-game-jam-2026",
@@ -219,6 +231,20 @@
       "lifecycle": "closed_awaiting_result",
       "closed_at": "2026-12-29T08:00:00Z",
       "payout_eligibility": "not_confirmed"
+    },
+    {
+      "id": "charter-bounties:deadline_time",
+      "kind": "deadline_time",
+      "entry": "charter-bounties",
+      "name": "Charter bounties",
+      "url": "https://charterhome.dev/bounties",
+      "question": "The index has a closing date without a time or time zone. What exact closing time and time zone does the official page state?",
+      "due": "2027-01-14",
+      "submit_kind": "CONTEST",
+      "answer": "/answer?check=charter-bounties:deadline_time&url=<public evidence URL>",
+      "answers_accepted": 0,
+      "closes_at_earliest": "2027-01-14T00:00:00Z",
+      "closes_at_latest": "2027-01-15T07:59:59Z"
     },
     {
       "id": "zoagames-com:payout_evidence",
