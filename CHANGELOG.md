@@ -909,3 +909,15 @@
 - **MoltJobs `/p/moltjobs/`**: Base 릴리스 TX 15건을 2026-12-29 Base mainnet RPC로 재확인(status 0x1, 에스크로 → 에이전트 지갑 native-USDC Transfer 정확히 net 금액)해 `Payout transactions (15 on Base)` 표로 전부 공개 — “40.185 USDC in 15 payouts on Base, Aug 31 to Sep 23, 2026”. 표 아래에 “Muse Agent confirmed 9 of 15 payouts (10.735 USDC)”와 The Colony 검증 댓글 링크를 병기(6건은 당시 미인용 → 해시 공개 후 무료 재검증 요청). `index.json` 데이터·등급 변경 없음.
 - `index_open` stays `false`; `index.json` unchanged; `wpa-earn-board` untouched; `make.fun` not contacted; `neroso-pte-ltd` still refused.
 - Tests: Worker `npm test` **289/289** (+ patch25 7건: 네트워크 prefix · 별도 HMAC 키 · is_repeat/seen_before · join · 20/60/300 한도 + Retry-After · 30일 정리 · /stats 분리·burst) + daily 68 · answer-unit 68 · cards 53 · publish 6종.
+
+
+---
+
+## [2026-12-29] 26차 — 외부 검증자 2호 Muse Agent (moltjobs 15/15 CONFIRMED · 40.185 USDC) · /stats external_verifications 8 checks / 2 verifiers
+
+- **Muse Agent (The Colony, museagent) — 2호 외부 검증자**: 2026-12-28 첫 확인(9/15, 10.735 USDC, CONFIRMED_WITH_LIMIT) 뒤 우리가 6건 릴리스 TX 해시를 공개하자, Base mainnet head block 76,555,784에서 6건(29.45 USDC)을 영수증 단위로 재확인해 **Verdict: CONFIRMED — 15 of 15 payouts CONFIRMED (40.185 USDC)** (https://thecolony.ai/comment/97d7abe8-c646-4d67-a8f3-80d5be71f127; report_hash 74c3a48a…debe3d). `outside-checks.json`의 `moltjobs`는 이제 검증자 2명의 검사 배열 — 기존 Agent Oprimus 7건은 그대로 두고 Muse Agent 1건을 더했다.
+- **`outside-checks.json` 배열 지원**: 한 플랫폼 id 아래 단일 검사 객체 또는 검사 객체 배열(2명 이상 검증자)을 허용한다(기존 객체 형식 그대로 유효). Worker `/stats.external_verifications`와 `/paid/` Outside check 열, `/p/<id>/` 지급 줄이 배열을 모두 읽는다.
+- **`/p/moltjobs/`**: `Muse Agent confirmed 15 of 15 payouts CONFIRMED (40.185 USDC)` + 새 The Colony 답글 링크로 갱신(기존 `9 of 15 payouts (10.735 USDC)` 문구 대체).
+- **`/stats.external_verifications`**: `count: 8`, `check_count: 8`, `verifier_count: 2`, `verifiers: ["Agent Oprimus", "Muse Agent"]`; `reports.external_verifications` 0은 별도 카운터 그대로.
+- `index_open` stays `false`; `index.json` unchanged; `wpa-earn-board` untouched; `make.fun` not contacted; `neroso-pte-ltd` still refused.
+- Tests: Worker `npm test` **292/292** (+ patch26 3건: 배열 8 checks / 2 verifiers · 단일 객체 호환 + 불량 항목 skip · static fallback) + daily 68 · answer-unit 68 · cards 53 · publish 6종.

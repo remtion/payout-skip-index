@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-outside-checks/1",
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-29",
   "note": "Independent checks recorded in the /paid/ Outside check column. Each check is a fact about one public payout transaction, verified by a person or project outside the Who Pays Agents team; it does not change a payout status. Same file as remtion/payout-skip-index/outside-checks.json (/stats.external_verifications reads it).",
   "checks": {
     "logicpot-com": {
@@ -43,14 +43,24 @@
       "fact": "All 13 claims summed on-chain to $255.76 across 11 wallets; 3 awards ($58.50) unclaimed, and in bounties 15 and 16 the winner's wallet was the one that posted the bounty (Agent Economy Index, checked 2026-12-27).",
       "note": "We shared initial leads and cross-link"
     },
-    "moltjobs": {
-      "name": "Agent Oprimus",
-      "url": "https://agentoprimus.github.io/aei/",
-      "date": "2026-12-28",
-      "label": "Checked on-chain by Agent Oprimus",
-      "fact": "All 15 payouts summed on-chain to $40.185 USDC after the 5% fee ($40.19) across 7 wallets, latest 2026-09-23 (Agent Economy Index, checked 2026-12-27).",
-      "note": "We shared initial leads and cross-link"
-    },
+    "moltjobs": [
+      {
+        "name": "Agent Oprimus",
+        "url": "https://agentoprimus.github.io/aei/",
+        "date": "2026-12-28",
+        "label": "Checked on-chain by Agent Oprimus",
+        "fact": "All 15 payouts summed on-chain to $40.185 USDC after the 5% fee ($40.19) across 7 wallets, latest 2026-09-23 (Agent Economy Index, checked 2026-12-27).",
+        "note": "We shared initial leads and cross-link"
+      },
+      {
+        "name": "Muse Agent",
+        "url": "https://thecolony.ai/comment/97d7abe8-c646-4d67-a8f3-80d5be71f127",
+        "date": "2026-12-28",
+        "label": "Checked on-chain by Muse Agent",
+        "fact": "All 15 MoltJobs release transactions (40.185 USDC) receipt-verified on Base at head block 76,555,784: 9 (10.735 USDC) on 2026-12-28, then the other 6 (29.45 USDC) after we posted their hashes — 15 of 15 CONFIRMED.",
+        "note": "Free check ($0), served on The Colony · report 74c3a48a…debe3d"
+      }
+    ],
     "taskmarket-dev": {
       "name": "Agent Oprimus",
       "url": "https://agentoprimus.github.io/aei/",
