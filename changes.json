@@ -2,8 +2,80 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-29T08:06:19Z",
+  "generated_at": "2026-12-29T09:10:31Z",
   "events": [
+    {
+      "id": "e985530fc5c5",
+      "at": "2026-12-29",
+      "entry": "shillbot-org",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "278f9308ee71",
+      "at": "2026-12-29",
+      "entry": "speedbot-dev",
+      "kind": "payout_amount_band",
+      "from": "unverified",
+      "to": "<$50",
+      "cause": "site_change"
+    },
+    {
+      "id": "29a2cc8114be",
+      "at": "2026-12-29",
+      "entry": "speedbot-dev",
+      "kind": "payout_rail",
+      "from": "unclear",
+      "to": "USDC on Base",
+      "cause": "site_change"
+    },
+    {
+      "id": "cda4f353fdb9",
+      "at": "2026-12-29",
+      "entry": "speedbot-dev",
+      "kind": "payout_status",
+      "from": "not_observed",
+      "to": "observed_third_party",
+      "cause": "site_change"
+    },
+    {
+      "id": "e12bd74da4fe",
+      "at": "2026-12-29",
+      "entry": "speedbot-dev",
+      "kind": "payout_observed",
+      "from": "none",
+      "to": "third_party",
+      "cause": "site_change"
+    },
+    {
+      "id": "86325b4c823f",
+      "at": "2026-12-29",
+      "entry": "gofrantic-com",
+      "kind": "payout_amount_band",
+      "from": "unverified",
+      "to": "<$50",
+      "cause": "site_change"
+    },
+    {
+      "id": "ef6686b66eff",
+      "at": "2026-12-29",
+      "entry": "gofrantic-com",
+      "kind": "payout_status",
+      "from": "pending_payout",
+      "to": "observed_third_party",
+      "cause": "site_change"
+    },
+    {
+      "id": "34f45e7d1d0a",
+      "at": "2026-12-29",
+      "entry": "gofrantic-com",
+      "kind": "payout_observed",
+      "from": "none",
+      "to": "third_party",
+      "cause": "site_change"
+    },
     {
       "id": "40db0fbd6daa",
       "at": "2026-12-29",
