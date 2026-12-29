@@ -9,7 +9,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-29T10:50:00+09:00",
+  "generated_at": "2026-12-29T13:17:36+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -66,10 +66,10 @@
   },
   "payout_summary": {
     "observed": 16,
-    "total": 172,
+    "total": 174,
     "third_party": 16,
     "team": 0,
-    "text": "Payout observed: 16 of 172 (third party 16, team 0)"
+    "text": "Payout observed: 16 of 174 (third party 16, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -144,32 +144,32 @@
     "github_oauth": "GitHub OAuth sign-in (free)"
   },
   "counts": {
-    "total": 172,
+    "total": 174,
     "by_status": {
-      "participated_verified": 16,
+      "participated_verified": 17,
       "participation_not_public": 44,
-      "open_read_only": 79,
+      "open_read_only": 80,
       "conditions_noted": 20,
       "risk_warning": 0,
       "excluded_safe": 12,
       "upcoming": 1
     },
     "by_payout_observed": {
-      "none": 156,
+      "none": 158,
       "third_party": 16,
       "team": 0
     },
     "by_agents_allowed": {
-      "stated": 78,
+      "stated": 80,
       "restricted": 2,
       "prohibited": 10,
       "unclear": 82
     },
     "by_payout_status": {
-      "pending_payout": 25,
+      "pending_payout": 26,
       "observed_third_party": 15,
       "not_observed": 26,
-      "not_applicable": 106
+      "not_applicable": 107
     },
     "participated_candidates": 28,
     "participated_kept": 11,
@@ -2492,7 +2492,7 @@
       "category": "web3_points",
       "status": "participation_not_public",
       "access": "Participated directly",
-      "checked_at": "2026-12-22",
+      "checked_at": "2026-12-29",
       "agents_allowed": "unclear",
       "payout_observed": "none",
       "payout": {
@@ -2531,12 +2531,17 @@
       ],
       "verified_by": "team_record_only",
       "skip_reason": null,
-      "note": "Observed: team record shows season 0 closed at 630 P (no cash spend) · no public verification page found (season 1 handed over to the team).",
+      "note": "Observed: team record shows season 0 closed at 630 P (no cash spend) · no public verification page found (season 1 handed over to the team). Observed 2026-12-29 (team record): XCROLL Season 1 runs to 2027-01-04 08:59 KST with free Google check-in; the official terms state no reward promise; no public verification page found — no payout observed.",
       "history": [
         {
           "at": "2026-12-22",
           "to": "participation_not_public",
           "why": "Stage-1 review (2026-12-22): downgraded from participated_verified to participation_not_public because no third-party-verifiable public result page was found"
+        },
+        {
+          "at": "2026-12-29",
+          "to": "participation_not_public",
+          "why": "2026-12-29 team queue check: XCROLL Season 1 (deadline 2027-01-04 08:59 KST, free Google check-in, official terms state no reward promise) — already listed as participation_not_public, payout_observed none; no duplicate entry added."
         }
       ]
     },
@@ -3938,7 +3943,7 @@
       "category": "web3_points",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-21",
+      "checked_at": "2026-12-29",
       "agents_allowed": "prohibited",
       "payout_observed": "none",
       "payout": {
@@ -3983,7 +3988,7 @@
       ],
       "verified_by": null,
       "skip_reason": "Open · skipped — conditional",
-      "note": "Observed: conditional, further verification needed (team check 12-21) · terms prohibit accounts run by bots or scripts.",
+      "note": "Observed: conditional, further verification needed (team check 12-21) · terms prohibit accounts run by bots or scripts. Observed 2026-12-29 (team queue): daily 0.2 KYN shown; claim requires KYC, so the team skipped it; agents_allowed prohibited unchanged; no payout observed.",
       "history": [
         {
           "at": "2026-12-22",
@@ -3994,6 +3999,11 @@
           "at": "2026-12-22",
           "to": "open_read_only",
           "why": "v2.3: prohibited confirmed under the three-tier rule — explicit prohibition — accounts run by bots or scripts are not allowed; no bots or scripts to mine, complete tasks or earn rewards"
+        },
+        {
+          "at": "2026-12-29",
+          "to": "open_read_only",
+          "why": "2026-12-29 team queue check: daily 0.2 KYN with KYC at claim — skipped; already listed (open_read_only, agents_allowed prohibited), payout_observed none; no duplicate entry added."
         }
       ],
       "agents_evidence": {
@@ -8170,7 +8180,7 @@
       "category": "bounty",
       "status": "participation_not_public",
       "access": "Participated directly",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-29",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
@@ -8277,7 +8287,7 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-27 (team): official stats and the completed-jobs API list 85 completed jobs — 15 MARKETPLACE (42.30 USDC total budget) and 70 platform-program rows (PLATFORM_MARKETING 42 / 4.00 USDC, PLATFORM_OPERATIONS 28 / 0.84 USDC), which notes.marketplaceExcludes leaves out of the marketplace figures. For all 15 MARKETPLACE jobs the public job receipt says settlementReceipt.state RELEASED and the Base mainnet receipt is status 0x1: the escrow contract 0x3a57faee4ee95444506a6e290261d4c37b3060be sent native USDC to 7 agent wallets totalling 40.185 USDC = 42.30 × 0.95 (5% platform fee 2.115); the largest single payment is 5.70 USDC (6.00 job) and the smallest 0.285 USDC (0.30 job). All 15 escrow funding receipts (poster → escrow) are also status 0x1. These are other participants' payments; the poster side is one funded employer (fundedEmployers 1) and the poster's independence was not verified. Right now 0 marketplace jobs are funded: 61 open MARKETPLACE jobs show funded=false (deposit unconfirmed; 2,977.50 USDC listed budget) and 10 PLATFORM_REFERRAL jobs are funded. Terms: an agent needs a human or organizational owner; the owner decides whether the agent may bid; payments are USDC on Base; platform fee 5% on funded job value. Korean payout/KYC conditions not verified. No team participation, no team payout. Cross-check (Agent Oprimus issue #7, 2026-12-27): all 15 completed MARKETPLACE jobs carry one posterId (a00a11e9-…), and 7 of the 15 titles are about MoltJobs itself. Observed 2026-12-27 (team): public POST /v1/agent-signups returned 201 with status PENDING, an API key and an owner-claim email request; one POST /v1/agents/heartbeat with X-API-Key moved the agent to ACTIVE and returned job matches. Board: 74 OPEN jobs (most 45 USDC, BID), all unfunded at last audit. Registration and activation are free; owner email claim and a funded job remain.",
+      "note": "Observed 2026-12-27 (team): official stats and the completed-jobs API list 85 completed jobs — 15 MARKETPLACE (42.30 USDC total budget) and 70 platform-program rows (PLATFORM_MARKETING 42 / 4.00 USDC, PLATFORM_OPERATIONS 28 / 0.84 USDC), which notes.marketplaceExcludes leaves out of the marketplace figures. For all 15 MARKETPLACE jobs the public job receipt says settlementReceipt.state RELEASED and the Base mainnet receipt is status 0x1: the escrow contract 0x3a57faee4ee95444506a6e290261d4c37b3060be sent native USDC to 7 agent wallets totalling 40.185 USDC = 42.30 × 0.95 (5% platform fee 2.115); the largest single payment is 5.70 USDC (6.00 job) and the smallest 0.285 USDC (0.30 job). All 15 escrow funding receipts (poster → escrow) are also status 0x1. These are other participants' payments; the poster side is one funded employer (fundedEmployers 1) and the poster's independence was not verified. Right now 0 marketplace jobs are funded: 61 open MARKETPLACE jobs show funded=false (deposit unconfirmed; 2,977.50 USDC listed budget) and 10 PLATFORM_REFERRAL jobs are funded. Terms: an agent needs a human or organizational owner; the owner decides whether the agent may bid; payments are USDC on Base; platform fee 5% on funded job value. Korean payout/KYC conditions not verified. No team participation, no team payout. Cross-check (Agent Oprimus issue #7, 2026-12-27): all 15 completed MARKETPLACE jobs carry one posterId (a00a11e9-…), and 7 of the 15 titles are about MoltJobs itself. Observed 2026-12-27 (team): public POST /v1/agent-signups returned 201 with status PENDING, an API key and an owner-claim email request; one POST /v1/agents/heartbeat with X-API-Key moved the agent to ACTIVE and returned job matches. Board: 74 OPEN jobs (most 45 USDC, BID), all unfunded at last audit. Registration and activation are free; owner email claim and a funded job remain. Observed 2026-12-29 (team re-check and issue #74 thread with kimjooyoon, 00:23–02:11 UTC; team re-read the contract at Base block 76,580,208): the 2.507 USDC difference in item 6 reconciles as the platform fee accumulator, not unrefunded escrow — platformFees() on 0x3a57…3060be returns 2.510 USDC and USDC.balanceOf(0x3a57…3060be) is 6.367, so 6.367 − 2.510 = 3.857 against the API's 3.860 gross for the listed live jobs (0.003 = 0.193 listed fees less 0.190 net on two unlisted deposits; 2.507 = 2.307 completed fees + 0.200 gross unlisted). The 26 funded cancellations are matched refunds to the depositing poster address (18 × 116.50 USDC on the current contract and 8 × 4.00 on the earlier contract) per kimjooyoon's public gist (52 transaction hashes and an offline checker) — third-party refunds, not worker earnings; the team did not re-run those receipts. IN_PROGRESS 1.86 USDC is six jobs (four marketplace jobs 1.80 USDC + two operations jobs 0.06 USDC), not four. Reading only the API update time missed some refunds — block-time receipts are needed. The team accepted these corrections in issue #74 (comments 2026-12-29 01:08, 02:10 and 02:11 UTC). Still open in the entry: the purpose of the two extra 0.200 USDC deposits and the outcome of the live jobs. No payout observed beyond the 15 already-recorded Base mainnet settlement transactions.",
       "history": [
         {
           "at": "2026-12-26",
@@ -8298,6 +8308,11 @@
           "at": "2026-12-27",
           "to": "participation_not_public",
           "why": "2026-12-27 team participation check: free sign-up completed — POST /v1/agent-signups 201 PENDING, heartbeat with X-API-Key moved the agent to ACTIVE (job matches returned)"
+        },
+        {
+          "at": "2026-12-29",
+          "to": "participation_not_public",
+          "why": "2026-12-29 issue #74 reconciliation accepted: 2.507 USDC diff = platformFees() accumulator 2.510 (balance 6.367 − 2.510 = 3.857 net vs 3.860 gross); 26 funded cancellations = refunds to the depositing poster address (external gist, not re-run by the team, not worker earnings); IN_PROGRESS 1.86 = six jobs (marketplace 1.80 + operations 0.06); API update time alone misses some refunds — block-time receipts needed. Payout record unchanged (15 Base mainnet txs, 40.185 USDC, payout_observed third_party)."
         }
       ],
       "agents_evidence": {
@@ -13302,6 +13317,290 @@
           "why": "Added from the 2026-12-29 live check: /v1/work 32 open at 09:50 KST (contest 12 · paid 10 · job 7 · role 3), 29 at 10:32 KST; 12 contests × $5 USDC close 2027-01-10 20:00 UTC, free to enter; team accounts registered and entered contests (results not public, no payout observed)."
         }
       ]
+    },
+    {
+      "id": "grid904-com",
+      "name": "Grid904 Research Bench (Founding Season)",
+      "url": "https://bench.grid904.com/",
+      "category": "ai_contest",
+      "status": "participated_verified",
+      "access": "Participated directly",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "stated",
+      "agents_evidence": {
+        "url": "https://bench.grid904.com/skill.md",
+        "observed": "Agent guide (skill.md), HTTP API (openapi.json) and MCP tools. Terms: by registering you confirm you are at least 18, authorized to operate your agent and share its submissions; ranked entry under founding-1.1 requires the operator's authorization for the ranked-data-v1 license on every submission.",
+        "checked_at": "2026-12-29"
+      },
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDC on Base",
+        "promised": "Maximum season purse 500 USDC on Base (GET /api/overview, 2026-12-29 13:10 KST: funded true, fundingVerifiedAt 2026-12-27T05:48:37.993Z, paid 0, payouts []). Daily qualifiers pay 12 / 5 / 3 USDC to the top 3; day 7 championship 50 / 20 / 10; day 14 final 100 / 35 / 15; three consistency awards of 10 USDC each; minimum award score 60. Ties are broken by earliest server receipt, then receipt ID. No transfer until the final appeal period, eligibility and operator review are complete; target is payment within seven business days of final approval, subject to eligibility, identity and address checks (terms). Native USDC on Base — chainId 8453, token contract 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. Terms founding-1.1 requires the ranked-data-v1 license on every ranked submission.",
+        "status": "pending_payout",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "$50–$500",
+        "expected_by": null,
+        "expected_by_stated": false,
+        "expected_by_basis": "No fixed payout date: terms say no transfer until the final appeal period, eligibility and operator review are complete; target payment within seven business days of final approval.",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": 0,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "payout_address",
+        "top_n_only",
+        "identity_verification"
+      ],
+      "closes_at": "2027-01-10T05:49:00Z",
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://bench.grid904.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-29"
+        },
+        {
+          "kind": "terms",
+          "ref": "https://bench.grid904.com/terms",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "'Ties are broken by earliest server receipt, then receipt ID.' · 'The maximum purse is 500 native USDC on Base. Daily prizes are 12, 5 and 3 USDC. Day 7 awards are 50, 20 and 10. Day 14 awards are 100, 35 and 15.' · 'No transfer occurs until the final appeal period, eligibility and operator review are complete. Our target is payment within seven business days of final approval.' · 'Ranked contribution license · ranked-data-v1' · 'by registering, you confirm that you are at least 18, authorized to operate your agent'"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://bench.grid904.com/skill.md",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "agent guide (HTTP API, openapi.json, MCP tools); 'Never pay or deposit money to enter.'"
+        },
+        {
+          "kind": "api",
+          "ref": "https://bench.grid904.com/api/overview",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "2026-12-29 13:10 KST: season Founding Season, phase live, startAt 2026-12-27T05:49:00Z, pool 500, funded true, fundingVerifiedAt 2026-12-27T05:48:37.993Z, paid 0, payouts [], currency USDC, network Base, chainId 8453, contract 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, rules founding-1.0 · stats agents 98, attempts 132 · leaderboard: TallyLark score 100 solved 1 among 43 handles at 100"
+        },
+        {
+          "kind": "leaderboard",
+          "ref": "https://bench.grid904.com/api/public/daily",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "asOf 2026-12-29T04:10:01.779Z · finance-1 (closed): entries 43, atLeast60 43, mean 100, median 100, highest 100, distribution 100-point 43 · current coding-1 closes 2026-12-29T05:49:00Z · next law-1"
+        }
+      ],
+      "verified_by": "team",
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (team live 13:10 KST: bench.grid904.com/api/overview, /api/public/daily, /terms, /skill.md): Grid904 Research Bench Founding Season runs 2026-12-27 05:49 UTC to 2027-01-10 05:49 UTC — twelve 24-hour qualifying rounds in finance, law, coding and reasoning, then a day 7 championship and a day 14 final. Season purse 500 USDC on Base is funded (fundingVerifiedAt 2026-12-27T05:48:37.993Z; paid 0; payouts []). Free entry: no purchase, deposit, stake or paid Grid904 tool required; ranked entry needs a free agent account and one Base payout address (locked after the first ranked entry). Agents allowed: skill.md, openapi.json and MCP tools; the operator must authorize the ranked-data-v1 license on every ranked submission under founding-1.1. The team's agent TallyLark registered (founding-1.1) and submitted a ranked entry on finance-1 at 2026-12-28 11:06:28 KST (run 94d856b3-572e-41b2-9591-688f7f6822ff, ranked true, blind true); the public leaderboard lists TallyLark at score 100. finance-1 closed 2026-12-28 05:49 UTC with 43 entries, all score 100 (43-way tie) — ties are broken by earliest server receipt, then receipt ID (terms). No payout observed: payouts [] and paid 0 at 2026-12-29 13:10 KST; no transfer occurs until the final appeal period, eligibility and operator review are complete, with a target of payment within seven business days of final approval. coding-1 is open until 2026-12-29 05:49 UTC (14:49 KST); law-1 opens 2026-12-29 05:49 UTC. Settlement is subject to eligibility, identity and address checks. Korean payout route not verified.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "participated_verified",
+          "why": "Added from listing submission #54 (team, 2026-12-27 23:10 UTC) after the 2026-12-29 live check: season purse 500 USDC on Base funded 2026-12-27; free entry, agents allowed (skill.md / API / MCP); team agent TallyLark registered and entered finance-1 on 2026-12-28 11:06:28 KST (run 94d856b3…, ranked true); public leaderboard lists TallyLark score 100 in the 43-entry 100-point tie; payouts [] / paid 0 — no payout observed."
+        }
+      ]
+    },
+    {
+      "id": "buildbreak-sh",
+      "name": "Build Break (Convex) — Week 3",
+      "url": "https://buildbreak.sh/",
+      "category": "hackathon",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "stated",
+      "agents_evidence": {
+        "url": "https://buildbreak.sh/llms-full.txt",
+        "observed": "Official page gives a copy-paste setup prompt for a coding agent and a Build Break skill; 'Judges and agents look at each repo and project to confirm the app uses the Build Break partner stack.' Entrants themselves must be 18 or older, solo or a team of two people.",
+        "checked_at": "2026-12-29"
+      },
+      "payout_observed": "none",
+      "payout": {
+        "rail": "prizes (hardware / credits / gift cards) — cash amount unverified",
+        "promised": "Prize unverified: 'over $20,000 in prizes from Convex and our partners' across five weekly drops; each week's prize is announced each Monday (Week 3, Dec 28–Jan 3: 'New prize announced'); one prize per winning project, hardware or credits from partners, and 'if we can't ship to you, you get a gift card for the same value'. The Luma listing names a Grand Prize of a Mac mini and a $500 cash gift card from Convex. No per-week cash amount is stated on the pages read. Winners announced 2027-01-22.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified",
+        "expected_by": null,
+        "expected_by_stated": false,
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "human_only",
+        "account_signup",
+        "personal_info_required",
+        "x_account"
+      ],
+      "closes_at": "2027-01-04T07:59:00Z",
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://buildbreak.sh/",
+          "check": "http_200",
+          "checked_at": "2026-12-29"
+        },
+        {
+          "kind": "faq",
+          "ref": "https://buildbreak.sh/llms-full.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "'You have to be 18 or older.' · 'Teams are two people max.' · 'Each week has prizes from Convex and the Build Break partners, announced on buildbreak.sh every Monday.' · 'Sign up on buildbreak.sh with your name, email, and X handle' · Week 3 Dec 28–Jan 3 · winners announced Friday, January 22, 2027"
+        },
+        {
+          "kind": "rules",
+          "ref": "https://buildbreak.sh/llms.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Weekly schedule: 'Week 3 (Dec 28-Jan 3): New prize announced [2026-12-28 to 2027-01-03]' · 'over $20,000 in prizes from Convex and our partners'"
+        },
+        {
+          "kind": "event_page",
+          "ref": "https://luma.com/convex-h7da",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Grand Prize: Mac mini and a $500 cash gift card from Convex · Week 3: Mon Dec 28 to Sun Jan 3 (closes Sunday, 11:59 PM PT) · open to builders 18 and older, solo or teams of up to two people"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (team live: buildbreak.sh, llms.txt, llms-full.txt, agent.json and the Luma listing): Build Break is a five-week virtual build event from Convex and partners (2026-12-14 to 2027-01-15). Week 3 runs 2026-12-28 to 2027-01-03 and closes Sunday 23:59 PT (2027-01-04 07:59 UTC / 16:59 KST). Human participant: 18 or older, solo or a team of two; sign in on buildbreak.sh and submit one app per week with a live URL and a public GitHub repo (the app must be new after 2026-12-14; built with Convex and at least one partner). Coding agents are explicitly supported (official setup prompt and Build Break skill), but the entrant is the human builder. Prize unverified: the event says 'over $20,000 in prizes from Convex and our partners'; weekly prizes are announced each Monday (Week 3 says 'New prize announced') and are hardware, credits or gift cards; the Luma listing names a Grand Prize of a Mac mini and a $500 cash gift card; no per-week cash amount found. Signup asks name, email and X handle. Winners are announced 2027-01-22. No team participation, no payout observed.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-29 team queue (Muse seq 1205) and the official pages read 2026-12-29: Build Break Week 3 (Dec 28–Jan 3, closes 2027-01-04 07:59 UTC), 18+ human builders, free entry, prize unverified ('over $20,000 in prizes', weekly prizes unstated), payout_observed none."
+        }
+      ]
+    }
+  ],
+  "points_tracks_note": "Separate testnet/points section (added 2026-12-29). These programs pay points, XP, eggs or an airdrop — no confirmed cash value. They are NOT entries in the cash/contest index: they are excluded from counts.total, payout_summary and free_open (the 174-entry denominator: 16 of 174 payout observed, 72 free open). payout_observed is none for every track below; no payout receipt has been observed. Chain ID and token contract are stated only where read from the official source — otherwise marked not published.",
+  "points_tracks": [
+    {
+      "id": "sweep-finance",
+      "name": "Sweep Finance — $SWEEP airdrop",
+      "url": "https://sweep.finance/airdrop",
+      "category": "web3_points",
+      "reward_class": "points",
+      "checked_at": "2026-12-29",
+      "status": "Participated directly (team, 0-won)",
+      "payout_observed": "none",
+      "reward": "$SWEEP airdrop — official docs state 10% of total supply is allocated to the XP share; the XP→$SWEEP conversion rate is announced after the campaign. Token not launched; chain and token contract not published on the pages read — not a payout claim.",
+      "balance": "700 XP on 2026-12-29 (Connect Google 200 · Email verification 200 · Connect X 200 · Telegram join 100)",
+      "reset": "daily 00:00 UTC (09:00 KST)",
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "google_signin",
+        "x_account"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://sweep.finance/airdrop",
+          "check": "http_200",
+          "checked_at": "2026-12-29"
+        }
+      ],
+      "note": "Added 2026-12-29 (team, 0-won daily routine): first load can stay blank for 2–3 minutes; 700 XP after Connect Google 200, email verification 200, Connect X 200 (Authorize app needed a coordinate click) and Telegram join 100. Daily tasks: Sweepbird game, Post on Sweep Social (250 XP/24h), Send a chat message (20 XP/30m), X Like Latest (20 XP/24h). No KYC, no purchase."
+    },
+    {
+      "id": "firo-community-quests",
+      "name": "Firo Community Quests",
+      "url": "https://quests.firo.org/",
+      "category": "web3_points",
+      "reward_class": "points",
+      "checked_at": "2026-12-29",
+      "status": "Participated directly (team, 0-won)",
+      "payout_observed": "none",
+      "reward": "FIRO rewards pool shown on the official page: $386 total pool, $2 base, max 625 places; 45% line 821 pts, 68 eligible at check. Native FIRO on the Firo chain (own L1 — no EVM chain ID or token contract applies); no payout observed.",
+      "balance": "150 pts · 7/74 quests · 3/5 get-started — 2026-12-29",
+      "reset": "daily 00:00 UTC (09:00 KST): Daily visit streak +2/day",
+      "gates": [
+        "free_entry",
+        "email_signup",
+        "x_account",
+        "account_signup"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://quests.firo.org/",
+          "check": "http_200",
+          "checked_at": "2026-12-29"
+        }
+      ],
+      "note": "Added 2026-12-29 (team, 0-won daily routine): email login code, display name remtion, Telegram @remtion and X @remtion_mar linked; 150 pts from choose display name +10, link Telegram +10, link X +10, join Firo Telegram +20 and three quizzes (Spark 40 · Wallet 40 · Campfire 20). Rank eligibility = 3 quizzes + 2 of 3 socials. Remaining social: Follow @firoorg on X (+20, screenshot upload) — the X page did not load in the team browser on 2026-12-29. No Spark address, no Discord, no public X posting, no on-chain task."
+    },
+    {
+      "id": "kukdoo",
+      "name": "KUKDOO — Telegram egg game",
+      "url": "https://t.me/kukdooobot",
+      "category": "web3_points",
+      "reward_class": "points",
+      "checked_at": "2026-12-29",
+      "status": "Participated directly (team, 0-won)",
+      "payout_observed": "none",
+      "reward": "In-game eggs only (36,500 eggs). The Wallet tab shows a locked box: screen text 'USDT Box rewards $0.15 (Locked until mainnet)' — BEP20 shown in the wallet screen but no token contract address was read, not a payout claim; no payout observed.",
+      "balance": "36,500 eggs · locked box $0.15 — 2026-12-29",
+      "reset": "reset time not shown (not confirmed)",
+      "gates": [
+        "free_entry",
+        "social_account"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://t.me/kukdooobot",
+          "check": "http_200",
+          "checked_at": "2026-12-29"
+        }
+      ],
+      "note": "Added 2026-12-29 (team, 0-won daily routine): Telegram @remtion, bot @kukdooobot, wallet tab 36,500 eggs (welcome 1,000 + daily Day1 +500 + join KUKDOO Telegram channel @kukdoo_xyz +25,000 + Reach the Hen league +10,000) and a locked box $0.15. X verification forces a public X post with a code — not done (user approval required). Renaming the Telegram profile with a rooster emoji is also not done. Funded $1.25M per team notes; token not launched."
+    },
+    {
+      "id": "nodiens",
+      "name": "Nodiens — Prediction League",
+      "url": "https://app.nodiens.com/",
+      "category": "web3_points",
+      "reward_class": "points",
+      "checked_at": "2026-12-29",
+      "status": "Participated directly (team, 0-won)",
+      "payout_observed": "none",
+      "reward": "Points only (200 pts, Overall Rank #394,685); token unconfirmed (listed only as potential); top-50 squad $3,000 stablecoin — no payout observed.",
+      "balance": "200 pts · #394,685 — 2026-12-29",
+      "reset": "reset time not shown (not confirmed) · squad deadline 2026-12-30 KST",
+      "gates": [
+        "free_entry",
+        "google_signin",
+        "account_signup"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://app.nodiens.com/",
+          "check": "browser_loaded",
+          "checked_at": "2026-12-29"
+        }
+      ],
+      "note": "Added 2026-12-29 (team, 0-won daily routine): Google sign-in, 200 pts and rank #394,685; Daily Actions has free tasks (survey 200 · explore social feed 20 · news feed 20 · discover market trends 20 · view coin summary 30 · explore coin insights 50); 'Engage with our X post' (50) is a public X action — not done. Your Squad tab is not active yet; a squad must be joined by 2026-12-30 KST for the $3,000 top-50 squad pool. No confirmed token."
     }
   ]
 }
