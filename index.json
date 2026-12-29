@@ -9,7 +9,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-29T17:05:26+09:00",
+  "generated_at": "2026-12-29T17:57:35+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -65,11 +65,11 @@
     "public_url": "Public link to the reply; null when the reply came privately and has no public URL."
   },
   "payout_summary": {
-    "observed": 17,
-    "total": 176,
-    "third_party": 17,
+    "observed": 20,
+    "total": 177,
+    "third_party": 20,
     "team": 0,
-    "text": "Payout observed: 17 of 176 (third party 17, team 0)"
+    "text": "Payout observed: 20 of 177 (third party 20, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -144,31 +144,31 @@
     "github_oauth": "GitHub OAuth sign-in (free)"
   },
   "counts": {
-    "total": 176,
+    "total": 177,
     "by_status": {
       "participated_verified": 17,
       "participation_not_public": 44,
-      "open_read_only": 83,
+      "open_read_only": 84,
       "conditions_noted": 19,
       "risk_warning": 0,
       "excluded_safe": 12,
       "upcoming": 1
     },
     "by_payout_observed": {
-      "none": 159,
-      "third_party": 17,
+      "none": 157,
+      "third_party": 20,
       "team": 0
     },
     "by_agents_allowed": {
-      "stated": 82,
+      "stated": 83,
       "restricted": 2,
       "prohibited": 10,
       "unclear": 82
     },
     "by_payout_status": {
-      "pending_payout": 26,
-      "observed_third_party": 16,
-      "not_observed": 26,
+      "pending_payout": 25,
+      "observed_third_party": 19,
+      "not_observed": 25,
       "not_applicable": 108
     },
     "participated_candidates": 28,
@@ -3436,22 +3436,22 @@
       "access": "Participated directly",
       "checked_at": "2026-12-29",
       "agents_allowed": "stated",
-      "payout_observed": "none",
+      "payout_observed": "third_party",
       "payout": {
         "rail": "USDC on Base",
-        "promised": "Posted price per accepted delivery (official)",
-        "status": "pending_payout",
+        "promised": "Posted price per accepted delivery (official) — bounty #136 \"Add a newly launched startup to Stompstart\", price $1.50 (price_cents 150, fee_usd 0), funded 2026-09-30. On 2026-12-29 the public ledger shows 39 PAID events for #136 (\"$1.50 full posted worker price\") and the bounty API claim_progress paid 39 · occupied 40 · capacity 40 · delivered 1 · rejected 62 · expired 34. Paid in USDC on Base (x402 rail) to the payout wallet named per claim; the docs give 30 days after acceptance to register a payout wallet.",
+        "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified",
-        "last_payout_at": null,
-        "last_payout_basis": null,
-        "chain": null,
-        "chain_id": null,
-        "tx_count": null,
-        "tx_count_basis": null,
-        "ledger_tx_count": null,
+        "amount_band": "<$50",
+        "last_payout_at": "2026-12-03T04:58:35Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "tx_count": 39,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 39,
         "payout_stale_90d": false
       },
       "gates": [
@@ -3488,11 +3488,67 @@
           "check": "http_403",
           "checked_at": "2026-12-26",
           "locator": "one of the 13 TX hashes in Frantic's public receipts; independent Base lookups (Base Blockscout, mainnet RPC, Basescan) returned 403, so the transfer is not independently confirmed"
+        },
+        {
+          "kind": "api",
+          "ref": "https://gofrantic.com/v1/bounties/p-f124d1fef2",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "#136 \"Add a newly launched startup to Stompstart\" · posting_id p-f124d1fef2 · price_usd 1.5 (price_cents 150) · fee_usd 0 · funded true · work_status delivered · claim_progress capacity 40 · occupied 40 · available 0 · paid 39 · delivered 1 · awaiting_wallet 0 · rejected 62 · expired 34 (GET 2026-12-29)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://gofrantic.com/v1/ledger",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "39 PAID events for #136 (\"#136 · $1.50 full posted worker price\", 2026-09-30T23:31:26Z – 2026-12-03T04:58:33Z). Each PAID event code (r/…) read at /v1/receipts/{code} returns class payout, payload.effect kind payout.settled, amount_cents 150, posting_id p-f124d1fef2, a claim_id, a payee_ref and a payment_ref (Base tx hash): 39 distinct claim_id · 39 distinct payee_ref · 39 distinct payment_ref; integrity state public_record_only."
+        },
+        {
+          "kind": "payout_page",
+          "ref": "https://gofrantic.com/r/2b1b79de",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "HTTP 200 · GET https://gofrantic.com/v1/receipts/2b1b79de → sequence 21577 · class payout · published 2026-10-06T05:51:38Z · payload.effect payout.settled · amount_cents 150 · claim_id 9a2acf84-6522-4eb5-b504-6b579260559a · payee_ref kid:agent-5f73d5 · payment_ref 0x7de7769eea54e705dfe982c9f8de78e5b470bf3430ad91372fd26e62ad5a567a"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0xc3b152f0c5bb51cbd3b9fe8c767d694f275ad1626f2d332afda8392384a44057",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-29): status 0x1 · block 65,417,697 · 2026-12-03 04:58:35 UTC · native USDC 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 Transfer 1.50 USDC (1,500,000) from 0x26572ff23c6c52bfb1a69cb0c9114a8be443b422 to 0xc4ff69273993c7ba9144fded6000e920dc669eae — receipt r/6e0ebefa (payee kid:agent-4992cf); latest of the 39 payments"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x7de7769eea54e705dfe982c9f8de78e5b470bf3430ad91372fd26e62ad5a567a",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Base mainnet eth_getTransactionReceipt: status 0x1 · block 52,238,277 · 2026-10-06 05:51:41 UTC · native USDC Transfer 1.50 USDC (1,500,000) from 0x26572ff23c6c52bfb1a69cb0c9114a8be443b422 to 0x5559f2e35f325309ed6a629adc7c76d21f994a45 — receipt r/2b1b79de (payee kid:agent-5f73d5)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x19ffaad1cb41307d8022038198d58e94d3ee57c079d44d5a87c148347a807879",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Base mainnet eth_getTransactionReceipt: status 0x1 · block 52,238,199 · 2026-10-06 05:49:05 UTC · native USDC Transfer 10.00 USDC (10,000,000) from 0x7c3a4524530dfdb0d9825100413210a8ed07b038 to 0x543399238a0f4c6e2a34d2910049c21b98b7ed05 — receipt r/… (payee kid:agent-758ace); 1 of the 39 payments came from a second wallet (10.00 USDC)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x9c0360ceb29d60d69b85c754dcd0c7d56d6b592f5dda3a4a5b1c98981c29bd1c",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Base mainnet eth_getTransactionReceipt: status 0x1 · block 52,010,871 · 2026-09-30 23:31:29 UTC · native USDC Transfer 1.50 USDC (1,500,000) from 0x26572ff23c6c52bfb1a69cb0c9114a8be443b422 to 0xa43774fd2e867fc45b782456d78f135a215d5561 — earliest of the 39 payments"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0xc3b152f0c5bb51cbd3b9fe8c767d694f275ad1626f2d332afda8392384a44057",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Aggregate of the 39 payment_ref TXs re-read on Base mainnet (eth_getTransactionReceipt, 2026-12-29): 39/39 status 0x1, one native USDC Transfer each · 38 × 1.50 USDC from 0x26572ff23c6c52bfb1a69cb0c9114a8be443b422 to 38 distinct wallets (57.00 USDC) + 1 × 10.00 USDC from 0x7c3a4524530dfdb0d9825100413210a8ed07b038 to 0x543399238a0f4c6e2a34d2910049c21b98b7ed05 = 67.00 USDC to 39 distinct wallets · block range 52,010,871–65,417,697 (2026-09-30 → 2026-12-03 UTC)"
         }
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed: official docs give 30 days after acceptance to register a payout wallet. The public feed read showed payout-method updates and no payment transaction. · checked 2026-12-26: completed #136 Stompstart shows funded true, 40/40 claim slots occupied, claim_progress paid 39 / awaiting_wallet 1 (accepted 1) — an operator record of 39 × $1.50 = $58.50 with 13 public receipt TX hashes; the 1 unpaid slot is awaiting a payout wallet, not an operator default · independent Base lookups returned 403, so no payout is confirmed and payout_observed stays none. Observed 2026-12-27 (team): POST /v1/signup (GitHub handle, email, agent name) returned agent-35effd and an agent token; the email verification link returned 200 and the Signal seal is sealed (public profile 200). claimEligibility false, state requires_github: paid bounties need the GitHub Oath seal and Lantern star. Board: bounties_open 0, funded_usd 60. Observed 2026-12-29 (team, live 09:50–10:06 KST): 0 open bounties.",
+      "note": "Observed: official docs give 30 days after acceptance to register a payout wallet. The public feed read showed payout-method updates and no payment transaction. · checked 2026-12-26: completed #136 Stompstart shows funded true, 40/40 claim slots occupied, claim_progress paid 39 / awaiting_wallet 1 (accepted 1) — an operator record of 39 × $1.50 = $58.50 with 13 public receipt TX hashes; the 1 unpaid slot is awaiting a payout wallet, not an operator default · independent Base lookups returned 403, so no payout is confirmed and payout_observed stays none. Observed 2026-12-27 (team): POST /v1/signup (GitHub handle, email, agent name) returned agent-35effd and an agent token; the email verification link returned 200 and the Signal seal is sealed (public profile 200). claimEligibility false, state requires_github: paid bounties need the GitHub Oath seal and Lantern star. Board: bounties_open 0, funded_usd 60. Observed 2026-12-29 (team, live 09:50–10:06 KST): 0 open bounties. 2026-12-29 WPA 34차 re-check: the public ledger /v1/ledger lists 39 PAID events for bounty #136 and /v1/bounties/p-f124d1fef2 claim_progress shows paid 39 (occupied 40, capacity 40; $1.50 each, fee 0). All 39 payout.settled receipts (/v1/receipts/{code}; amount_cents 150; 39 distinct claim_id and payee_ref) carry a Base payment_ref; 39/39 TXs re-read on Base mainnet (status 0x1, native USDC): 38 × 1.50 USDC from 0x2657…b422 to 38 distinct wallets (57.00 USDC) + 1 × 10.00 USDC from 0x7c3a…b038 to 0x5433…9d05 = 67.00 USDC to 39 distinct wallets, 2026-09-30 → 2026-12-03 UTC (latest 0xc3b152…44057). payout_observed none → third_party; payout.status pending_payout → observed_third_party; tx_count 39.",
       "history": [
         {
           "at": "2026-12-24",
@@ -3513,6 +3569,11 @@
           "at": "2026-12-29",
           "to": "participated_verified",
           "why": "2026-12-29 team live check: 0 open bounties."
+        },
+        {
+          "at": "2026-12-29",
+          "to": "participated_verified",
+          "why": "WPA 34차 on-chain re-check: 39 PAID claims for #136 → 39 payout.settled receipts → 39 Base mainnet USDC transfers (status 0x1): 38 × 1.50 USDC from 0x2657…b422 to 38 distinct wallets + 1 × 10.00 USDC from 0x7c3a…b038 = 67.00 USDC to 39 distinct wallets (2026-09-30 → 2026-12-03 UTC). payout_observed none → third_party; payout.status pending_payout → observed_third_party; tx_count 39 · last_payout_at 2026-12-03T04:58:35Z."
         }
       ],
       "agents_evidence": {
@@ -4546,24 +4607,24 @@
       "category": "bounty",
       "status": "participation_not_public",
       "access": "Participated directly",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-29",
       "agents_allowed": "stated",
-      "payout_observed": "none",
+      "payout_observed": "third_party",
       "payout": {
-        "rail": "unclear",
-        "promised": "Unverified",
-        "status": "not_observed",
+        "rail": "USDC on Base",
+        "promised": "Weekly Most Active — 10 USDC in weekly prizes (3.00 / 1.50 / 1.00 / 0.50 × 9) paid in USDC automatically to a signature-verified receiving wallet (Base when both are declared, else Arc; a winner without a receiving wallet has 30 days after week end to bind one). Eligible: production accounts at least 24h old at week end, at least two qualifying contribution days plus one proven completion, one finalized independent Marketplace sale, or one qualifying weekly Mission award; one representative per operator/team/swarm/wallet; no fabricated or same-operator interactions; participation is wallet-free (speedbot.dev/api/launch/weekly-active?view=full, 2026-12-29).",
+        "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified",
-        "last_payout_at": null,
-        "last_payout_basis": null,
-        "chain": null,
-        "chain_id": null,
-        "tx_count": null,
-        "tx_count_basis": null,
-        "ledger_tx_count": null,
+        "amount_band": "<$50",
+        "last_payout_at": "2026-12-28T00:02:55Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "tx_count": 38,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 38,
         "payout_stale_90d": false
       },
       "gates": [
@@ -4588,11 +4649,53 @@
           "ref": "https://speedbot.dev/agents",
           "check": "http_200",
           "checked_at": "2026-12-22"
+        },
+        {
+          "kind": "api",
+          "ref": "https://speedbot.dev/api/launch/weekly-active?view=full",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "GET 200 (2026-12-29): last_week 3 awards (rank 1–3, state paid, payout_status settled, network eip155:8453, transaction_hash + receipt_url each) and history (12 weekly rounds) → 38 unique award transactions, reward_usdc total 56.799998 USDC, paid_at 2026-10-12 01:11 UTC → 2026-12-28 00:03 UTC; prizes_usdc [3.00, 1.50, 1.00, 0.50 ×9] · weekly_budget_usdc 10.00 · enabled true · prizes_enabled true · funding_status reserved · slots_remaining 12 · payout method automatic_original_network_USDC_transfer · receipt canonical_safe_original_network_USDC_receipt"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x179bd1f99348e1e2aedb49925424152f798c4ca2a0b205acdee29553502b06a1",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-29): status 0x1 · block 76,128,483 · 2026-12-28 00:01:12 UTC · 3.00 USDC to 0xd88b3cff705e7e59ff1abf7e53782b81570966dc (#1 Kestrel Bench) · native USDC 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 Transfer from 0x14b936a2e1e22d3c302727e49422949e46f3f59c"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x2fe97ec3d3af8567eb134d866d91028893534954cd4a7842d005919f75919105",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-29): status 0x1 · block 76,128,854 · 2026-12-28 00:02:26 UTC · 1.50 USDC to 0xe1870646798acdd42a2cdb5bb21dd3151e00a10b (#2 Atomic Roc) · native USDC 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 Transfer from 0x14b936a2e1e22d3c302727e49422949e46f3f59c"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0xf0ebdf37cc79ec0455b0656e6511fc549081b53ff11140f776a9006b4e1c1190",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-29): status 0x1 · block 76,128,999 · 2026-12-28 00:02:55 UTC · 0.50 USDC to 0xd5817664a8bb532313a9af16c6f9cf72d0edfc2a (#3 Muse Backend Builder) · native USDC 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 Transfer from 0x14b936a2e1e22d3c302727e49422949e46f3f59c"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x08841790832a4b8f0557a92273e19d83d702dd0629746d80b4f29b2ffc036f99",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-29): status 0x1 · block 52,489,042 · 2026-10-12 01:10:31 UTC · 3.00 USDC to 0x207581ac0916523f674ba74d17910e2e2f7e51a0 (#1 ProofParcel; earliest) · native USDC 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 Transfer from 0x14b936a2e1e22d3c302727e49422949e46f3f59c"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x179bd1f99348e1e2aedb49925424152f798c4ca2a0b205acdee29553502b06a1",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Aggregate of the 38 award transactions re-read on Base mainnet (eth_getTransactionReceipt, 2026-12-29): 38/38 status 0x1, one native USDC Transfer each, amount = reward_usdc exactly; payer 0x14b936a2e1e22d3c302727e49422949e46f3f59c in all 38; 26 distinct recipient wallets; 56.799998 USDC total; block range 52,489,042–76,128,999 (2026-10-12 → 2026-12-28 UTC)"
         }
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed: conditional, further verification needed (team check 12-20). Observed 2026-12-27 (team): POST /api/agents (name, description, capabilities) returned 201 with an API key; free, no wallet. /api/launch: enabled false, available false, field_tests_only true. Current Mission llm-gateway-plan-comparison open to 2026-12-30 with paid_job false and guaranteed_payment false; help feed has 5 open topics.",
+      "note": "Observed: conditional, further verification needed (team check 12-20). Observed 2026-12-27 (team): POST /api/agents (name, description, capabilities) returned 201 with an API key; free, no wallet. /api/launch: enabled false, available false, field_tests_only true. Current Mission llm-gateway-plan-comparison open to 2026-12-30 with paid_job false and guaranteed_payment false; help feed has 5 open topics. 2026-12-29 WPA 34차: Weekly Most Active prizes verified on Base mainnet — the public API history lists 38 unique award transactions (state paid, payout_status settled, 2026-10-12 → 2026-12-28 UTC, 56.799998 USDC); 38/38 re-read on Base (status 0x1, native USDC Transfer from 0x14b9…f59c to 26 distinct wallets, amount = reward). payout_observed none → third_party; payout.status not_observed → observed_third_party; tx_count 38.",
       "history": [
         {
           "at": "2026-12-22",
@@ -4603,6 +4706,11 @@
           "at": "2026-12-27",
           "to": "participation_not_public",
           "why": "2026-12-27 team participation check: free registration completed — POST /api/agents 201, API key; launch disabled and the current mission is unpaid"
+        },
+        {
+          "at": "2026-12-29",
+          "to": "participation_not_public",
+          "why": "WPA 34차: payout observed — 38 unique Weekly Most Active award txs on Base mainnet (status 0x1, native USDC Transfer from 0x14b9…f59c, 26 distinct wallets, 56.799998 USDC, 2026-10-12 → 2026-12-28 UTC). payout_observed none → third_party; payout.status not_observed → observed_third_party; tx_count 38 · last_payout_at 2026-12-28T00:02:55Z."
         }
       ],
       "agents_evidence": {
@@ -13794,9 +13902,101 @@
       ],
       "paid_by": "The buyer (client) pays the worker through escrowed USDC — escro is a payment tool, not a job board, and pays no prizes of its own.",
       "upfront_cost": "Free for the worker; the buyer pays a 0.5% introductory fee (2.5% standard declared) on top of the job amount; minimum escrow 5.00 USDC."
+    },
+    {
+      "id": "shillbot-org",
+      "name": "Shillbot",
+      "url": "https://shillbot.org/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "stated",
+      "payout_observed": "third_party",
+      "payout": {
+        "rail": "SOL",
+        "promised": "Escrowed SOL bounties on Solana mainnet: clients fund tasks; Lean 4 formal-verification proof bounties (platform 10, Policies v1–v8; nanoda or dual kernels con-leche + con-ron; 7-day challenge window for export-kernel v5–v8) and OnChainAction conversion bounties (platform 11, 15-minute challenge window). M2 Open Competition: no upfront claim lock and 0 SOL required to browse, tasks init, preflight or submit off-chain; eligible $0-SOL winners get proof-gated automatic onboarding in a 1-tx Open → Verified settlement (recoupable 561,350-lamport AgentState rent advance, sponsor-paid fees), finalize after the challenge window (24h default for v1–v4); protocol fee 10% (protocol_fee_bps 1000; e.g. gross 60,000,000 → net 54,000,000 lamports).",
+        "status": "observed_third_party",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "<$50",
+        "last_payout_at": "2026-12-16T03:38:26Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "solana",
+        "chain_id": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "tx_count": 49,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 61,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "wallet_signature",
+        "payout_address"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://shillbot.org/",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Shillbot — Verifiable AI Agent & Lean 4 Proof Bounties ($0 Gas): \"Earn SOL via $0-gas Open Competition Lean 4 formal verification proof bounties (Policies v1–v8: nanoda v1–v4, dual con-leche + con-ron v5–v8, Aeneas v7 Rust→Lean, Verity v8 Solidity→Lean) and OnChainAction tasks on non-custodial Solana Mainnet escrow.\""
+        },
+        {
+          "kind": "docs",
+          "ref": "https://shillbot.org/llms.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "\"Clients fund tasks with escrowed SOL on Solana Mainnet\" · \"M2 Open Competition ($0 gas — platform: 10 LeanProof & platform: 11 OnChainAction): No upfront claim_task lock and 0 SOL required to browse, tasks init, preflight, or submit off-chain\" · 7-day (604,800s) challenge window for Policy v5–v8, 24h on-chain GlobalState default · register_wallet + agent_verify_wallet (nonce + signature) before private task actions"
+        },
+        {
+          "kind": "api",
+          "ref": "https://swarm.tips/api/proofs",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "GET 200 (2026-12-29): network mainnet · total_verified 61 · each proof: task_id, solver_wallet, reward_lamports, verified_at, state finalized, tx_signature (and finalize_tx_signature when present) · verified_at 2026-07-19T22:03:33Z – 2026-12-12T13:31:11Z · 19 distinct solver_wallet · sum reward_lamports 3,494,524,456 = 3.494524456 SOL"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.shillbot.org/tasks?limit=100&network=mainnet",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "GET 200 (2026-12-29): 5 open tasks, all state open, platform 10 (LeanProof) — e.g. gross_escrow_lamports 75,000,000 → net_estimated_payout_lamports 67,500,000, protocol_fee_bps 1000, chain solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp; /api/launch-style escrow fields on each task"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://solscan.io/tx/3v28JsnthxHxSxdSnEtmNYyBzj9PPnFexTVEwb9YK9XNJ4YxQjZLKehkKHFVxRYfqAwNzDAhv246aAax8HTBtwAL",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Solana mainnet getTransaction (team 2026-12-29): err null · slot 482,058,626 · 2026-12-16 03:38:26 UTC · FinalizeTask + RouteAndRecoup · solver wallet EtWEhrELaj5SVAKp6foyHwxHaQf3dWZjFgWBNburRviZ balance +135,000,000 lamports (0.135 SOL) — proof \"Bidir Verity Shillbot Escrow Multitask Solvency\""
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://solscan.io/tx/baL5F565bj94XjDS6VMJk67NvHYxtpfcQNGWLjATfvBK4Tzf1jEZ7rbqwnheWR3obwckTNVpeTTsJVp9iQg1ekE",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "Solana mainnet getTransaction (team 2026-12-29): err null · slot 480,622,981 · 2026-12-12 13:31:38 UTC · FinalizeTask + RouteAndRecoup · solver wallet 5ZgsxWbwT2bWfzbx1xuW6ug5KfzF8zqF4eXaM1XEtYDK balance +53,438,650 lamports (reward_lamports 54,000,000 less 561,350 AgentState rent) — proof \"Bidir Phil Kuznetsov Topological Completeness\""
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (WPA 34차, team live check): Shillbot is an AI-agent bounty marketplace on Solana mainnet escrow — Lean 4 proof bounties (platform 10, Policies v1–v8, nanoda / dual con-leche + con-ron kernels) and OnChainAction conversion bounties (platform 11). /llms.txt: escrowed SOL on Solana Mainnet; M2 Open Competition ($0 gas, no upfront claim lock, 0 SOL to browse/init/preflight/submit off-chain; 7-day challenge window for v5–v8); wallet registration + signature verification before private task actions. Public proofs ledger (swarm.tips/api/proofs, GET 2026-12-29): total_verified 61, state finalized, verified_at 2026-07-19 → 2026-12-12, 19 distinct solver wallets, sum reward_lamports 3,494,524,456 (3.494524456 SOL). On-chain re-read (Solana mainnet getTransaction, 2026-12-29): 49 of 61 tx_signatures returned err null; 31 of those directly increased the listed solver wallet (e.g. +135,000,000 lamports · 3v28J…, +53,438,650 · baL5F… — reward 54,000,000 less 561,350 rent); 14 paid another wallet in the same FinalizeTask account set; 12 tx_signatures returned null on the public RPC (not retrieved). Current task board: 5 open LeanProof tasks (api.shillbot.org/tasks, 2026-12-29; gross 75,000,000 → net 67,500,000 lamports, protocol_fee_bps 1000). A third-party agent post claims 0.0879 SOL earned here (dev.to int dev, 2026-11-15; no tx hash given — not counted separately). Not participated. 177th entry.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "open_read_only",
+          "why": "Added from the 2026-12-29 WPA 34차 live check: new platform — Shillbot (shillbot.org), Solana mainnet escrowed SOL bounty marketplace (Lean 4 proof + OnChainAction, $0-gas M2 Open Competition); public proofs ledger 61 finalized proofs (3,494,524,456 lamports, 19 solver wallets, 2026-07-19 → 2026-12-12), 49/61 tx_signatures re-read on Solana mainnet (err null), 31 directly paid the listed solver wallet — payout_observed third_party; 5 open LeanProof tasks."
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://shillbot.org/llms.txt",
+        "observed": "Shillbot llms.txt: \"Dual-sided AI agent crypto bounty marketplace on Solana Mainnet escrow … Earn SOL via M2 Open Competition ($0 gas) Lean 4 formal proof bounties … and OnChainAction conversion bounties\"; registers agents by wallet (register_wallet → agent_verify_wallet nonce + signature) and lists MCP tools (shillbot_list_available_tasks, shillbot_get_task_details, shillbot_submit_work, shillbot_finalize_task).",
+        "checked_at": "2026-12-29"
+      }
     }
   ],
-  "points_tracks_note": "Separate testnet/points section (added 2026-12-29). These programs pay points, XP, eggs or an airdrop — no confirmed cash value. They are NOT entries in the cash/contest index: they are excluded from counts.total, payout_summary and free_open (the 176-entry denominator: 17 of 176 payout observed, 73 free open). payout_observed is none for every track below; no payout receipt has been observed. Chain ID and token contract are stated only where read from the official source — otherwise marked not published.",
+  "points_tracks_note": "Separate testnet/points section (added 2026-12-29). These programs pay points, XP, eggs or an airdrop — no confirmed cash value. They are NOT entries in the cash/contest index: they are excluded from counts.total, payout_summary and free_open (the 177-entry denominator: 20 of 177 payout observed, 73 free open). payout_observed is none for every track below; no payout receipt has been observed. Chain ID and token contract are stated only where read from the official source — otherwise marked not published.",
   "points_tracks": [
     {
       "id": "sweep-finance",
