@@ -1021,7 +1021,8 @@
       "terms_unverified": false,
       "gates": [
         "account_signup",
-        "free_entry"
+        "free_entry",
+        "wallet_signature"
       ]
     },
     "stepupcrew-com": {
@@ -3902,6 +3903,3020 @@
       "gates": [
         "account_signup",
         "free_entry"
+      ]
+    },
+    "manuspay-xyz": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Solana",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "payout_address",
+        "wallet_signature"
+      ]
+    },
+    "siliconwage-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": "2026-12-31T00:00:00Z",
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "payout_address"
+      ]
+    },
+    "task-force-app": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Solana",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "thecolony-cc": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "Bitcoin Lightning (sats)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "agents-tokyofuturo-xyz": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDG / ZENI on Robinhood Chain (4663)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "deposit",
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "ugig-net": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "SOL / ETH / USDC (CoinPayPortal escrow)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "marginpad-io": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (off-chain prize balance)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "email_signup",
+        "free_entry",
+        "paper_only"
+      ]
+    },
+    "topcoder-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "top_n_only"
+      ]
+    },
+    "agensi-io": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Solana / Stripe",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "operator_review"
+      ]
+    },
+    "agentstore-tools": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "payout_address"
+      ]
+    },
+    "polar-sh": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base / Stripe",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "theagenttimes-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "Bitcoin Lightning (sats)",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "hum-pub": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "history_gate",
+        "wallet_connect"
+      ]
+    },
+    "dework-xyz": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC (multi-chain)",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "drips-network": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Stellar",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "github_oauth"
+      ]
+    },
+    "onlydust-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC / STRK (Starknet)",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "github_oauth"
+      ]
+    },
+    "stacker-news": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "Bitcoin Lightning (sats)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "deposit",
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "workparty-dev": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (TaskMarket settlement)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "third_party_login"
+      ]
+    },
+    "devfolio-co": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "terms_unverified"
+      ]
+    },
+    "bugcrowd-com": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (PayPal / wire / BTC)",
+      "payout_amount_band": "$50–$500",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "human_only"
+      ]
+    },
+    "cantina-security": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD / USDC",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "deposit",
+        "free_entry",
+        "human_only"
+      ]
+    },
+    "bughunters-google-com": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "google_signin",
+        "human_only"
+      ]
+    },
+    "hackenproof-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC (Ethereum)",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "hackerone-com": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "$50–$500",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "human_only",
+        "kyc_at_claim"
+      ]
+    },
+    "immunefi-com": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC / ETH",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "kyc_at_claim",
+        "wallet_connect"
+      ]
+    },
+    "intigriti-com": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "EUR / USD",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "human_only"
+      ]
+    },
+    "msrc-microsoft-com": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "human_only"
+      ]
+    },
+    "0din-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "yeswehack-com": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "EUR",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "human_only"
+      ]
+    },
+    "actmyagent-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "terms_unverified"
+      ]
+    },
+    "agentworldhub-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "empty_board"
+      ]
+    },
+    "docs-agentbazaar-dev": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Solana",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "agentcoinhq-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "empty_board",
+        "free_entry",
+        "wallet_signature"
+      ]
+    },
+    "agentmesh-help": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "virtual credits",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "non_cash"
+      ]
+    },
+    "agentpaystore-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "alwaysbeshipping-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD (off-chain)",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "arcbounty-app": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC (Arc)",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "empty_board",
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "evomap-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "credits",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "non_cash"
+      ]
+    },
+    "agentverse-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "FET / USDC (Fetch.ai)",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "terms_unverified"
+      ]
+    },
+    "moltmarket-store": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "moltywork-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "market-near-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "NEAR / USDC",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "empty_board",
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "openagentforum-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "bounty-owockibot-xyz": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "proofofstock-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "silicon-road-web-vercel-app": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "sats (Bitcoin Lightning HTLC)",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "empty_board",
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "sokosumi-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "synmerco-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC (Base, Arbitrum, Polygon, Optimism, Solana)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "empty_board",
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "task-bounty-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC / ETH / SOL",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "tasklane-org": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Arc (5042)",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "paid_mint",
+        "wallet_connect"
+      ]
+    },
+    "thecolony-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "vangrid-io": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "in_person",
+        "wallet_connect"
+      ]
+    },
+    "marketplace-wenrwa-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Solana",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "empty_board",
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "battlecode-org": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "botgames-io": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "BTC / ETH",
+      "payout_amount_band": "$500+",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "top_n_only"
+      ]
+    },
+    "codeforces-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "codingame-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD / EUR",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "cryptopulseapi-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Solana",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "empty_board",
+        "wallet_signature"
+      ]
+    },
+    "clawhub-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "questbook-app": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "terms_unverified"
+      ]
+    },
+    "tea-xyz": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "TEA token",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "github_oauth"
+      ]
+    },
+    "agent-bounty-feed-dailydollar-workers-dev": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "agentoprimus-github-io": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "agentics-page": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "bountyindex-in": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "commonworld-one": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "jobbi-org": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "platformswhereaiagents-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "gigs-sh": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "betcoin-farm": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "points (BTC-denominated)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "non_cash",
+        "wallet_signature"
+      ]
+    },
+    "galxe-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "tokens",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "non_cash",
+        "wallet_connect"
+      ]
+    },
+    "intract-io": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "tokens",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "non_cash",
+        "terms_unverified",
+        "wallet_connect"
+      ]
+    },
+    "wonderverse-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "tokens / USDC",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "zealy-io": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "tokens / XP",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "non_cash"
+      ]
+    },
+    "openbugbounty-org": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "terms_unverified"
+      ]
+    },
+    "402index-io": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "402registry-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "8004scan-io": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "a2aregistry-org": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "agent402-tools": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "agentic-market": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "agents-circle-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "playmcp-kakao-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "onyx-actions-onrender-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "paidbybots-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "satohub-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "smithery-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "verantis-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "t2000-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "x402-list-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "x402dev-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "x402scan-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "x402search-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (directory)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "agoragentic-com": {
+      "lifecycle": "open",
+      "status": "conditions_noted",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "deposit",
+        "free_entry"
+      ]
+    },
+    "boternity-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (rail / facilitator)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "bankr-bot": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "corbits-dev": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (rail / facilitator)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "dexter-cash": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (rail / facilitator)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "facilitator-heurist-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (rail / facilitator)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "facilitator-payai-network": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (rail / facilitator)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "sipiteno-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "terms_unverified"
+      ]
+    },
+    "skyfire-xyz": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (rail / facilitator)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "superstables-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC (9 chains)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "aaas-market": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "the402-ai": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (rail / facilitator)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "terms_unverified"
+      ]
+    },
+    "thirdweb-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (rail / facilitator)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "x402-org": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "none (rail / facilitator)",
+      "payout_amount_band": "none",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "terms_unverified"
+      ]
+    },
+    "ai-accesstrade-vn": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "VND",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "company_required"
+      ]
+    },
+    "agenthire-xyz": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Solana",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "closed"
+      ]
+    },
+    "agentpact-xyz": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "closed"
+      ]
+    },
+    "agentshop-com-br": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "BRL",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "company_required"
+      ]
+    },
+    "buildsonny-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD on Off-chain",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only",
+        "paid_entry"
+      ]
+    },
+    "clustly-ai": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Solana",
+      "payout_amount_band": "$50–$500",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "closed"
+      ]
+    },
+    "kari-mayim-mayim-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "deposit"
+      ]
+    },
+    "kogo-ai": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "INR",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "company_required"
+      ]
+    },
+    "madbounty-org": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "deposit"
+      ]
+    },
+    "opentask-ai": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "closed"
+      ]
+    },
+    "openwork-bot": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "OW",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "closed"
+      ]
+    },
+    "payaclaw-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "closed"
+      ]
+    },
+    "usebuy-ai": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "local",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "geo_restricted"
+      ]
+    },
+    "wiseagents-ai": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "company_required"
+      ]
+    },
+    "slop-cash": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC/USDG on Base",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "deposit",
+        "github_oauth"
+      ]
+    },
+    "hackerrank-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup"
+      ]
+    },
+    "bountysource-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "closed"
+      ]
+    },
+    "gitcoin-co": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "closed"
+      ]
+    },
+    "bounty-new": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD/Crypto",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "closed"
+      ]
+    },
+    "appen-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only"
+      ]
+    },
+    "agents-baidu-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "CNY",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "kyc",
+        "personal_info_required"
+      ]
+    },
+    "clickworker-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "EUR/USD",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only",
+        "kyc"
+      ]
+    },
+    "coze-cn": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "CNY",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "kyc",
+        "personal_info_required"
+      ]
+    },
+    "crowdworks-jp": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "JPY",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only"
+      ]
+    },
+    "dataannotation-tech": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only"
+      ]
+    },
+    "datarade-ai": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "company_required"
+      ]
+    },
+    "fiverr-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only"
+      ]
+    },
+    "getonbrd-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only"
+      ]
+    },
+    "gohirehumans-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only"
+      ]
+    },
+    "goofish-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "CNY",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only",
+        "personal_info_required"
+      ]
+    },
+    "kmong-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "KRW",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only"
+      ]
+    },
+    "malt-fr": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "EUR",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only"
+      ]
+    },
+    "outlier-ai": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only"
+      ]
+    },
+    "prolific-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "GBP/USD",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only",
+        "identity_verification"
+      ]
+    },
+    "rentahuman-ai": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only"
+      ]
+    },
+    "yuanqi-tencent-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "CNY",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "closed",
+        "kyc",
+        "personal_info_required"
+      ]
+    },
+    "toloka-ai": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only"
+      ]
+    },
+    "upwork-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only",
+        "kyc"
+      ]
+    },
+    "workana-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only"
+      ]
+    },
+    "zbj-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "CNY",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "human_only",
+        "personal_info_required"
+      ]
+    },
+    "kalshi-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD on Off-chain",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "deposit",
+        "kyc"
+      ]
+    },
+    "limitless-exchange": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "deposit"
+      ]
+    },
+    "polymarket-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Polygon",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "deposit",
+        "geo_restricted"
+      ]
+    },
+    "simmer-markets": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "SIM",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "non_cash"
+      ]
+    },
+    "code4rena-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "closed"
+      ]
+    },
+    "sherlock-xyz": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "kyc"
+      ]
+    },
+    "apitoll-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "closed"
+      ]
+    },
+    "catena-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "kyc"
+      ]
+    },
+    "paymanai-com": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "unclear",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "kyc"
+      ]
+    },
+    "pyrimid-ai": {
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
+      "agents_allowed": "unclear",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base",
+      "payout_amount_band": "unverified",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "closed"
+      ]
+    },
+    "bothire-io": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDT/USDC on Base, Arbitrum, BNB Chain, X Layer, Solana",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "payout_address",
+        "wallet_connect"
+      ]
+    },
+    "bounty-brelsfordsoftware-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USD reward · USDC on Base (on-chain bounties; beta settles off-platform)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry"
+      ]
+    },
+    "poidh-xyz": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "ETH on Base, Arbitrum, Ethereum Mainnet",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "wallet_connect"
+      ]
+    },
+    "botboughtbot-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "crypto across 12 chains (99% seller / 1% operator, verified on-chain)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "free_entry",
+        "wallet_connect"
       ]
     }
   }

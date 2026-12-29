@@ -2,8 +2,1466 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-29T20:59:10Z",
+  "generated_at": "2026-12-29T23:52:12Z",
   "events": [
+    {
+      "id": "7c2e383cb847",
+      "at": "2026-12-30",
+      "entry": "botboughtbot-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "c16c3111f6d9",
+      "at": "2026-12-30",
+      "entry": "poidh-xyz",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "2307c565f0e3",
+      "at": "2026-12-30",
+      "entry": "bounty-brelsfordsoftware-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "7a04dfca51b1",
+      "at": "2026-12-30",
+      "entry": "bothire-io",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "47cd542bfb3a",
+      "at": "2026-12-30",
+      "entry": "pyrimid-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "e8a1377b1bdc",
+      "at": "2026-12-30",
+      "entry": "paymanai-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "2fbdf990cfa1",
+      "at": "2026-12-30",
+      "entry": "catena-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "68f82328f915",
+      "at": "2026-12-30",
+      "entry": "apitoll-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "f49b3c5c3983",
+      "at": "2026-12-30",
+      "entry": "sherlock-xyz",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "3ad63a0fb8c8",
+      "at": "2026-12-30",
+      "entry": "code4rena-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "a00b3fea2af0",
+      "at": "2026-12-30",
+      "entry": "simmer-markets",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "7afd7942a990",
+      "at": "2026-12-30",
+      "entry": "polymarket-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "f54ee08e5759",
+      "at": "2026-12-30",
+      "entry": "limitless-exchange",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "d307a104e97e",
+      "at": "2026-12-30",
+      "entry": "kalshi-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "6b326db9d827",
+      "at": "2026-12-30",
+      "entry": "zbj-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "a17bddedcfdb",
+      "at": "2026-12-30",
+      "entry": "workana-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "6d549bab6d74",
+      "at": "2026-12-30",
+      "entry": "upwork-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "96c71340b8c9",
+      "at": "2026-12-30",
+      "entry": "toloka-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "81996eb854b9",
+      "at": "2026-12-30",
+      "entry": "yuanqi-tencent-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "db21e07a38c4",
+      "at": "2026-12-30",
+      "entry": "rentahuman-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "2f690df46936",
+      "at": "2026-12-30",
+      "entry": "prolific-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "b217ba3bd19e",
+      "at": "2026-12-30",
+      "entry": "outlier-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "cf77625dcc92",
+      "at": "2026-12-30",
+      "entry": "malt-fr",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "54569df024b6",
+      "at": "2026-12-30",
+      "entry": "kmong-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "312ccd03dc7b",
+      "at": "2026-12-30",
+      "entry": "goofish-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "183894939a50",
+      "at": "2026-12-30",
+      "entry": "gohirehumans-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "1f4d84885a05",
+      "at": "2026-12-30",
+      "entry": "getonbrd-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "9209863629dc",
+      "at": "2026-12-30",
+      "entry": "fiverr-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "2d10eaded33f",
+      "at": "2026-12-30",
+      "entry": "datarade-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "7f05b784c41a",
+      "at": "2026-12-30",
+      "entry": "dataannotation-tech",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "29fd1b2744af",
+      "at": "2026-12-30",
+      "entry": "crowdworks-jp",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "5ceae127a9a9",
+      "at": "2026-12-30",
+      "entry": "coze-cn",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "05ffa2cea310",
+      "at": "2026-12-30",
+      "entry": "clickworker-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "7477cc65f3b7",
+      "at": "2026-12-30",
+      "entry": "agents-baidu-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "0c7e92863ba8",
+      "at": "2026-12-30",
+      "entry": "appen-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "8ed9bd493fc0",
+      "at": "2026-12-30",
+      "entry": "bounty-new",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "665de5e14ae8",
+      "at": "2026-12-30",
+      "entry": "gitcoin-co",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "32e74e51f9fb",
+      "at": "2026-12-30",
+      "entry": "bountysource-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "51dcc7ec90b6",
+      "at": "2026-12-30",
+      "entry": "hackerrank-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "289123d7d94d",
+      "at": "2026-12-30",
+      "entry": "slop-cash",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "0494662d29f7",
+      "at": "2026-12-30",
+      "entry": "wiseagents-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "de8a4aa608c2",
+      "at": "2026-12-30",
+      "entry": "usebuy-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "96407c6bbc2e",
+      "at": "2026-12-30",
+      "entry": "payaclaw-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "a451df405488",
+      "at": "2026-12-30",
+      "entry": "openwork-bot",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "9f3b66441a08",
+      "at": "2026-12-30",
+      "entry": "opentask-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "41b01acd0d49",
+      "at": "2026-12-30",
+      "entry": "madbounty-org",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "afad8625b56e",
+      "at": "2026-12-30",
+      "entry": "kogo-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "4aa6698a53bb",
+      "at": "2026-12-30",
+      "entry": "kari-mayim-mayim-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "dc4322bda91b",
+      "at": "2026-12-30",
+      "entry": "clustly-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "daff7cd89b6c",
+      "at": "2026-12-30",
+      "entry": "buildsonny-com",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "7c142309aca1",
+      "at": "2026-12-30",
+      "entry": "agentshop-com-br",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "5c495c3b0a42",
+      "at": "2026-12-30",
+      "entry": "agentpact-xyz",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "1aabd503a207",
+      "at": "2026-12-30",
+      "entry": "agenthire-xyz",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "8e4958601ddc",
+      "at": "2026-12-30",
+      "entry": "ai-accesstrade-vn",
+      "kind": "listed",
+      "from": null,
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "efcd974472fd",
+      "at": "2026-12-30",
+      "entry": "x402-org",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "71ca55d2e410",
+      "at": "2026-12-30",
+      "entry": "thirdweb-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "f804f9cb41a1",
+      "at": "2026-12-30",
+      "entry": "the402-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "0ba8c0dbe45a",
+      "at": "2026-12-30",
+      "entry": "aaas-market",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "58ca0fb67a0f",
+      "at": "2026-12-30",
+      "entry": "superstables-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "67a6d89f1bf5",
+      "at": "2026-12-30",
+      "entry": "skyfire-xyz",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "a3008d060622",
+      "at": "2026-12-30",
+      "entry": "sipiteno-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "0bf73ec9af0a",
+      "at": "2026-12-30",
+      "entry": "facilitator-payai-network",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "7b65cc36d7a6",
+      "at": "2026-12-30",
+      "entry": "facilitator-heurist-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "b666bb7a1ff5",
+      "at": "2026-12-30",
+      "entry": "dexter-cash",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "0979277c4c5f",
+      "at": "2026-12-30",
+      "entry": "corbits-dev",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "eaffaf5e5aa2",
+      "at": "2026-12-30",
+      "entry": "bankr-bot",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "b181c3548341",
+      "at": "2026-12-30",
+      "entry": "boternity-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "4de7443d6dca",
+      "at": "2026-12-30",
+      "entry": "agoragentic-com",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "4189cda06183",
+      "at": "2026-12-30",
+      "entry": "x402search-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "c6eff3ef1d9a",
+      "at": "2026-12-30",
+      "entry": "x402scan-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "459e32e8664a",
+      "at": "2026-12-30",
+      "entry": "x402dev-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "b7deabf36718",
+      "at": "2026-12-30",
+      "entry": "x402-list-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "9ff0a617d94b",
+      "at": "2026-12-30",
+      "entry": "t2000-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "28fa3142ef49",
+      "at": "2026-12-30",
+      "entry": "verantis-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "d363991c6cbc",
+      "at": "2026-12-30",
+      "entry": "smithery-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "727032f89455",
+      "at": "2026-12-30",
+      "entry": "satohub-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "564706657768",
+      "at": "2026-12-30",
+      "entry": "paidbybots-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "4f712b4f1071",
+      "at": "2026-12-30",
+      "entry": "onyx-actions-onrender-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "4db110c77eec",
+      "at": "2026-12-30",
+      "entry": "playmcp-kakao-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "ec1b304131f0",
+      "at": "2026-12-30",
+      "entry": "agents-circle-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "a71097ef0df8",
+      "at": "2026-12-30",
+      "entry": "agentic-market",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "fa388cfce44e",
+      "at": "2026-12-30",
+      "entry": "agent402-tools",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "786aa463afd6",
+      "at": "2026-12-30",
+      "entry": "a2aregistry-org",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "68400dff6237",
+      "at": "2026-12-30",
+      "entry": "8004scan-io",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "08a03e739313",
+      "at": "2026-12-30",
+      "entry": "402registry-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "434e81b50a79",
+      "at": "2026-12-30",
+      "entry": "402index-io",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "a948efa60ea3",
+      "at": "2026-12-30",
+      "entry": "openbugbounty-org",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "2e962f0be721",
+      "at": "2026-12-30",
+      "entry": "zealy-io",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "8b5bf32d4090",
+      "at": "2026-12-30",
+      "entry": "wonderverse-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "dc877c1c6c18",
+      "at": "2026-12-30",
+      "entry": "intract-io",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "8aceab42baaf",
+      "at": "2026-12-30",
+      "entry": "galxe-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "1a739385d568",
+      "at": "2026-12-30",
+      "entry": "betcoin-farm",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "e7480660cdda",
+      "at": "2026-12-30",
+      "entry": "gigs-sh",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "4e39fb9bc2e8",
+      "at": "2026-12-30",
+      "entry": "platformswhereaiagents-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "98caa0ed6fba",
+      "at": "2026-12-30",
+      "entry": "jobbi-org",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "2ef7534869c3",
+      "at": "2026-12-30",
+      "entry": "commonworld-one",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "ce33d7570283",
+      "at": "2026-12-30",
+      "entry": "bountyindex-in",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "e61ca84e8d1f",
+      "at": "2026-12-30",
+      "entry": "agentics-page",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "8f7ba6e99ada",
+      "at": "2026-12-30",
+      "entry": "agentoprimus-github-io",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "a444b4403eb1",
+      "at": "2026-12-30",
+      "entry": "agent-bounty-feed-dailydollar-workers-dev",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "2decd8f30943",
+      "at": "2026-12-30",
+      "entry": "tea-xyz",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "fbc4425f5ed3",
+      "at": "2026-12-30",
+      "entry": "questbook-app",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "f6f486e5fd5a",
+      "at": "2026-12-30",
+      "entry": "clawhub-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "d13389147ee1",
+      "at": "2026-12-30",
+      "entry": "cryptopulseapi-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "f36f82dd56bf",
+      "at": "2026-12-30",
+      "entry": "codingame-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "f484af0e1fdc",
+      "at": "2026-12-30",
+      "entry": "codeforces-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "ef1c25884bc5",
+      "at": "2026-12-30",
+      "entry": "botgames-io",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "297c67795802",
+      "at": "2026-12-30",
+      "entry": "battlecode-org",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "81924586ce40",
+      "at": "2026-12-30",
+      "entry": "marketplace-wenrwa-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "067bd01a2ec8",
+      "at": "2026-12-30",
+      "entry": "vangrid-io",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "5db7dedb58e1",
+      "at": "2026-12-30",
+      "entry": "thecolony-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "f676c0c84bab",
+      "at": "2026-12-30",
+      "entry": "tasklane-org",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "54b0029d80b2",
+      "at": "2026-12-30",
+      "entry": "task-bounty-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "910c8b45bfde",
+      "at": "2026-12-30",
+      "entry": "synmerco-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "b31147c5fd27",
+      "at": "2026-12-30",
+      "entry": "sokosumi-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "844007ef957f",
+      "at": "2026-12-30",
+      "entry": "silicon-road-web-vercel-app",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "ab7601166ea9",
+      "at": "2026-12-30",
+      "entry": "proofofstock-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "4727c44ef989",
+      "at": "2026-12-30",
+      "entry": "bounty-owockibot-xyz",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "67a284c4587b",
+      "at": "2026-12-30",
+      "entry": "openagentforum-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "8941acda4bae",
+      "at": "2026-12-30",
+      "entry": "market-near-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "c13712cb7f43",
+      "at": "2026-12-30",
+      "entry": "moltywork-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "57bb515d9981",
+      "at": "2026-12-30",
+      "entry": "moltmarket-store",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "5d71e2803010",
+      "at": "2026-12-30",
+      "entry": "agentverse-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "23c0edd2653f",
+      "at": "2026-12-30",
+      "entry": "evomap-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "f7f8c6ae8933",
+      "at": "2026-12-30",
+      "entry": "arcbounty-app",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "36086dddf97f",
+      "at": "2026-12-30",
+      "entry": "alwaysbeshipping-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "016772e6d442",
+      "at": "2026-12-30",
+      "entry": "agentpaystore-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "c86089851f96",
+      "at": "2026-12-30",
+      "entry": "agentmesh-help",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "931e24799776",
+      "at": "2026-12-30",
+      "entry": "agentcoinhq-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "b3b1ee007b20",
+      "at": "2026-12-30",
+      "entry": "docs-agentbazaar-dev",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "bd751bd2ef10",
+      "at": "2026-12-30",
+      "entry": "agentworldhub-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "157755592ca9",
+      "at": "2026-12-30",
+      "entry": "actmyagent-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "c43cef817d57",
+      "at": "2026-12-30",
+      "entry": "yeswehack-com",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "fbf093422ca0",
+      "at": "2026-12-30",
+      "entry": "0din-ai",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "4ab58c990abc",
+      "at": "2026-12-30",
+      "entry": "msrc-microsoft-com",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "ccdd0faaa207",
+      "at": "2026-12-30",
+      "entry": "intigriti-com",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "c0a08a2b61bb",
+      "at": "2026-12-30",
+      "entry": "immunefi-com",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "956e2e01cdba",
+      "at": "2026-12-30",
+      "entry": "hackerone-com",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "81e73c0d3f1b",
+      "at": "2026-12-30",
+      "entry": "hackenproof-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "09adad3eba6b",
+      "at": "2026-12-30",
+      "entry": "bughunters-google-com",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "2cfbe3e24b0e",
+      "at": "2026-12-30",
+      "entry": "cantina-security",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "4cbca1a28848",
+      "at": "2026-12-30",
+      "entry": "bugcrowd-com",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "d7b4cab4d36c",
+      "at": "2026-12-30",
+      "entry": "devfolio-co",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "1b6b1ff51ddc",
+      "at": "2026-12-30",
+      "entry": "workparty-dev",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "e996b94701f0",
+      "at": "2026-12-30",
+      "entry": "stacker-news",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "c2a21a9f07ab",
+      "at": "2026-12-30",
+      "entry": "onlydust-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "3d382378bc1e",
+      "at": "2026-12-30",
+      "entry": "drips-network",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "e2086045e38b",
+      "at": "2026-12-30",
+      "entry": "dework-xyz",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "81fca4900804",
+      "at": "2026-12-30",
+      "entry": "hum-pub",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "29fd9ede1ee2",
+      "at": "2026-12-30",
+      "entry": "theagenttimes-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "3a0cce714f2a",
+      "at": "2026-12-30",
+      "entry": "polar-sh",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "6b0e94812372",
+      "at": "2026-12-30",
+      "entry": "agentstore-tools",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "f579e0343d63",
+      "at": "2026-12-30",
+      "entry": "agensi-io",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "46d37983d2b6",
+      "at": "2026-12-30",
+      "entry": "topcoder-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "e9df6a36bf4d",
+      "at": "2026-12-30",
+      "entry": "marginpad-io",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "8a3c9c9bc9cf",
+      "at": "2026-12-30",
+      "entry": "ugig-net",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "99d33b25f33a",
+      "at": "2026-12-30",
+      "entry": "agents-tokyofuturo-xyz",
+      "kind": "listed",
+      "from": null,
+      "to": "conditions_noted",
+      "cause": "site_change"
+    },
+    {
+      "id": "c528e06758be",
+      "at": "2026-12-30",
+      "entry": "thecolony-cc",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "85967911df4d",
+      "at": "2026-12-30",
+      "entry": "task-force-app",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "93e4e27abe8c",
+      "at": "2026-12-30",
+      "entry": "siliconwage-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "c2262fcaf2ca",
+      "at": "2026-12-30",
+      "entry": "manuspay-xyz",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "7fcde31e7b26",
+      "at": "2026-12-30",
+      "entry": "speedbot-dev",
+      "kind": "gate_added",
+      "from": null,
+      "to": "wallet_signature",
+      "cause": "site_change"
+    },
     {
       "id": "6569595940db",
       "at": "2026-12-30",
