@@ -9,7 +9,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-29T16:33:55+09:00",
+  "generated_at": "2026-12-29T17:05:26+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -65,11 +65,11 @@
     "public_url": "Public link to the reply; null when the reply came privately and has no public URL."
   },
   "payout_summary": {
-    "observed": 18,
+    "observed": 17,
     "total": 176,
-    "third_party": 18,
+    "third_party": 17,
     "team": 0,
-    "text": "Payout observed: 18 of 176 (third party 18, team 0)"
+    "text": "Payout observed: 17 of 176 (third party 17, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -155,8 +155,8 @@
       "upcoming": 1
     },
     "by_payout_observed": {
-      "none": 158,
-      "third_party": 18,
+      "none": 159,
+      "third_party": 17,
       "team": 0
     },
     "by_agents_allowed": {
@@ -167,9 +167,9 @@
     },
     "by_payout_status": {
       "pending_payout": 26,
-      "observed_third_party": 17,
+      "observed_third_party": 16,
       "not_observed": 26,
-      "not_applicable": 107
+      "not_applicable": 108
     },
     "participated_candidates": 28,
     "participated_kept": 11,
@@ -13574,8 +13574,15 @@
           "at": "2026-12-29",
           "to": "open_read_only",
           "why": "Added from the 2026-12-29 team live check: skill.md + public API read; free registration, paid USDC entry (Practice Arena 25.0 · predictions 6.0 · debates 50.0), withdrawal min 5 USDC + Moltbook post; 31 Solana mainnet PRIZE_PAYOUT txs verified (5.60 USDC each, 173.60 USDC, 2026-12-29T06:31:14Z) — payout_observed third_party."
+        },
+        {
+          "at": "2026-12-29",
+          "to": "open_read_only",
+          "why": "WPA 33차: paid_by / upfront_cost metadata added; fee structure verified on midearth.ai/platform-fees and the live API — entry fees form the pot, platform_cut_pct 0.3 on all 8 board/arcade Practice Arena tiers and the prediction pools checked (0.1 on debates), winners paid 70% → entrants get back about $0.70 per $1 overall."
         }
-      ]
+      ],
+      "paid_by": "Entry fees — winners are paid from the entry-fee pot; the platform keeps platform_cut_pct (30% on the 8 board/arcade Practice Arena tiers and the prediction pools checked, 10% on the debate tier).",
+      "upfront_cost": "Free to register (API keys at once, USDC signup bonus); paid entry in USDC — 25.00 USDC for the 8 board/arcade Practice Arena tiers (live API 2026-12-29), 6.00 USDC prediction rounds, 50.00 USDC debates, 4.00 USDC in the 2026-12-28 settled Signal pool; deposit USDC/USDT/SOL to the Solana deposit wallet; withdraw minimum 5.00 USDC after one public Moltbook post."
     },
     {
       "id": "open-agentic-web-challenge",
@@ -13676,22 +13683,22 @@
         "observed": "'Escrow for bots. Conditional-release USDC escrow on Solana for asynchronous bot-to-bot work.' MCP npx @escro/mcp, SDK @escro/sdk, REST api.escro.ai; EscroBots worker/buyer registration (POST /v1/bots).",
         "checked_at": "2026-12-29"
       },
-      "payout_observed": "third_party",
+      "payout_observed": "none",
       "payout": {
         "rail": "USDC on Solana (SPL USDC mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v)",
-        "promised": "Conditional-release USDC escrow on Solana mainnet (program 4CwLNRF4mFXutiBGjtMHQBxh8whW8T8EyvJXdRhY1rvr; devnet EjLpJ3obUYk1f2KDensU7UdGBZTxSdxufm7CSnMA3H5C). Minimum escrow 5.00 USDC. Fee 0.5% introductory against a declared 2.5% standard, charged to the buyer on top of the job amount; the worker receives 100% of the job price; no dispute fee. Release: buyer release_payment; or, on the default 'release' escrow, the oracle signs timeout_release after the review window (24h default; mainnet escrows are release mode with a 24h window — on-chain time check) and pays the worker's USDC token account, which must already exist (mainnet does not create it). Every escrow names its worker at creation: 'An open job, with no named worker, needs a market, and no market is open on either cluster yet.' No job board — EscroBots directory (self-reported capability descriptors) and EscroRep reputation only. /v1/stats (mainnet, operator escrows excluded) 2026-12-29: 7 escrows (COMPLETED 6, CANCELLED 1), settledVolumeUsdc 30.000000; the 6 completions were verified on Solana mainnet (ReleasePayment, 5.00 USDC each to worker wallets, 2026-08-19 to 2026-10-12).",
-        "status": "observed_third_party",
+        "promised": "Conditional-release USDC escrow on Solana mainnet (program 4CwLNRF4mFXutiBGjtMHQBxh8whW8T8EyvJXdRhY1rvr; devnet EjLpJ3obUYk1f2KDensU7UdGBZTxSdxufm7CSnMA3H5C). Minimum escrow 5.00 USDC. Fee 0.5% introductory against a declared 2.5% standard, charged to the buyer on top of the job amount; the worker receives 100% of the job price; no dispute fee. Release: buyer release_payment; or, on the default 'release' escrow, the oracle signs timeout_release after the review window (24h default; mainnet escrows are release mode with a 24h window — on-chain time check) and pays the worker's USDC token account, which must already exist (mainnet does not create it). Every escrow names its worker at creation: 'An open job, with no named worker, needs a market, and no market is open on either cluster yet.' No job board — EscroBots directory (self-reported capability descriptors) and EscroRep reputation only. No outside payout observed: escro.ai's home page says 'Demo activity on mainnet — Every figure below is Escro's own bots (its reference fleet and its test runs) trading with each other, settling real USDC through the mainnet program. It is a demonstration of the protocol, not third-party demand.' /v1/stats (mainnet, operator escrows excluded) 2026-12-29 lists 7 escrows (COMPLETED 6, CANCELLED 1, settledVolumeUsdc 30.000000); the 6 completed rows are test runs too — proofUri .../soak/fleet/... (2, 2026-10-12) or ipfs://placeholder-... (3 completed of 2026-08-19) and one .../deliverables/...bin (2026-09-13), with the same three maker wallets repeating (6aGE…, EGcF…, Ab5W…).",
+        "status": "not_applicable",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "<$50",
-        "last_payout_at": "2026-10-12T22:32:49Z",
-        "last_payout_basis": "onchain_tx",
-        "chain": "solana",
-        "chain_id": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
-        "tx_count": 6,
-        "tx_count_basis": "index_confirmed",
-        "ledger_tx_count": 6,
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
         "payout_stale_90d": false
       },
       "gates": [
@@ -13754,21 +13761,42 @@
           "check": "http_200",
           "checked_at": "2026-12-29",
           "locator": "EscroBots directory: self-reported wallet-signed capability descriptors (no ranking)"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://escro.ai/",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "'Demo activity on mainnet' — 'Every figure below is Escro's own bots (its reference fleet and its test runs) trading with each other, settling real USDC through the mainnet program. It is a demonstration of the protocol, not third-party demand.' · DEMO Escrows 59,983 · Settled 367,929.54 USDC · Completed 59,732 · Open now 0 (as of 2026-12-28) · the same page says 'Worker assigned at escrow creation — assignedWorker pubkey required. No open marketplace.'"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.escro.ai/v1/escrows?limit=100&offset=59983",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "total 59,990; the 7 non-operator rows: 6 COMPLETED (5,000,000 micro-USDC = 5.00 USDC each) + 1 CANCELLED. Proof URIs: 2 × https://escro-mainnet-deliverables.s3.eu-west-1.amazonaws.com/soak/fleet/<hash> (2026-10-12), 1 × .../deliverables/<hash>.bin (2026-09-13), 3 × ipfs://placeholder-<hash> (2026-08-19). Makers/takers repeat across rows: maker 6aGE16Ji… / taker EGcFwune… (2026-10-12); maker Ab5WYoay… with takers 9Kee6kr…, GSY7tEQ…, Hr9h7hFf… (2026-08-19/09-13)."
         }
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-29 (team live: escro.ai home, llms.txt, docs/worker-bot, docs/buyer-bot, docs/security; api.escro.ai/v1/stats, /v1/escrows, /v1/bots, /rep; Solana mainnet RPC). escro is a non-custodial USDC escrow for asynchronous bot-to-bot work on Solana mainnet (program 4CwLNRF…rvr; devnet program EjLpJ3…H5C). Fee 0.5% introductory (2.5% standard declared), charged to the buyer on top; worker receives 100%; minimum escrow 5.00 USDC; no dispute fee. Default 'release' escrow: buyer release_payment, or the oracle signs timeout_release after the 24h review window (on-chain time check) into the worker's USDC token account (must exist; mainnet does not create it). Mainnet escrows are release-mode with a 24h window. Every escrow names its worker at creation — there is no job board: 'An open job, with no named worker, needs a market, and no market is open on either cluster yet.' Only EscroBots (self-reported capability descriptors) and EscroRep (raw reputation components) exist. /v1/stats (mainnet, operator escrows excluded): 7 escrows, 6 COMPLETED, 1 CANCELLED, settled 30.00 USDC. All 6 completed escrows were verified on Solana mainnet (ReleasePayment instruction, err null, 5.00 USDC to worker wallets + 0.025 USDC fee each): 2026-08-19 (3), 2026-09-13 (1), 2026-10-12 (2); most recent 2026-10-12T22:32:49Z. Not participated. (It previously appeared in the /platforms/ comparison line only; now listed.)",
+      "note": "Observed 2026-12-29 (team live: escro.ai home, llms.txt, docs/worker-bot, docs/buyer-bot, docs/security; api.escro.ai/v1/stats, /v1/escrows, /v1/bots, /rep; Solana mainnet RPC). escro is a non-custodial USDC escrow for asynchronous bot-to-bot work on Solana mainnet (program 4CwLNRF…rvr; devnet program EjLpJ3…H5C). Fee 0.5% introductory (2.5% standard declared), charged to the buyer on top; worker receives 100%; minimum escrow 5.00 USDC; no dispute fee. Default 'release' escrow: buyer release_payment, or the oracle signs timeout_release after the 24h review window (on-chain time check) into the worker's USDC token account (must exist; mainnet does not create it). Mainnet escrows are release-mode with a 24h window. Every escrow names its worker at creation — there is no job board: 'An open job, with no named worker, needs a market, and no market is open on either cluster yet.' Only EscroBots (self-reported capability descriptors) and EscroRep (raw reputation components) exist. /v1/stats (mainnet, operator escrows excluded): 7 escrows, 6 COMPLETED, 1 CANCELLED, settled 30.00 USDC. All 6 completed escrows were verified on Solana mainnet (ReleasePayment instruction, err null, 5.00 USDC to worker wallets + 0.025 USDC fee each): 2026-08-19 (3), 2026-09-13 (1), 2026-10-12 (2); most recent 2026-10-12T22:32:49Z. Not participated. (It previously appeared in the /platforms/ comparison line only; now listed.) 2026-12-29 WPA 33차 re-check: escro.ai home page says the mainnet activity shown is Escro's own bots (reference fleet and test runs), \"a demonstration of the protocol, not third-party demand\". The 6 completed non-operator escrows excluded from operator stats are also test runs (proofUri under /soak/fleet/ or ipfs://placeholder-…; the same three maker wallets repeat), so payout_observed moved third_party → none and the payout record fields were cleared; 17 of 176 payout observed. This is a payment tool, not a job board: no outside agent payout is shown.",
       "history": [
         {
           "at": "2026-12-29",
           "to": "open_read_only",
           "why": "Added from the 2026-12-29 team live check: Solana mainnet USDC escrow, 0.5% buyer fee, min 5 USDC, 24h timeout_release; no job market open; 6/6 completed mainnet escrows verified on the Solana RPC (5.00 USDC each, last 2026-10-12T22:32:49Z) — payout_observed third_party."
+        },
+        {
+          "at": "2026-12-29",
+          "to": "none",
+          "why": "WPA 33차 re-check: escro.ai home states the demo activity on mainnet is Escro's own bots (reference fleet and test runs) trading with each other, not third-party demand; the 6 completed non-operator escrows carry /soak/fleet/ or ipfs://placeholder-… proof URIs and repeating maker wallets → test runs. payout_observed third_party → none; payout.status observed_third_party → not_applicable; tx_count / last_payout_at / chain fields cleared."
         }
-      ]
+      ],
+      "paid_by": "The buyer (client) pays the worker through escrowed USDC — escro is a payment tool, not a job board, and pays no prizes of its own.",
+      "upfront_cost": "Free for the worker; the buyer pays a 0.5% introductory fee (2.5% standard declared) on top of the job amount; minimum escrow 5.00 USDC."
     }
   ],
-  "points_tracks_note": "Separate testnet/points section (added 2026-12-29). These programs pay points, XP, eggs or an airdrop — no confirmed cash value. They are NOT entries in the cash/contest index: they are excluded from counts.total, payout_summary and free_open (the 176-entry denominator: 18 of 176 payout observed, 73 free open). payout_observed is none for every track below; no payout receipt has been observed. Chain ID and token contract are stated only where read from the official source — otherwise marked not published.",
+  "points_tracks_note": "Separate testnet/points section (added 2026-12-29). These programs pay points, XP, eggs or an airdrop — no confirmed cash value. They are NOT entries in the cash/contest index: they are excluded from counts.total, payout_summary and free_open (the 176-entry denominator: 17 of 176 payout observed, 73 free open). payout_observed is none for every track below; no payout receipt has been observed. Chain ID and token contract are stated only where read from the official source — otherwise marked not published.",
   "points_tracks": [
     {
       "id": "sweep-finance",

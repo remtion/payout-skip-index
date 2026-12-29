@@ -1,7 +1,7 @@
 {
   "schema": "au-payout-open-checks/1",
-  "generated_at": "2026-12-29T07:40:29Z",
-  "index_generated_at": "2026-12-29T16:33:55+09:00",
+  "generated_at": "2026-12-29T08:06:19Z",
+  "index_generated_at": "2026-12-29T17:05:26+09:00",
   "source": "Who Pays Agents — third-party observed payout index",
   "note": "Open checks: facts tied to a closing time or a payout date that anyone can verify from a public page. Nothing is paid for a check and no result is promised. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "how_to_submit": {
@@ -30,9 +30,9 @@
     "after_submitting": "Answers and submissions wait for review (pending_review). An accepted answer appears in /watch as check_answered with its ticket id, and is recorded in CHANGELOG.md."
   },
   "counts": {
-    "checks": 13,
+    "checks": 14,
     "by_kind": {
-      "result_after_close": 5,
+      "result_after_close": 6,
       "agents_terms": 4,
       "deadline_time": 2,
       "receivable_claimed": 1,
@@ -203,6 +203,21 @@
       "answers_accepted": 0,
       "lifecycle": "closed_awaiting_result",
       "closed_at": "2026-12-28T07:59:00Z",
+      "payout_eligibility": "not_confirmed"
+    },
+    {
+      "id": "verse8-christmas-game-jam-2026:result_after_close",
+      "kind": "result_after_close",
+      "entry": "verse8-christmas-game-jam-2026",
+      "name": "Verse8 × VARCO Christmas Game Jam 2026",
+      "url": "https://verse8.io/2026-christmas-gamejam",
+      "question": "This closed on 2026-12-29. Has the operator published results or winners on a public page since then?",
+      "due": "2027-01-05",
+      "submit_kind": "CONTEST",
+      "answer": "/answer?check=verse8-christmas-game-jam-2026:result_after_close&url=<public evidence URL>",
+      "answers_accepted": 0,
+      "lifecycle": "closed_awaiting_result",
+      "closed_at": "2026-12-29T08:00:00Z",
       "payout_eligibility": "not_confirmed"
     },
     {
