@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-changes-state/1",
-  "saved_at": "2026-12-29",
+  "saved_at": "2026-12-30",
   "entries": {
     "agentpit-dev": {
       "lifecycle": "closed_awaiting_result",
@@ -3509,7 +3509,7 @@
       ]
     },
     "slapjam-4": {
-      "lifecycle": "upcoming",
+      "lifecycle": "open",
       "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",

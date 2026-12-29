@@ -2,8 +2,17 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-29T09:29:30Z",
+  "generated_at": "2026-12-29T15:16:22Z",
   "events": [
+    {
+      "id": "d4083328b996",
+      "at": "2026-12-30",
+      "entry": "slapjam-4",
+      "kind": "lifecycle",
+      "from": "upcoming",
+      "to": "open",
+      "cause": "site_change"
+    },
     {
       "id": "010e1d9cd3ea",
       "at": "2026-12-29",
