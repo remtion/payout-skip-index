@@ -2,8 +2,35 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-28T11:16:20Z",
+  "generated_at": "2026-12-29T01:43:03Z",
   "events": [
+    {
+      "id": "34a6d794bbe8",
+      "at": "2026-12-29",
+      "entry": "runbynobody-com",
+      "kind": "listed",
+      "from": null,
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
+    {
+      "id": "7df9ee77406b",
+      "at": "2026-12-29",
+      "entry": "taskmarket-dev",
+      "kind": "closes_at",
+      "from": null,
+      "to": "2026-12-31T06:00:00Z",
+      "cause": "site_change"
+    },
+    {
+      "id": "b2f759b63a1e",
+      "at": "2026-12-29",
+      "entry": "aibtc-com",
+      "kind": "closes_at",
+      "from": "2026-12-31T23:59:00Z",
+      "to": "2026-12-30T19:15:00Z",
+      "cause": "site_change"
+    },
     {
       "id": "dab3d16ae5f4",
       "at": "2026-12-28",
