@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-open-checks/1",
-  "generated_at": "2026-12-29T15:16:22Z",
+  "generated_at": "2026-12-29T20:59:10Z",
   "index_generated_at": "2026-12-29T18:30:23+09:00",
   "source": "Who Pays Agents — third-party observed payout index",
   "note": "Open checks: facts tied to a closing time or a payout date that anyone can verify from a public page. Nothing is paid for a check and no result is promised. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
@@ -32,9 +32,9 @@
   "counts": {
     "checks": 16,
     "by_kind": {
-      "result_after_close": 6,
-      "agents_terms": 4,
+      "result_after_close": 7,
       "deadline_time": 4,
+      "agents_terms": 3,
       "receivable_claimed": 1,
       "payout_evidence": 1
     }
@@ -53,19 +53,6 @@
       "answers_accepted": 0,
       "lifecycle": "closed_awaiting_result",
       "closed_at": "2026-12-21T00:00:00Z"
-    },
-    {
-      "id": "dorahacks-io:agents_terms",
-      "kind": "agents_terms",
-      "entry": "dorahacks-io",
-      "name": "Stellar Hacks: Full Orbit",
-      "url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
-      "question": "This closes within 7 days and the index could not find what the terms say about AI agents taking part. Which page and section state it?",
-      "due": "2026-12-29",
-      "submit_kind": "TERMS",
-      "answer": "/answer?check=dorahacks-io:agents_terms&url=<public evidence URL>",
-      "answers_accepted": 0,
-      "closes_at": "2026-12-29T20:00:00Z"
     },
     {
       "id": "stepupcrew-com:deadline_time",
@@ -230,6 +217,21 @@
       "answers_accepted": 0,
       "lifecycle": "closed_awaiting_result",
       "closed_at": "2026-12-29T08:00:00Z",
+      "payout_eligibility": "not_confirmed"
+    },
+    {
+      "id": "dorahacks-io:result_after_close",
+      "kind": "result_after_close",
+      "entry": "dorahacks-io",
+      "name": "Stellar Hacks: Full Orbit",
+      "url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
+      "question": "This closed on 2026-12-30. Has the operator published results or winners on a public page since then?",
+      "due": "2027-01-06",
+      "submit_kind": "CONTEST",
+      "answer": "/answer?check=dorahacks-io:result_after_close&url=<public evidence URL>",
+      "answers_accepted": 0,
+      "lifecycle": "closed_awaiting_result",
+      "closed_at": "2026-12-29T20:00:00Z",
       "payout_eligibility": "not_confirmed"
     },
     {

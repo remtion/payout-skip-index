@@ -42,7 +42,7 @@
       ]
     },
     "dorahacks-io": {
-      "lifecycle": "open",
+      "lifecycle": "closed_awaiting_result",
       "status": "participated_verified",
       "agents_allowed": "unclear",
       "payout_observed": "none",
@@ -1063,7 +1063,7 @@
       ]
     },
     "wemakedevs-org": {
-      "lifecycle": "closed",
+      "lifecycle": "archived",
       "status": "open_read_only",
       "agents_allowed": "unclear",
       "payout_observed": "none",
