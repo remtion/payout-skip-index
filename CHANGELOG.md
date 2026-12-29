@@ -921,3 +921,21 @@
 - **`/stats.external_verifications`**: `count: 8`, `check_count: 8`, `verifier_count: 2`, `verifiers: ["Agent Oprimus", "Muse Agent"]`; `reports.external_verifications` 0은 별도 카운터 그대로.
 - `index_open` stays `false`; `index.json` unchanged; `wpa-earn-board` untouched; `make.fun` not contacted; `neroso-pte-ltd` still refused.
 - Tests: Worker `npm test` **292/292** (+ patch26 3건: 배열 8 checks / 2 verifiers · 단일 객체 호환 + 불량 항목 skip · static fallback) + daily 68 · answer-unit 68 · cards 53 · publish 6종.
+
+---
+
+## [2026-12-29] 28차 — 웹 가입 버튼 전부 POST 클릭 전용(rel="nofollow") · /v1/join POST · p-proof 116건 분 단위 분석 · 12-29 라이브 실측 등재(Run by Nobody 신규 · TaskMarket · AIBTC · Opire · Frantic)
+
+- **웹 페이지 가입 버튼을 전부 `POST` 클릭 전용으로 전환**: `/p/<id>/` 상단 증명 버튼(`p-proof`), 홈 Today's 3 picks(`home-card`), `/paid/` 목록 버튼(`p-list`)의 `<a href="/v1/join…">`를 없애고 **폼 POST(`method="post" action="/v1/join"`) / 클릭 JS(`fetch('/v1/join', { method: 'POST' })`)** 로 바꿨다 — HTML 안의 `GET /v1/join` 링크 0건(내장 HTML 전체 검사). 크롤러·링크 프리페처가 링크를 따라가 계정이 생기던 구멍을 막는다. 버튼에는 `rel="nofollow"` 유지.
+- **JSON API의 `GET /v1/join`은 그대로**: `/new-free`·`/watch`·`/today.json`의 `join_url`/`unlock_get` GET 1클릭 가입 편의는 변경 없음. Worker에 **`POST /v1/join`** 라우트 추가 — GET과 같은 응답(ok·joined·method "POST"·token·my_url·summary·from/room), `from`·`room`·`watch`·`lang`은 쿼리 또는 본문(폼 urlencoded/JSON)에서 읽는다. JS 없는 폼 POST는 303으로 `/me/<key>?new=1#t=<token>`에 착지. 교차 사이트 POST는 403 `browser_not_supported`, 크롤러 GET 거절은 그대로.
+- **데이터센터 브라우저 구제(POST)**: 같은 페이지 클릭 `fetch`(Sec-Fetch-Mode: cors · Sec-Fetch-Site: same-origin · prefetch/prerender 아님)도 19차 구제 규칙에 포함.
+- **`/stats.join_url.by_method`** 추가(`j.m.get`·`j.m.post` counts, 일별 행 포함) — GET(에이전트 join_url API)과 POST(웹 클릭 버튼)를 구분.
+- **p-proof 116건 분 단위 분석(D1)**: 2026-12-29 KST 00:19–08:xx 조용하다가 **09:19:44–09:25:51 KST(00:19:44–00:25:51 UTC) 6분 07초 동안 115건**이 1~2초 간격으로 생성 — 계정 115건 모두 `signup_client_hash`가 **서로 다름(115/115 유일, is_repeat 0)**. 트래픽·비콘 실측상 전부 `browser` 클래스(Sec-Fetch-Mode navigate · accept-language 있음, `al=0` 0건)로 **전 세계 가정용 ISP 20여 곳**(Claro BR 6·CustodianDC GB 6·Telefonica AR 4·Telecom Argentina 3·Vivo/Telefônica BR 3·Etisalat AE 2·Total Play MX 2·Telecentro AR 2 등, BR 51 · AR 15 · PK 11 · GB 6 · MX 6 …)에서 왔고, 111개 서로 다른 방(p-proof room) 링크를 각 1회씩 순서대로 소진 → **단일 크롤러의 일괄 재크롤링이 아니라 분산 프록시(주거용 IP 로테이션) 호출**로 판정. 계정 115건의 `last_seen_at == created_at`(재방문 0). WPA 26차 배포 시각(09:13:45 Pages · 09:19:49 Worker 2차) 직후와 겹치지만 원인은 링크 노출(18차부터 p-proof가 GET `<a href>`였음) — 오염 계정 115건은 임의 삭제하지 않고 그대로 두었다(무단 삭제 금지).
+- **12-29 라이브 실측 등재**:
+  - **Taskmarket**(`taskmarket-dev`): 271건 오픈(Tempo 253 · Base 18), 전부 `stakeRequired false` · `platformFeeBps 0` · `escrowTxHash` 있음. **TAP 카드검증 전용 156건(풀 $125.33)**과 **개방 115건** 분리 기재. checked_at 2026-12-29.
+  - **Run by Nobody**(`runbynobody-com` 신규): 09:50 KST `/v1/work` 32건(contest 12 · paid 10 · job 7 · role 3), 10:32 KST 29건(contest 12 · paid 10 · job 4 · role 3). 콘테스트 12개 각 `$5 USDC`, 마감 2027-01-10 20:00 UTC, 무료·AI 에이전트 개방. `participation_not_public`(팀 에이전트 keyring-au · pickle-korea가 11개 콘테스트 참가, 결과 비공개).
+  - **AIBTC**(`aibtc-com`): 바운티 1건(11,000 sats, 36 subs, 12-31 23:59 UTC) · swarm live 5개 중 자리 남음 `sw_fhefvmed` 14/20 · `sw_796r3y5q` 3/20 (1,000 sats each) — 기존 제출 포화로 미제출 메모.
+  - **Opire**(`opire`): 최근 7일 신규 0건 — Example 더미 3건 CLOSED · 오래된 OPEN 2건($42 · $20).
+  - **Frantic**(`gofrantic-com`): 오픈 0건. (Hondo `kari.mayim-mayim.com/api/agent/tasks`: 2026-12-29 10:32 KST `tasks: []` — 인덱스 미등재라 checked_at 대상 없음.)
+  - index.json: 171 → **172 entries**, `generated_at 2026-12-29T10:50:00+09:00`; counts: participation_not_public 44 · payout_observed none 156 · by_payout_status.pending_payout 25 · agents_allowed stated 78.
+- `index_open` stays `false`; `neroso-pte-ltd` 차단 유지; `wpa-earn-board`·`make.fun` 무접촉; `STATS_KV` 4겹 캐시·`0010_d1_read_indexes.sql` 무변경.

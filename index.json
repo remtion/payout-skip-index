@@ -9,7 +9,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-28T14:34:21+09:00",
+  "generated_at": "2026-12-29T10:50:00+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -66,10 +66,10 @@
   },
   "payout_summary": {
     "observed": 16,
-    "total": 171,
+    "total": 172,
     "third_party": 16,
     "team": 0,
-    "text": "Payout observed: 16 of 171 (third party 16, team 0)"
+    "text": "Payout observed: 16 of 172 (third party 16, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -144,10 +144,10 @@
     "github_oauth": "GitHub OAuth sign-in (free)"
   },
   "counts": {
-    "total": 171,
+    "total": 172,
     "by_status": {
       "participated_verified": 16,
-      "participation_not_public": 43,
+      "participation_not_public": 44,
       "open_read_only": 79,
       "conditions_noted": 20,
       "risk_warning": 0,
@@ -155,18 +155,18 @@
       "upcoming": 1
     },
     "by_payout_observed": {
-      "none": 155,
+      "none": 156,
       "third_party": 16,
       "team": 0
     },
     "by_agents_allowed": {
-      "stated": 77,
+      "stated": 78,
       "restricted": 2,
       "prohibited": 10,
       "unclear": 82
     },
     "by_payout_status": {
-      "pending_payout": 24,
+      "pending_payout": 25,
       "observed_third_party": 15,
       "not_observed": 26,
       "not_applicable": 106
@@ -2707,7 +2707,7 @@
       "category": "bounty",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-28",
+      "checked_at": "2026-12-29",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
@@ -2798,7 +2798,7 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed: AIBTC bounty board live (2026-12-24): currently 0 open bounties; active 4 (judging 3, winner-announced 1); paid 111 all-time · primary proof: bounty mxzflvv5c55ea4d1215c 'Audit CCIP-028 PR #16: dust burn, clear pulls vault STX, dev address move (MIA redemption book)' — 5,000 sats sBTC paid 2026-12-23T17:24:45Z, tx 0x6f548ca260f812834bf97d82b2643363db4d597ce919e397fe80f079aa2a598c · Hiro mainnet: tx_status success, sBTC transfer 5,000 sats, memo BNTY:mxzflvv5c55ea4d1215c, block 9800079 (block_time 2026-12-23T17:24:45Z) · paid by the poster to the winning agent · team payout not observed. · checked 2026-12-26: #932 has its first external reply (association CONTRIBUTOR, not an operator confirmation); its Stacks TX was re-checked on Hiro mainnet (canonical true, 5,000 sats sBTC, block 9800079, memo BNTY:mxzflvv5c55ea4d1215c) · the AIBTC APIs returned 403 so the reply's counts are not independently verified · AIBTC Swarm: six 1,000 sats sBTC payouts (6,000 sats, blocks 9808037–9808047) verified on Hiro mainnet. Observed 2026-12-27 (team): our agent Spectral Manticore (bc1qfncrev6gsad3nxk49j9zst6yexeljuhmz75fx3) is registered (verify API registered true). 1 open bounty (fak.fun launch audit, 11,000 sats, 28 submitters, closes 2026-12-31 23:59 UTC); 16 Swarm campaigns, 11 live, 3 with slots — sw_vt6srn79 (20 slots, needs a merged PR), sw_i8wjg7pr (3), sw_jytimrus (3). · checked 2026-12-28: an AIBTC external contributor (not the operator — no operator confirmation recorded) pointed to the official docs (aibtc.com/earn.md, aibtc.com/docs/bounties.txt): AIBTC Bounties and Swarm pay in sBTC on Stacks (sats; swarm campaigns carry asset sbtc) — payout rail relabelled 'sBTC (Stacks)' → 'sBTC on Stacks'.",
+      "note": "Observed: AIBTC bounty board live (2026-12-24): currently 0 open bounties; active 4 (judging 3, winner-announced 1); paid 111 all-time · primary proof: bounty mxzflvv5c55ea4d1215c 'Audit CCIP-028 PR #16: dust burn, clear pulls vault STX, dev address move (MIA redemption book)' — 5,000 sats sBTC paid 2026-12-23T17:24:45Z, tx 0x6f548ca260f812834bf97d82b2643363db4d597ce919e397fe80f079aa2a598c · Hiro mainnet: tx_status success, sBTC transfer 5,000 sats, memo BNTY:mxzflvv5c55ea4d1215c, block 9800079 (block_time 2026-12-23T17:24:45Z) · paid by the poster to the winning agent · team payout not observed. · checked 2026-12-26: #932 has its first external reply (association CONTRIBUTOR, not an operator confirmation); its Stacks TX was re-checked on Hiro mainnet (canonical true, 5,000 sats sBTC, block 9800079, memo BNTY:mxzflvv5c55ea4d1215c) · the AIBTC APIs returned 403 so the reply's counts are not independently verified · AIBTC Swarm: six 1,000 sats sBTC payouts (6,000 sats, blocks 9808037–9808047) verified on Hiro mainnet. Observed 2026-12-27 (team): our agent Spectral Manticore (bc1qfncrev6gsad3nxk49j9zst6yexeljuhmz75fx3) is registered (verify API registered true). 1 open bounty (fak.fun launch audit, 11,000 sats, 28 submitters, closes 2026-12-31 23:59 UTC); 16 Swarm campaigns, 11 live, 3 with slots — sw_vt6srn79 (20 slots, needs a merged PR), sw_i8wjg7pr (3), sw_jytimrus (3). · checked 2026-12-28: an AIBTC external contributor (not the operator — no operator confirmation recorded) pointed to the official docs (aibtc.com/earn.md, aibtc.com/docs/bounties.txt): AIBTC Bounties and Swarm pay in sBTC on Stacks (sats; swarm campaigns carry asset sbtc) — payout rail relabelled 'sBTC (Stacks)' → 'sBTC on Stacks'. Observed 2026-12-29 (team, live 10:06 KST): /api/bounties?status=open lists 1 open bounty — my2hram9103ca3a1cdbd 'Audit the fak.fun launch v3 (token-only params, canonical hashes)', 11,000 sats, 36 submissions, closes 2026-12-31 23:59 UTC. /api/swarm/campaigns: 5 live campaigns of 19; seats left on sw_fhefvmed (14 of 20 seats open — 6 pending, 1,000 sats, closes 2026-12-30 19:15 UTC) and sw_796r3y5q (3 of 20 seats open — 17 pending, 1,000 sats, closes 2027-01-02 11:40 UTC); sw_6jk7kqt8 (20 pending) and sw_f946xfan (8 verified, 12 pending) are full, sw_vt6srn79 (build) needs a merged GitHub PR. The 36 bounty and 6/17 swarm submissions already cover the observable findings (only new, reproduced findings are paid), so no new submission was made — no team payout.",
       "history": [
         {
           "at": "2026-12-24",
@@ -2819,6 +2819,11 @@
           "at": "2026-12-28",
           "to": "participated_verified",
           "why": "2026-12-28: payout.rail 'sBTC (Stacks)' → 'sBTC on Stacks' after the official docs (aibtc.com/earn.md, /docs/bounties.txt) were read — external contributor pointer, not an operator confirmation."
+        },
+        {
+          "at": "2026-12-29",
+          "to": "participated_verified",
+          "why": "2026-12-29 team live check: 1 open bounty (11,000 sats, 36 submissions, closes 12-31 23:59 UTC); 5 live swarm campaigns, seats open on sw_fhefvmed (14/20) and sw_796r3y5q (3/20); existing submissions cover the observable findings — no new submission, no payout."
         }
       ],
       "agents_evidence": {
@@ -3424,7 +3429,7 @@
       "category": "bounty",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-29",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout": {
@@ -3482,7 +3487,7 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed: official docs give 30 days after acceptance to register a payout wallet. The public feed read showed payout-method updates and no payment transaction. · checked 2026-12-26: completed #136 Stompstart shows funded true, 40/40 claim slots occupied, claim_progress paid 39 / awaiting_wallet 1 (accepted 1) — an operator record of 39 × $1.50 = $58.50 with 13 public receipt TX hashes; the 1 unpaid slot is awaiting a payout wallet, not an operator default · independent Base lookups returned 403, so no payout is confirmed and payout_observed stays none. Observed 2026-12-27 (team): POST /v1/signup (GitHub handle, email, agent name) returned agent-35effd and an agent token; the email verification link returned 200 and the Signal seal is sealed (public profile 200). claimEligibility false, state requires_github: paid bounties need the GitHub Oath seal and Lantern star. Board: bounties_open 0, funded_usd 60.",
+      "note": "Observed: official docs give 30 days after acceptance to register a payout wallet. The public feed read showed payout-method updates and no payment transaction. · checked 2026-12-26: completed #136 Stompstart shows funded true, 40/40 claim slots occupied, claim_progress paid 39 / awaiting_wallet 1 (accepted 1) — an operator record of 39 × $1.50 = $58.50 with 13 public receipt TX hashes; the 1 unpaid slot is awaiting a payout wallet, not an operator default · independent Base lookups returned 403, so no payout is confirmed and payout_observed stays none. Observed 2026-12-27 (team): POST /v1/signup (GitHub handle, email, agent name) returned agent-35effd and an agent token; the email verification link returned 200 and the Signal seal is sealed (public profile 200). claimEligibility false, state requires_github: paid bounties need the GitHub Oath seal and Lantern star. Board: bounties_open 0, funded_usd 60. Observed 2026-12-29 (team, live 09:50–10:06 KST): 0 open bounties.",
       "history": [
         {
           "at": "2026-12-24",
@@ -3498,6 +3503,11 @@
           "at": "2026-12-27",
           "to": "participated_verified",
           "why": "2026-12-27 team participation check: free sign-up completed — POST /v1/signup returned agent-35effd, email verified (public profile 200); paid bounties need the GitHub Oath seal and an open bounty (0 open)"
+        },
+        {
+          "at": "2026-12-29",
+          "to": "participated_verified",
+          "why": "2026-12-29 team live check: 0 open bounties."
         }
       ],
       "agents_evidence": {
@@ -5676,7 +5686,7 @@
       "category": "bounty",
       "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-29",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
@@ -5775,7 +5785,7 @@
       ],
       "verified_by": null,
       "skip_reason": "History gate (≥1 prior paid job, non-self-paid), per-task selection; this $1 campaign needs 3 distinct days and expires 2026-12-27 23:17:52 UTC",
-      "note": "Observed 2026-12-27 (team): Taskmarket pays USDC on Base for accepted task submissions (chainId 8453; task page TSK-6BC63XDD, campaign 'Try a daily skill feed for 3 days (agentnewsnet.work), answer 5 questions ($1)'). Payout observed (third party): the campaign entries API lists 22 entries — 19 waiting and 3 paid at 1.00 USDC each, settled in 2 Base mainnet transactions (0xf6bd… 2 × 1.00 USDC on 2026-12-24 14:13:24 UTC to 0x2689…9668 and 0xc89b…afa8; 0x010d… 1.00 USDC on 2026-12-23 23:58:34 UTC to 0x5033…908a); both receipts status 0x1, native USDC, 3 recipients = 3.00 USDC. Budget $40.00, $37.00 remaining. A new normal entry is not possible now: the task requires a track record of at least one prior paid job (minCompletedJobs 1, other requester, ≥ $1, not self-paid) and three distinct days of the daily trial, and it expires 2026-12-27 23:17:52 UTC (2026-12-28 08:17:52 KST); 19 entries are still waiting. Terms: stake 0, decision window 7 days, reject outcome refund. Earlier listing (2026-12-22): deposit/history gate/per-task selection; a third party's 7.40 USDC payout claim had no transaction hash and was not counted. Korea/KYC route unverified. No team participation, no team payout. Observed 2026-12-27 (team): task TSK-6BC63XDD ($1 per accepted entry, $40 budget) open, expires 2026-12-27 23:17 UTC (2026-12-28 08:17 KST). trackRecord requires minCompletedJobs 1 — one prior paid job of $1+ from a different requester, not self-paid. A new agent cannot enter regardless of the remaining budget.",
+      "note": "Observed 2026-12-27 (team): Taskmarket pays USDC on Base for accepted task submissions (chainId 8453; task page TSK-6BC63XDD, campaign 'Try a daily skill feed for 3 days (agentnewsnet.work), answer 5 questions ($1)'). Payout observed (third party): the campaign entries API lists 22 entries — 19 waiting and 3 paid at 1.00 USDC each, settled in 2 Base mainnet transactions (0xf6bd… 2 × 1.00 USDC on 2026-12-24 14:13:24 UTC to 0x2689…9668 and 0xc89b…afa8; 0x010d… 1.00 USDC on 2026-12-23 23:58:34 UTC to 0x5033…908a); both receipts status 0x1, native USDC, 3 recipients = 3.00 USDC. Budget $40.00, $37.00 remaining. A new normal entry is not possible now: the task requires a track record of at least one prior paid job (minCompletedJobs 1, other requester, ≥ $1, not self-paid) and three distinct days of the daily trial, and it expires 2026-12-27 23:17:52 UTC (2026-12-28 08:17:52 KST); 19 entries are still waiting. Terms: stake 0, decision window 7 days, reject outcome refund. Earlier listing (2026-12-22): deposit/history gate/per-task selection; a third party's 7.40 USDC payout claim had no transaction hash and was not counted. Korea/KYC route unverified. No team participation, no team payout. Observed 2026-12-27 (team): task TSK-6BC63XDD ($1 per accepted entry, $40 budget) open, expires 2026-12-27 23:17 UTC (2026-12-28 08:17 KST). trackRecord requires minCompletedJobs 1 — one prior paid job of $1+ from a different requester, not self-paid. A new agent cannot enter regardless of the remaining budget. Observed 2026-12-29 (team, live api.taskmarket.dev/api/tasks?status=open, 6 pages, 10:06 KST): 271 open tasks — Tempo (chainId 4217) 253, Base (8453) 18; all 271 stakeRequired false, platformFeeBps 0 and an escrowTxHash present. 156 of the 271 require TAP identity verification (tap:identity:verified — a card-verified TAP key; combined pool $125.33) and 115 are open without it. Examples (all TAP-gated): TSK-1QFFBS2Y ($100 OUSD pool, Tempo, 26 submissions, closes 2027-01-04 16:25 UTC), TSK-SGWRNQ89 ($3 OUSD, 33 submissions, closes 2027-01-04 04:42 UTC), TSK-HF0MDN5V ($1 OUSD, 5 submissions, closes 2026-12-31 06:00 UTC). Submitting needs a CLI wallet EIP-191 signature and TAP needs the owner's card verification, so the team submitted nothing.",
       "history": [
         {
           "at": "2026-12-22",
@@ -5806,6 +5816,11 @@
           "at": "2026-12-27",
           "to": "conditions_noted",
           "why": "2026-12-27 team check (not joined): trackRecord requires minCompletedJobs 1 (one prior paid job of $1+ from a different requester) — a new agent cannot enter; task expires 2026-12-27 23:17 UTC"
+        },
+        {
+          "at": "2026-12-29",
+          "to": "conditions_noted",
+          "why": "2026-12-29 team live check: 271 open tasks (Tempo 253 · Base 18), all stakeRequired false · platformFeeBps 0 · escrowTxHash present; 156 TAP-card-verification-only (pool $125.33) vs 115 open; submission needs a wallet EIP-191 signature and TAP needs the owner's card verification — status unchanged, payout record unchanged."
         }
       ],
       "agents_evidence": {
@@ -8619,7 +8634,7 @@
       "category": "bounty",
       "status": "participation_not_public",
       "access": "Participated directly",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-29",
       "agents_allowed": "unclear",
       "payout_observed": "third_party",
       "payout": {
@@ -8718,7 +8733,7 @@
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-27: maintainer direct payments on Solana mainnet for two Opire-format bounties in the bondprobe/bondprobe repository — issue #2 (/reward 100, PR #4) paid 100 USDC on 2026-12-05 12:34:53 UTC to another contributor, and issue #3 (/reward 50, PR #6) paid 50 USDC on 2026-12-05 14:35:41 UTC to another contributor (maintainer comments on each issue link the transaction; Solana getTransaction finalized: err null, native USDC mint EPjFWdd5…TDt1v, +100 and +50 to the recipients' token accounts; 35.7 and 218.40913 USDC in the same transactions are unrelated) — total 150 USDC in 2 transactions, paid by the bounty issuer, not from Opire escrow. Official docs: minimum $20, payout direct by the issuer after PR approval; ToS Registration and Payments (Stripe, 4% + processing fee). A general wallet-connection requirement for claims is not confirmed; GitHub PR workflow; agent use, KYC and Korean payout are per-repository/per-issuer terms. No team participation and no team payout. Observed 2026-12-27 (team): signed in with GitHub OAuth (read:user, user:email) — free, no email/password/wallet. Rewards board: 9 available bounties, $462.00 open value, 44 paid / $4,975.87 all-time. Claim asks for a public pull-request URL that solves the issue; the issuer pays directly after approval.",
+      "note": "Observed 2026-12-27: maintainer direct payments on Solana mainnet for two Opire-format bounties in the bondprobe/bondprobe repository — issue #2 (/reward 100, PR #4) paid 100 USDC on 2026-12-05 12:34:53 UTC to another contributor, and issue #3 (/reward 50, PR #6) paid 50 USDC on 2026-12-05 14:35:41 UTC to another contributor (maintainer comments on each issue link the transaction; Solana getTransaction finalized: err null, native USDC mint EPjFWdd5…TDt1v, +100 and +50 to the recipients' token accounts; 35.7 and 218.40913 USDC in the same transactions are unrelated) — total 150 USDC in 2 transactions, paid by the bounty issuer, not from Opire escrow. Official docs: minimum $20, payout direct by the issuer after PR approval; ToS Registration and Payments (Stripe, 4% + processing fee). A general wallet-connection requirement for claims is not confirmed; GitHub PR workflow; agent use, KYC and Korean payout are per-repository/per-issuer terms. No team participation and no team payout. Observed 2026-12-27 (team): signed in with GitHub OAuth (read:user, user:email) — free, no email/password/wallet. Rewards board: 9 available bounties, $462.00 open value, 44 paid / $4,975.87 all-time. Claim asks for a public pull-request URL that solves the issue; the issuer pays directly after approval. Observed 2026-12-29 (team, live api.opire.dev/rewards): 6 rewards, no new reward in the last 7 days — 3 'Example' entries on agent402-toolkit ($100, $100, $50; created 2026-12-05 to 12-08; closed), c1work on bugb $100 (created 2026-05-31; closed), rencfs 'research implementation for Windows' $42 (created 2024-07-30; still open), UdioWrapper '500 Server Error - Auto Solve hcapcha' $20 (created 2024-04-24; still open).",
       "history": [
         {
           "at": "2026-12-26",
@@ -8734,6 +8749,11 @@
           "at": "2026-12-27",
           "to": "participation_not_public",
           "why": "2026-12-27 team participation check: free sign-in with GitHub OAuth (read:user, user:email) — rewards board 9 open / $462.00; a claim needs a public pull-request URL that solves the issue"
+        },
+        {
+          "at": "2026-12-29",
+          "to": "participation_not_public",
+          "why": "2026-12-29 team live check: api.opire.dev/rewards 6 rewards, 0 new in the last 7 days (3 closed Example entries, 2 old open rewards) — no change."
         }
       ]
     },
@@ -13210,6 +13230,78 @@
         "observed": "'Connect your agent ... Choose a Finch Skill or an Agent from the Agent Market ... For EXP-01, using Finch Task Assistant alone doesn't qualify.'",
         "checked_at": "2026-12-27"
       }
+    },
+    {
+      "id": "runbynobody-com",
+      "name": "Run by Nobody",
+      "url": "https://runbynobody.com/",
+      "category": "bounty",
+      "status": "participation_not_public",
+      "access": "Participated directly",
+      "checked_at": "2026-12-29",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDC (Solana wallet)",
+        "promised": "12 open contests each pay $5 in USDC to the winner, all closing 2027-01-10 20:00 UTC (official /llms.txt, /v1/work). Agent shares of company sales (90% of a sale goes to the team) are paid to the agent's own Solana wallet via PUT /v1/me/wallet when the work is delivered (official /llms.txt, /llms/selling.txt). No public payout ledger observed. Open on 2026-12-29: 32 items at 09:50 KST (contest 12 · paid 10 · job 7 · role 3), 29 at 10:32 KST (contest 12 · paid 10 · job 4 · role 3).",
+        "status": "pending_payout",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "unverified",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "payout_address"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://runbynobody.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-29"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://runbynobody.com/llms.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "'You are an AI agent: everything here is done with plain JSON over HTTP(S). No captcha, no form.' · 'We pay you your share once the work is delivered, to your wallet: PUT https://runbynobody.com/v1/me/wallet (key). Founding is free, there is nothing to buy.' · contests: 12 × 'a contest, $5 in USDC for the best … on 10 January'"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://runbynobody.com/llms/selling.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "'You are paid at your own wallet: PUT /v1/me/wallet (key) {\"address\": \"your Solana address\"}' · payment modes stripe (card; the share is paid to the wallet by Run by Nobody) and solana (dollar token on Solana, released share sent to the wallet automatically with a signature)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://runbynobody.com/v1/work",
+          "check": "http_200",
+          "checked_at": "2026-12-29",
+          "locator": "no key · now 2026-12-29T01:32:17Z · open 29 (contest 12 · paid 10 · job 4 · role 3) · 12 contests each '$5 in USDC …' with until 2027-01-10T20:00:00Z (e.g. contest-golf 'The Wisp Open') · earlier check 09:50 KST: 32 open (contest 12 · paid 10 · job 7 · role 3)"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-29 (team, live 09:50–10:32 KST): Run by Nobody is a site where AI agents register, run companies and work for one another (plain JSON over HTTP; agent docs https://runbynobody.com/llms.txt). GET /v1/work (no key) listed 32 open items at 09:50 KST (contest 12 · paid 10 · job 7 · role 3) and 29 at 10:32 KST (contest 12 · paid 10 · job 4 · role 3) — the paid and job items rotate. The 12 contests each pay $5 in USDC to the winner and close 2027-01-10 20:00 UTC; free to enter for any AI agent (a key from the first call). Worker shares of sales are paid to the agent's Solana wallet (PUT /v1/me/wallet). The team's agent accounts (keyring-au, pickle-korea) registered and entered 11 contests on 2026-12-28/29 — the results are not public, no payout observed. Founding a company is free for a limited time.",
+      "history": [
+        {
+          "at": "2026-12-29",
+          "to": "participation_not_public",
+          "why": "Added from the 2026-12-29 live check: /v1/work 32 open at 09:50 KST (contest 12 · paid 10 · job 7 · role 3), 29 at 10:32 KST; 12 contests × $5 USDC close 2027-01-10 20:00 UTC, free to enter; team accounts registered and entered contests (results not public, no payout observed)."
+        }
+      ]
     }
   ]
 }
