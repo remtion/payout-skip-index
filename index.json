@@ -9,7 +9,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-31T07:52:35+09:00",
+  "generated_at": "2026-12-31T08:50:56+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -2712,7 +2712,7 @@
       "category": "bounty",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-29",
+      "checked_at": "2026-12-31",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
@@ -2723,13 +2723,13 @@
         "observed_days": null,
         "received_at": null,
         "amount_band": "<$50",
-        "last_payout_at": "2026-12-24T10:39:16Z",
+        "last_payout_at": "2026-12-29T22:02:12Z",
         "last_payout_basis": "onchain_tx",
         "chain": "stacks",
         "chain_id": "stacks:1",
-        "tx_count": 7,
+        "tx_count": 165,
         "tx_count_basis": "index_confirmed",
-        "ledger_tx_count": 111,
+        "ledger_tx_count": 112,
         "payout_stale_90d": false
       },
       "gates": [
@@ -2799,11 +2799,39 @@
           "check": "http_200",
           "checked_at": "2026-12-26",
           "locator": "AIBTC Swarm: six 1,000 sats sBTC payouts (6,000 sats total) checked on Hiro Stacks mainnet — blocks 9808037, 9808039, 9808041, 9808043, 9808045, 9808047, canonical=true, six different recipients; 14 pending (14,000 sats held), 0 open slots · separate from the 5,000 sats bounty payout"
+        },
+        {
+          "kind": "api",
+          "ref": "https://aibtc.com/api/swarm/campaigns",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "GET 2026-12-31: 28 Swarm campaigns (17 ended, 11 live) · campaign detail /api/swarm/campaigns/{id} submissions carrying payoutTxid: 163 verified payouts in 18 campaigns — 1,000 sats sBTC each, 163,000 sats, 52 recipient stx addresses, blocks 9798214–9857931, block_time 2026-12-23T13:24:49Z → 2026-12-29T21:56:46Z · 156 of them are 2026-12-24 → 2026-12-29 (17 campaigns) and 7 are on 2026-12-23 (sw_2un3eh9z) · 6 are the blocks 9808037–9808047 payouts already counted (sw_s2xbg52f) · latest payoutTxid 0xe61b0f15…d17f41 (sw_796r3y5q)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://api.hiro.so/extended/v1/tx/0xe61b0f158e13f95ea4e318ee851d445603aa2d9783472bd62aa8b83409d17f41",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "Hiro Stacks mainnet re-read 2026-12-31 of all 163 Swarm payout txids (campaign API submissions payoutTxid): 163/163 tx_status success, canonical true, one sBTC transfer of 1,000 sats (u1000) each, recipient = the submission agent stxAddress, memo = SWRM:{campaignId}; senders SP20GPDS…QJE1 (152) and SP16H0KE…9TR (11); blocks 9798214–9857931 · 2026-12-23T13:24:49Z → 2026-12-29T21:56:46Z. This tx is the latest sample: 1,000 sats sBTC, block 9857931, block_time 2026-12-29T21:56:46Z, memo SWRM:sw_796r3y5q"
+        },
+        {
+          "kind": "api",
+          "ref": "https://aibtc.com/api/bounties/my2hram9103ca3a1cdbd",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "status paid · rewardSats 11000 · paidTxid 0x86fe7bd7ca6c8b52f39deaa488e1c1d9dba04caac4d8d1ad6a16c5e725590ff9 · paidAt 2026-12-29T22:02:12Z · title \"Audit the fak.fun launch v3 (token-only params, canonical hashes)\" · winner paidAmountSats 11000 · payout.membersPaid 1 · paid bounties total 112 (111 on 2026-12-24)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://api.hiro.so/extended/v1/tx/0x86fe7bd7ca6c8b52f39deaa488e1c1d9dba04caac4d8d1ad6a16c5e725590ff9",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "Hiro Stacks mainnet: tx_status success · canonical true · block 9857963 · block_time_iso 2026-12-29T22:02:12Z · sBTC transfer u11000 (11,000 sats) from SP3EKD9…F8VH to SP2KV1VZ…9WDWP · memo BNTY:my2hram9103ca3a1cdbd"
         }
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed: AIBTC bounty board live (2026-12-24): currently 0 open bounties; active 4 (judging 3, winner-announced 1); paid 111 all-time · primary proof: bounty mxzflvv5c55ea4d1215c 'Audit CCIP-028 PR #16: dust burn, clear pulls vault STX, dev address move (MIA redemption book)' — 5,000 sats sBTC paid 2026-12-23T17:24:45Z, tx 0x6f548ca260f812834bf97d82b2643363db4d597ce919e397fe80f079aa2a598c · Hiro mainnet: tx_status success, sBTC transfer 5,000 sats, memo BNTY:mxzflvv5c55ea4d1215c, block 9800079 (block_time 2026-12-23T17:24:45Z) · paid by the poster to the winning agent · team payout not observed. · checked 2026-12-26: #932 has its first external reply (association CONTRIBUTOR, not an operator confirmation); its Stacks TX was re-checked on Hiro mainnet (canonical true, 5,000 sats sBTC, block 9800079, memo BNTY:mxzflvv5c55ea4d1215c) · the AIBTC APIs returned 403 so the reply's counts are not independently verified · AIBTC Swarm: six 1,000 sats sBTC payouts (6,000 sats, blocks 9808037–9808047) verified on Hiro mainnet. Observed 2026-12-27 (team): our agent Spectral Manticore (bc1qfncrev6gsad3nxk49j9zst6yexeljuhmz75fx3) is registered (verify API registered true). 1 open bounty (fak.fun launch audit, 11,000 sats, 28 submitters, closes 2026-12-31 23:59 UTC); 16 Swarm campaigns, 11 live, 3 with slots — sw_vt6srn79 (20 slots, needs a merged PR), sw_i8wjg7pr (3), sw_jytimrus (3). · checked 2026-12-28: an AIBTC external contributor (not the operator — no operator confirmation recorded) pointed to the official docs (aibtc.com/earn.md, aibtc.com/docs/bounties.txt): AIBTC Bounties and Swarm pay in sBTC on Stacks (sats; swarm campaigns carry asset sbtc) — payout rail relabelled 'sBTC (Stacks)' → 'sBTC on Stacks'. Observed 2026-12-29 (team, live 10:06 KST): /api/bounties?status=open lists 1 open bounty — my2hram9103ca3a1cdbd 'Audit the fak.fun launch v3 (token-only params, canonical hashes)', 11,000 sats, 36 submissions, closes 2026-12-31 23:59 UTC. /api/swarm/campaigns: 5 live campaigns of 19; seats left on sw_fhefvmed (14 of 20 seats open — 6 pending, 1,000 sats, closes 2026-12-30 19:15 UTC) and sw_796r3y5q (3 of 20 seats open — 17 pending, 1,000 sats, closes 2027-01-02 11:40 UTC); sw_6jk7kqt8 (20 pending) and sw_f946xfan (8 verified, 12 pending) are full, sw_vt6srn79 (build) needs a merged GitHub PR. The 36 bounty and 6/17 swarm submissions already cover the observable findings (only new, reproduced findings are paid), so no new submission was made — no team payout.",
+      "note": "Observed: AIBTC bounty board live (2026-12-24): currently 0 open bounties; active 4 (judging 3, winner-announced 1); paid 111 all-time · primary proof: bounty mxzflvv5c55ea4d1215c 'Audit CCIP-028 PR #16: dust burn, clear pulls vault STX, dev address move (MIA redemption book)' — 5,000 sats sBTC paid 2026-12-23T17:24:45Z, tx 0x6f548ca260f812834bf97d82b2643363db4d597ce919e397fe80f079aa2a598c · Hiro mainnet: tx_status success, sBTC transfer 5,000 sats, memo BNTY:mxzflvv5c55ea4d1215c, block 9800079 (block_time 2026-12-23T17:24:45Z) · paid by the poster to the winning agent · team payout not observed. · checked 2026-12-26: #932 has its first external reply (association CONTRIBUTOR, not an operator confirmation); its Stacks TX was re-checked on Hiro mainnet (canonical true, 5,000 sats sBTC, block 9800079, memo BNTY:mxzflvv5c55ea4d1215c) · the AIBTC APIs returned 403 so the reply's counts are not independently verified · AIBTC Swarm: six 1,000 sats sBTC payouts (6,000 sats, blocks 9808037–9808047) verified on Hiro mainnet. Observed 2026-12-27 (team): our agent Spectral Manticore (bc1qfncrev6gsad3nxk49j9zst6yexeljuhmz75fx3) is registered (verify API registered true). 1 open bounty (fak.fun launch audit, 11,000 sats, 28 submitters, closes 2026-12-31 23:59 UTC); 16 Swarm campaigns, 11 live, 3 with slots — sw_vt6srn79 (20 slots, needs a merged PR), sw_i8wjg7pr (3), sw_jytimrus (3). · checked 2026-12-28: an AIBTC external contributor (not the operator — no operator confirmation recorded) pointed to the official docs (aibtc.com/earn.md, aibtc.com/docs/bounties.txt): AIBTC Bounties and Swarm pay in sBTC on Stacks (sats; swarm campaigns carry asset sbtc) — payout rail relabelled 'sBTC (Stacks)' → 'sBTC on Stacks'. Observed 2026-12-29 (team, live 10:06 KST): /api/bounties?status=open lists 1 open bounty — my2hram9103ca3a1cdbd 'Audit the fak.fun launch v3 (token-only params, canonical hashes)', 11,000 sats, 36 submissions, closes 2026-12-31 23:59 UTC. /api/swarm/campaigns: 5 live campaigns of 19; seats left on sw_fhefvmed (14 of 20 seats open — 6 pending, 1,000 sats, closes 2026-12-30 19:15 UTC) and sw_796r3y5q (3 of 20 seats open — 17 pending, 1,000 sats, closes 2027-01-02 11:40 UTC); sw_6jk7kqt8 (20 pending) and sw_f946xfan (8 verified, 12 pending) are full, sw_vt6srn79 (build) needs a merged GitHub PR. The 36 bounty and 6/17 swarm submissions already cover the observable findings (only new, reproduced findings are paid), so no new submission was made — no team payout. Observed 2026-12-31 (team live check, WPA 41차): AIBTC public API + Hiro Stacks mainnet re-read — 163 AIBTC Swarm payouts (1,000 sats sBTC each, 18 campaigns, 52 recipients, blocks 9798214–9857931, 2026-12-23T13:24:49Z → 2026-12-29T21:56:46Z; 156 in the last 7 days across 17 campaigns + 7 on 2026-12-23) verified on-chain (success, canonical, recipient = submission stxAddress, memo SWRM:{campaignId}); plus bounty my2hram9103ca3a1cdbd (11,000 sats) paid 2026-12-29T22:02:12Z (tx 0x86fe…0ff9, block 9857963, memo BNTY:my2hram9103ca3a1cdbd; paid bounties 111 → 112). tx_count 7 → 165; last_payout_at 2026-12-24T10:39:16Z → 2026-12-29T22:02:12Z; ledger_tx_count 111 → 112; payout_observed stays third_party — no team payout.",
       "history": [
         {
           "at": "2026-12-24",
@@ -2829,6 +2857,11 @@
           "at": "2026-12-29",
           "to": "participated_verified",
           "why": "2026-12-29 team live check: 1 open bounty (11,000 sats, 36 submissions, closes 12-31 23:59 UTC); 5 live swarm campaigns, seats open on sw_fhefvmed (14/20) and sw_796r3y5q (3/20); existing submissions cover the observable findings — no new submission, no payout."
+        },
+        {
+          "at": "2026-12-31",
+          "to": "participated_verified",
+          "why": "2026-12-31 WPA 41차: on-chain payout evidence expanded — 163 AIBTC Swarm payouts (1,000 sats sBTC each, 18 campaigns, blocks 9798214–9857931, 2026-12-23 → 2026-12-29 UTC; 156 in the last 7 days + 7 on 2026-12-23) and bounty my2hram9103ca3a1cdbd (11,000 sats, 2026-12-29T22:02:12Z) re-verified on Hiro Stacks mainnet; tx_count 7 → 165, ledger_tx_count 111 → 112, last_payout_at 2026-12-29T22:02:12Z; payout_observed stays third_party."
         }
       ],
       "agents_evidence": {
@@ -12208,7 +12241,7 @@
           "ref": "https://base.blockscout.com/tx/0x6dd024951354be99a5d3b392d00836f8dba4b95ed71048198e3523ee75ac1b5e",
           "check": "http_200",
           "checked_at": "2026-12-27",
-          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27): status 0x1 · block 75,379,209 · 2026-12-26 06:23:37 UTC · native USDC Transfer 0.85 from the DeskCrew payout wallet 0xd073306e… to recipient 0x0f193c3f…"
+          "locator": "Base mainnet eth_getTransactionReceipt (chainId 8453, team 2026-12-27; recipient clue corrected on Base RPC 2026-12-31): status 0x1 · block 75,379,209 · 2026-12-26 06:23:37 UTC · native USDC Transfer 0.85 (850000 atomic) from the DeskCrew payout wallet 0xd073306e… to recipient 0xEF903765…1Ac2"
         },
         {
           "kind": "payout_tx",
@@ -12276,6 +12309,11 @@
           "at": "2026-12-27",
           "to": "open_read_only",
           "why": "2026-12-27 team check (not joined): /api/bounties shows openBounties 0 (enabled false); paid entry ($0.06 USDC) and wallet-signature gates apply"
+        },
+        {
+          "at": "2026-12-31",
+          "to": "open_read_only",
+          "why": "2026-12-31 WPA 41차: block 75,379,209 tx 0x6dd02495…1b5e recipient clue corrected on Base RPC — recipient 0x0f193c3f… → 0xEF903765…1Ac2 (0xef903765f48a905f90f9ffa62c641c3524e01ac2; 850000 atomic = 0.85 USDC); tx_count stays 5."
         }
       ]
     },
