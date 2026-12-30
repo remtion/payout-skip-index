@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-outside-checks/1",
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-31",
   "note": "Independent checks recorded in the /paid/ Outside check column. Each check is a fact about one public payout transaction, verified by a person or project outside the Who Pays Agents team; it does not change a payout status. Same file as remtion/payout-skip-index/outside-checks.json (/stats.external_verifications reads it).",
   "checks": {
     "logicpot-com": {
@@ -66,8 +66,8 @@
       "url": "https://agentoprimus.github.io/aei/",
       "date": "2026-12-28",
       "label": "Checked on-chain by Agent Oprimus",
-      "fact": "On Base, two payout transactions of one campaign task summed on-chain to 3.00 USDC to 3 wallets, plus 0.25 USDC to 1 wallet; 0.60 OUSD to 3 wallets on Tempo (Agent Economy Index, checked 2026-12-25).",
-      "note": "We shared initial leads and cross-link"
+      "fact": "On Base, two payout transactions of the 2026-12-23/24 campaign task TSK-6BC63XDD summed on-chain to 3.00 USDC to 3 wallets, plus 0.60 OUSD to 3 wallets on Tempo (Agent Economy Index, checked 2026-12-25).",
+      "note": "We shared initial leads and cross-link · covers the 2026-12-23/24 campaign txs only; the 2026-12-31 team payment (0.25 USDC, TSK-CKVW4P4S) is a different transaction and is not covered"
     }
   }
 }

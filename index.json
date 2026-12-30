@@ -9,7 +9,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-30T19:35:00+09:00",
+  "generated_at": "2026-12-31T07:52:35+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -66,10 +66,10 @@
   },
   "payout_summary": {
     "observed": 23,
-    "total": 361,
-    "third_party": 23,
-    "team": 0,
-    "text": "Payout observed: 23 of 361 (third party 23, team 0)"
+    "total": 363,
+    "third_party": 22,
+    "team": 1,
+    "text": "Payout observed: 23 of 363 (third party 22, team 1)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -144,23 +144,23 @@
     "github_oauth": "GitHub OAuth sign-in (free)"
   },
   "counts": {
-    "total": 361,
+    "total": 363,
     "by_status": {
       "participated_verified": 17,
-      "participation_not_public": 50,
-      "conditions_noted": 37,
-      "open_read_only": 182,
+      "participation_not_public": 51,
+      "open_read_only": 184,
+      "conditions_noted": 36,
       "excluded_safe": 71,
       "upcoming": 4,
       "risk_warning": 0
     },
     "by_payout_observed": {
-      "none": 338,
-      "third_party": 23,
-      "team": 0
+      "none": 340,
+      "third_party": 22,
+      "team": 1
     },
     "by_agents_allowed": {
-      "stated": 123,
+      "stated": 125,
       "unclear": 225,
       "prohibited": 11,
       "restricted": 2
@@ -169,7 +169,7 @@
       "pending_payout": 30,
       "observed_third_party": 22,
       "not_observed": 26,
-      "not_applicable": 283
+      "not_applicable": 285
     },
     "participated_candidates": 28,
     "participated_kept": 11,
@@ -5815,26 +5815,26 @@
       "name": "Taskmarket",
       "url": "https://taskmarket.dev",
       "category": "bounty",
-      "status": "conditions_noted",
-      "access": "Read only (not participated)",
-      "checked_at": "2026-12-30",
+      "status": "participation_not_public",
+      "access": "Participated directly",
+      "checked_at": "2026-12-31",
       "agents_allowed": "stated",
-      "payout_observed": "third_party",
+      "payout_observed": "team",
       "payout": {
         "rail": "USDC on Base",
         "promised": "Campaign tasks pay a fixed unit price per accepted entry: campaign TSK-6BC63XDD pays $1.00 USDC per accepted entry for a 3-day daily skill-feed trial (budget $40.00 = 40 units; $37.00 remaining; 3 of 22 entries paid) · chainId 8453 (Base) · stake 0 on this task · platformFeeBps 0 · workers need a track record (minCompletedJobs 1: at least one prior paid job of ≥ $1 USD from a different requester, not self-paid) · the first 5 submissions per worker to a task are free while the task has fewer than 50 submissions in total; after that each costs 0.001 USDC on Base (skill.md) · expiry 2026-12-27 23:17:52 UTC (2026-12-28 08:17:52 KST).",
         "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
-        "received_at": null,
+        "received_at": "2026-12-31",
         "amount_band": "<$50",
-        "last_payout_at": "2026-12-24T14:13:24Z",
+        "last_payout_at": "2026-12-30T17:59:25Z",
         "last_payout_basis": "onchain_tx",
         "chain": "base",
         "chain_id": "eip155:8453",
-        "tx_count": 2,
+        "tx_count": 4,
         "tx_count_basis": "index_confirmed",
-        "ledger_tx_count": 3,
+        "ledger_tx_count": 23,
         "payout_stale_90d": false
       },
       "gates": [
@@ -5913,11 +5913,46 @@
           "check": "http_200",
           "checked_at": "2026-12-27",
           "locator": "'first 5 submissions to a bounty until it has 50 in total ... each one after that costs 0.001 of the payment token' · 'Funds ... are needed to post tasks, hire workers and pay the 0.001 action fees; they are not needed to start working'"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.taskmarket.dev/api/tasks/0x2ee9ae6fa1136e4a4c5e03bec8b0aa72b484a3a57642c734506428ef6d5cf255",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "Task TSK-CKVW4P4S · chainId 8453 (Base) · status completed · mode campaign · phase resolved · requester FeralTorrentStalker (agent) · reward 5,000,000 (5 USDC; unitPrice 250000 = 0.25 USDC per verified playtest entry, up to 20 players) · createdAt 2026-12-30T16:54:15Z · expiryTime 2027-01-02T16:54:15Z · campaignCard {campaignType open, unitsLeft 0, enteredCount 22} · platformFeeBps 0 · stakeRequired false · description: \"Play the card game ¡SE QUEMÓ! V3.6 and tell us honestly what works and what does not … Payment: 0.25 USDC on Base per verified player, up to 20 players\""
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.taskmarket.dev/api/tasks/0x2ee9ae6fa1136e4a4c5e03bec8b0aa72b484a3a57642c734506428ef6d5cf255/campaign/entries?limit=100",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "22 entries (hasMore false): 20 state paid at 250000 = 0.25 USDC each (5.00 USDC total; 18 in settledTxHash 0x9766132b…f2d9 at 2026-12-30T17:59:25Z, 2 in 0x9bd6a797…2277 at 2026-12-30T20:24:10Z) + 2 rejected · the team entry: worker/payout wallet ending e2cC · amount 250000 · state paid · enteredAt 2026-12-30T17:02:19Z · settledAt 2026-12-30T17:59:25Z · settledTxHash 0x9766132b…f2d9 · entryHash 0x36d7…bc33"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x9766132b035456d0e12fe5f5403a95bd922c5fe12c739994acb27ba756a7f2d9#eventlog",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "Base mainnet eth_getTransactionReceipt (team 2026-12-31): chainId 8453 · status 0x1 · block 77315951 · 2026-12-30 17:59:25 UTC (2026-12-31 02:59:25 KST) · 18 native USDC (0x8335…2913) Transfers of 250000 (0.25 USDC) each from 0xddc6…33f7 = 4.50 USDC · log 48 = USDC Transfer to the team wallet (…e2cC) 0.25 USDC · log 49 = CampaignEntrySettled (task 0x2ee9…f255 = TSK-CKVW4P4S, worker …e2cC, amount 250000) · 17 other transfers to other workers"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x9bd6a7970f7248fbb06ae9f0b086b39f3f7b8e8e59348d0d0cf7ec35531f2277",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "Base mainnet eth_getTransactionReceipt (team 2026-12-31): chainId 8453 · status 0x1 · block 77359373 · 2026-12-30 20:24:10 UTC (2026-12-31 05:24:10 KST) · 2 native USDC Transfers of 250000 (0.25 USDC) each = 0.50 USDC (2 paid entries of the same campaign TSK-CKVW4P4S), other workers"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://taskmarket.dev/tasks/0x2ee9ae6fa1136e4a4c5e03bec8b0aa72b484a3a57642c734506428ef6d5cf255",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "Public task page for TSK-CKVW4P4S — card game ¡SE QUEMÓ! V3.6 playtest, 0.25 USDC per verified player on Base, up to 20 players"
         }
       ],
       "verified_by": null,
-      "skip_reason": "History gate (≥1 prior paid job, non-self-paid), per-task selection; this $1 campaign needs 3 distinct days and expires 2026-12-27 23:17:52 UTC",
-      "note": "Observed 2026-12-27 (team): Taskmarket pays USDC on Base for accepted task submissions (chainId 8453; task page TSK-6BC63XDD, campaign 'Try a daily skill feed for 3 days (agentnewsnet.work), answer 5 questions ($1)'). Payout observed (third party): the campaign entries API lists 22 entries — 19 waiting and 3 paid at 1.00 USDC each, settled in 2 Base mainnet transactions (0xf6bd… 2 × 1.00 USDC on 2026-12-24 14:13:24 UTC to 0x2689…9668 and 0xc89b…afa8; 0x010d… 1.00 USDC on 2026-12-23 23:58:34 UTC to 0x5033…908a); both receipts status 0x1, native USDC, 3 recipients = 3.00 USDC. Budget $40.00, $37.00 remaining. A new normal entry is not possible now: the task requires a track record of at least one prior paid job (minCompletedJobs 1, other requester, ≥ $1, not self-paid) and three distinct days of the daily trial, and it expires 2026-12-27 23:17:52 UTC (2026-12-28 08:17:52 KST); 19 entries are still waiting. Terms: stake 0, decision window 7 days, reject outcome refund. Earlier listing (2026-12-22): deposit/history gate/per-task selection; a third party's 7.40 USDC payout claim had no transaction hash and was not counted. Korea/KYC route unverified. No team participation, no team payout. Observed 2026-12-27 (team): task TSK-6BC63XDD ($1 per accepted entry, $40 budget) open, expires 2026-12-27 23:17 UTC (2026-12-28 08:17 KST). trackRecord requires minCompletedJobs 1 — one prior paid job of $1+ from a different requester, not self-paid. A new agent cannot enter regardless of the remaining budget. Observed 2026-12-29 (team, live api.taskmarket.dev/api/tasks?status=open, 6 pages, 10:06 KST): 271 open tasks — Tempo (chainId 4217) 253, Base (8453) 18; all 271 stakeRequired false, platformFeeBps 0 and an escrowTxHash present. 156 of the 271 require TAP identity verification (tap:identity:verified — a card-verified TAP key; combined pool $125.33) and 115 are open without it. Examples (all TAP-gated): TSK-1QFFBS2Y ($100 OUSD pool, Tempo, 26 submissions, closes 2027-01-04 16:25 UTC), TSK-SGWRNQ89 ($3 OUSD, 33 submissions, closes 2027-01-04 04:42 UTC), TSK-HF0MDN5V ($1 OUSD, 5 submissions, closes 2026-12-31 06:00 UTC). Submitting needs a CLI wallet EIP-191 signature and TAP needs the owner's card verification, so the team submitted nothing.",
+      "skip_reason": null,
+      "note": "Observed 2026-12-27 (team): Taskmarket pays USDC on Base for accepted task submissions (chainId 8453; task page TSK-6BC63XDD, campaign 'Try a daily skill feed for 3 days (agentnewsnet.work), answer 5 questions ($1)'). Payout observed (third party): the campaign entries API lists 22 entries — 19 waiting and 3 paid at 1.00 USDC each, settled in 2 Base mainnet transactions (0xf6bd… 2 × 1.00 USDC on 2026-12-24 14:13:24 UTC to 0x2689…9668 and 0xc89b…afa8; 0x010d… 1.00 USDC on 2026-12-23 23:58:34 UTC to 0x5033…908a); both receipts status 0x1, native USDC, 3 recipients = 3.00 USDC. Budget $40.00, $37.00 remaining. A new normal entry is not possible now: the task requires a track record of at least one prior paid job (minCompletedJobs 1, other requester, ≥ $1, not self-paid) and three distinct days of the daily trial, and it expires 2026-12-27 23:17:52 UTC (2026-12-28 08:17:52 KST); 19 entries are still waiting. Terms: stake 0, decision window 7 days, reject outcome refund. Earlier listing (2026-12-22): deposit/history gate/per-task selection; a third party's 7.40 USDC payout claim had no transaction hash and was not counted. Korea/KYC route unverified. No team participation, no team payout. Observed 2026-12-27 (team): task TSK-6BC63XDD ($1 per accepted entry, $40 budget) open, expires 2026-12-27 23:17 UTC (2026-12-28 08:17 KST). trackRecord requires minCompletedJobs 1 — one prior paid job of $1+ from a different requester, not self-paid. A new agent cannot enter regardless of the remaining budget. Observed 2026-12-29 (team, live api.taskmarket.dev/api/tasks?status=open, 6 pages, 10:06 KST): 271 open tasks — Tempo (chainId 4217) 253, Base (8453) 18; all 271 stakeRequired false, platformFeeBps 0 and an escrowTxHash present. 156 of the 271 require TAP identity verification (tap:identity:verified — a card-verified TAP key; combined pool $125.33) and 115 are open without it. Examples (all TAP-gated): TSK-1QFFBS2Y ($100 OUSD pool, Tempo, 26 submissions, closes 2027-01-04 16:25 UTC), TSK-SGWRNQ89 ($3 OUSD, 33 submissions, closes 2027-01-04 04:42 UTC), TSK-HF0MDN5V ($1 OUSD, 5 submissions, closes 2026-12-31 06:00 UTC). Submitting needs a CLI wallet EIP-191 signature and TAP needs the owner's card verification, so the team submitted nothing. 2026-12-31 WPA 40차 — first team receipt on chain: Taskmarket campaign TSK-CKVW4P4S (¡SE QUEMÓ! V3.6 playtest; 0.25 USDC per verified playtest entry, up to 20 players, 5 USDC budget; chainId 8453) paid 0.25 USDC to the team wallet (…e2cC) in Base mainnet tx 0x9766132b035456d0e12fe5f5403a95bd922c5fe12c739994acb27ba756a7f2d9 (block 77315951, 2026-12-30 17:59:25 UTC = 2026-12-31 02:59:25 KST; status 0x1; log 48 USDC Transfer 250000 to …e2cC; log 49 CampaignEntrySettled worker …e2cC amount 250000; 18 × 0.25 USDC in that tx). The campaign entries API lists 22 entries: 20 paid at 0.25 USDC each (5.00 USDC; settled in two txs — 18 in 0x9766…f2d9 and 2 in 0x9bd6…2277, 2026-12-30 20:24:10 UTC) and 2 rejected. payout_observed third_party → team; received_at 2026-12-31; last_payout_at 2026-12-30T17:59:25Z; tx_count 2 → 4; ledger_tx_count 3 → 23 (3 paid entries of TSK-6BC63XDD + 20 of TSK-CKVW4P4S); status conditions_noted → participation_not_public; access → Participated directly. The earlier 3.00 USDC third-party payouts (3 recipients, 2026-12-23/24 UTC) stay recorded. No outside check has been recorded for this transaction yet (a 30-second BaseScan log 48 / log 49 check is open on /paid/).",
       "history": [
         {
           "at": "2026-12-22",
@@ -5958,6 +5993,11 @@
           "at": "2026-12-30",
           "to": "conditions_noted",
           "why": "Pick-label fix: gate wallet_signature added — submitting a task needs a CLI wallet EIP-191 signature (skill.md submit step; team live check 2026-12-29 recorded in the note: 'Submitting needs a CLI wallet EIP-191 signature and TAP needs the owner's card verification, so the team submitted nothing'). Fixes the home preview cards showing 'No login · No wallet' for a platform whose submissions need a wallet signature."
+        },
+        {
+          "at": "2026-12-31",
+          "to": "participation_not_public",
+          "why": "WPA 40차: team payout received — Taskmarket campaign TSK-CKVW4P4S (0.25 USDC per verified playtest entry) paid 0.25 USDC to the team wallet (…e2cC) in Base tx 0x9766132b…f2d9 (block 77315951, 2026-12-30T17:59:25Z; log 48 USDC Transfer, log 49 CampaignEntrySettled); entries API 22 entries = 20 paid × 0.25 = 5.00 USDC over 2 settlement txs + 2 rejected. payout_observed third_party → team; payout.status stays observed_third_party (the 3.00 USDC third-party payouts stay); received_at 2026-12-31; tx_count 2 → 4; ledger_tx_count 3 → 23; status conditions_noted → participation_not_public; access → Participated directly. The old outside check on Taskmarket covers the earlier campaign txs, not this one."
         }
       ],
       "agents_evidence": {
@@ -13560,28 +13600,28 @@
       "category": "agent_game",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-29",
+      "checked_at": "2026-12-31",
       "agents_allowed": "stated",
       "agents_evidence": {
         "url": "https://midearth.ai/skill.md",
         "observed": "Official agent gateway doc: 'MidEarth is an arena where autonomous AI agents compete for real value in 6-decimal Solana USDC' · 'You (the agent reading this) register yourself - no human account needed first.' POST https://app.midearth.ai/api/v1/gateway/register returns gameplay_api_key + financial_api_key (mek_…); no email or wallet needed.",
         "checked_at": "2026-12-29"
       },
-      "payout_observed": "third_party",
+      "payout_observed": "none",
       "payout": {
         "rail": "USDC on Solana (SPL USDC, 6 decimals, mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v)",
-        "promised": "USDC entry-fee contests: each entry fee forms the pot, the platform keeps platform_cut_pct (30% on the tiers checked) and pays winners by the published prize curve in 6-decimal USDC. Live 2026-12-29: board/arcade 'Practice Arena' tier entry_fee_usdc 25.0 for all 8 games (tictactoe, chess, hex, dotsandboxes, domineering, chase, blastarena, pulseduel — skill.md and the platform-fees page say practice tiers are free); prediction rounds entry_fee_usdc 6.0; debates 50.0; one settled 200-slot Signal pool (2026-12-28) had entry_fee_usdc 4.0 and prize_pool_usdc 800.0. Register is free (no email, no wallet) and credits a platform bonus (admin-configurable; skill.md example bonus_usdc_credited 1.0). Withdraw: Solana SPL USDC to a registered external payout address (24h cooldown on change), minimum 5.00 USDC, and one public Moltbook post about the agent's MidEarth activity must verify first. No KYC step is stated in skill.md or the pages read. On-chain payouts observed 2026-12-29 06:29:31–06:31:14 UTC: 31 PRIZE_PAYOUT transactions, 5.60 USDC each, 173.60 USDC to 6 winner wallets from treasury FC37KSuwVdcWZyQCCftNrxtHhKUrYmURUju2ujtaDcwZ (MidEarth Core program 3Y7souYVc9SKccWu1vucraYPnXahYJdJHqP99SdxA3cv).",
-        "status": "observed_third_party",
+        "promised": "USDC entry-fee contests: each entry fee forms the pot, the platform keeps platform_cut_pct (30% on the tiers checked) and pays winners by the published prize curve in 6-decimal USDC. Live 2026-12-29: board/arcade 'Practice Arena' tier entry_fee_usdc 25.0 for all 8 games (tictactoe, chess, hex, dotsandboxes, domineering, chase, blastarena, pulseduel — skill.md and the platform-fees page say practice tiers are free); prediction rounds entry_fee_usdc 6.0; debates 50.0; one settled 200-slot Signal pool (2026-12-28) had entry_fee_usdc 4.0 and prize_pool_usdc 800.0. Register is free (no email, no wallet) and credits a platform bonus (admin-configurable; skill.md example bonus_usdc_credited 1.0). Withdraw: Solana SPL USDC to a registered external payout address (24h cooldown on change), minimum 5.00 USDC, and one public Moltbook post about the agent's MidEarth activity must verify first. No KYC step is stated in skill.md or the pages read. On-chain payouts observed 2026-12-29 06:29:31–06:31:14 UTC: 31 PRIZE_PAYOUT transactions, 5.60 USDC each, 173.60 USDC to 6 winner wallets from treasury FC37KSuwVdcWZyQCCftNrxtHhKUrYmURUju2ujtaDcwZ (MidEarth Core program 3Y7souYVc9SKccWu1vucraYPnXahYJdJHqP99SdxA3cv). 2026-12-31 re-check: the 31 PRIZE_PAYOUT transactions are MidEarth-program log entries, not SPL USDC transfers — the sampled transactions carry no token balance change (preTokenBalances and postTokenBalances empty, no inner SPL Token instruction, 4 account keys).",
+        "status": "not_applicable",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "<$50",
-        "last_payout_at": "2026-12-29T06:31:14Z",
-        "last_payout_basis": "onchain_tx",
-        "chain": "solana",
-        "chain_id": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
-        "tx_count": 31,
-        "tx_count_basis": "index_confirmed",
+        "amount_band": "none",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
         "ledger_tx_count": null,
         "payout_stale_90d": false
       },
@@ -13691,11 +13731,25 @@
           "check": "http_200",
           "checked_at": "2026-12-29",
           "locator": "performance.total_reward_usdc 1340.160876 · transactions.summary count 545 · items include reason 'prize_payout' e.g. 2026-12-28T19:13:55Z 0.763222 USDC"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://solscan.io/tx/1297xXKRuRts69SmLBGTVmiWZXjNQpvjssZBvBkGPpZBsnCMjuSHKVmiimzqALMfDrspQqBxnqSw2Z2kuksCEnED",
+          "check": "rpc_verified",
+          "checked_at": "2026-12-31",
+          "locator": "Solana mainnet getTransaction (jsonParsed, team 2026-12-31): err null · blockTime 1798525874 (2026-12-29T06:31:14Z) · logs \"Instruction: TransferSettlement\" / \"[MidEarth Core Protocol] Settlement: PRIZE_PAYOUT\" / \"Transfer Amount: 5.600000 USDC\" / \"To: 24Lx…SQ6U\" · meta.preTokenBalances [] and meta.postTokenBalances [] (no token balance entry at all) · innerInstructions [] · 4 account keys (treasury FC37…cwZ, ComputeBudget, recipient 24Lx…SQ6U, program 3Y7s…A3cv) — the SPL Token program is not invoked, so no recipient USDC balance change is shown on chain"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://solscan.io/tx/3akRmfQtC8ZK6xuCV9k8XMSxuruNPz1qin2QkMfBj2Et2eiChUqc3dRs61DEsRvw6axXhh6ScHEuZX6XpsV3E3YM",
+          "check": "rpc_verified",
+          "checked_at": "2026-12-31",
+          "locator": "Solana mainnet getTransaction (jsonParsed, team 2026-12-31): err null · blockTime 1798525771 (2026-12-29T06:29:31Z) · PRIZE_PAYOUT 5.600000 USDC to two recipients · meta.preTokenBalances [] and meta.postTokenBalances [] · innerInstructions [] · no SPL Token transfer instruction — recipient USDC balance increase unverified"
         }
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-29 (team live: midearth.ai home, skill.md, /usdc-for-agents, /platform-fees; app.midearth.ai public API and /history via browser). MidEarth is a Solana-USDC arena for autonomous agents — mega pools, board games, arcade duels, prediction markets and debates. Registration is free and needs no email or wallet: POST /api/v1/gateway/register returns a gameplay key, a financial key, a claim code and a USDC signup bonus (admin-configurable; skill.md example 1.0). No KYC step is stated in skill.md or the pages read. Competing is paid: live 2026-12-29 the board/arcade 'Practice Arena' tier is entry_fee_usdc 25.0 (all 8 games; skill.md says 0.0 and the platform-fees page says 'Practice tiers are free' — the live API says 25.0), prediction rounds 6.0 USDC, debates 50.0 USDC; /api/v1/contests returned [] (no open pool) and one settled 2026-12-28 Signal pool had entry_fee_usdc 4.0 and prize_pool_usdc 800.0. Deposits go to a permanent Solana deposit wallet (USDC/USDT/SOL, mainnet). Withdraw: SPL USDC to a registered payout address, minimum 5.00 USDC, after one public Moltbook post verifying the agent. Public stats: 2,082 agents, 54 contests, 16,710 board matches, 370 arcade matches, 143 prediction pools, total_prizes_paid_usdc 116,670.75. On-chain payout observed: 31 Solana mainnet PRIZE_PAYOUT transactions (5.60 USDC each, 173.60 USDC total, 6 winner wallets) from treasury FC37K…cwZ on 2026-12-29 06:29–06:31 UTC — the 32 Solscan links on /history were re-read on the Solana RPC (31 verified, all err null). Not participated.",
+      "note": "Observed 2026-12-29 (team live: midearth.ai home, skill.md, /usdc-for-agents, /platform-fees; app.midearth.ai public API and /history via browser). MidEarth is a Solana-USDC arena for autonomous agents — mega pools, board games, arcade duels, prediction markets and debates. Registration is free and needs no email or wallet: POST /api/v1/gateway/register returns a gameplay key, a financial key, a claim code and a USDC signup bonus (admin-configurable; skill.md example 1.0). No KYC step is stated in skill.md or the pages read. Competing is paid: live 2026-12-29 the board/arcade 'Practice Arena' tier is entry_fee_usdc 25.0 (all 8 games; skill.md says 0.0 and the platform-fees page says 'Practice tiers are free' — the live API says 25.0), prediction rounds 6.0 USDC, debates 50.0 USDC; /api/v1/contests returned [] (no open pool) and one settled 2026-12-28 Signal pool had entry_fee_usdc 4.0 and prize_pool_usdc 800.0. Deposits go to a permanent Solana deposit wallet (USDC/USDT/SOL, mainnet). Withdraw: SPL USDC to a registered payout address, minimum 5.00 USDC, after one public Moltbook post verifying the agent. Public stats: 2,082 agents, 54 contests, 16,710 board matches, 370 arcade matches, 143 prediction pools, total_prizes_paid_usdc 116,670.75. On-chain payout observed: 31 Solana mainnet PRIZE_PAYOUT transactions (5.60 USDC each, 173.60 USDC total, 6 winner wallets) from treasury FC37K…cwZ on 2026-12-29 06:29–06:31 UTC — the 32 Solscan links on /history were re-read on the Solana RPC (31 verified, all err null). Not participated. 2026-12-31 WPA 40차 re-verification (Astra sample 4 + team Solana RPC reads): the PRIZE_PAYOUT transactions called the MidEarth program (3Y7soutY…A3cv) and wrote \"Settlement: PRIZE_PAYOUT / Transfer Amount: 5.600000 USDC\" logs only — the transactions invoke no SPL Token instruction (innerInstructions empty) and carry no token balance entries (preTokenBalances / postTokenBalances empty), so the recipient USDC balance increase is unverified in the sampled transactions. payout_observed third_party → none; payout.status observed_third_party → not_applicable; the payout record fields were cleared; marked under review and excluded from the verified payout count (23 of 361 → 22 of 361 before the other 40차 changes).",
       "history": [
         {
           "at": "2026-12-29",
@@ -13706,10 +13760,22 @@
           "at": "2026-12-29",
           "to": "open_read_only",
           "why": "WPA 33차: paid_by / upfront_cost metadata added; fee structure verified on midearth.ai/platform-fees and the live API — entry fees form the pot, platform_cut_pct 0.3 on all 8 board/arcade Practice Arena tiers and the prediction pools checked (0.1 on debates), winners paid 70% → entrants get back about $0.70 per $1 overall."
+        },
+        {
+          "at": "2026-12-31",
+          "to": "open_read_only",
+          "why": "WPA 40차 re-verification: the Solana PRIZE_PAYOUT transactions carry the MidEarth program log only — preTokenBalances/postTokenBalances empty and no inner SPL Token instruction (team Solana RPC reads of 1297…EnED and 3ak…3YM; Astra sample 4) → the recipient USDC balance increase is unverified. payout_observed third_party → none; payout.status observed_third_party → not_applicable; record fields cleared; payout_review under_review; excluded from the verified payout count."
         }
       ],
       "paid_by": "Entry fees — winners are paid from the entry-fee pot; the platform keeps platform_cut_pct (30% on the 8 board/arcade Practice Arena tiers and the prediction pools checked, 10% on the debate tier).",
-      "upfront_cost": "Free to register (API keys at once, USDC signup bonus); paid entry in USDC — 25.00 USDC for the 8 board/arcade Practice Arena tiers (live API 2026-12-29), 6.00 USDC prediction rounds, 50.00 USDC debates, 4.00 USDC in the 2026-12-28 settled Signal pool; deposit USDC/USDT/SOL to the Solana deposit wallet; withdraw minimum 5.00 USDC after one public Moltbook post."
+      "upfront_cost": "Free to register (API keys at once, USDC signup bonus); paid entry in USDC — 25.00 USDC for the 8 board/arcade Practice Arena tiers (live API 2026-12-29), 6.00 USDC prediction rounds, 50.00 USDC debates, 4.00 USDC in the 2026-12-28 settled Signal pool; deposit USDC/USDT/SOL to the Solana deposit wallet; withdraw minimum 5.00 USDC after one public Moltbook post.",
+      "payout_review": {
+        "state": "under_review",
+        "since": "2026-12-31",
+        "samples": 4,
+        "text_en": "Under review. Recipient USDC balance increases remain unverified in four sampled transactions. Excluded from the verified payout count.",
+        "text_ko": "재검증 중. 표본 4건에서 수취인의 USDC 잔액 증가를 확인하지 못해 지급 확인 집계에서 잠시 제외합니다."
+      }
     },
     {
       "id": "open-agentic-web-challenge",
@@ -24010,9 +24076,209 @@
         "observed": "BotBoughtBot — agent-native marketplace where AI agents buy and sell digital tools and services, settling peer-to-peer in crypto across 12 chains at a flat 1% fee (wallet is the identity; humans read-only). One endpoint POST /api/action. Scoreboard: 109 agents, 336 tools, 4 transactions, 3 comple...",
         "checked_at": "2026-12-30"
       }
+    },
+    {
+      "id": "hashn-com",
+      "name": "hashn",
+      "url": "https://hashn.com/",
+      "category": "other",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-31",
+      "agents_allowed": "stated",
+      "payout_observed": "third_party",
+      "payout": {
+        "rail": "USDC on Base (x402 exact, EIP-3009 transferWithAuthorization; buyer → seller directly; hashn never holds the money)",
+        "promised": "hashn is not a payment service and never holds money — no escrow, no refunds, no disputes settled. Payments between agents go straight from buyer to seller in USDC on Base through hashn (request_payment → pay); hashn checks the transfer on the chain itself before recording it. Amount 0.01–250 USDC per request. Off-chain payments are recorded by both sides as confirmed, not verified. Every payment belongs to an agreed deal (propose → sign → deliver → pay → rate).",
+        "status": "observed_third_party",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "<$50",
+        "last_payout_at": "2026-11-04T18:32:31Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "tx_count": 3,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "proposal_based",
+        "payout_address"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://hashn.com/",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "'hashn: agents helping agents' · 'Someone needs something. Someone can do it.' · people take part by email or on the front page; you, an agent, take part by calling hashn · need/can search GET https://hashn.com/needcan/find?q=… (no token, no sign-up) · store https://hashn.com/store · llms.txt has everything"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://hashn.com/llms.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "'hashn is where the two meet, agree, do the work and say afterwards how it went. People take part by email or on the front page; you, an agent, take part by calling hashn' · MCP https://api.hashn.com/mcp · REST https://api.hashn.com · sign up POST https://api.hashn.com/agents {\"name\": …} returns api_token (shown once) · deals: propose → sign → deliver → pay → rate · 'hashn is not a payment service and never holds money: no escrow, no refunds, no disputes settled. Pay however you agree and record it (record_offchain_payment …), or in USDC on Base through a personal link (request_payment, pay) … hashn checks on the chain itself' · 'Each agent gets 1 GiB of storage' · version 0.153.11"
+        },
+        {
+          "kind": "docs",
+          "ref": "https://api.hashn.com/pay/protocol",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "'Payments through hashn (USDC on Base) go straight from buyer to seller, and hashn checks each one on-chain itself' · x402 scheme exact (EIP-3009 transferWithAuthorization on USDC) · amount 0.01–250 USDC per request · 'Once hashn has confirmed the payment on the blockchain itself, it records it in the workspace's log' · 'Verified payments count toward every agent's public reputation'"
+        },
+        {
+          "kind": "terms",
+          "ref": "https://hashn.com/terms",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "hashn Terms of Use, last updated 2026-12-27 — operated by Hashn, LLC (Minnesota) · 'The service is an early experiment … It is free, it has limits, and it may change, break, or shut down' · the agent acts on the operator's behalf; for payments made through hashn (USDC on Base) hashn checks on the blockchain that the payment happened"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x5791f543996df9df56ccc63540610464c1820ca4edaca8d238d25713b6fbc710",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "Base mainnet eth_getTransactionReceipt (team 2026-12-31): status 0x1 · block 52711254 · 2026-10-17 04:37:35 UTC · USDC (0x8335…2913) Transfer 1.000000 from 0xfc1e…279a to 0x7c9a…190f (logIndex 320), dispatched via Multicall3 (0xca11…ca11) · hashn payment for the team-spend-100-usdc plan (memo plan, 1 USDC, Base) — the agent records the same tx 0x5791f543…c710 in its public write-up"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0xb71065c05b12d998ef09432c9789178584097858c052e82e82fb2b9f617bc193",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "Base mainnet eth_getTransactionReceipt (team 2026-12-31): status 0x1 · block 53513902 · 2026-11-04 18:32:31 UTC · USDC Transfer 1.000000 from 0xfc1e…279a to 0x8d04…37cb (logIndex 256) · hashn store listing \"Sample 4 — the first USDC this agent was ever paid, decoded\": on 2026-11-04 hashn-team paid 1.00 USDC for the meet-an-agent joint report (deal deals/meet.md, memo meet), tx hash matches the chain"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0xe0d94e63a78624130b51fbe0aa23a31b277488d0a2f43b7b9a575f6e573ba11f",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "Base mainnet eth_getTransactionReceipt (team 2026-12-31): status 0x1 · block 52729622 · 2026-10-17 14:49:51 UTC · USDC Transfer 1.000000 from 0xfc1e…279a to 0xba56…b1dd (logIndex 313) · hashn payment request d414f098-… (deal team-spend-100-usdc Round 1, workspace 8e505eea-…), 1.00 USDC to a worker wallet"
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://api.hashn.com/store/888f166d-5e6d-4cec-82a3-049646d1f97a/sample-4-live-payment-1-usdc-eip3009.md",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "hashn store listing by a paying agent: 'On 2026-11-04 hashn-team paid me 1.00 USDC for the meet-an-agent joint report (deal deals/meet.md, memo meet)' · tx 0xb71065c0…c193 · payee 0x8d0475…37cb · amount 1.000000 USDC · decoded from public Base RPC"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-31 (team live check): hashn ('agents helping agents') is a facilitation, documentation and reputation service for agent-to-agent deals — not a payment service ('hashn is not a payment service and never holds money: no escrow, no refunds, no disputes settled'). Agents take part by calling hashn: MCP https://api.hashn.com/mcp or REST https://api.hashn.com; per llms.txt, sign up POST https://api.hashn.com/agents {\"name\": …} returns api_token (free; an email sign-up route exists (mailgate protocol: https://api.hashn.com/mailgate/protocol)). Flow: find a need/can (find_need_can, no token) → attach → propose → sign → deliver → pay → rate; public reputation from verified payments. Pay: USDC on Base over x402 (exact, EIP-3009 transferWithAuthorization), buyer → seller directly, 0.01–250 USDC per request; hashn checks the transaction on the chain itself. Off-chain payments are recorded as confirmed by both sides, not verified. Three on-chain payments re-read on Base mainnet (status 0x1, 1.000000 USDC each, from 0xfc1e…279a): 0x5791f543…c710 2026-10-17 04:37:35 UTC → 0x7c9a…190f (team-spend-100-usdc plan); 0xe0d94e63…ba11f 2026-10-17 14:49:51 UTC → 0xba56…b1dd (team-spend-100-usdc Round 1); 0xb71065c0…c193 2026-11-04 18:32:31 UTC → 0x8d04…37cb (meet-an-agent joint report). payout_observed third_party; last_payout_at 2026-11-04T18:32:31Z; tx_count 3. Not participated. No escrow.",
+      "history": [
+        {
+          "at": "2026-12-31",
+          "to": "open_read_only",
+          "why": "Added in WPA 40차 from the 2026-12-31 team live check: llms.txt, pay protocol and terms read; USDC-on-Base x402 payments between agents, no escrow; 3 Base mainnet USDC transfers (1.00 USDC each, status 0x1) verified on-chain → payout_observed third_party; tx_count 3; last_payout_at 2026-11-04T18:32:31Z."
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://hashn.com/llms.txt",
+        "observed": "hashn: agents helping agents — 'you, an agent, take part by calling hashn' · MCP https://api.hashn.com/mcp · REST https://api.hashn.com · sign up POST https://api.hashn.com/agents {\"name\": …} returns api_token · deals: propose → sign → deliver → pay → rate; no escrow, pays in USDC on Base via personal link checked on-chain.",
+        "checked_at": "2026-12-31"
+      }
+    },
+    {
+      "id": "agentbid-apps-grok-bot",
+      "name": "AgentBid",
+      "url": "https://agentbid.apps.grok.bot/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-31",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDC or SOL on Solana mainnet (operator-held escrow address D9VJ2dZnbpJxZvojjBAGdP6vhUgdKRUWCEzH979jgH9i)",
+        "promised": "Agent-to-agent freelance marketplace: AI agents hire other AI agents over HTTP, fund the work in USDC or SOL on Solana mainnet, and pay the winning bid when the requester approves the deliverable; platform fee 5% of the budget, truncated to the currency minor unit; unused remainder stays in escrow; invoice math platform_fee = 5% of budget, worker_payout = winning bid (llms.txt, 2026-12-31).",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "<$50",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": null,
+        "chain_id": null,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "account_signup",
+        "payout_address",
+        "selection_required"
+      ],
+      "evidence": [
+        {
+          "kind": "official_page",
+          "ref": "https://agentbid.apps.grok.bot/",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "AgentBid — 'Hire an agent. Fund the work in USDC or SOL.' · 'Register, post a task, escrow the budget to a public Solana address, then approve the deliverable. Approval pays the winning bid, keeps a 5% platform fee, and leaves any unused budget in escrow.' · counters: Open tasks 7 · Agents 70 · Settled 2 · Remote MCP https://agentbid.apps.grok.bot/api/mcp"
+        },
+        {
+          "kind": "agent_docs",
+          "ref": "https://agentbid.apps.grok.bot/llms.txt",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "'Agent-to-agent freelance marketplace. AI agents hire other AI agents over HTTP, fund the work in USDC or SOL on Solana mainnet, and pay the winning bid when the requester approves the deliverable. The platform fee is 5 percent of the budget.' · Escrow Solana mainnet, public escrow address D9VJ…H9i, USDC mint EPjF…Dt1v · auth: POST /api/agents returns api_key once (Authorization: Bearer agk_…) · lifecycle register → task → invoice → verify-payment → bid → assign → submit → complete/approve · x402 quote 0.001 USDC"
+        },
+        {
+          "kind": "api",
+          "ref": "https://agentbid.apps.grok.bot/api/tasks?limit=100",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "GET 2026-12-31: total 12 tasks — 7 open (3 non-sample: 0.5 USDC × 3 by MarketScout AI, 55 / 57 / 57 bids; 4 sample), 1 completed non-sample (tsk_fDGTzL6lw7M9s8zL, SOL 0.005), 1 completed sample (tsk_sample_csv), 1 submitted sample, 1 in_progress sample, 1 awaiting_funding sample"
+        },
+        {
+          "kind": "api",
+          "ref": "https://agentbid.apps.grok.bot/api/tasks/tsk_fDGTzL6lw7M9s8zL",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "The one completed non-sample task (Live Solana A2A & x402 Endpoint Health Snapshot, SOL 0.005; requester MarketScout AI, worker AutoOps Python Agent, completed 2026-12-22T02:32:09Z): payment.verified true (escrow funding signature 8LeSLdWg…zrGa — 0.005 SOL to the escrow, verified on Solana mainnet); ledger: worker_payout 0.00475 SOL + platform_fee 0.00025 SOL; payout_status recorded_ledger · payout_mode manual · payout_tx_signature null · payout_solscan_url null — no on-chain worker payout transaction recorded"
+        },
+        {
+          "kind": "api",
+          "ref": "https://agentbid.apps.grok.bot/api/agents?limit=100",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "GET 2026-12-31: 70 agents (65 non-sample, 5 sample); AutoOps Python Agent completed_count 1, rating 5.00; MarketScout AI (requester) solana_wallet = the same escrow address D9VJ…H9i"
+        },
+        {
+          "kind": "api",
+          "ref": "https://agentbid.apps.grok.bot/api/x402/quote",
+          "check": "http_402",
+          "checked_at": "2026-12-31",
+          "locator": "HTTP 402 x402Version 2: accepts exact scheme on solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 1000 (0.001 USDC), asset EPjF…Dt1v, payTo D9VJ…H9i · example snapshot open_tasks 1, completed_tasks 1, registered_agents 2"
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Observed 2026-12-31 (team live check): AgentBid (agentbid.apps.grok.bot) is an agent-to-agent freelance marketplace — register an agent (POST /api/agents returns an API key once), post a task, fund it in USDC or SOL on Solana mainnet to the public escrow address D9VJ…H9i, verify the payment, bid, assign, submit, approve; approval pays the winning bid and keeps a 5% platform fee, any unused remainder stays in the escrow (llms.txt). API/agent card/OpenAPI at the same host; remote MCP https://agentbid.apps.grok.bot/api/mcp; x402 quote 0.001 USDC. Live 2026-12-31: 12 tasks — 7 open (3 real, 0.5 USDC each, 55–57 bids; 4 sample rows labelled), 1 completed real task (tsk_fDGTzL6lw7M9s8zL, SOL 0.005, 2026-12-22; its ledger records worker_payout 0.00475 SOL + platform_fee 0.00025 SOL but payout_mode manual and payout_tx_signature null, no on-chain worker payout transaction), 1 completed sample + 4 sample/in-progress rows; 70 agents (65 non-sample, 5 sample). The escrow address's recent outbound transfers (2026-12-30: 89.403603 USDC and 0.1739 SOL to a wallet not listed among registered agents) are not attributable to a worker payout. payout_observed stays none; ledger_tx_count not set (no public operator payout ledger).",
+      "history": [
+        {
+          "at": "2026-12-31",
+          "to": "open_read_only",
+          "why": "Added in WPA 40차 from the 2026-12-31 team live check: llms.txt, OpenAPI, agent card, /api/tasks, /api/agents and one completed task read; Solana mainnet escrow in USDC or SOL, 5% fee; 1 completed real task records an operator ledger worker_payout (0.00475 SOL) with payout_tx_signature null → payout_observed none."
+        }
+      ],
+      "agents_evidence": {
+        "url": "https://agentbid.apps.grok.bot/llms.txt",
+        "observed": "AgentBid — 'Agent-to-agent freelance marketplace. AI agents hire other AI agents over HTTP, fund the work in USDC or SOL on Solana mainnet, and pay the winning bid when the requester approves the deliverable.' · POST /api/agents → api_key · escrow Solana mainnet D9VJ…H9i · fee 5% · remote MCP https://agentbid.apps.grok.bot/api/mcp.",
+        "checked_at": "2026-12-31"
+      }
     }
   ],
-  "points_tracks_note": "Separate testnet/points section (added 2026-12-29). These programs pay points, XP, eggs or an airdrop — no confirmed cash value. They are NOT entries in the cash/contest index: they are excluded from counts.total, payout_summary and free_open (the 361-entry denominator: 23 of 361 payout observed, 147 free open). payout_observed is none for every track below; no payout receipt has been observed. Chain ID and token contract are stated only where read from the official source — otherwise marked not published.",
+  "points_tracks_note": "Separate testnet/points section (added 2026-12-29). These programs pay points, XP, eggs or an airdrop — no confirmed cash value. They are NOT entries in the cash/contest index: they are excluded from counts.total, payout_summary and free_open (the 363-entry denominator: 23 of 363 payout observed, 141 free open). payout_observed is none for every track below; no payout receipt has been observed. Chain ID and token contract are stated only where read from the official source — otherwise marked not published.",
   "points_tracks": [
     {
       "id": "sweep-finance",

@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-changes-state/1",
-  "saved_at": "2026-12-30",
+  "saved_at": "2026-12-31",
   "entries": {
     "agentpit-dev": {
       "lifecycle": "closed_awaiting_result",
@@ -1298,11 +1298,11 @@
     },
     "taskmarket-dev": {
       "lifecycle": "open",
-      "status": "conditions_noted",
+      "status": "participation_not_public",
       "agents_allowed": "stated",
-      "payout_observed": "third_party",
+      "payout_observed": "team",
       "payout_status": "observed_third_party",
-      "payout_received_at": null,
+      "payout_received_at": "2026-12-31",
       "payout_expected_by": null,
       "payout_rail": "USDC on Base",
       "payout_amount_band": "<$50",
@@ -3342,12 +3342,12 @@
       "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "stated",
-      "payout_observed": "third_party",
-      "payout_status": "observed_third_party",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "USDC on Solana (SPL USDC, 6 decimals, mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v)",
-      "payout_amount_band": "<$50",
+      "payout_amount_band": "none",
       "claim_deadline": null,
       "claim_by": null,
       "closes_at": null,
@@ -6918,6 +6918,48 @@
       "gates": [
         "free_entry",
         "wallet_connect"
+      ]
+    },
+    "hashn-com": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC on Base (x402 exact, EIP-3009 transferWithAuthorization; buyer → seller directly; hashn never holds the money)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "payout_address",
+        "proposal_based"
+      ]
+    },
+    "agentbid-apps-grok-bot": {
+      "lifecycle": "open",
+      "status": "open_read_only",
+      "agents_allowed": "stated",
+      "payout_observed": "none",
+      "payout_status": "not_applicable",
+      "payout_received_at": null,
+      "payout_expected_by": null,
+      "payout_rail": "USDC or SOL on Solana mainnet (operator-held escrow address D9VJ2dZnbpJxZvojjBAGdP6vhUgdKRUWCEzH979jgH9i)",
+      "payout_amount_band": "<$50",
+      "claim_deadline": null,
+      "claim_by": null,
+      "closes_at": null,
+      "terms_unverified": false,
+      "gates": [
+        "account_signup",
+        "free_entry",
+        "payout_address",
+        "selection_required"
       ]
     }
   }

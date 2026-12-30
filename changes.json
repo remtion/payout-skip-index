@@ -2,8 +2,80 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-30T11:02:40Z",
+  "generated_at": "2026-12-30T22:52:43Z",
   "events": [
+    {
+      "id": "6fd0a92eaefd",
+      "at": "2026-12-31",
+      "entry": "agentbid-apps-grok-bot",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "62d6defaa16b",
+      "at": "2026-12-31",
+      "entry": "hashn-com",
+      "kind": "listed",
+      "from": null,
+      "to": "open_read_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "3a0f1e155464",
+      "at": "2026-12-31",
+      "entry": "midearth-ai",
+      "kind": "payout_amount_band",
+      "from": "<$50",
+      "to": "none",
+      "cause": "site_change"
+    },
+    {
+      "id": "0ff5d05343f2",
+      "at": "2026-12-31",
+      "entry": "midearth-ai",
+      "kind": "payout_status",
+      "from": "observed_third_party",
+      "to": "not_applicable",
+      "cause": "site_change"
+    },
+    {
+      "id": "ae23a84be784",
+      "at": "2026-12-31",
+      "entry": "midearth-ai",
+      "kind": "payout_observed",
+      "from": "third_party",
+      "to": "none",
+      "cause": "site_change"
+    },
+    {
+      "id": "454911b60de0",
+      "at": "2026-12-31",
+      "entry": "taskmarket-dev",
+      "kind": "payout_received_at",
+      "from": null,
+      "to": "2026-12-31",
+      "cause": "site_change"
+    },
+    {
+      "id": "02499ae6ae77",
+      "at": "2026-12-31",
+      "entry": "taskmarket-dev",
+      "kind": "payout_observed",
+      "from": "third_party",
+      "to": "team",
+      "cause": "site_change"
+    },
+    {
+      "id": "a90ccad950fb",
+      "at": "2026-12-31",
+      "entry": "taskmarket-dev",
+      "kind": "status",
+      "from": "conditions_noted",
+      "to": "participation_not_public",
+      "cause": "site_change"
+    },
     {
       "id": "dd7f54e0f81d",
       "at": "2026-12-30",
