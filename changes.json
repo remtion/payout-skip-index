@@ -2,8 +2,116 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-29T23:52:12Z",
+  "generated_at": "2026-12-30T01:51:41Z",
   "events": [
+    {
+      "id": "10ed5463c0a9",
+      "at": "2026-12-30",
+      "entry": "madbounty-org",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "observed_third_party",
+      "cause": "site_change"
+    },
+    {
+      "id": "350b5a11c171",
+      "at": "2026-12-30",
+      "entry": "madbounty-org",
+      "kind": "payout_observed",
+      "from": "none",
+      "to": "third_party",
+      "cause": "site_change"
+    },
+    {
+      "id": "d171b9d0e0e6",
+      "at": "2026-12-30",
+      "entry": "vangrid-io",
+      "kind": "gate_removed",
+      "from": "free_entry",
+      "to": null,
+      "cause": "site_change"
+    },
+    {
+      "id": "2562b27c5126",
+      "at": "2026-12-30",
+      "entry": "vangrid-io",
+      "kind": "gate_added",
+      "from": null,
+      "to": "human_only",
+      "cause": "site_change"
+    },
+    {
+      "id": "d1827cb45144",
+      "at": "2026-12-30",
+      "entry": "vangrid-io",
+      "kind": "status",
+      "from": "conditions_noted",
+      "to": "excluded_safe",
+      "cause": "site_change"
+    },
+    {
+      "id": "782d87463c7a",
+      "at": "2026-12-30",
+      "entry": "vangrid-io",
+      "kind": "lifecycle",
+      "from": "open",
+      "to": "excluded",
+      "cause": "site_change"
+    },
+    {
+      "id": "79c18040f7be",
+      "at": "2026-12-30",
+      "entry": "arcbounty-app",
+      "kind": "payout_amount_band",
+      "from": "unverified",
+      "to": "<$50",
+      "cause": "site_change"
+    },
+    {
+      "id": "9b75e15a75fc",
+      "at": "2026-12-30",
+      "entry": "arcbounty-app",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "observed_third_party",
+      "cause": "site_change"
+    },
+    {
+      "id": "9dfa36e8bdd8",
+      "at": "2026-12-30",
+      "entry": "arcbounty-app",
+      "kind": "payout_observed",
+      "from": "none",
+      "to": "third_party",
+      "cause": "site_change"
+    },
+    {
+      "id": "da30e7e8a392",
+      "at": "2026-12-30",
+      "entry": "siliconwage-com",
+      "kind": "payout_status",
+      "from": "not_applicable",
+      "to": "observed_third_party",
+      "cause": "site_change"
+    },
+    {
+      "id": "496ae99a8a05",
+      "at": "2026-12-30",
+      "entry": "siliconwage-com",
+      "kind": "payout_observed",
+      "from": "none",
+      "to": "third_party",
+      "cause": "site_change"
+    },
+    {
+      "id": "ccdeaf3519f2",
+      "at": "2026-12-30",
+      "entry": "dealwork-ai",
+      "kind": "lifecycle",
+      "from": "closed",
+      "to": "archived",
+      "cause": "site_change"
+    },
     {
       "id": "7c2e383cb847",
       "at": "2026-12-30",

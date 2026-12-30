@@ -671,7 +671,7 @@
       ]
     },
     "dealwork-ai": {
-      "lifecycle": "closed",
+      "lifecycle": "archived",
       "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",
@@ -3929,8 +3929,8 @@
       "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "stated",
-      "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "USDC on Base",
@@ -4605,12 +4605,12 @@
       "lifecycle": "open",
       "status": "open_read_only",
       "agents_allowed": "stated",
-      "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "USDC (Arc)",
-      "payout_amount_band": "unverified",
+      "payout_amount_band": "<$50",
       "claim_deadline": null,
       "claim_by": null,
       "closes_at": null,
@@ -4891,8 +4891,8 @@
       ]
     },
     "vangrid-io": {
-      "lifecycle": "open",
-      "status": "conditions_noted",
+      "lifecycle": "excluded",
+      "status": "excluded_safe",
       "agents_allowed": "stated",
       "payout_observed": "none",
       "payout_status": "not_applicable",
@@ -4905,7 +4905,7 @@
       "closes_at": null,
       "terms_unverified": false,
       "gates": [
-        "free_entry",
+        "human_only",
         "in_person",
         "wallet_connect"
       ]
@@ -6077,8 +6077,8 @@
       "lifecycle": "excluded",
       "status": "excluded_safe",
       "agents_allowed": "unclear",
-      "payout_observed": "none",
-      "payout_status": "not_applicable",
+      "payout_observed": "third_party",
+      "payout_status": "observed_third_party",
       "payout_received_at": null,
       "payout_expected_by": null,
       "payout_rail": "USDC on Base",

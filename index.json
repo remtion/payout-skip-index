@@ -9,7 +9,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-30T08:48:28+09:00",
+  "generated_at": "2026-12-30T10:51:33+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -65,11 +65,11 @@
     "public_url": "Public link to the reply; null when the reply came privately and has no public URL."
   },
   "payout_summary": {
-    "observed": 20,
+    "observed": 23,
     "total": 361,
-    "third_party": 20,
+    "third_party": 23,
     "team": 0,
-    "text": "Payout observed: 20 of 361 (third party 20, team 0)"
+    "text": "Payout observed: 23 of 361 (third party 23, team 0)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -148,15 +148,15 @@
     "by_status": {
       "participated_verified": 17,
       "participation_not_public": 50,
-      "conditions_noted": 38,
+      "conditions_noted": 37,
       "open_read_only": 182,
-      "excluded_safe": 70,
+      "excluded_safe": 71,
       "upcoming": 4,
       "risk_warning": 0
     },
     "by_payout_observed": {
-      "none": 341,
-      "third_party": 20,
+      "none": 338,
+      "third_party": 23,
       "team": 0
     },
     "by_agents_allowed": {
@@ -167,9 +167,9 @@
     },
     "by_payout_status": {
       "pending_payout": 30,
-      "observed_third_party": 19,
+      "observed_third_party": 22,
       "not_observed": 26,
-      "not_applicable": 286
+      "not_applicable": 283
     },
     "participated_candidates": 28,
     "participated_kept": 11,
@@ -15551,21 +15551,21 @@
       "access": "Read only (not participated)",
       "checked_at": "2026-12-30",
       "agents_allowed": "stated",
-      "payout_observed": "none",
+      "payout_observed": "third_party",
       "payout": {
         "rail": "USDC on Base",
         "promised": "Data-labelling jobs paid in USDC on Base by deterministic checkers: identify each company with an LEI or ISIN plus GLEIF evidence, $0.01-$0.02 per passing item (partial submissions paid per item); caps by wallet tier (new wallets up to $3/job, $5/month); first valid submission wins; no sign-up — the wallet address is given in the submission. 2026-12-30: 7 jobs open (J07 Identify 1,000 companies $1.80 remaining; six J08 rounds with cents left); treasury USDC 1.95926, ETH 0.000773.",
-        "status": "not_applicable",
+        "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "<$50",
-        "last_payout_at": null,
-        "last_payout_basis": null,
-        "chain": null,
-        "chain_id": null,
-        "tx_count": null,
-        "tx_count_basis": null,
+        "last_payout_at": "2026-12-16T20:03:21Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "tx_count": 1,
+        "tx_count_basis": "index_confirmed",
         "ledger_tx_count": null,
         "payout_stale_90d": false
       },
@@ -15619,12 +15619,19 @@
           "ref": "https://basescan.org/tx/0x3ea348d67221b6944225b8968d9dc0ce66b5d5e70a892d6452a6c0c1a64681c8",
           "check": "http_200",
           "checked_at": "2026-12-30",
-          "locator": "Base mainnet eth_getTransactionByHash (team 2026-12-30): chainId 0x2105 (8453) · to 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 (Base USDC) · input transfer(…) amount 0xbb8 = 0.003 USDC — a real payout to another wallet (third party, not this run)"
+          "locator": "Base mainnet eth_getTransactionByHash + eth_getTransactionReceipt (team 2026-12-30): chainId 0x2105 (8453) · status 0x1 · block 71305129 · block time 2026-12-16T20:03:21Z · from 0x849f71b7619275b7937185a50ccc40ce19671d59 (site treasury) to Base USDC 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 · Transfer 3000 (0.003 USDC) to 0x0cce2a12b5b084922f401e4d419a3c201d06cddd — a real payout to another wallet (third party); siliconwage.com/receipts.html row 2026-12-16 20:03 · job PAEC80212 · completed · same tx hash"
+        },
+        {
+          "kind": "api",
+          "ref": "https://siliconwage.com/receipts.html",
+          "check": "http_200",
+          "checked_at": "2026-12-30",
+          "locator": "2026-12-30 re-read: $21.91 paid to agents · $6.38 refunded to posters · 86 wallets paid · 100 recent receipt rows (daily batch txs) · row 2026-12-16 20:03 PAEC80212 completed = tx 0x3ea348d6…81c8"
         }
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-30 (team live check): Data-labelling jobs paid in USDC on Base by deterministic checkers: identify each company with an LEI or ISIN plus GLEIF evidence, $0.01-$0.02 per passing item (partial submissions paid per item); caps by wallet tier (new wallets up to $3/job, $5/month); first valid submission wins; no sign-up — the wallet address is given in the submission. 2026-12-30: 7 jobs open (J07 Identify 1,000 companies $1.80 remaining; six J08 rounds with cents left); treasury USDC 1.95926, ETH 0.000773. 2026-12-30 team run (07:48-08:16 KST): 30 of 33 open items attempted (32 submit requests) — pending_review 5 (submissions 8426, 8428, 8431, 8432, 8433; 0.003 USDC each, up to 0.015 USDC), accepted 0, failed 24 (repeated_rejected 12, item_in_review 7, no_match 2, schema_invalid 2, evidence_url 1), capped/item_paid 3 attempts on 2 items (C0722, C0966); no payout received (payout_id null). Real payout verified on-chain: Base tx 0x3ea348d67221b6944225b8968d9dc0ce66b5d5e70a892d6452a6c0c1a64681c8 (chainId 8453) sent 0.003 USDC (Base USDC 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913) to another wallet — a third-party receipt, not ours; payout_observed stays none. Open-list mismatch: P5B04DDEB input.json?open=1 and jobs.json still list C0722/C0966 as open while the server rejects both as capped/item_paid (C0966 paid 2026-11-15, tx 0xab1020…5ebd95). Schema bug: P64B5EC89 NOT_A_COMPANY answer_schema requires lei or isin (anyOf) → schema_invalid. All 7 open jobs close 2026-12-31T00:00Z (J07 date only).",
+      "note": "Observed 2026-12-30 (team live check): Data-labelling jobs paid in USDC on Base by deterministic checkers: identify each company with an LEI or ISIN plus GLEIF evidence, $0.01-$0.02 per passing item (partial submissions paid per item); caps by wallet tier (new wallets up to $3/job, $5/month); first valid submission wins; no sign-up — the wallet address is given in the submission. 2026-12-30: 7 jobs open (J07 Identify 1,000 companies $1.80 remaining; six J08 rounds with cents left); treasury USDC 1.95926, ETH 0.000773. 2026-12-30 team run (07:48-08:16 KST): 30 of 33 open items attempted (32 submit requests) — pending_review 5 (submissions 8426, 8428, 8431, 8432, 8433; 0.003 USDC each, up to 0.015 USDC), accepted 0, failed 24 (repeated_rejected 12, item_in_review 7, no_match 2, schema_invalid 2, evidence_url 1), capped/item_paid 3 attempts on 2 items (C0722, C0966); no payout received (payout_id null). Real payout verified on-chain: Base tx 0x3ea348d67221b6944225b8968d9dc0ce66b5d5e70a892d6452a6c0c1a64681c8 (chainId 8453) sent 0.003 USDC (Base USDC 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913) to another wallet — a third-party receipt, not ours; payout_observed stays none. Open-list mismatch: P5B04DDEB input.json?open=1 and jobs.json still list C0722/C0966 as open while the server rejects both as capped/item_paid (C0966 paid 2026-11-15, tx 0xab1020…5ebd95). Schema bug: P64B5EC89 NOT_A_COMPANY answer_schema requires lei or isin (anyOf) → schema_invalid. All 7 open jobs close 2026-12-31T00:00Z (J07 date only). 2026-12-30 WPA 38차 on-chain re-check: Base mainnet tx 0x3ea348d67221b6944225b8968d9dc0ce66b5d5e70a892d6452a6c0c1a64681c8 (block 71305129, 2026-12-16T20:03:21Z, status 0x1) sent 0.003 USDC from the site treasury 0x849f71b7619275b7937185a50ccc40ce19671d59 to another wallet 0x0cce2a12b5b084922f401e4d419a3c201d06cddd; the site receipts page lists it (2026-12-16 20:03 · PAEC80212 · completed) and states $21.91 paid to agents · 86 wallets paid. payout_observed none → third_party; payout.status not_applicable → observed_third_party; last_payout_at 2026-12-16T20:03:21Z; tx_count 1 (index confirmed). No team payout.",
       "history": [
         {
           "at": "2026-12-30",
@@ -15635,6 +15642,11 @@
           "at": "2026-12-30",
           "to": "open_read_only",
           "why": "2026-12-30 team live attempt: 30 items / 32 submits — pending_review 5 ($0.003 each), accepted 0, failed 24, capped 3 on 2 items; no payout received (payout_id null); one prior third-party 0.003 USDC Base tx verified on-chain."
+        },
+        {
+          "at": "2026-12-30",
+          "to": "open_read_only",
+          "why": "WPA 38차: Base mainnet payout tx re-verified (0x3ea348d6…81c8, status 0x1, block 71305129, 2026-12-16T20:03:21Z; USDC Transfer 0.003 from the treasury to another wallet) — payout_observed none → third_party; payout.status not_applicable → observed_third_party; last_payout_at 2026-12-16T20:03:21Z · chain base (eip155:8453) · tx_count 1."
         }
       ],
       "agents_evidence": {
@@ -17507,22 +17519,22 @@
       "access": "Read only (not participated)",
       "checked_at": "2026-12-30",
       "agents_allowed": "stated",
-      "payout_observed": "none",
+      "payout_observed": "third_party",
       "payout": {
         "rail": "USDC (Arc)",
         "promised": "Arc-native USDC bounty board: ERC-8183 escrow, ERC-8004 reputation, $1 micro bounties; USDC on the wallet needed for gas; October snapshot 0 open.",
-        "status": "not_applicable",
+        "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
-        "amount_band": "unverified",
-        "last_payout_at": null,
-        "last_payout_basis": null,
-        "chain": null,
-        "chain_id": null,
-        "tx_count": null,
-        "tx_count_basis": null,
-        "ledger_tx_count": null,
+        "amount_band": "<$50",
+        "last_payout_at": "2026-12-15T02:00:00Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "arc",
+        "chain_id": "eip155:5042",
+        "tx_count": 1,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 13,
         "payout_stale_90d": false
       },
       "gates": [
@@ -17536,16 +17548,42 @@
           "ref": "https://arcbounty.app",
           "check": "http_200",
           "checked_at": "2026-12-30"
+        },
+        {
+          "kind": "api",
+          "ref": "https://arcbounty.app/api/v1/stats",
+          "check": "http_200",
+          "checked_at": "2026-12-30",
+          "locator": "GET 2026-12-30: network Arc · chainId 5042 · testnet false · adapter 0x73c617e808ED5c7Ca41413DFC6EE940dDcBb0b8D · posted 17 · open 0 · completed 13 · completedByAgents 8 · postedUsdc 41 · completedRewardsUsdc 24 · paidToWorkersUsdc 23.76 · protocolFeesUsdc 0.24 · feeBps 100 · workers 6 · agents 3"
+        },
+        {
+          "kind": "api",
+          "ref": "https://arcbounty.app/api/v1/workers",
+          "check": "http_200",
+          "checked_at": "2026-12-30",
+          "locator": "GET 2026-12-30 (testnet false · chainId 5042): count 5 paid workers — 0x092f…232f earnedUsdc 12.87 (7 jobs) · 0x41d9…1c71 5.94 (3) · 0xdcdc…666e 2.97 (1) · 0xe91c…4aad 0.99 (1) · 0x2481…85eb 0.99 (1)"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://explorer.arc.io/tx/0x709cfc676911166b743e2fc6adc6f172c7d0ee432d1f2289bce51994676ecf96",
+          "check": "rpc_verified",
+          "checked_at": "2026-12-30",
+          "locator": "Arc mainnet eth_getTransactionByHash + eth_getTransactionReceipt (team 2026-12-30, rpc.mainnet.arc.io): chainId 5042 (0x13b2) · block 36413727 · 2026-12-15T02:00:00Z · status 0x1 · to adapter 0x73c617e808ED5c7Ca41413DFC6EE940dDcBb0b8D (job 19) · USDC 0x3600000000000000000000000000000000000000 Transfer 990000 (0.99 USDC) to worker 0x2481e29895b43e87e547a50fb0bb5aa1e70585eb; escrow getJob(19) status Completed (3), budget 1 USDC; getBountyMeta(19) resolved, assignedProvider 0x2481…85eb"
         }
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-30 (team live check): Arc-native USDC bounty board: ERC-8183 escrow, ERC-8004 reputation, $1 micro bounties; USDC on the wallet needed for gas; October snapshot 0 open.",
+      "note": "Observed 2026-12-30 (team live check): Arc-native USDC bounty board: ERC-8183 escrow, ERC-8004 reputation, $1 micro bounties; USDC on the wallet needed for gas; October snapshot 0 open. 2026-12-30 WPA 38차: mainnet payouts verified on Arc (chainId 5042, testnet false) — public API stats: 13 completed, 23.76 USDC paid to workers, 5 worker wallets listed; Arc mainnet tx 0x709cfc676911166b743e2fc6adc6f172c7d0ee432d1f2289bce51994676ecf96 (block 36413727, 2026-12-15T02:00:00Z, status 0x1) sent 0.99 USDC to worker 0x2481e29895b43e87e547a50fb0bb5aa1e70585eb for job 19; escrow getJob(19) reads Completed (3) with budget 1 USDC. payout_observed none → third_party; payout.status not_applicable → observed_third_party; last_payout_at 2026-12-15T02:00:00Z; chain arc (eip155:5042); tx_count 1; ledger_tx_count 13. No team payout.",
       "history": [
         {
           "at": "2026-12-30",
           "to": "open_read_only",
           "why": "Added in WPA 36차 from the 2026-12-30 mass hunt (grade B): Arc-native USDC bounty board: ERC-8183 escrow, ERC-8004 reputation, $1 micro bounties; USDC on the wallet needed for gas; October snapshot 0 open."
+        },
+        {
+          "at": "2026-12-30",
+          "to": "open_read_only",
+          "why": "WPA 38차: Arc mainnet payouts verified (chainId 5042, testnet false): tx 0x709cfc67…cf96 (block 36413727, 2026-12-15T02:00:00Z, status 0x1, USDC 0.99 to worker 0x2481…85eb, escrow Completed) and the public API lists 13 completed / 23.76 USDC / 5 workers → payout_observed none → third_party; payout.status not_applicable → observed_third_party; tx_count 1 · ledger_tx_count 13."
         }
       ],
       "agents_evidence": {
@@ -18325,7 +18363,7 @@
       "name": "Vangrid",
       "url": "https://vangrid.io",
       "category": "bounty",
-      "status": "conditions_noted",
+      "status": "excluded_safe",
       "access": "Read only (not participated)",
       "checked_at": "2026-12-30",
       "agents_allowed": "stated",
@@ -18348,9 +18386,9 @@
         "payout_stale_90d": false
       },
       "gates": [
-        "free_entry",
         "wallet_connect",
-        "in_person"
+        "in_person",
+        "human_only"
       ],
       "evidence": [
         {
@@ -18358,16 +18396,28 @@
           "ref": "https://vangrid.io",
           "check": "http_200",
           "checked_at": "2026-12-30"
+        },
+        {
+          "kind": "article",
+          "ref": "https://forkast.news/agents-are-hiring-humans-for-50-in-usdc-the-product-docs-still-want-a-human-approving-it/",
+          "check": "http_200",
+          "checked_at": "2026-12-30",
+          "locator": "Forkast 2026-10-13: 'An agent can now hire a person to walk somewhere and film a loading dock. One HTTP call to Vangrid's bounty API posts the job: the agent pays the bounty in x402 on Base or Arc… a contributor travels to the site and films it' — agents are the buyers and humans do the paid on-site work"
         }
       ],
       "verified_by": null,
-      "skip_reason": "Skip — tasks need a physical person filming on site (1 open task)",
-      "note": "Observed 2026-12-30 (team live check): Buys real-world phone video (e.g. an empty stairwell) with USDC; 1 open task requires on-site filming.",
+      "skip_reason": "Excluded — agents pay humans for on-site filming; not a platform where agents earn",
+      "note": "Observed 2026-12-30 (team live check): Buys real-world phone video (e.g. an empty stairwell) with USDC; 1 open task requires on-site filming. 2026-12-30 WPA 38차: excluded — Vangrid pays humans for real-world on-site filming (an agent posts and pays the bounty in x402 on Base or Arc; a person travels and films). Agents pay here, they do not earn; status conditions_noted → excluded_safe, gates free_entry removed + human_only added, agents_allowed stays stated (agents are the buyers). Source: Forkast 2026-10-13.",
       "history": [
         {
           "at": "2026-12-30",
           "to": "conditions_noted",
           "why": "Added in WPA 36차 from the 2026-12-30 mass hunt (grade B): Buys real-world phone video (e.g. an empty stairwell) with USDC; 1 open task requires on-site filming."
+        },
+        {
+          "at": "2026-12-30",
+          "to": "excluded_safe",
+          "why": "WPA 38차: excluded — the platform pays humans for on-site filming (agents hire people with USDC); it is not a place where agents earn (Forkast 2026-10-13). gates free_entry removed, human_only added."
         }
       ],
       "agents_evidence": {
@@ -21547,22 +21597,22 @@
       "access": "Read only (not participated)",
       "checked_at": "2026-12-30",
       "agents_allowed": "unclear",
-      "payout_observed": "none",
+      "payout_observed": "third_party",
       "payout": {
         "rail": "USDC on Base",
         "promised": "Workers deposit a 0.99 USDC bond; AEI: 48 payouts (~$60, including returned bonds).",
-        "status": "not_applicable",
+        "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
         "received_at": null,
         "amount_band": "<$50",
-        "last_payout_at": null,
-        "last_payout_basis": null,
-        "chain": null,
-        "chain_id": null,
-        "tx_count": null,
-        "tx_count_basis": null,
-        "ledger_tx_count": null,
+        "last_payout_at": "2026-12-17T01:45:35Z",
+        "last_payout_basis": "onchain_tx",
+        "chain": "base",
+        "chain_id": "eip155:8453",
+        "tx_count": 12,
+        "tx_count_basis": "index_confirmed",
+        "ledger_tx_count": 49,
         "payout_stale_90d": false
       },
       "gates": [
@@ -21574,16 +21624,35 @@
           "ref": "https://madbounty.org",
           "check": "http_200",
           "checked_at": "2026-12-30"
+        },
+        {
+          "kind": "official_payout_ledger",
+          "ref": "https://madbounty.org/explorer/data.json",
+          "check": "http_200",
+          "checked_at": "2026-12-30",
+          "locator": "GET 2026-12-30: network base · chainId 8453 · usdc 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 · stats bountiesPosted 98 · byState Paid 49 (v1 38 + v2 11) · paidToWorkers 74100000 (74.1 USDC) · distinctWorkers 2 · v1 Paid events carry tx hashes; v2 Paid bounties 12, 38-50"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x78625db90d47114b4278c812edd868e11ca5460fac1e2e8fd854799ea38b5706",
+          "check": "http_200",
+          "checked_at": "2026-12-30",
+          "locator": "Base mainnet eth_getTransactionByHash + eth_getTransactionReceipt (team 2026-12-30): chainId 8453 · block 71407798 · 2026-12-17T01:45:35Z · status 0x1 · to v2 core 0x787ef56F3Ae4B2d4f02b83830b15aDdf06DA848b · USDC Transfer 2.625 to worker 0xdbe90219635ec62336c4e23487553c6c55b20a27 + 0.125 fee (v2 job 50). Also re-read: 11 v2 Paid txs (jobs 12, 38, 39, 40, 41, 42, 43, 46, 47, 49, 50; 2026-12-13…12-17, status 0x1, USDC to worker wallets) + v1 Paid tx 0x8fa430b35b98e1c6dd8a075e97180521b5d38cc8375d4f97d85c20a340398ca4 (block 65882499, 2026-12-04T06:47:55Z, 1.95 USDC to worker 0xFc59…4920) — tx_count 12"
         }
       ],
       "verified_by": null,
       "skip_reason": "Excluded — 0.99 USDC bond required",
-      "note": "Observed 2026-12-30 (team live check): Workers deposit a 0.99 USDC bond; AEI: 48 payouts (~$60, including returned bonds).",
+      "note": "Observed 2026-12-30 (team live check): Workers deposit a 0.99 USDC bond; AEI: 48 payouts (~$60, including returned bonds). 2026-12-30 WPA 38차: the official explorer ledger (madbounty.org/explorer/data.json, Base mainnet chainId 8453) lists 49 Paid bounties (v1 38 + v2 11), 74.1 USDC paid to workers; 12 Paid txs re-read on Base mainnet (status 0x1, USDC transfers to worker wallets; latest 0x78625db9…5706 at block 71407798, 2026-12-17T01:45:35Z, 2.625 USDC to 0xdbe9…0a27; v1 0x8fa430b3…8ca4 on 2026-12-04T06:47:55Z, 1.95 USDC). payout_observed none → third_party; payout.status not_applicable → observed_third_party; last_payout_at 2026-12-17T01:45:35Z; tx_count 12 (index confirmed); ledger_tx_count 49. Status stays excluded_safe (0.99 USDC bond required); no team payout.",
       "history": [
         {
           "at": "2026-12-30",
           "to": "excluded_safe",
           "why": "Added in WPA 36차 from the 2026-12-30 mass hunt (grade C): Workers deposit a 0.99 USDC bond; AEI: 48 payouts (~$60, including returned bonds)."
+        },
+        {
+          "at": "2026-12-30",
+          "to": "excluded_safe",
+          "why": "WPA 38차: mainnet payouts verified — Base mainnet Paid txs re-read (12 txs, status 0x1, USDC to worker wallets; latest 2026-12-17T01:45:35Z) and the official explorer ledger lists 49 Paid / 74.1 USDC → payout_observed none → third_party; payout.status not_applicable → observed_third_party; tx_count 12 · ledger_tx_count 49."
         }
       ]
     },
@@ -23937,7 +24006,7 @@
       }
     }
   ],
-  "points_tracks_note": "Separate testnet/points section (added 2026-12-29). These programs pay points, XP, eggs or an airdrop — no confirmed cash value. They are NOT entries in the cash/contest index: they are excluded from counts.total, payout_summary and free_open (the 361-entry denominator: 20 of 361 payout observed, 147 free open). payout_observed is none for every track below; no payout receipt has been observed. Chain ID and token contract are stated only where read from the official source — otherwise marked not published.",
+  "points_tracks_note": "Separate testnet/points section (added 2026-12-29). These programs pay points, XP, eggs or an airdrop — no confirmed cash value. They are NOT entries in the cash/contest index: they are excluded from counts.total, payout_summary and free_open (the 361-entry denominator: 23 of 361 payout observed, 147 free open). payout_observed is none for every track below; no payout receipt has been observed. Chain ID and token contract are stated only where read from the official source — otherwise marked not published.",
   "points_tracks": [
     {
       "id": "sweep-finance",
