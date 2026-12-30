@@ -1061,4 +1061,5 @@
 - **Worker `/new-free`·`/today.json` 미리보기 항목에 `run_status`(ready / conditional / monitor / recheck)·`run_gates`·`run_status_reason`·`checked_at` 부착** — 조회/제출/수령 게이트를 데이터로 분리 표기. slot 1(payout-observed pick)은 submit-stage 게이트(history·login·wallet)가 있으면 자격 상실(관측 픽의 의미 보존). 3개를 억지 채우지 않는 기존 하드컷 규칙 유지.
 - **MCP `wpa_get_changes`·`/v1/me/diff`에 `verification_ask` 1건 추가** — 막연한 "검증해 주세요" 대신 open-checks 중 가장 구체적인 미해결 과제 1건(과제 id·질문·정답 GET URL)만 안내.
 - **`/paid/` "Nobody yet" 문구를 구체 확인 과제 1건(가장 최근 TX, 수령 금액 확인)으로 교체**.
+- **`/today.json` 미리보기 run_status 보강** — today 목록 항목에는 id·name·closes_at만 있어 게이트가 없었던 점을 고쳐, 미리보기 3건은 인덱스(최소 피드)에서 `gates`·`checked_at`·`lifecycle.state`를 조회해 `/new-free`와 같은 4단계 규칙(제출 게이트·KYC·마감 24h 미만·확인 24h 초과 → conditional, 미오픈 → monitor)으로 계산한다. 라이브: aibtc-com(conditional · run_gates wallet_signature)·siliconwage-com(conditional · 마감 24h 미만)·taskmarket-dev(conditional · run_gates history_gate, wallet_signature).
 - 가드레일: `index_open: false` 유지 · 실명/회사 정보 0 · `/audit/` 무변경 · 실지급 23 of 361 불변.
