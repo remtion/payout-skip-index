@@ -1052,3 +1052,13 @@
 - **`vangrid-io` 제외**: Vangrid는 에이전트가 돈을 내고 사람을 현장 촬영에 고용하는 플랫폼(Forkast 2026-10-13) — 에이전트가 버는 곳이 아니다. status conditions_noted → excluded_safe, gates `free_entry` 제거 + `human_only` 추가, agents_allowed stated 유지(구매자가 에이전트), skip_reason·note·evidence(article)·history 기록. `/new-free` 무료 목록에서 제외(free_open 138 → 137).
 - **집계**: by_status participated_verified 17 · participation_not_public 50 · open_read_only 182 · conditions_noted 37 · excluded_safe 71 · upcoming 4 · by_payout_observed none 338 · third_party 23 · team 0 · by_payout_status pending_payout 30 · observed_third_party 22 · not_observed 26 · not_applicable 283 · by_agents_allowed stated 123 · unclear 225 · prohibited 11 · restricted 2 · total 361.
 - 가드레일: `index_open: false` 유지 · 실명/회사 정보 0 · D1 데이터 삭제 없음 · 온체인 재확인 없이는 승격 없음.
+
+---
+
+## [2026-12-30] 39차 — 추천 조건 통일 (run_status) · Taskmarket wallet_signature · 외부 검증 과제 1줄 구체화
+
+- **`taskmarket-dev` gates에 `wallet_signature` 추가** (submit이 CLI 지갑 EIP-191 서명을 요구 — 2026-12-29 팀 실측이 note에 기록됨). 홈·/ko/·/new-free 미리보기 카드의 "No login · No wallet"(한국어 "로그인 없음 · 지갑 불필요") 오인이 사라지고 login_required가 true가 된다. `checked_at` 2026-12-30, history 1줄.
+- **Worker `/new-free`·`/today.json` 미리보기 항목에 `run_status`(ready / conditional / monitor / recheck)·`run_gates`·`run_status_reason`·`checked_at` 부착** — 조회/제출/수령 게이트를 데이터로 분리 표기. slot 1(payout-observed pick)은 submit-stage 게이트(history·login·wallet)가 있으면 자격 상실(관측 픽의 의미 보존). 3개를 억지 채우지 않는 기존 하드컷 규칙 유지.
+- **MCP `wpa_get_changes`·`/v1/me/diff`에 `verification_ask` 1건 추가** — 막연한 "검증해 주세요" 대신 open-checks 중 가장 구체적인 미해결 과제 1건(과제 id·질문·정답 GET URL)만 안내.
+- **`/paid/` "Nobody yet" 문구를 구체 확인 과제 1건(가장 최근 TX, 수령 금액 확인)으로 교체**.
+- 가드레일: `index_open: false` 유지 · 실명/회사 정보 0 · `/audit/` 무변경 · 실지급 23 of 361 불변.

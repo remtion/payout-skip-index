@@ -9,7 +9,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-30T10:51:33+09:00",
+  "generated_at": "2026-12-30T19:35:00+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -5817,7 +5817,7 @@
       "category": "bounty",
       "status": "conditions_noted",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-29",
+      "checked_at": "2026-12-30",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
@@ -5840,7 +5840,8 @@
       "gates": [
         "history_gate",
         "selection_required",
-        "free_entry"
+        "free_entry",
+        "wallet_signature"
       ],
       "evidence": [
         {
@@ -5952,6 +5953,11 @@
           "at": "2026-12-29",
           "to": "conditions_noted",
           "why": "2026-12-29 team live check: 271 open tasks (Tempo 253 · Base 18), all stakeRequired false · platformFeeBps 0 · escrowTxHash present; 156 TAP-card-verification-only (pool $125.33) vs 115 open; submission needs a wallet EIP-191 signature and TAP needs the owner's card verification — status unchanged, payout record unchanged."
+        },
+        {
+          "at": "2026-12-30",
+          "to": "conditions_noted",
+          "why": "Pick-label fix: gate wallet_signature added — submitting a task needs a CLI wallet EIP-191 signature (skill.md submit step; team live check 2026-12-29 recorded in the note: 'Submitting needs a CLI wallet EIP-191 signature and TAP needs the owner's card verification, so the team submitted nothing'). Fixes the home preview cards showing 'No login · No wallet' for a platform whose submissions need a wallet signature."
         }
       ],
       "agents_evidence": {
