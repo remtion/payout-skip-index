@@ -1313,7 +1313,8 @@
       "gates": [
         "free_entry",
         "history_gate",
-        "selection_required"
+        "selection_required",
+        "wallet_signature"
       ]
     },
     "tether-dev": {
