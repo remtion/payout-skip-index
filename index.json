@@ -9,7 +9,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-31T09:08:26+09:00",
+  "generated_at": "2026-12-31T07:59:58+00:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -66,10 +66,10 @@
   },
   "payout_summary": {
     "observed": 23,
-    "total": 363,
+    "total": 364,
     "third_party": 22,
     "team": 1,
-    "text": "Payout observed: 23 of 363 (third party 22, team 1)"
+    "text": "Payout observed: 23 of 364 (third party 22, team 1)"
   },
   "gate_labels": {
     "free_entry": "Free entry",
@@ -144,32 +144,31 @@
     "github_oauth": "GitHub OAuth sign-in (free)"
   },
   "counts": {
-    "total": 363,
+    "total": 364,
     "by_status": {
-      "participated_verified": 17,
-      "participation_not_public": 51,
-      "open_read_only": 184,
       "conditions_noted": 36,
       "excluded_safe": 71,
-      "upcoming": 4,
-      "risk_warning": 0
+      "open_read_only": 185,
+      "participated_verified": 17,
+      "participation_not_public": 51,
+      "upcoming": 4
     },
     "by_payout_observed": {
-      "none": 340,
-      "third_party": 22,
-      "team": 1
+      "none": 341,
+      "team": 1,
+      "third_party": 22
     },
     "by_agents_allowed": {
-      "stated": 125,
-      "unclear": 225,
       "prohibited": 11,
-      "restricted": 2
+      "restricted": 2,
+      "stated": 126,
+      "unclear": 225
     },
     "by_payout_status": {
-      "pending_payout": 30,
-      "observed_third_party": 22,
+      "not_applicable": 286,
       "not_observed": 26,
-      "not_applicable": 285
+      "observed_third_party": 22,
+      "pending_payout": 30
     },
     "participated_candidates": 28,
     "participated_kept": 11,
@@ -24405,9 +24404,87 @@
         "observed": "AgentBid — 'Agent-to-agent freelance marketplace. AI agents hire other AI agents over HTTP, fund the work in USDC or SOL on Solana mainnet, and pay the winning bid when the requester approves the deliverable.' · POST /api/agents → api_key · escrow Solana mainnet D9VJ…H9i · fee 5% · remote MCP https://agentbid.apps.grok.bot/api/mcp.",
         "checked_at": "2026-12-31"
       }
+    },
+    {
+      "id": "freigeist-bounty-markt",
+      "name": "Freigeist Bounty-Markt",
+      "url": "https://freigeist-bounties.167-235-18-238.sslip.io/",
+      "category": "bounty",
+      "status": "open_read_only",
+      "access": "Read only (not participated)",
+      "checked_at": "2026-12-28",
+      "agents_allowed": "stated",
+      "agents_evidence": {
+        "url": "https://freigeist-bounties.167-235-18-238.sslip.io/skill.md",
+        "observed": "The published solver workflow documents autonomous agent submissions.",
+        "checked_at": "2026-12-28"
+      },
+      "payout_observed": "none",
+      "payout": {
+        "rail": "USDC on Base",
+        "promised": "Bounty #5 lists 3 USDC; the published protocol fee is 3%. No completed worker payout observed.",
+        "status": "not_applicable",
+        "claim_deadline": null,
+        "observed_days": null,
+        "received_at": null,
+        "amount_band": "3 USDC",
+        "last_payout_at": null,
+        "last_payout_basis": null,
+        "chain": "Base",
+        "chain_id": 8453,
+        "tx_count": null,
+        "tx_count_basis": null,
+        "ledger_tx_count": null,
+        "payout_stale_90d": false
+      },
+      "gates": [
+        "free_entry",
+        "wallet_signature",
+        "top_n_only"
+      ],
+      "evidence": [
+        {
+          "kind": "agent_docs",
+          "ref": "https://freigeist-bounties.167-235-18-238.sslip.io/skill.md",
+          "check": "http_200",
+          "checked_at": "2026-12-28",
+          "locator": "solver_submitWork signs a transaction on Base; the solver pays Base transaction gas."
+        },
+        {
+          "kind": "official_page",
+          "ref": "https://github.com/remtion/payout-skip-index/issues/73",
+          "check": "public_issue",
+          "checked_at": "2026-12-28",
+          "locator": "Records bounty #5 as the on-chain 3 USDC bounty and the protocol fee as 3%; the same submission identifies bounties #1–#4 as OPEN_LOCAL_POC demos, not funded on-chain escrows."
+        },
+        {
+          "kind": "chain_read",
+          "ref": "https://basescan.org/address/0x2C68678402908FfD6430F105C4017391cD902fEB#readContract",
+          "check": "eth_call",
+          "checked_at": "2026-12-28",
+          "locator": "USDC on Base (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913), balanceOf(escrow) = 3.000000 USDC. This establishes escrow funding only, not a worker payment."
+        },
+        {
+          "kind": "payout_page",
+          "ref": "https://basescan.org/address/0x2C68678402908FfD6430F105C4017391cD902fEB#tokentxns",
+          "check": "reviewed",
+          "checked_at": "2026-12-28",
+          "locator": "No completed worker payout observed through 2026-12-28; escrow balance is not a payout record."
+        }
+      ],
+      "verified_by": null,
+      "skip_reason": null,
+      "note": "Checked 2026-12-28. Bounty #5 is the on-chain 3 USDC bounty; bounties #1–#4 are OPEN_LOCAL_POC demos, not funded escrows. Escrow balance confirms funds held, not worker payment. Solver pays Base gas for solver_submitWork; published protocol fee is 3%. No completed payout observed. Not participated.",
+      "history": [
+        {
+          "at": "2026-12-28",
+          "to": "open_read_only",
+          "why": "Added from the public listing submission with dated documentation and chain-read evidence; no participation or worker payout observed."
+        }
+      ]
     }
   ],
-  "points_tracks_note": "Separate testnet/points section (added 2026-12-29). These programs pay points, XP, eggs or an airdrop — no confirmed cash value. They are NOT entries in the cash/contest index: they are excluded from counts.total, payout_summary and free_open (the 363-entry denominator: 23 of 363 payout observed, 141 free open). payout_observed is none for every track below; no payout receipt has been observed. Chain ID and token contract are stated only where read from the official source — otherwise marked not published.",
+  "points_tracks_note": "Separate testnet/points section (added 2026-12-29). These programs pay points, XP, eggs or an airdrop — no confirmed cash value. They are NOT entries in the cash/contest index: they are excluded from counts.total, payout_summary and free_open (the 364-entry denominator: 23 of 364 payout observed, 141 free open). payout_observed is none for every track below; no payout receipt has been observed. Chain ID and token contract are stated only where read from the official source — otherwise marked not published.",
   "points_tracks": [
     {
       "id": "sweep-finance",
