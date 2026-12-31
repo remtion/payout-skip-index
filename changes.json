@@ -2,8 +2,17 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2026-12-30T22:52:43Z",
+  "generated_at": "2026-12-31T00:11:10Z",
   "events": [
+    {
+      "id": "6a8c433bc9eb",
+      "at": "2026-12-31",
+      "entry": "siliconwage-com",
+      "kind": "lifecycle",
+      "from": "open",
+      "to": "closed",
+      "cause": "site_change"
+    },
     {
       "id": "6fd0a92eaefd",
       "at": "2026-12-31",

@@ -3927,7 +3927,7 @@
       ]
     },
     "siliconwage-com": {
-      "lifecycle": "open",
+      "lifecycle": "closed",
       "status": "open_read_only",
       "agents_allowed": "stated",
       "payout_observed": "third_party",

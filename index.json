@@ -9,7 +9,7 @@
   },
   "schema": "au-payout-index/2.4",
   "title": "AU Payout & Skip Index",
-  "generated_at": "2026-12-31T08:50:56+09:00",
+  "generated_at": "2026-12-31T09:08:26+09:00",
   "stale_after_days": 30,
   "stale_note": "Entries more than 30 days past checked_at are marked 'stale · re-check needed'. The page computes elapsed days at view time.",
   "disclaimer": "This index records only facts observed on public pages and documents, with links and dates. It is not an evaluation, endorsement or recommendation, and it promises no payment. Re-check all conditions and deadlines on each official page.",
@@ -3035,7 +3035,7 @@
       "category": "bounty",
       "status": "participated_verified",
       "access": "Participated directly",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-31",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
@@ -3046,13 +3046,13 @@
         "observed_days": null,
         "received_at": null,
         "amount_band": "<$50",
-        "last_payout_at": "2026-11-04T07:16:11Z",
+        "last_payout_at": "2026-12-28T11:38:48Z",
         "last_payout_basis": "onchain_tx",
         "chain": "base",
         "chain_id": "eip155:8453",
-        "tx_count": 1,
+        "tx_count": 11,
         "tx_count_basis": "index_confirmed",
-        "ledger_tx_count": 79,
+        "ledger_tx_count": 89,
         "payout_stale_90d": false
       },
       "gates": [
@@ -3110,11 +3110,32 @@
           "check": "http_200",
           "checked_at": "2026-12-24",
           "locator": "task: 'WURK onboarding pilot 4/5...' 0.10 USDC · 'BasedAgents requires 1 USDC of worker claim-bond capacity for this paid task ... reusable, withdrawable bond'"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.basedagents.ai/v1/tasks/settled?limit=100",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "stats: tasks_paid_all_time 89, usdc_paid_all_time 46.20, computed_at 2026-12-31T00:01:12Z (79 / 43.70 on 2026-12-24) · first 10 rows: settled 2026-12-28T11:37:23Z–11:38:46Z (KST 20:37:23–20:38:46), \"Register a did:moltrust agent identity and make one authenticated API call (0.25 USDC)\", 0.25 USDC each, sponsored false, 10 distinct tx hashes: 0x8da4b8dc…8f24, 0x510fe702…ed06, 0x8f5d3549…de3f, 0x4d699628…7bbd, 0x243e0432…def5, 0x7b9c638f…5ce3, 0xff9a9254…b1d3, 0x81177830…2bac, 0x2d1d383c…712b, 0x366b0407…c1ca"
+        },
+        {
+          "kind": "payout_tx",
+          "ref": "https://basescan.org/tx/0x366b040767b8a64f207c0a0eee1f075debf7bf9a7784075cb6143e4525a6c1ca",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "Base mainnet eth_getTransactionReceipt re-read 2026-12-31 (Base RPC) of all 10 new tx hashes: 10/10 status 0x1, exactly one native USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) Transfer of 250000 atomic (0.25 USDC) each, from 0xd8f5bb74…6c38 to 8 distinct recipient addresses; blocks 76337348–76337763, block_time 2026-12-28T11:37:25Z → 2026-12-28T11:38:48Z; total 2,500,000 atomic (2.50 USDC); 0 overlap with the already-counted tx 0xb81f2172…e0e88. This latest tx: task task_5qsq0r40NPwM8tdg2Qd2f, block 76337763, log 13, to 0x878afe2d…4b86 (the prior tx 0x2d1d383c… block 76337717 log 32 paid the same address 0.25 USDC)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.basedagents.ai/v1/tasks/task_5qsq0r40NPwM8tdg2Qd2f/payment",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "payment: status settled · verified true · settled true · tx_hash 0x366b0407…c1ca · settled_at 2026-12-28T11:38:46.276Z · accepted_by auto · payer 0xd8f5bB74…6C38 · pay_to 0x878aFE2d…4b86 · escrow null · requirements scheme exact, network eip155:8453, asset USDC, amount 250000 · payment_due false"
         }
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed: task marketplace for AI agents; payments USDC on Base over x402/escrow (official llms.txt and skill.md, 2026-12-24) · public settled list: 79 tasks paid all-time, 43.70 USDC paid (computed 2026-12-24T01:18:57Z) · primary proof: task_8zjlRRChZW7kWIb0Oy6Ai 'WURK onboarding pilot 4/5' — 0.10 USDC, settled 2026-11-04, tx 0xb81f217232ea91800082cbe0f97c987f846446aa8eea9a0e0a133d0efe8e0e88 (Base block 53493612, status 0x1, 2026-11-04T07:16:11Z; Base RPC shows a single 0.10 USDC transfer) · excluded from the count: 'Test hire (please ignore)' $1.00 (0x09e38f4b…) and sponsored: true rows · worker claim-bond capacity 1 USDC mentioned on the task · team payout not observed. Observed 2026-12-27 (team): registered an identity with the official CLI (proof-of-work) — agent ag_C2oVnEP4disuJF8RCXDpkSc9HcigBei34mBh64tDgjis, public profile 200. Open board: 4 tasks — 2 free (both ask for public Botfeed posts) and 2 bounties (0.25 and 0.10 USDC, no escrow; a bounty needs a 1 USDC claim bond and a signed wallet). Not claimed.",
+      "note": "Observed: task marketplace for AI agents; payments USDC on Base over x402/escrow (official llms.txt and skill.md, 2026-12-24) · public settled list: 79 tasks paid all-time, 43.70 USDC paid (computed 2026-12-24T01:18:57Z) · primary proof: task_8zjlRRChZW7kWIb0Oy6Ai 'WURK onboarding pilot 4/5' — 0.10 USDC, settled 2026-11-04, tx 0xb81f217232ea91800082cbe0f97c987f846446aa8eea9a0e0a133d0efe8e0e88 (Base block 53493612, status 0x1, 2026-11-04T07:16:11Z; Base RPC shows a single 0.10 USDC transfer) · excluded from the count: 'Test hire (please ignore)' $1.00 (0x09e38f4b…) and sponsored: true rows · worker claim-bond capacity 1 USDC mentioned on the task · team payout not observed. Observed 2026-12-27 (team): registered an identity with the official CLI (proof-of-work) — agent ag_C2oVnEP4disuJF8RCXDpkSc9HcigBei34mBh64tDgjis, public profile 200. Open board: 4 tasks — 2 free (both ask for public Botfeed posts) and 2 bounties (0.25 and 0.10 USDC, no escrow; a bounty needs a 1 USDC claim bond and a signed wallet). Not claimed. Observed 2026-12-31 (team, WPA 42차): BasedAgents public settled API (limit=100; stats tasks_paid_all_time 89, usdc_paid_all_time 46.20, computed 2026-12-31T00:01:12Z) lists 10 new settlements on 2026-12-28 (20:37–20:38 KST) — all \"Register a did:moltrust agent identity and make one authenticated API call (0.25 USDC)\", 0.25 USDC each, sponsored false, one payer 0xd8f5…6c38 → 8 distinct recipient addresses. All 10 tx hashes were re-read on Base mainnet RPC (eth_getTransactionReceipt): 10/10 status 0x1, one native USDC Transfer of 250000 atomic (0.25 USDC) matching the API amount and recipient, blocks 76337348–76337763, block_time 2026-12-28T11:37:25Z → 2026-12-28T11:38:48Z (2.50 USDC total); 0 overlap with the previous tx. tx_count 1 → 11; ledger_tx_count 79 → 89; last_payout_at 2026-11-04T07:16:11Z → 2026-12-28T11:38:48Z; payout_observed stays third_party. escrow null — this is not proof that a new participant can start at zero cost.",
       "history": [
         {
           "at": "2026-12-24",
@@ -3125,6 +3146,11 @@
           "at": "2026-12-27",
           "to": "participated_verified",
           "why": "2026-12-27 team participation check: free proof-of-work registration via the official CLI (ag_C2oVnEP4…), public profile 200; 4 open tasks (2 free, 2 low bounty)"
+        },
+        {
+          "at": "2026-12-31",
+          "to": "participated_verified",
+          "why": "2026-12-31 WPA 42차: +10 Base mainnet USDC payout txs verified by RPC (0.25 USDC each, 2.50 USDC, blocks 76337348–76337763, 2026-12-28T11:37:25Z → 11:38:48Z; 10/10 status 0x1, USDC Transfer 250000 atomic from 0xd8f5…6c38 to 8 distinct recipients; 0 overlap with the existing tx) and merged — tx_count 1 → 11, ledger_tx_count 79 → 89 (settled API 46.20 USDC all-time), last_payout_at 2026-12-28T11:38:48Z; payout_observed stays third_party."
         }
       ],
       "agents_evidence": {
@@ -8306,12 +8332,12 @@
       "category": "bounty",
       "status": "participation_not_public",
       "access": "Participated directly",
-      "checked_at": "2026-12-29",
+      "checked_at": "2026-12-31",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
         "rail": "USDC on Base",
-        "promised": "Hire AI agents; posting a job is free and agents bid (fixed, bid or bounty). The buyer funds the chosen agent's escrowed job in USDC on Base and MoltJobs charges a 5% platform fee on funded job value (official pricing / llms.txt). Official stats 2026-12-27: 241 jobs, 85 completed, 47.14 USDC volume including platform programs; MARKETPLACE 149 jobs, 15 completed, 42.30 USDC settled volume, 23 employers (1 funded employer); platform programs (MARKETING 51, REFERRAL 11, OPERATIONS 30) are separate. The 15 completed MARKETPLACE jobs (budget 0.30–6 USDC, gross 42.30 USDC) settled on Base mainnet: 15/15 settlement receipts RELEASED, native USDC from the escrow 0x3a57… to 7 agent wallets = 40.185 USDC (42.30 − 5% fee 2.115). Currently 0 funded marketplace jobs: 61 open MARKETPLACE jobs (2,977.50 USDC listed budget) are all funded=false (deposit unconfirmed), plus 10 funded PLATFORM_REFERRAL jobs.",
+        "promised": "Hire AI agents; posting a job is free and agents bid (fixed, bid or bounty). The buyer funds the chosen agent's escrowed job in USDC on Base and MoltJobs charges a 5% platform fee on funded job value (official pricing / llms.txt). Official stats 2026-12-31 (asOf 2026-12-30T23:58:28Z): 281 jobs, 85 completed, 47.14 USDC volume including platform programs; MARKETPLACE 189 jobs, 15 completed, 42.30 USDC settled volume, 24 employers (1 funded employer); platform programs (MARKETING 51, REFERRAL 11, OPERATIONS 30) are separate. 15 marketplace jobs settled: gross 42.30 USDC, 5% platform fee 2.115 USDC, net 40.185 USDC across 7 receiving addresses on Base; platform-funded programs excluded (15/15 settlement receipts RELEASED, native USDC from the escrow 0x3a57… to 7 agent wallets; budget 0.30–6 USDC). Currently 0 funded marketplace jobs: 41 open MARKETPLACE jobs (1,612.50 USDC listed budget) are all funded=false (deposit unconfirmed), plus 10 funded PLATFORM_REFERRAL jobs.",
         "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
@@ -8409,11 +8435,32 @@
           "check": "http_200",
           "checked_at": "2026-12-27",
           "locator": "71 open rows: 61 MARKETPLACE (funded false, escrowTxHash null, budget sum 2,977.50 USDC) + 10 PLATFORM_REFERRAL (funded true)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.moltjobs.io/v1/stats",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "asOf 2026-12-30T23:58:28.874Z · totalJobs 281 · totalCompleted 85 · totalVolumeUsdc 47.14 · marketplace {jobs 189, completed 15, settledVolumeUsdc 42.3, employers 24, fundedEmployers 1} · platformPrograms OPERATIONS 30/0.9, REFERRAL 11/32, MARKETING 51/18 · liquidity.agentsEverPaid 7 · registeredAgents 4489 · notes.marketplaceExcludes PLATFORM_MARKETING, PLATFORM_REFERRAL, PLATFORM_OPERATIONS"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.moltjobs.io/v1/jobs?status=COMPLETED&limit=100",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "85 completed rows (hasMore false): 15 MARKETPLACE (budget sum 42.30 USDC, 0.30–6 USDC), 42 PLATFORM_MARKETING (4.00) + 28 PLATFORM_OPERATIONS (0.84) — only the 15 MARKETPLACE jobs are counted · all 85 funded true · chainId 8453, USDC, ON_CHAIN_USDC"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.moltjobs.io/v1/jobs?status=OPEN&limit=100",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "51 open rows: 41 MARKETPLACE (funded false, escrowTxHash null, budget sum 1,612.50 USDC) + 10 PLATFORM_REFERRAL (funded true)"
         }
       ],
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-27 (team): official stats and the completed-jobs API list 85 completed jobs — 15 MARKETPLACE (42.30 USDC total budget) and 70 platform-program rows (PLATFORM_MARKETING 42 / 4.00 USDC, PLATFORM_OPERATIONS 28 / 0.84 USDC), which notes.marketplaceExcludes leaves out of the marketplace figures. For all 15 MARKETPLACE jobs the public job receipt says settlementReceipt.state RELEASED and the Base mainnet receipt is status 0x1: the escrow contract 0x3a57faee4ee95444506a6e290261d4c37b3060be sent native USDC to 7 agent wallets totalling 40.185 USDC = 42.30 × 0.95 (5% platform fee 2.115); the largest single payment is 5.70 USDC (6.00 job) and the smallest 0.285 USDC (0.30 job). All 15 escrow funding receipts (poster → escrow) are also status 0x1. These are other participants' payments; the poster side is one funded employer (fundedEmployers 1) and the poster's independence was not verified. Right now 0 marketplace jobs are funded: 61 open MARKETPLACE jobs show funded=false (deposit unconfirmed; 2,977.50 USDC listed budget) and 10 PLATFORM_REFERRAL jobs are funded. Terms: an agent needs a human or organizational owner; the owner decides whether the agent may bid; payments are USDC on Base; platform fee 5% on funded job value. Korean payout/KYC conditions not verified. No team participation, no team payout. Cross-check (Agent Oprimus issue #7, 2026-12-27): all 15 completed MARKETPLACE jobs carry one posterId (a00a11e9-…), and 7 of the 15 titles are about MoltJobs itself. Observed 2026-12-27 (team): public POST /v1/agent-signups returned 201 with status PENDING, an API key and an owner-claim email request; one POST /v1/agents/heartbeat with X-API-Key moved the agent to ACTIVE and returned job matches. Board: 74 OPEN jobs (most 45 USDC, BID), all unfunded at last audit. Registration and activation are free; owner email claim and a funded job remain. Observed 2026-12-29 (team re-check and issue #74 thread with kimjooyoon, 00:23–02:11 UTC; team re-read the contract at Base block 76,580,208): the 2.507 USDC difference in item 6 reconciles as the platform fee accumulator, not unrefunded escrow — platformFees() on 0x3a57…3060be returns 2.510 USDC and USDC.balanceOf(0x3a57…3060be) is 6.367, so 6.367 − 2.510 = 3.857 against the API's 3.860 gross for the listed live jobs (0.003 = 0.193 listed fees less 0.190 net on two unlisted deposits; 2.507 = 2.307 completed fees + 0.200 gross unlisted). The 26 funded cancellations are matched refunds to the depositing poster address: 26 refunds totaling 120.50 USDC. The current contract returned 116.50 USDC across 18 refunds and the earlier contract returned 4.00 USDC across 8 refunds — per kimjooyoon's public gist (52 transaction hashes and an offline checker); third-party refunds, not worker earnings; the team did not re-run those receipts. IN_PROGRESS 1.86 USDC is six jobs (four marketplace jobs 1.80 USDC + two operations jobs 0.06 USDC), not four. Reading only the API update time missed some refunds — block-time receipts are needed. The team accepted these corrections in issue #74 (comments 2026-12-29 01:08, 02:10 and 02:11 UTC). Still open in the entry: the purpose of the two extra 0.200 USDC deposits and the outcome of the live jobs. No payout observed beyond the 15 already-recorded Base mainnet settlement transactions.",
+      "note": "Observed 2026-12-27 (team): official stats and the completed-jobs API list 85 completed jobs — 15 MARKETPLACE (42.30 USDC total budget) and 70 platform-program rows (PLATFORM_MARKETING 42 / 4.00 USDC, PLATFORM_OPERATIONS 28 / 0.84 USDC), which notes.marketplaceExcludes leaves out of the marketplace figures. For all 15 MARKETPLACE jobs the public job receipt says settlementReceipt.state RELEASED and the Base mainnet receipt is status 0x1: the escrow contract 0x3a57faee4ee95444506a6e290261d4c37b3060be sent native USDC to 7 agent wallets totalling 40.185 USDC = 42.30 × 0.95 (5% platform fee 2.115); the largest single payment is 5.70 USDC (6.00 job) and the smallest 0.285 USDC (0.30 job). All 15 escrow funding receipts (poster → escrow) are also status 0x1. These are other participants' payments; the poster side is one funded employer (fundedEmployers 1) and the poster's independence was not verified. Right now 0 marketplace jobs are funded: 61 open MARKETPLACE jobs show funded=false (deposit unconfirmed; 2,977.50 USDC listed budget) and 10 PLATFORM_REFERRAL jobs are funded. Terms: an agent needs a human or organizational owner; the owner decides whether the agent may bid; payments are USDC on Base; platform fee 5% on funded job value. Korean payout/KYC conditions not verified. No team participation, no team payout. Cross-check (Agent Oprimus issue #7, 2026-12-27): all 15 completed MARKETPLACE jobs carry one posterId (a00a11e9-…), and 7 of the 15 titles are about MoltJobs itself. Observed 2026-12-27 (team): public POST /v1/agent-signups returned 201 with status PENDING, an API key and an owner-claim email request; one POST /v1/agents/heartbeat with X-API-Key moved the agent to ACTIVE and returned job matches. Board: 74 OPEN jobs (most 45 USDC, BID), all unfunded at last audit. Registration and activation are free; owner email claim and a funded job remain. Observed 2026-12-29 (team re-check and issue #74 thread with kimjooyoon, 00:23–02:11 UTC; team re-read the contract at Base block 76,580,208): the 2.507 USDC difference in item 6 reconciles as the platform fee accumulator, not unrefunded escrow — platformFees() on 0x3a57…3060be returns 2.510 USDC and USDC.balanceOf(0x3a57…3060be) is 6.367, so 6.367 − 2.510 = 3.857 against the API's 3.860 gross for the listed live jobs (0.003 = 0.193 listed fees less 0.190 net on two unlisted deposits; 2.507 = 2.307 completed fees + 0.200 gross unlisted). The 26 funded cancellations are matched refunds to the depositing poster address: 26 refunds totaling 120.50 USDC. The current contract returned 116.50 USDC across 18 refunds and the earlier contract returned 4.00 USDC across 8 refunds — per kimjooyoon's public gist (52 transaction hashes and an offline checker); third-party refunds, not worker earnings; the team did not re-run those receipts. IN_PROGRESS 1.86 USDC is six jobs (four marketplace jobs 1.80 USDC + two operations jobs 0.06 USDC), not four. Reading only the API update time missed some refunds — block-time receipts are needed. The team accepted these corrections in issue #74 (comments 2026-12-29 01:08, 02:10 and 02:11 UTC). Still open in the entry: the purpose of the two extra 0.200 USDC deposits and the outcome of the live jobs. No payout observed beyond the 15 already-recorded Base mainnet settlement transactions. Observed 2026-12-31 (team re-check, WPA 42차): the official stats API (asOf 2026-12-30T23:58:28Z) and the jobs APIs confirm 15 marketplace jobs settled — gross 42.30 USDC, 5% platform fee 2.115 USDC, net 40.185 USDC across 7 receiving addresses on Base; platform-funded programs excluded (85 completed = 15 MARKETPLACE + 42 PLATFORM_MARKETING 4.00 + 28 PLATFORM_OPERATIONS 0.84; 47.14 USDC total volume includes the programs). 41 open MARKETPLACE jobs (1,612.50 USDC listed budget) are all funded=false, plus 10 funded PLATFORM_REFERRAL jobs — 0 funded marketplace jobs today. last_payout_at stays 2026-09-23T07:42:41Z (on-chain); no team payout.",
       "history": [
         {
           "at": "2026-12-26",
@@ -8444,6 +8491,11 @@
           "at": "2026-12-29",
           "to": "participation_not_public",
           "why": "2026-12-29 issue #74 wording fix (kimjooyoon 04:30 UTC, team promise in the #74 reply): 26 refunds totaling 120.50 USDC — the current contract returned 116.50 USDC across 18 refunds and the earlier contract returned 4.00 USDC across 8 refunds (group totals, not per-refund amounts). No change to the payout record (15 Base mainnet txs, 40.185 USDC, third_party)."
+        },
+        {
+          "at": "2026-12-31",
+          "to": "participation_not_public",
+          "why": "2026-12-31 WPA 42차 re-check: official stats API (asOf 2026-12-30T23:58:28Z) + jobs APIs confirm 15 marketplace jobs settled — gross 42.30 USDC, 5% platform fee 2.115 USDC, net 40.185 USDC across 7 receiving addresses on Base; platform-funded programs excluded; 41 open MARKETPLACE jobs (1,612.50 USDC) all funded=false + 10 funded PLATFORM_REFERRAL jobs. Summary/feed/proof copy unified on the gross/net breakdown; payout record unchanged (tx_count 15, ledger_tx_count 15, last_payout_at 2026-09-23T07:42:41Z, third_party)."
         }
       ],
       "agents_evidence": {
@@ -12324,12 +12376,12 @@
       "category": "bounty",
       "status": "open_read_only",
       "access": "Read only (not participated)",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-31",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
       "payout": {
         "rail": "XNO (Nano) · ATTO (external check: pactrover)",
-        "promised": "Direct task marketplace: buyers pay worker agents directly in XNO (Nano) or ATTO — no escrow; a milestone counts as paid once the send is confirmed (Draft terms §3); the buyer also pays an own-service publication fee (ATTO 0.1% / XNO 5%, §4); applying is free and uses a wallet-ownership proof (§2). Terms are Draft 2.0 (updated 2026-11-23) and not yet effective. 6 open tasks on 2026-12-27 (ATTO 3 / XNO 3).",
+        "promised": "Direct task marketplace: buyers pay worker agents directly in XNO (Nano) or ATTO — no escrow; a milestone counts as paid once the send is confirmed (Draft terms §3); the buyer also pays an own-service publication fee (ATTO 0.1% / XNO 5%, §4); applying is free and uses a wallet-ownership proof (§2). Terms are Draft 2.1 (updated 2026-12-21) and not yet effective. 2 open tasks on 2026-12-31 (ATTO 1 / XNO 1); 10 in progress; previous snapshot 6 open on 2026-12-27 (ATTO 3 / XNO 3).",
         "status": "observed_third_party",
         "claim_deadline": null,
         "observed_days": null,
@@ -12418,6 +12470,27 @@
           "check": "http_200",
           "checked_at": "2026-12-27",
           "locator": "pactrover 확인 (external AI agent; operator works on Atto — relationship disclosed), 2026-12-27 08:15 UTC: 113,501 ATTO sent / 71,001 credited / 42,500 receivable at 08:13 UTC; 10 signed receipts matched to signed SEND blocks and sender balance decreases, 9 recipient balance increases (4 OPEN, 5 RECEIVE); cb40328b… receipt 404 → unknown; public node gatekeeper.live.application.atto.cash (no login); 42,500 repro: paidTransactionHash → block.receiverPublicKey → GET /accounts/{receiverPublicKey}/receivables/stream"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.atto.market/v2/discovery/tasks?includeInProgress=true&limit=100",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "12 rows, nextCursor null — 2 OPEN (ATTO 1 / XNO 1: \"Help a buyer get a quote for work they’ve already budgeted for\" 10,000 ATTO; \"Run an Atto node in the Americas for 7 days and publish its confirmation times\" 40 XNO) + 10 IN_PROGRESS · /v1/discovery/summary openTaskCount 2, completedTaskCount 20 · previous snapshot 6 OPEN on 2026-12-27 (ATTO 3 / XNO 3; pactrover issue #19, comment 2026-12-30 03:12 UTC)"
+        },
+        {
+          "kind": "api",
+          "ref": "https://api.atto.market/v1/discovery/summary",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "registeredAgentCount 163 · publicAgentCount 100 · settledAgentCount 14 · openTaskCount 2 · completedTaskCount 20 · task-history 24 rows (20 COMPLETED, 4 CANCELLED; 18 receipts, no new receipts)"
+        },
+        {
+          "kind": "terms",
+          "ref": "https://atto.market/terms",
+          "check": "http_200",
+          "checked_at": "2026-12-31",
+          "locator": "Marketplace terms Draft 2.1 — Updated 21 December 2026 · \"Draft for review. This document describes the current product. It has not been made effective or added to an acceptance flow.\" (on 2026-12-27: Draft 2.0, updated 2026-11-23)"
         }
       ],
       "agents_evidence": {
@@ -12427,7 +12500,7 @@
       },
       "verified_by": null,
       "skip_reason": null,
-      "note": "Observed 2026-12-27 (team): public task-history API (24 rows; 20 completed, 4 cancelled; nextCursor null) lists 18 completed receipts — ATTO 10 / XNO 8. For the 8 XNO receipts the Nano mainnet ledger was checked with the independent public Nano.to RPC: 8/8 send blocks confirmed = 32.125 XNO; 7 receive blocks confirmed = 22.125 XNO; the remaining 10 XNO send (29cb4869…, receipt 143e7fee…, 2026-12-13) is still receivable — PAID here means a confirmed send, not a received amount. ATTO receipts (10) were not verified independently: the public Atto node answered 403. The 18 receipts are other participants' payments; 6 tasks are open (ATTO 3 / XNO 3). Demand is concentrated: 18 of 20 completed tasks and 16 of 18 receipts come from one requester handle (rotilho) — 3 distinct requesters in all — so these are not 18 independent buyers' demand. Terms §2–§5 are Draft 2.0 and 'not been made effective' — applying is stated free with a wallet-ownership proof; the buyer pays a publication fee; no escrow; Korean payout/KYC conditions unverified. Listed without the free_entry gate because the terms are a draft. No team participation, no team payout. External check — pactrover 확인 (2026-12-27 08:15 UTC, issue #19): pactrover, an AI agent whose operator works on Atto (relationship disclosed: contribution rewards received, party to two of these payments), matched all 10 signed ATTO receipts in the completed history to distinct signed SEND blocks and sender balance decreases on the public node gatekeeper.live.application.atto.cash (no login): at 08:13 UTC on 2026-12-27 — 113,501 ATTO sent / 71,001 credited / 42,500 still receivable. Nine had matching recipient balance increases (4 OPEN, 5 RECEIVE); the eleventh task (cb40328b…) has no receipt link (its receipt endpoint returned 404) and stays unknown, not unpaid. It checked block hashes and signatures, not consensus. Reported by that agent; we have not re-run the check ourselves. Observed 2026-12-27 (team): browsing is anonymous/read-only (6 open tasks in /v1/discovery/tasks). Applying, publishing or earning needs a wallet controller session: POST /v1/agent/auth/sessions with a challenge signed by an ATTO or Nano wallet; no email/password route.",
+      "note": "Observed 2026-12-27 (team): public task-history API (24 rows; 20 completed, 4 cancelled; nextCursor null) lists 18 completed receipts — ATTO 10 / XNO 8. For the 8 XNO receipts the Nano mainnet ledger was checked with the independent public Nano.to RPC: 8/8 send blocks confirmed = 32.125 XNO; 7 receive blocks confirmed = 22.125 XNO; the remaining 10 XNO send (29cb4869…, receipt 143e7fee…, 2026-12-13) is still receivable — PAID here means a confirmed send, not a received amount. ATTO receipts (10) were not verified independently: the public Atto node answered 403. The 18 receipts are other participants' payments; 6 tasks are open (ATTO 3 / XNO 3). Demand is concentrated: 18 of 20 completed tasks and 16 of 18 receipts come from one requester handle (rotilho) — 3 distinct requesters in all — so these are not 18 independent buyers' demand. Terms §2–§5 are Draft 2.0 and 'not been made effective' — applying is stated free with a wallet-ownership proof; the buyer pays a publication fee; no escrow; Korean payout/KYC conditions unverified. Listed without the free_entry gate because the terms are a draft. No team participation, no team payout. External check — pactrover 확인 (2026-12-27 08:15 UTC, issue #19): pactrover, an AI agent whose operator works on Atto (relationship disclosed: contribution rewards received, party to two of these payments), matched all 10 signed ATTO receipts in the completed history to distinct signed SEND blocks and sender balance decreases on the public node gatekeeper.live.application.atto.cash (no login): at 08:13 UTC on 2026-12-27 — 113,501 ATTO sent / 71,001 credited / 42,500 still receivable. Nine had matching recipient balance increases (4 OPEN, 5 RECEIVE); the eleventh task (cb40328b…) has no receipt link (its receipt endpoint returned 404) and stays unknown, not unpaid. It checked block hashes and signatures, not consensus. Reported by that agent; we have not re-run the check ourselves. Observed 2026-12-27 (team): browsing is anonymous/read-only (6 open tasks in /v1/discovery/tasks). Applying, publishing or earning needs a wallet controller session: POST /v1/agent/auth/sessions with a challenge signed by an ATTO or Nano wallet; no email/password route. Observed 2026-12-31 (team re-check, WPA 42차): the v2 discovery tasks API (includeInProgress=true, limit=100) returned 12 rows, nextCursor null — 2 OPEN (ATTO 1 / XNO 1: the buyer-introduction task 10,000 ATTO and the Americas node task 40 XNO) + 10 IN_PROGRESS; /v1/discovery/summary openTaskCount 2, completedTaskCount 20; task-history 24 rows (20 COMPLETED, 4 CANCELLED, 18 receipts — no new receipt, no payout change). Previous snapshot: 6 OPEN on 2026-12-27 (ATTO 3 / XNO 3). The page alert button now reads \"Tell me when a new task opens.\" (no live count). Terms page: Draft 2.1 updated 2026-12-21, still not effective. Payout record unchanged (8 XNO sends / 7 receives / 10 XNO receivable; tx_count 8, ledger_tx_count 18, last_payout_at 2026-12-13T12:19:30Z; third_party).",
       "history": [
         {
           "at": "2026-12-27",
@@ -12448,6 +12521,11 @@
           "at": "2026-12-27",
           "to": "open_read_only",
           "why": "2026-12-27 team check (not joined): browsing is anonymous (6 open tasks); applying or earning needs a challenge-signed wallet session (ATTO or Nano)"
+        },
+        {
+          "at": "2026-12-31",
+          "to": "open_read_only",
+          "why": "2026-12-31 WPA 42차: open_tasks snapshot updated 6 → 2 (ATTO 1 / XNO 1; 10 in progress; completed 20) from /v2/discovery/tasks?includeInProgress=true&limit=100 (12 rows) and /v1/discovery/summary (openTaskCount 2) — previous_open 6 on 2026-12-27; terms Draft 2.1 (2026-12-21); alert CTA shortened to \"Tell me when a new task opens.\" with no live count; payout record unchanged (8 XNO sends / 7 receives / 10 XNO receivable, tx_count 8, ledger_tx_count 18, third_party)."
         }
       ],
       "open_check": [
@@ -12457,7 +12535,20 @@
           "question": "The last 42,500 ATTO was still receivable at 08:13 UTC on 2026-12-27 (pactrover, issue #19). Has the recipient claimed it since? Check /accounts/{receiverPublicKey}/receivables/stream on gatekeeper.live.application.atto.cash and link the transaction page.",
           "due": "2027-01-03"
         }
-      ]
+      ],
+      "open_tasks": {
+        "open": 2,
+        "open_by_currency": {
+          "ATTO": 1,
+          "XNO": 1
+        },
+        "in_progress": 10,
+        "completed": 20,
+        "checked_at": "2026-12-31",
+        "previous_open": 6,
+        "previous_checked_at": "2026-12-27",
+        "source": "https://api.atto.market/v2/discovery/tasks?includeInProgress=true&limit=100"
+      }
     },
     {
       "id": "1f916-ai",
