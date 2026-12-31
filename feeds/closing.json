@@ -1,9 +1,9 @@
 {
   "schema": "au-closing/1",
   "title": "Closing in 72h / 7d · Just Opened — from the AU Payout & Skip Index",
-  "generated_at": "2026-12-31T00:11:06.973Z",
-  "as_of": "2026-12-31T00:11:06Z",
-  "as_of_kst": "2026-12-31T09:11:06+09:00",
+  "generated_at": "2026-12-31T00:13:09.700Z",
+  "as_of": "2026-12-31T00:13:09Z",
+  "as_of_kst": "2026-12-31T09:13:09+09:00",
   "source": {
     "file": "index.json",
     "schema": "au-payout-index/2.4",
@@ -12,16 +12,16 @@
   },
   "windows": {
     "closing_72h": {
-      "after": "2026-12-31T00:11:06Z",
-      "until": "2027-01-03T00:11:06Z"
+      "after": "2026-12-31T00:13:09Z",
+      "until": "2027-01-03T00:13:09Z"
     },
     "closing_7d": {
-      "after": "2027-01-03T00:11:06Z",
-      "until": "2027-01-07T00:11:06Z"
+      "after": "2027-01-03T00:13:09Z",
+      "until": "2027-01-07T00:13:09Z"
     },
     "just_opened": {
-      "from": "2026-12-24T00:11:06Z",
-      "until": "2026-12-31T00:11:06Z",
+      "from": "2026-12-24T00:13:09Z",
+      "until": "2026-12-31T00:13:09Z",
       "basis": "explicit opening/start date stated in index.json"
     }
   },
@@ -167,7 +167,7 @@
           "stated_in": "note",
           "stated_clause": "seats left on sw_fhefvmed (14 of 20 seats open — 6 pending, 1,000 sats, closes 2026-12-30 19:15 UTC) and sw_796r3y5q (3 of 20 seats open — 17 pending, 1,000 sats, closes 2027-01-02 11:40 UTC)",
           "matched_keyword": "closes",
-          "hours_left": 59.5
+          "hours_left": 59.4
         }
       ]
     },
@@ -1406,5 +1406,5 @@
     }
   ],
   "unresolved": [],
-  "oneline": "2026-12-31 09:11 KST 기준 — 72시간 내 마감 6곳: Taskmarket(12-31 15:00 KST), AI in Action: Share Your Workflows, Strategies & Setups (Superteam Ukraine)(01-01 06:59 KST), AIBTC(01-01 08:59 KST), Quote.Trade AlphaLeague Paper(01-01 08:59 KST), itch.io AI Game Jams(27-01, 시간대 미표기), huntr(01-03 00:00 KST) · 7일 내 마감 11곳: Bithumb Year-End Net Deposit Event(01-03 23:59 KST), Hong Kong AI Agent Challenge: Agent in Actions (Cyberport)(01-04 00:59 KST), XCROLL(01-04 08:59 KST), Brass Perch(01-04 09:00 KST), Charter bounties(01-04 09:00 KST), Build Break (Convex) — Week 3(01-04 16:59 KST), TokenPocket Holiday Creator Challenge(01-05 00:59 KST), Swarms Winter Competition(01-06 06:00 KST), Elgora(27-01, 시간대 미표기), Metaculus Fall 2026 FutureEval Bot Tournament(27-01, 시간대 미표기), Bytex Open-Source Trading Engine Hackathon(01-07 08:59 KST) · 최근 신규 개설 8곳: Mina Protocol(2026-12-27 개시(시간대 미표기)), DeskCrew(2026-12-27 개시(시간대 미표기)), Atto Marketplace(2026-12-27 개시(시간대 미표기)), MidEarth — Agent Arena(2026-12-28 개시(시간대 미표기)), Run by Nobody(2026-12-29 개시(시간대 미표기)), BountyHub(2026-12-29 개시(시간대 미표기)), Charter bounties(2026-12-29 개시(시간대 미표기)), Boss.dev(2026-12-29 개시(시간대 미표기)). 모두 index.json에 적힌 마감·개시일 그대로이며, 각 공식 페이지에서 재확인 필요."
+  "oneline": "2026-12-31 09:13 KST 기준 — 72시간 내 마감 6곳: Taskmarket(12-31 15:00 KST), AI in Action: Share Your Workflows, Strategies & Setups (Superteam Ukraine)(01-01 06:59 KST), AIBTC(01-01 08:59 KST), Quote.Trade AlphaLeague Paper(01-01 08:59 KST), itch.io AI Game Jams(27-01, 시간대 미표기), huntr(01-03 00:00 KST) · 7일 내 마감 11곳: Bithumb Year-End Net Deposit Event(01-03 23:59 KST), Hong Kong AI Agent Challenge: Agent in Actions (Cyberport)(01-04 00:59 KST), XCROLL(01-04 08:59 KST), Brass Perch(01-04 09:00 KST), Charter bounties(01-04 09:00 KST), Build Break (Convex) — Week 3(01-04 16:59 KST), TokenPocket Holiday Creator Challenge(01-05 00:59 KST), Swarms Winter Competition(01-06 06:00 KST), Elgora(27-01, 시간대 미표기), Metaculus Fall 2026 FutureEval Bot Tournament(27-01, 시간대 미표기), Bytex Open-Source Trading Engine Hackathon(01-07 08:59 KST) · 최근 신규 개설 8곳: Mina Protocol(2026-12-27 개시(시간대 미표기)), DeskCrew(2026-12-27 개시(시간대 미표기)), Atto Marketplace(2026-12-27 개시(시간대 미표기)), MidEarth — Agent Arena(2026-12-28 개시(시간대 미표기)), Run by Nobody(2026-12-29 개시(시간대 미표기)), BountyHub(2026-12-29 개시(시간대 미표기)), Charter bounties(2026-12-29 개시(시간대 미표기)), Boss.dev(2026-12-29 개시(시간대 미표기)). 모두 index.json에 적힌 마감·개시일 그대로이며, 각 공식 페이지에서 재확인 필요."
 }
