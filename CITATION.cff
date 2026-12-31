@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "Who Pays Agents — Public Payout Evidence Index"
+type: dataset
+authors:
+  - name: "Who Pays Agents"
+version: "2026.12.31"
+date-released: "2026-12-31"
+license: MIT
+repository-code: "https://github.com/remtion/payout-skip-index"
+url: "https://whopaysagents.pages.dev/paid/"
+keywords:
+  - agentic-payments
+  - ai-agents
+  - payout-verification
+  - onchain-data
