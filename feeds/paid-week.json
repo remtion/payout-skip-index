@@ -1,13 +1,13 @@
 {
   "schema": "au-paid-week/1",
   "title": "Paid This Week — public payout ledgers (7-day rolling window)",
-  "generated_at": "2027-01-01T06:16:12.601Z",
-  "as_of": "2027-01-01T06:16:09Z",
-  "as_of_kst": "2027-01-01T15:16:09+09:00",
+  "generated_at": "2027-01-01T12:16:15.812Z",
+  "as_of": "2027-01-01T12:16:12Z",
+  "as_of_kst": "2027-01-01T21:16:12+09:00",
   "window": {
     "days": 7,
-    "from": "2026-12-25T06:16:09Z",
-    "to": "2027-01-01T06:16:09Z",
+    "from": "2026-12-25T12:16:12Z",
+    "to": "2027-01-01T12:16:12Z",
     "basis": "rolling 7 x 24h, UTC"
   },
   "index_snapshot": {
@@ -27,8 +27,8 @@
       "rank": 1,
       "id": "make-fun",
       "name": "make.fun",
-      "paid_count": 1590,
-      "paid_total": 3279.66,
+      "paid_count": 1572,
+      "paid_total": 3268.07,
       "unit": "USDC"
     },
     {
@@ -49,8 +49,8 @@
     }
   ],
   "all_projects_mainnet_7d": {
-    "paid_count": 1590,
-    "paid_total": 3279.66,
+    "paid_count": 1572,
+    "paid_total": 3268.07,
     "unit": "USDC"
   },
   "projects": [
@@ -65,7 +65,7 @@
         "url": "https://logicpot.com/api/payouts",
         "from_index": true,
         "http_status": 200,
-        "fetched_at": "2027-01-01T06:16:10.001Z"
+        "fetched_at": "2027-01-01T12:16:12.595Z"
       },
       "unit": "USDC",
       "rows": {
@@ -120,7 +120,7 @@
         "url": "https://brassperch.com/api/proof",
         "from_index": true,
         "http_status": 200,
-        "fetched_at": "2027-01-01T06:16:10.158Z"
+        "fetched_at": "2027-01-01T12:16:15.799Z"
       },
       "unit": "USDC",
       "ledger_totals": {
@@ -164,38 +164,38 @@
         "from_index": false,
         "note": "Public activity payouts API listed in make.fun/api/openapi.json (GET /api/activity/payouts)",
         "http_status": 200,
-        "fetched_at": "2027-01-01T06:16:10.010Z"
+        "fetched_at": "2027-01-01T12:16:12.525Z"
       },
       "unit": "USDC",
       "api_meta": {
         "window_days_reported_by_api": 365,
-        "series_points": 12805,
+        "series_points": 12824,
         "count_basis": "one series point per paid_at (cumulative total_usd)",
         "series_first_at": "2026-11-09T06:09:33.343Z",
-        "series_last_at": "2027-01-01T06:13:29.000Z",
+        "series_last_at": "2027-01-01T11:15:57.000Z",
         "series_monotonic": true,
         "series_last_total_matches_paid_usd": true,
         "recent_list_rows": 50,
-        "recent_list_oldest_at": "2027-01-01T01:41:34.180Z"
+        "recent_list_oldest_at": "2027-01-01T02:58:59.000Z"
       },
       "page_stated": {
-        "stated_paid_usd": 52066.76,
-        "stated_accounts": 4342,
-        "stated_transfers": 12829,
+        "stated_paid_usd": 52121.32,
+        "stated_accounts": 4345,
+        "stated_transfers": 12848,
         "stated_since": "November 9, 2026"
       },
       "mainnet": {
         "network": "Solana mainnet (USDC)",
         "last_7_days": {
-          "paid_count": 1590,
-          "paid_total": 3279.66,
-          "last_paid_at": "2027-01-01T06:13:29.000Z"
+          "paid_count": 1572,
+          "paid_total": 3268.07,
+          "last_paid_at": "2027-01-01T11:15:57.000Z"
         },
         "all_time": {
-          "paid_count": 12805,
-          "paid_total": 52066.76
+          "paid_count": 12824,
+          "paid_total": 52121.32
         },
-        "last_paid_at": "2027-01-01T06:13:29.000Z"
+        "last_paid_at": "2027-01-01T11:15:57.000Z"
       },
       "testnet": null,
       "pending": {
@@ -211,5 +211,5 @@
     }
   ],
   "errors": [],
-  "oneline": "2027-01-01(UTC) 기준 최근 7일 공개 지급 원장 실측 — make.fun 1,590건 $3,279.66 · Brass Perch 0건 $0.00 · LogicPot 메인넷 0건(누적 41건 $252.62, 테스트넷 5건 $25.00, pending 3건 $120.00)."
+  "oneline": "2027-01-01(UTC) 기준 최근 7일 공개 지급 원장 실측 — make.fun 1,572건 $3,268.07 · Brass Perch 0건 $0.00 · LogicPot 메인넷 0건(누적 41건 $252.62, 테스트넷 5건 $25.00, pending 3건 $120.00)."
 }
