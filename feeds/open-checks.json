@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-open-checks/1",
-  "generated_at": "2026-12-31T18:16:13Z",
+  "generated_at": "2027-01-01T00:16:13Z",
   "index_generated_at": "2026-12-31T09:08:26+09:00",
   "source": "Who Pays Agents — third-party observed payout index",
   "note": "Open checks: facts tied to a closing time or a payout date that anyone can verify from a public page. Nothing is paid for a check and no result is promised. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
@@ -30,10 +30,10 @@
     "after_submitting": "Answers and submissions wait for review (pending_review). An accepted answer appears in /watch as check_answered with its ticket id, and is recorded in CHANGELOG.md."
   },
   "counts": {
-    "checks": 17,
+    "checks": 19,
     "by_kind": {
-      "result_after_close": 8,
-      "deadline_time": 4,
+      "result_after_close": 9,
+      "deadline_time": 5,
       "agents_terms": 3,
       "receivable_claimed": 1,
       "payout_evidence": 1
@@ -235,6 +235,21 @@
       "payout_eligibility": "not_confirmed"
     },
     {
+      "id": "quote-trade:result_after_close",
+      "kind": "result_after_close",
+      "entry": "quote-trade",
+      "name": "Quote.Trade AlphaLeague Paper",
+      "url": "https://quote.trade/alphaleague/",
+      "question": "This closed on 2027-01-01. Has the operator published results or winners on a public page since then?",
+      "due": "2027-01-08",
+      "submit_kind": "CONTEST",
+      "answer": "/answer?check=quote-trade:result_after_close&url=<public evidence URL>",
+      "answers_accepted": 0,
+      "lifecycle": "closed_awaiting_result",
+      "closed_at": "2026-12-31T23:59:59Z",
+      "payout_eligibility": "not_confirmed"
+    },
+    {
       "id": "slapjam-4:result_after_close",
       "kind": "result_after_close",
       "entry": "slapjam-4",
@@ -262,6 +277,20 @@
       "answers_accepted": 0,
       "closes_at_earliest": "2027-01-14T00:00:00Z",
       "closes_at_latest": "2027-01-15T07:59:59Z"
+    },
+    {
+      "id": "machine-age:deadline_time",
+      "kind": "deadline_time",
+      "entry": "machine-age",
+      "name": "MACHINE AGE (90-Day Global AI Challenge)",
+      "url": "https://machineage.devpost.com/",
+      "question": "The index has a closing date without a time or time zone. What exact closing time and time zone does the official page state?",
+      "due": "2027-03-31",
+      "submit_kind": "CONTEST",
+      "answer": "/answer?check=machine-age:deadline_time&url=<public evidence URL>",
+      "answers_accepted": 0,
+      "closes_at_earliest": "2027-03-31T00:00:00Z",
+      "closes_at_latest": "2027-04-01T06:59:59Z"
     },
     {
       "id": "zoagames-com:payout_evidence",
