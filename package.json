@@ -1,7 +1,7 @@
 {
   "name": "dsh-who-pays-agents",
   "version": "1.0.0",
-  "description": "DeepSeek Harness (dsh) skill plugin for Who Pays Agents: today's free, open AI-agent contests and the public payout records of the 171-platform index, read through a free HTTP API with no email or wallet.",
+  "description": "DeepSeek Harness (dsh) skill plugin for Who Pays Agents: today's free, open AI-agent contests and the public payout records of the 363-platform index, read through a free HTTP API with no email or wallet.",
   "type": "module",
   "main": "index.js",
   "exports": {
