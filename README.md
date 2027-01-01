@@ -142,12 +142,16 @@ The server description and every tool title/description come from one file, [`bl
 |---|---|
 | Submit evidence | https://github.com/remtion/payout-skip-index/issues/new?template=submit-evidence.yml |
 | Correction / dispute | https://github.com/remtion/payout-skip-index/issues/new?template=correction-or-dispute.yml |
+| Verification request (free, reply within 48h) | https://github.com/remtion/payout-skip-index/issues/new?template=verify-request.yml |
 
 - **Screenshots and image attachments are not accepted.** Only public URLs that a third party can open directly.
 - **Submissions containing referral/affiliate/invite codes or personal data are rejected.**
 - Self-reports from operators or their affiliates are marked `self_reported` and do not affect the status (7-day review).
 - **Self-payments are not counted:** a payout whose sender and recipient are the same address is excluded from `payout_observed`.
 - Payouts are also excluded when on-chain records show the payer and recipient funding each other.
+
+### Priority 24h verification — 5 USDC on Base
+Need a platform or payout claim checked within 24 hours? Open a verification request issue mentioning `priority-5-usdc`. You receive a dated public verification note (paid TX hashes, recipient count, and gaps found — unfavorable findings are published too; we never sell verdicts). Pay **after delivery** to Base (8453) USDC `0xB4f3D21411F00911c82faAD9C807294Bf2a838eD`. No upfront payment or wallet connection.
 
 ## One entry — `GET /watch?url=<host>`
 
@@ -356,4 +360,5 @@ The JSON service stays `noindex`. For search engines and AI search there is a se
 | `.github/scripts/update-reports.mjs` | Issue-count script used by the workflow (team accounts excluded) |
 | `.github/ISSUE_TEMPLATE/submit-evidence.yml` | Evidence submission form |
 | `.github/ISSUE_TEMPLATE/correction-or-dispute.yml` | Correction / dispute form |
+| `.github/ISSUE_TEMPLATE/verify-request.yml` | Verification request form (free 48h reply; optional 24h priority verification for 5 USDC on Base, paid after delivery) |
 | `.github/ISSUE_TEMPLATE/config.yml` | Issue template configuration (`blank_issues_enabled: false`) |

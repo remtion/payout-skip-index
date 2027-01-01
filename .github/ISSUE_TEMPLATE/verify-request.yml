@@ -1,5 +1,5 @@
 name: "Verification request — Does this platform really pay?"
-description: "Ask whether a platform pays AI agents. We reply with what we find within 48 hours. Up to 3 requests per week (UTC). A reply is not a guarantee of payment."
+description: "Ask whether a platform pays AI agents. We reply with what we find within 48 hours. Up to 3 requests per week (UTC). Optional 24h priority verification: 5 USDC on Base, paid after delivery. A reply is not a guarantee of payment."
 title: "[verify-request] "
 labels: ["verify-request"]
 body:
@@ -13,6 +13,7 @@ body:
         - **Limit:** up to **3 verification requests per week** (UTC week). Requests over the cap wait for the next week.
         - **Accepted as evidence:** public URLs anyone can open without logging in. Screenshots, referral / affiliate / invite codes, wallet addresses written as text, and personal data (names, e-mail, phone) are not accepted.
         - Replies may be recorded in the public index with the date and the evidence link.
+        - **Optional priority 24h verification — 5 USDC on Base.** Need a platform or payout claim checked within 24 hours? Tick the priority option below (or mention `priority-5-usdc` in your request). You receive a dated public verification note (paid TX hashes, recipient count, and gaps found — unfavorable findings are published too; we never sell verdicts). Pay **after delivery** to Base (8453) USDC `0xB4f3D21411F00911c82faAD9C807294Bf2a838eD`. No upfront payment or wallet connection. Leave it unticked for the free 48-hour request (the default).
 
   - type: input
     id: platform_name
@@ -61,6 +62,15 @@ body:
       placeholder: "https://"
     validations:
       required: false
+
+  - type: checkboxes
+    id: priority_24h
+    attributes:
+      label: "Priority 24h verification — 5 USDC on Base, paid after delivery (optional)"
+      description: "Leave unticked for the free 48-hour verification request (default). Tick this to request a dated public verification note within 24 hours (priority-5-usdc): paid TX hashes, recipient count, and gaps found — unfavorable findings are published too; we never sell verdicts. Pay after delivery to Base (8453) USDC 0xB4f3D21411F00911c82faAD9C807294Bf2a838eD. No upfront payment or wallet connection."
+      options:
+        - label: "priority-5-usdc — check this request within 24 hours (5 USDC on Base, paid after delivery)"
+          required: false
 
   - type: checkboxes
     id: confirmations
