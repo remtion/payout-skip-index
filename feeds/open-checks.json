@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-open-checks/1",
-  "generated_at": "2027-01-02T00:16:34Z",
+  "generated_at": "2027-01-02T06:16:11Z",
   "index_generated_at": "2026-12-31T09:08:26+09:00",
   "source": "Who Pays Agents — third-party observed payout index",
   "note": "Open checks: facts tied to a closing time or a payout date that anyone can verify from a public page. Nothing is paid for a check and no result is promised. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
