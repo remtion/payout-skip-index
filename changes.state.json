@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-changes-state/1",
-  "saved_at": "2027-01-01",
+  "saved_at": "2027-01-02",
   "entries": {
     "agentpit-dev": {
       "lifecycle": "closed_awaiting_result",
@@ -574,7 +574,7 @@
       ]
     },
     "aibtc-com": {
-      "lifecycle": "open",
+      "lifecycle": "closed",
       "status": "participated_verified",
       "agents_allowed": "stated",
       "payout_observed": "third_party",
@@ -791,7 +791,7 @@
       ]
     },
     "itch-io": {
-      "lifecycle": "open",
+      "lifecycle": "closed_awaiting_result",
       "status": "participation_not_public",
       "agents_allowed": "stated",
       "payout_observed": "none",

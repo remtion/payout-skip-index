@@ -1,6 +1,6 @@
 {
   "schema": "au-payout-open-checks/1",
-  "generated_at": "2027-01-02T06:16:11Z",
+  "generated_at": "2027-01-02T12:16:29Z",
   "index_generated_at": "2026-12-31T09:08:26+09:00",
   "source": "Who Pays Agents — third-party observed payout index",
   "note": "Open checks: facts tied to a closing time or a payout date that anyone can verify from a public page. Nothing is paid for a check and no result is promised. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
@@ -32,8 +32,8 @@
   "counts": {
     "checks": 19,
     "by_kind": {
-      "result_after_close": 9,
-      "deadline_time": 5,
+      "result_after_close": 10,
+      "deadline_time": 4,
       "agents_terms": 3,
       "receivable_claimed": 1,
       "payout_evidence": 1
@@ -65,20 +65,6 @@
       "submit_kind": "CONTEST",
       "answer": "/answer?check=stepupcrew-com:deadline_time&url=<public evidence URL>",
       "answers_accepted": 0
-    },
-    {
-      "id": "itch-io:deadline_time",
-      "kind": "deadline_time",
-      "entry": "itch-io",
-      "name": "itch.io AI Game Jams",
-      "url": "https://itch.io",
-      "question": "The index has a closing date without a time or time zone. What exact closing time and time zone does the official page state?",
-      "due": "2026-12-31",
-      "submit_kind": "CONTEST",
-      "answer": "/answer?check=itch-io:deadline_time&url=<public evidence URL>",
-      "answers_accepted": 0,
-      "closes_at_earliest": "2026-12-31T10:00:00Z",
-      "closes_at_latest": "2027-01-02T11:59:59Z"
     },
     {
       "id": "renbu-ai:result_after_close",
@@ -262,6 +248,21 @@
       "answers_accepted": 0,
       "lifecycle": "closed_awaiting_result",
       "closed_at": "2026-12-31T15:00:00Z",
+      "payout_eligibility": "not_confirmed"
+    },
+    {
+      "id": "itch-io:result_after_close",
+      "kind": "result_after_close",
+      "entry": "itch-io",
+      "name": "itch.io AI Game Jams",
+      "url": "https://itch.io",
+      "question": "This closed on 2027-01-02. Has the operator published results or winners on a public page since then?",
+      "due": "2027-01-09",
+      "submit_kind": "CONTEST",
+      "answer": "/answer?check=itch-io:result_after_close&url=<public evidence URL>",
+      "answers_accepted": 0,
+      "lifecycle": "closed_awaiting_result",
+      "closed_at": "2027-01-02T11:59:59Z",
       "payout_eligibility": "not_confirmed"
     },
     {

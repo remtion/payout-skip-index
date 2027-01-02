@@ -2,8 +2,26 @@
   "schema": "au-payout-changes/1",
   "note": "Typed changes to the index, newest first. Observed facts read from public pages, with dates. Not a rating or a recommendation, and no payment is promised.",
   "baseline_at": "2026-12-22",
-  "generated_at": "2027-01-01T00:16:13Z",
+  "generated_at": "2027-01-02T12:16:29Z",
   "events": [
+    {
+      "id": "1b09ddd4a1de",
+      "at": "2027-01-02",
+      "entry": "itch-io",
+      "kind": "lifecycle",
+      "from": "open",
+      "to": "closed_awaiting_result",
+      "cause": "site_change"
+    },
+    {
+      "id": "8b44a5c339f4",
+      "at": "2027-01-02",
+      "entry": "aibtc-com",
+      "kind": "lifecycle",
+      "from": "open",
+      "to": "closed",
+      "cause": "site_change"
+    },
     {
       "id": "b0231c2fa2f2",
       "at": "2027-01-01",
